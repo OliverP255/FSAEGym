@@ -2,5 +2,8 @@ import ChassisProofs.Smoke
 import ChassisProofs.Decides
 import ChassisProofs.Bridge.Interval
 import ChassisProofs.Bridge.Angle
+import ChassisProofs.Bridge.Geometry
+import ChassisProofs.Bridge.Surface
 import ChassisProofs.Real.Section
+import ChassisProofs.Real.Geometry
 import ChassisProofs.Rules.Sizes
