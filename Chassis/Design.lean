@@ -1,0 +1,294 @@
+import Chassis.Vec3
+
+/-!
+# The `Design` data model
+
+This is the Lean side of `design.json` (see `docs/design-json.md`). A `Design` as
+parsed is only *structurally* typed; `Chassis.Design.WellFormed` (in
+`Chassis/WellFormed.lean`) states the invariants every later rule may assume.
+
+A *member* is one piece of tubing, exactly as the rulebook defines a Frame Member
+(F.1.2: "a minimum representative single piece of uncut, continuous tubing").
+Its centreline is a chain of straight and circular-arc segments. A tube built
+from several welded pieces is several members.
+-/
+
+namespace Chassis
+
+/-- The job a tube does. Each role corresponds to one row of rule F.3.2.1
+(see `Role.f321Row`), plus the F.3.3 `nonStructural` case. -/
+inductive Role where
+  | frontBulkhead | frontBulkheadSupport | frontBulkheadDiagonal
+  | frontHoop | frontHoopBrace
+  | sideImpactUpper | sideImpactLower | sideImpactDiagonal
+  | mainHoop | mainHoopBrace | mainHoopBraceSupport
+  | headRestraintProtection
+  | shoulderHarnessBar | shoulderHarnessBarBrace
+  | harnessAttachment | seatProtection
+  | componentProtection | structural | nonStructural
+  deriving DecidableEq, Repr, Inhabited
+
+inductive Material where
+  | steel | aluminum
+  deriving DecidableEq, Repr, Inhabited
+
+inductive Shape where
+  | round | square
+  deriving DecidableEq, Repr, Inhabited
+
+/-- Tube cross-section. `od` is the outside diameter (round) or outside width
+(square). Millimetres. -/
+structure Section where
+  shape : Shape
+  od : Rat
+  wall : Rat
+  deriving DecidableEq, Repr, Inhabited
+
+/-- One piece of a member's centreline. Node references are indices into
+`Design.nodes`. An arc is the unique circular arc that starts at `start`,
+passes through `via`, and ends at `stop`. -/
+inductive Segment where
+  | line (start stop : Nat)
+  | arc (start : Nat) (via : Vec3) (stop : Nat)
+  deriving DecidableEq, Repr, Inhabited
+
+def Segment.start : Segment → Nat
+  | .line a _ => a
+  | .arc a _ _ => a
+
+def Segment.stop : Segment → Nat
+  | .line _ b => b
+  | .arc _ _ b => b
+
+structure Member where
+  id : String
+  role : Role
+  material : Material
+  profile : Section
+  segments : List Segment
+  /-- CAD entity identifiers (Fusion entity tokens) the member came from,
+  so a failing rule can be traced back to the model. Not checked. -/
+  sourceIds : List String
+  deriving DecidableEq, Repr, Inhabited
+
+structure Node where
+  id : String
+  pos : Vec3
+  deriving DecidableEq, Repr, Inhabited
+
+inductive WheelPosition where
+  | FL | FR | RL | RR
+  deriving DecidableEq, Repr, Inhabited
+
+/-- A tyre, modelled as its outer circle in the wheel's centre plane. -/
+structure Wheel where
+  position : WheelPosition
+  center : Vec3
+  /-- Axle direction (normal of the wheel's centre plane). Need not be unit length. -/
+  axis : Vec3
+  radius : Rat
+  width : Rat
+  deriving DecidableEq, Repr, Inhabited
+
+/-- The steering wheel, modelled as the circle swept by the outer edge of the
+rim. Because it is the swept outline, it covers every angular position. -/
+structure SteeringWheel where
+  center : Vec3
+  /-- Normal of the wheel plane (along the steering column). Need not be unit length. -/
+  normal : Vec3
+  outerRadius : Rat
+  deriving DecidableEq, Repr, Inhabited
+
+inductive Powertrain where
+  | IC | EV
+  deriving DecidableEq, Repr, Inhabited
+
+inductive Construction where
+  | tubeFrame
+  deriving DecidableEq, Repr, Inhabited
+
+structure Vehicle where
+  powertrain : Powertrain
+  construction : Construction
+  deriving DecidableEq, Repr, Inhabited
+
+inductive CertUnit where
+  | mm | deg | N | kN | g | J | kg | MPa | GPa | s | percent
+  deriving DecidableEq, Repr, Inhabited
+
+/-- Evidence from outside CAD (FEA, physical test, supplier data) for a rule
+that geometry alone cannot settle. Lean checks the number against the rule's
+limit; it does not reproduce the analysis. -/
+structure Certificate where
+  rule : String
+  quantity : String
+  value : Rat
+  unit : CertUnit
+  subject : Option String
+  source : String
+  deriving DecidableEq, Repr, Inhabited
+
+structure Source where
+  tool : String
+  document : String
+  exporter : String
+  exportedAt : String
+  deriving DecidableEq, Repr, Inhabited
+
+structure Design where
+  source : Source
+  vehicle : Vehicle
+  nodes : List Node
+  members : List Member
+  steeringWheel : Option SteeringWheel
+  wheels : List Wheel
+  certificates : List Certificate
+  deriving DecidableEq, Repr, Inhabited
+
+namespace Design
+
+/-- Position of node `i` (the origin if `i` is out of range; `WellFormed` rules that out). -/
+def pos (d : Design) (i : Nat) : Vec3 :=
+  match d.nodes[i]? with
+  | some n => n.pos
+  | none => Vec3.zero
+
+/-- Node id for messages. -/
+def nodeName (d : Design) (i : Nat) : String :=
+  match d.nodes[i]? with
+  | some n => n.id
+  | none => s!"#<bad node index {i}>"
+
+end Design
+
+/-! ## String forms used in `design.json`
+
+Each enum has `toString`/`ofString?` and a proof that they round-trip, so the
+parser and the canonical printer cannot disagree. -/
+
+def Role.all : List Role :=
+  [.frontBulkhead, .frontBulkheadSupport, .frontBulkheadDiagonal, .frontHoop, .frontHoopBrace,
+   .sideImpactUpper, .sideImpactLower, .sideImpactDiagonal, .mainHoop, .mainHoopBrace,
+   .mainHoopBraceSupport, .headRestraintProtection, .shoulderHarnessBar,
+   .shoulderHarnessBarBrace, .harnessAttachment, .seatProtection, .componentProtection,
+   .structural, .nonStructural]
+
+def Role.toString : Role → String
+  | .frontBulkhead => "frontBulkhead"
+  | .frontBulkheadSupport => "frontBulkheadSupport"
+  | .frontBulkheadDiagonal => "frontBulkheadDiagonal"
+  | .frontHoop => "frontHoop"
+  | .frontHoopBrace => "frontHoopBrace"
+  | .sideImpactUpper => "sideImpactUpper"
+  | .sideImpactLower => "sideImpactLower"
+  | .sideImpactDiagonal => "sideImpactDiagonal"
+  | .mainHoop => "mainHoop"
+  | .mainHoopBrace => "mainHoopBrace"
+  | .mainHoopBraceSupport => "mainHoopBraceSupport"
+  | .headRestraintProtection => "headRestraintProtection"
+  | .shoulderHarnessBar => "shoulderHarnessBar"
+  | .shoulderHarnessBarBrace => "shoulderHarnessBarBrace"
+  | .harnessAttachment => "harnessAttachment"
+  | .seatProtection => "seatProtection"
+  | .componentProtection => "componentProtection"
+  | .structural => "structural"
+  | .nonStructural => "nonStructural"
+
+def Role.ofString? (s : String) : Option Role := Role.all.find? (·.toString == s)
+
+/-- The F.3.2.1 table row that sets this role's minimum steel size.
+`f` (Bent Upper Side Impact Member) is not a role: it applies to a
+`sideImpactUpper` member that has a bend, which is a geometric fact. -/
+def Role.f321Row : Role → Option Char
+  | .frontBulkhead => some 'a'
+  | .frontBulkheadSupport => some 'b'
+  | .frontBulkheadDiagonal => some 'b'   -- F.8.4.3.a: "meets F.3.2.1.b"
+  | .frontHoop => some 'c'
+  | .frontHoopBrace => some 'd'
+  | .sideImpactUpper => some 'e'
+  | .sideImpactLower => some 'e'
+  | .sideImpactDiagonal => some 'e'
+  | .mainHoop => some 'g'
+  | .mainHoopBrace => some 'h'
+  | .headRestraintProtection => some 'h' -- F.5.10.1.b
+  | .mainHoopBraceSupport => some 'i'
+  | .harnessAttachment => some 'j'
+  | .shoulderHarnessBar => some 'k'
+  | .shoulderHarnessBarBrace => some 'l'
+  | .seatProtection => some 'e'          -- T.1.5.1.b
+  | .componentProtection => some 'n'
+  | .structural => some 'o'
+  | .nonStructural => none               -- F.3.3
+
+def Material.toString : Material → String
+  | .steel => "steel"
+  | .aluminum => "aluminum"
+
+def Material.ofString? : String → Option Material
+  | "steel" => some .steel
+  | "aluminum" => some .aluminum
+  | _ => none
+
+def Shape.toString : Shape → String
+  | .round => "round"
+  | .square => "square"
+
+def Shape.ofString? : String → Option Shape
+  | "round" => some .round
+  | "square" => some .square
+  | _ => none
+
+def WheelPosition.toString : WheelPosition → String
+  | .FL => "FL" | .FR => "FR" | .RL => "RL" | .RR => "RR"
+
+def WheelPosition.ofString? : String → Option WheelPosition
+  | "FL" => some .FL | "FR" => some .FR | "RL" => some .RL | "RR" => some .RR
+  | _ => none
+
+def Powertrain.toString : Powertrain → String
+  | .IC => "IC" | .EV => "EV"
+
+def Powertrain.ofString? : String → Option Powertrain
+  | "IC" => some .IC | "EV" => some .EV
+  | _ => none
+
+def Construction.toString : Construction → String
+  | .tubeFrame => "tubeFrame"
+
+def Construction.ofString? : String → Option Construction
+  | "tubeFrame" => some .tubeFrame
+  | _ => none
+
+def CertUnit.toString : CertUnit → String
+  | .mm => "mm" | .deg => "deg" | .N => "N" | .kN => "kN" | .g => "g" | .J => "J"
+  | .kg => "kg" | .MPa => "MPa" | .GPa => "GPa" | .s => "s" | .percent => "%"
+
+def CertUnit.ofString? : String → Option CertUnit
+  | "mm" => some .mm | "deg" => some .deg | "N" => some .N | "kN" => some .kN
+  | "g" => some .g | "J" => some .J | "kg" => some .kg | "MPa" => some .MPa
+  | "GPa" => some .GPa | "s" => some .s | "%" => some .percent
+  | _ => none
+
+theorem Role.ofString?_toString (r : Role) : Role.ofString? r.toString = some r := by
+  cases r <;> rfl
+theorem Material.ofString?_toString (m : Material) : Material.ofString? m.toString = some m := by
+  cases m <;> rfl
+theorem Shape.ofString?_toString (s : Shape) : Shape.ofString? s.toString = some s := by
+  cases s <;> rfl
+theorem WheelPosition.ofString?_toString (p : WheelPosition) :
+    WheelPosition.ofString? p.toString = some p := by
+  cases p <;> rfl
+theorem Powertrain.ofString?_toString (p : Powertrain) :
+    Powertrain.ofString? p.toString = some p := by
+  cases p <;> rfl
+theorem Construction.ofString?_toString (c : Construction) :
+    Construction.ofString? c.toString = some c := by
+  cases c <;> rfl
+theorem CertUnit.ofString?_toString (u : CertUnit) : CertUnit.ofString? u.toString = some u := by
+  cases u <;> rfl
+
+/-- Every role is listed in `Role.all` (so `ofString?` can reach it). -/
+theorem Role.mem_all (r : Role) : r ∈ Role.all := by
+  cases r <;> simp [Role.all]
+
+end Chassis

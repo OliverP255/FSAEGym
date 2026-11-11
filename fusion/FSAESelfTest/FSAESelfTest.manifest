@@ -1,0 +1,10 @@
+{
+  "autodeskProduct": "Fusion",
+  "type": "script",
+  "author": "",
+  "description": {
+    "": "Checks the design.json exporter against the real Fusion API: builds a small tagged frame in a new document, exports it, and compares every number."
+  },
+  "supportedOS": "windows|mac",
+  "editEnabled": true
+}

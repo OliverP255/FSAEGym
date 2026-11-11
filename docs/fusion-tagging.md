@@ -1,0 +1,158 @@
+# Building a chassis in Fusion for export
+
+This guide is for the AI agent driving Fusion through MCP, and for people.
+
+**Short version**: draw every tube with `drawing.draw_tube`, check with `check_design`, then export.
+
+## Units
+
+| where | unit |
+|---|---|
+| the `drawing` helpers (all arguments) | **millimetres** |
+| `tagging` helpers (`od_mm`, `wall_mm`, `width_mm`) | millimetres |
+| the Fusion API (`Point3D`, radii) | centimetres (Fusion's internal unit) |
+| `design.json` | millimetres |
+
+If you only use the `drawing` helpers you never touch centimetres. Axes are x forward, y left, z up.
+
+## 1. Set up
+
+```python
+import sys; sys.path.insert(0, r"<repo>/fusion/FSAEExport")
+from fsae_export import drawing
+design = drawing.new_design()            # new parametric document, or use an existing Design
+drawing.set_vehicle(design, "IC")        # or "EV"
+```
+
+## 2. Draw tubes
+
+```python
+drawing.draw_tube(design, "MH",
+                  [(0, -250, 100), (0, -250, 1150), (0, 250, 1150), (0, 250, 100)],
+                  fillets_mm=100, role="mainHoop")
+drawing.draw_tube(design, "MHB_R", [(0, -250, 1030), (-650, -200, 260)], role="mainHoopBrace")
+drawing.draw_tube(design, "SID_R", [(50, -247.5, 100), (950, -202.5, 390)], role="sideImpactDiagonal")
+```
+
+One call draws the centreline, fillets the bends, tags it, and returns the curves.
+
+### Points and fillets
+
+- **Points**: polyline vertices in mm.
+- **`fillets_mm`**: one of
+  - `None` (a straight tube; interior points must lie on the line);
+  - one radius for every bend;
+  - a list with one entry per interior point (a radius, or `None` where the tube passes straight through).
+- **Sharp corners are errors.** One member is one piece of tubing. Give a fillet radius, or end the member and start another.
+- **Bends must be in one plane.** A bent tube's points must be coplanar. Straight runs with collinear split points can go anywhere.
+
+### Section
+
+Use one of:
+- **No size given**: the size rule F.3.2.1 requires for the role. A bent `sideImpactUpper` gets size D.
+- **`size="A" | "B" | "C" | "D"`**: a preset tube.
+- **`od_mm=..., wall_mm=...`**: explicit dimensions.
+
+Presets and role sizes are for round steel tube only. They're chosen to meet the F.3.4.1 minimums:
+
+| size | tube (mm) |
+|---|---|
+| A | 25.4 × 2.4 |
+| B | 25.4 × 1.65 |
+| C | 25.4 × 1.25 |
+| D | 35 × 1.2 |
+
+They deliberately don't copy the rulebook's "example sizes" column, because two of those fail its own table:
+- Size B, 25.4 × 1.6 mm, has a moment of inertia of 8508.8 mm⁴, under the 8509 minimum.
+- Size D, 1.375 in, is 34.925 mm, under the 35 mm minimum outside diameter.
+
+Roles are listed in `docs/design-json.md`. `nonStructural` has no required size, so it needs explicit `od_mm`/`wall_mm`. Aluminium also needs explicit sizes, plus an SES equivalency calculation (F.3.5).
+
+### Joints
+
+Where tubes meet, put the ends exactly on the other tube's centreline. Either share an end point with that tube, or land on its straight or curved run (a T-junction). See section 5 for what the checks report otherwise.
+
+### Before anything is drawn
+
+Arguments are checked first. A bad member id, a role with no size, fillets that don't fit, a sharp corner or a non-planar bend raises `DrawError` (a `ValueError`) and draws nothing. Each member id may be used once per design.
+
+## 3. Draw the steering wheel and wheels
+
+```python
+drawing.draw_steering_wheel(design, (800, 0, 540), normal=(-0.94, 0, 0.342), outer_radius_mm=135)
+for pos, c in (("FL", (1330, 600, 228.6)), ("FR", (1330, -600, 228.6)),
+               ("RL", (-300, 575, 228.6)), ("RR", (-300, -575, 228.6))):
+    drawing.draw_wheel(design, pos, c, axis=(0, 1, 0), radius_mm=228.6, width_mm=177.8)
+```
+
+- **Steering wheel**: the circle traced by the outer edge of the rim, in the rim's plane.
+- **Tyres**: the outer circle in the wheel's centre plane. `axis` is the axle direction.
+- **Wheel count**: tag all four wheels or none.
+
+## 4. Tilted tubes: how placement works
+
+Fusion sketches are planar. On the first agent run, both `Sketch.transform` and construction points made from coordinates failed in a parametric design. The helpers try three methods, in this order, and keep the first that works:
+
+| method | how | design stays parametric |
+|---|---|---|
+| `sketch3d` | sketch on the XY plane, points given off the plane | yes |
+| `planes` | offset planes from the origin planes → construction point where three planes meet → plane through three points → sketch | yes (adds hidden construction features) |
+| `direct` | sketch moved with `Sketch.transform` | **no**: needs a direct-modelling design. Converting discards the timeline, so this is only used with `allow_direct=True` |
+
+**Verification:** after drawing, every curve's end points and every fillet are read back from Fusion and compared with the plan to 1e-5 mm. A tube that landed anywhere else is deleted and the next method is tried. If none works, `DrawError` lists what each method reported, and the design is left as it was.
+
+**Choosing a method:** force one with `placement="planes"`. The method that worked last is tried first for the next tube.
+
+`fusion/FSAESelfTest` reports which methods your Fusion version supports.
+
+## 5. Check without writing
+
+```python
+from fsae_export.fusion_adapter import check_design, export_design
+report = check_design(design)           # every export check; nothing is written; never raises for design problems
+print(report.text())                    # "OK: ..." / "FAIL: ...", then one line per error and warning
+```
+
+**Errors** (export refuses):
+- the Lean well-formedness rules: smooth unbranched members, sizes and coordinates in range, unique ids, and so on;
+- any problem with the tags;
+- tube ends 0.001–0.5 mm from another tube end;
+- a tube end 0.001–1 mm from another tube's centreline: a near miss, so put it on the centreline.
+
+**Warnings** (export goes ahead):
+- a tube end touching another tube but more than 1 mm off its centreline. The checker will not count them as joined, which matters later for triangulation and node rules.
+- a free end, which touches no other tube.
+
+Pass `strict=True` to `check_design` or `export_design` to treat warnings as errors. An AI loop should use strict mode.
+
+## 6. Export
+
+```python
+warnings = export_design(design, r"<path>/design.json", strict=True)
+```
+
+- On any problem, `ExportError.problems` lists every issue and nothing is written.
+- The exporter re-reads its own output and checks it again before returning.
+- Then run `lake exe chassis-parse design.json` for Lean's verdict.
+- `python -m fsae_export.validate design.json [--strict]` runs the Python mirror of Lean's checks plus the joint checks on any file.
+
+## Tagging by hand
+
+If you draw curves yourself, tag them with `fsae_export.tagging`:
+
+```python
+tagging.tag_member([line1, arc1, line2], "MH", "mainHoop", size="A")     # or od_mm=..., wall_mm=...
+tagging.tag_steering_wheel(circle)
+tagging.tag_wheel(circle, "FL", 177.8)
+```
+
+The rules are the same as above: one smooth open chain per member id, in the root component, with consistent attributes on every curve. The attribute contract (group `fsae`) is in `fsae_export/contract.py`.
+
+## First-time check in real Fusion
+
+Run `fusion/FSAESelfTest/FSAESelfTest.py` once per Fusion version. It checks three things:
+- the exporter against 18 known values;
+- which placement methods work;
+- a tilted frame drawn with the helpers in a parametric design, checked to 1e-6 mm.
+
+The report goes to the system temp folder as `fsae_selftest_report.txt`.

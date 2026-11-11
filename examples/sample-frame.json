@@ -1,0 +1,484 @@
+{
+  "format": "fsae-chassis-design",
+  "formatVersion": 1,
+  "units": {"length": "mm"},
+  "source": {"tool": "Autodesk Fusion", "document": "Sample FSAE frame", "exporter": "fsae_export 1.0.0", "exportedAt": "2026-11-09T00:00:00+00:00"},
+  "vehicle": {"powertrain": "IC", "construction": "tubeFrame"},
+  "nodes": [
+    {"id": "N1", "x": -600, "y": -200, "z": 250},
+    {"id": "N2", "x": -600, "y": 200, "z": 250},
+    {"id": "N3", "x": 0, "y": -250, "z": 50},
+    {"id": "N4", "x": 0, "y": -250, "z": 350},
+    {"id": "N5", "x": 0, "y": -250, "z": 700},
+    {"id": "N6", "x": 0, "y": -250, "z": 742.7500555802607},
+    {"id": "N7", "x": 0, "y": -248.83949299728265, "z": 757.1564598500902},
+    {"id": "N8", "x": 0, "y": -202.2584209292168, "z": 1044.4064042698297},
+    {"id": "N9", "x": 0, "y": -113.41892793193415, "z": 1120},
+    {"id": "N10", "x": 0, "y": -100, "z": 1120},
+    {"id": "N11", "x": 0, "y": 100, "z": 1120},
+    {"id": "N12", "x": 0, "y": 113.41892793193415, "z": 1120},
+    {"id": "N13", "x": 0, "y": 202.2584209292168, "z": 1044.4064042698297},
+    {"id": "N14", "x": 0, "y": 248.83949299728265, "z": 757.1564598500902},
+    {"id": "N15", "x": 0, "y": 250, "z": 50},
+    {"id": "N16", "x": 0, "y": 250, "z": 350},
+    {"id": "N17", "x": 0, "y": 250, "z": 700},
+    {"id": "N18", "x": 0, "y": 250, "z": 742.7500555802607},
+    {"id": "N19", "x": 1000, "y": -200, "z": 100},
+    {"id": "N20", "x": 1000, "y": -200, "z": 350},
+    {"id": "N21", "x": 1000, "y": -200, "z": 436.404341709519},
+    {"id": "N22", "x": 1000, "y": -195.50866850928138, "z": 462.8323756877675},
+    {"id": "N23", "x": 1000, "y": -148.75018810761304, "z": 596.4280339782484},
+    {"id": "N24", "x": 1000, "y": -73.24151959833162, "z": 650},
+    {"id": "N25", "x": 1000, "y": -50, "z": 650},
+    {"id": "N26", "x": 1000, "y": 50, "z": 650},
+    {"id": "N27", "x": 1000, "y": 73.24151959833162, "z": 650},
+    {"id": "N28", "x": 1000, "y": 148.75018810761304, "z": 596.4280339782484},
+    {"id": "N29", "x": 1000, "y": 195.50866850928138, "z": 462.8323756877675},
+    {"id": "N30", "x": 1000, "y": 200, "z": 100},
+    {"id": "N31", "x": 1000, "y": 200, "z": 350},
+    {"id": "N32", "x": 1000, "y": 200, "z": 436.404341709519},
+    {"id": "N33", "x": 1500, "y": -150, "z": 100},
+    {"id": "N34", "x": 1500, "y": -150, "z": 450},
+    {"id": "N35", "x": 1500, "y": 150, "z": 100},
+    {"id": "N36", "x": 1500, "y": 150, "z": 450}
+  ],
+  "members": [
+    {
+      "id": "FBS_D_L",
+      "role": "frontBulkheadSupport",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.25},
+      "segments": [
+        {"kind": "line", "from": "N20", "to": "N33"}
+      ],
+      "sourceIds": [
+        "tok-00066"
+      ]
+    },
+    {
+      "id": "FBS_D_R",
+      "role": "frontBulkheadSupport",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.25},
+      "segments": [
+        {"kind": "line", "from": "N31", "to": "N35"}
+      ],
+      "sourceIds": [
+        "tok-00083"
+      ]
+    },
+    {
+      "id": "FBS_L_L",
+      "role": "frontBulkheadSupport",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.25},
+      "segments": [
+        {"kind": "line", "from": "N19", "to": "N33"}
+      ],
+      "sourceIds": [
+        "tok-00065"
+      ]
+    },
+    {
+      "id": "FBS_L_R",
+      "role": "frontBulkheadSupport",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.25},
+      "segments": [
+        {"kind": "line", "from": "N30", "to": "N35"}
+      ],
+      "sourceIds": [
+        "tok-00082"
+      ]
+    },
+    {
+      "id": "FBS_U_L",
+      "role": "frontBulkheadSupport",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.25},
+      "segments": [
+        {"kind": "line", "from": "N20", "to": "N34"}
+      ],
+      "sourceIds": [
+        "tok-00063"
+      ]
+    },
+    {
+      "id": "FBS_U_R",
+      "role": "frontBulkheadSupport",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.25},
+      "segments": [
+        {"kind": "line", "from": "N31", "to": "N36"}
+      ],
+      "sourceIds": [
+        "tok-00080"
+      ]
+    },
+    {
+      "id": "FB_B",
+      "role": "frontBulkhead",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.65},
+      "segments": [
+        {"kind": "line", "from": "N33", "to": "N35"}
+      ],
+      "sourceIds": [
+        "tok-00092"
+      ]
+    },
+    {
+      "id": "FB_L",
+      "role": "frontBulkhead",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.65},
+      "segments": [
+        {"kind": "line", "from": "N33", "to": "N34"}
+      ],
+      "sourceIds": [
+        "tok-00093"
+      ]
+    },
+    {
+      "id": "FB_R",
+      "role": "frontBulkhead",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.65},
+      "segments": [
+        {"kind": "line", "from": "N35", "to": "N36"}
+      ],
+      "sourceIds": [
+        "tok-00094"
+      ]
+    },
+    {
+      "id": "FB_T",
+      "role": "frontBulkhead",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.65},
+      "segments": [
+        {"kind": "line", "from": "N34", "to": "N36"}
+      ],
+      "sourceIds": [
+        "tok-00091"
+      ]
+    },
+    {
+      "id": "FH",
+      "role": "frontHoop",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 2.4},
+      "segments": [
+        {"kind": "line", "from": "N19", "to": "N20"},
+        {"kind": "line", "from": "N20", "to": "N21"},
+        {
+          "kind": "arc",
+          "from": "N21",
+          "via": {"x": 1000, "y": -198.8691748427182, "z": 449.80782109469146},
+          "to": "N22"
+        },
+        {"kind": "line", "from": "N22", "to": "N23"},
+        {
+          "kind": "arc",
+          "from": "N23",
+          "via": {"x": 1000, "y": -119.53275679145563, "z": 635.24661952262306},
+          "to": "N24"
+        },
+        {"kind": "line", "from": "N24", "to": "N27"},
+        {
+          "kind": "arc",
+          "from": "N27",
+          "via": {"x": 1000, "y": 119.53275679145555, "z": 635.24661952262306},
+          "to": "N28"
+        },
+        {"kind": "line", "from": "N28", "to": "N29"},
+        {
+          "kind": "arc",
+          "from": "N29",
+          "via": {"x": 1000, "y": 198.8691748427182, "z": 449.8078210946915},
+          "to": "N32"
+        },
+        {"kind": "line", "from": "N32", "to": "N30"}
+      ],
+      "sourceIds": [
+        "tok-00036",
+        "tok-00039",
+        "tok-00040",
+        "tok-00044",
+        "tok-00045",
+        "tok-00049",
+        "tok-00050",
+        "tok-00054",
+        "tok-00055",
+        "tok-00058"
+      ]
+    },
+    {
+      "id": "FHB_L",
+      "role": "frontHoopBrace",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.65},
+      "segments": [
+        {"kind": "line", "from": "N25", "to": "N34"}
+      ],
+      "sourceIds": [
+        "tok-00068"
+      ]
+    },
+    {
+      "id": "FHB_R",
+      "role": "frontHoopBrace",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.65},
+      "segments": [
+        {"kind": "line", "from": "N26", "to": "N36"}
+      ],
+      "sourceIds": [
+        "tok-00085"
+      ]
+    },
+    {
+      "id": "MH",
+      "role": "mainHoop",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 2.4},
+      "segments": [
+        {"kind": "line", "from": "N3", "to": "N4"},
+        {"kind": "line", "from": "N4", "to": "N5"},
+        {"kind": "line", "from": "N5", "to": "N6"},
+        {
+          "kind": "arc",
+          "from": "N6",
+          "via": {"x": 0, "y": -249.70940410501967, "z": 749.9765910656977},
+          "to": "N7"
+        },
+        {"kind": "line", "from": "N7", "to": "N8"},
+        {
+          "kind": "arc",
+          "from": "N8",
+          "via": {"x": 0, "y": -171.7431236645601, "z": 1098.5440602251015},
+          "to": "N9"
+        },
+        {"kind": "line", "from": "N9", "to": "N12"},
+        {
+          "kind": "arc",
+          "from": "N12",
+          "via": {"x": 0, "y": 171.74312366456014, "z": 1098.5440602251015},
+          "to": "N13"
+        },
+        {"kind": "line", "from": "N13", "to": "N14"},
+        {
+          "kind": "arc",
+          "from": "N14",
+          "via": {"x": 0, "y": 249.70940410501964, "z": 749.9765910656976},
+          "to": "N18"
+        },
+        {"kind": "line", "from": "N18", "to": "N15"}
+      ],
+      "sourceIds": [
+        "tok-00009",
+        "tok-00011",
+        "tok-00014",
+        "tok-00015",
+        "tok-00019",
+        "tok-00020",
+        "tok-00024",
+        "tok-00025",
+        "tok-00029",
+        "tok-00030",
+        "tok-00033"
+      ]
+    },
+    {
+      "id": "MHBS_L_L",
+      "role": "mainHoopBraceSupport",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.25},
+      "segments": [
+        {"kind": "line", "from": "N1", "to": "N3"}
+      ],
+      "sourceIds": [
+        "tok-00072"
+      ]
+    },
+    {
+      "id": "MHBS_L_R",
+      "role": "mainHoopBraceSupport",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.25},
+      "segments": [
+        {"kind": "line", "from": "N2", "to": "N15"}
+      ],
+      "sourceIds": [
+        "tok-00089"
+      ]
+    },
+    {
+      "id": "MHBS_U_L",
+      "role": "mainHoopBraceSupport",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.25},
+      "segments": [
+        {"kind": "line", "from": "N1", "to": "N4"}
+      ],
+      "sourceIds": [
+        "tok-00073"
+      ]
+    },
+    {
+      "id": "MHBS_U_R",
+      "role": "mainHoopBraceSupport",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.25},
+      "segments": [
+        {"kind": "line", "from": "N2", "to": "N16"}
+      ],
+      "sourceIds": [
+        "tok-00090"
+      ]
+    },
+    {
+      "id": "MHB_L",
+      "role": "mainHoopBrace",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.65},
+      "segments": [
+        {"kind": "line", "from": "N1", "to": "N10"}
+      ],
+      "sourceIds": [
+        "tok-00071"
+      ]
+    },
+    {
+      "id": "MHB_R",
+      "role": "mainHoopBrace",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.65},
+      "segments": [
+        {"kind": "line", "from": "N2", "to": "N11"}
+      ],
+      "sourceIds": [
+        "tok-00088"
+      ]
+    },
+    {
+      "id": "SHB",
+      "role": "shoulderHarnessBar",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 2.4},
+      "segments": [
+        {"kind": "line", "from": "N5", "to": "N17"}
+      ],
+      "sourceIds": [
+        "tok-00096"
+      ]
+    },
+    {
+      "id": "SID_L",
+      "role": "sideImpactDiagonal",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.65},
+      "segments": [
+        {"kind": "line", "from": "N3", "to": "N20"}
+      ],
+      "sourceIds": [
+        "tok-00061"
+      ]
+    },
+    {
+      "id": "SID_R",
+      "role": "sideImpactDiagonal",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.65},
+      "segments": [
+        {"kind": "line", "from": "N15", "to": "N31"}
+      ],
+      "sourceIds": [
+        "tok-00078"
+      ]
+    },
+    {
+      "id": "SIL_L",
+      "role": "sideImpactLower",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.65},
+      "segments": [
+        {"kind": "line", "from": "N3", "to": "N19"}
+      ],
+      "sourceIds": [
+        "tok-00060"
+      ]
+    },
+    {
+      "id": "SIL_R",
+      "role": "sideImpactLower",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.65},
+      "segments": [
+        {"kind": "line", "from": "N15", "to": "N30"}
+      ],
+      "sourceIds": [
+        "tok-00077"
+      ]
+    },
+    {
+      "id": "SIU_L",
+      "role": "sideImpactUpper",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.65},
+      "segments": [
+        {"kind": "line", "from": "N4", "to": "N20"}
+      ],
+      "sourceIds": [
+        "tok-00059"
+      ]
+    },
+    {
+      "id": "SIU_R",
+      "role": "sideImpactUpper",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.65},
+      "segments": [
+        {"kind": "line", "from": "N16", "to": "N31"}
+      ],
+      "sourceIds": [
+        "tok-00076"
+      ]
+    }
+  ],
+  "steeringWheel": {
+    "center": {"x": 850, "y": 0, "z": 600},
+    "normal": {"x": -0.9578262852211514, "y": 0, "z": 0.28734788556634544},
+    "outerRadius": 135
+  },
+  "wheels": [
+    {
+      "position": "FL",
+      "center": {"x": 1300, "y": 600, "z": 228.6},
+      "axis": {"x": 0, "y": 1, "z": 0},
+      "radius": 228.6,
+      "width": 177.8
+    },
+    {
+      "position": "FR",
+      "center": {"x": 1300, "y": -600, "z": 228.6},
+      "axis": {"x": 0, "y": 1, "z": 0},
+      "radius": 228.6,
+      "width": 177.8
+    },
+    {
+      "position": "RL",
+      "center": {"x": -250, "y": 580, "z": 228.6},
+      "axis": {"x": 0, "y": 1, "z": 0},
+      "radius": 228.6,
+      "width": 177.8
+    },
+    {
+      "position": "RR",
+      "center": {"x": -250, "y": -580, "z": 228.6},
+      "axis": {"x": 0, "y": 1, "z": 0},
+      "radius": 228.6,
+      "width": 177.8
+    }
+  ]
+}

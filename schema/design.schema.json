@@ -1,0 +1,389 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/fsae-chassis-design/1",
+  "title": "FSAE chassis design (design.json), format version 1",
+  "description": "Shape only. The Lean checker (chassis-parse) is the authority and also checks references, smoothness, separation and plausibility ranges, which JSON Schema cannot express. See docs/design-json.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "formatVersion",
+    "units",
+    "source",
+    "vehicle",
+    "nodes",
+    "members"
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]{1,64}$"
+    },
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        }
+      }
+    },
+    "segment": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "from",
+            "to"
+          ],
+          "properties": {
+            "kind": {
+              "const": "line"
+            },
+            "from": {
+              "$ref": "#/$defs/id"
+            },
+            "to": {
+              "$ref": "#/$defs/id"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "from",
+            "via",
+            "to"
+          ],
+          "properties": {
+            "kind": {
+              "const": "arc"
+            },
+            "from": {
+              "$ref": "#/$defs/id"
+            },
+            "via": {
+              "$ref": "#/$defs/point"
+            },
+            "to": {
+              "$ref": "#/$defs/id"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "properties": {
+    "format": {
+      "const": "fsae-chassis-design"
+    },
+    "formatVersion": {
+      "const": 1
+    },
+    "units": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "length"
+      ],
+      "properties": {
+        "length": {
+          "const": "mm"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tool",
+        "document",
+        "exporter",
+        "exportedAt"
+      ],
+      "properties": {
+        "tool": {
+          "type": "string"
+        },
+        "document": {
+          "type": "string"
+        },
+        "exporter": {
+          "type": "string"
+        },
+        "exportedAt": {
+          "type": "string"
+        }
+      }
+    },
+    "vehicle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "powertrain",
+        "construction"
+      ],
+      "properties": {
+        "powertrain": {
+          "enum": [
+            "IC",
+            "EV"
+          ]
+        },
+        "construction": {
+          "enum": [
+            "tubeFrame"
+          ]
+        }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "x",
+          "y",
+          "z"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "x": {
+            "type": "number",
+            "minimum": -10000,
+            "maximum": 10000
+          },
+          "y": {
+            "type": "number",
+            "minimum": -10000,
+            "maximum": 10000
+          },
+          "z": {
+            "type": "number",
+            "minimum": -10000,
+            "maximum": 10000
+          }
+        }
+      }
+    },
+    "members": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "role",
+          "material",
+          "section",
+          "segments"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "role": {
+            "enum": [
+              "frontBulkhead",
+              "frontBulkheadSupport",
+              "frontBulkheadDiagonal",
+              "frontHoop",
+              "frontHoopBrace",
+              "sideImpactUpper",
+              "sideImpactLower",
+              "sideImpactDiagonal",
+              "mainHoop",
+              "mainHoopBrace",
+              "mainHoopBraceSupport",
+              "headRestraintProtection",
+              "shoulderHarnessBar",
+              "shoulderHarnessBarBrace",
+              "harnessAttachment",
+              "seatProtection",
+              "componentProtection",
+              "structural",
+              "nonStructural"
+            ]
+          },
+          "material": {
+            "enum": [
+              "steel",
+              "aluminum"
+            ]
+          },
+          "section": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "shape",
+              "od",
+              "wall"
+            ],
+            "properties": {
+              "shape": {
+                "enum": [
+                  "round",
+                  "square"
+                ]
+              },
+              "od": {
+                "type": "number",
+                "minimum": 5,
+                "maximum": 150
+              },
+              "wall": {
+                "type": "number",
+                "minimum": 0.3,
+                "maximum": 25
+              }
+            }
+          },
+          "segments": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/segment"
+            }
+          },
+          "sourceIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "steeringWheel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "center",
+        "normal",
+        "outerRadius"
+      ],
+      "properties": {
+        "center": {
+          "$ref": "#/$defs/point"
+        },
+        "normal": {
+          "$ref": "#/$defs/point"
+        },
+        "outerRadius": {
+          "type": "number",
+          "minimum": 50,
+          "maximum": 300
+        }
+      }
+    },
+    "wheels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "position",
+          "center",
+          "axis",
+          "radius",
+          "width"
+        ],
+        "properties": {
+          "position": {
+            "enum": [
+              "FL",
+              "FR",
+              "RL",
+              "RR"
+            ]
+          },
+          "center": {
+            "$ref": "#/$defs/point"
+          },
+          "axis": {
+            "$ref": "#/$defs/point"
+          },
+          "radius": {
+            "type": "number",
+            "minimum": 100,
+            "maximum": 600
+          },
+          "width": {
+            "type": "number",
+            "minimum": 50,
+            "maximum": 600
+          }
+        }
+      }
+    },
+    "certificates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "rule",
+          "quantity",
+          "value",
+          "unit",
+          "source"
+        ],
+        "properties": {
+          "rule": {
+            "type": "string",
+            "pattern": "^[A-Z]{1,2}(\\.[0-9]+)*\\.([0-9]+|[a-z])$"
+          },
+          "quantity": {
+            "$ref": "#/$defs/id"
+          },
+          "value": {
+            "type": "number",
+            "minimum": -1000000000,
+            "maximum": 1000000000
+          },
+          "unit": {
+            "enum": [
+              "mm",
+              "deg",
+              "N",
+              "kN",
+              "g",
+              "J",
+              "kg",
+              "MPa",
+              "GPa",
+              "s",
+              "%"
+            ]
+          },
+          "subject": {
+            "$ref": "#/$defs/id"
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

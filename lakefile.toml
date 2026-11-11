@@ -1,0 +1,13 @@
+name = "chassis"
+version = "0.1.0"
+defaultTargets = ["Chassis", "chassis-parse", "ChassisTest"]
+
+[[lean_lib]]
+name = "Chassis"
+
+[[lean_lib]]
+name = "ChassisTest"
+
+[[lean_exe]]
+name = "chassis-parse"
+root = "Main"

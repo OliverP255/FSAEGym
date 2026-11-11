@@ -1,0 +1,10 @@
+{
+  "autodeskProduct": "Fusion",
+  "type": "script",
+  "author": "",
+  "description": {
+    "": "Export the tagged chassis frame to design.json for the Lean checker."
+  },
+  "supportedOS": "windows|mac",
+  "editEnabled": true
+}
