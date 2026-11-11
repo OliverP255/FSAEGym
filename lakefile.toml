@@ -2,11 +2,21 @@ name = "chassis"
 version = "0.1.0"
 defaultTargets = ["Chassis", "chassis-parse", "ChassisTest"]
 
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.35.0"
+
+# Executable checks over exact rationals. Must not import Mathlib.
 [[lean_lib]]
 name = "Chassis"
 
 [[lean_lib]]
 name = "ChassisTest"
+
+# Rule statements over ℝ and the proofs about the checks in `Chassis`. Uses Mathlib.
+[[lean_lib]]
+name = "ChassisProofs"
 
 [[lean_exe]]
 name = "chassis-parse"
