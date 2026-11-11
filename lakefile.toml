@@ -1,6 +1,6 @@
 name = "chassis"
 version = "0.1.0"
-defaultTargets = ["Chassis", "chassis-parse", "ChassisTest"]
+defaultTargets = ["Chassis", "chassis-parse", "chassis-check", "ChassisTest"]
 
 [[require]]
 name = "mathlib"
@@ -21,3 +21,7 @@ name = "ChassisProofs"
 [[lean_exe]]
 name = "chassis-parse"
 root = "Main"
+
+[[lean_exe]]
+name = "chassis-check"
+root = "MainCheck"

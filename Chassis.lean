@@ -4,3 +4,15 @@ import Chassis.WellFormed
 import Chassis.StrictJson
 import Chassis.Parse
 import Chassis.Canonical
+import Chassis.Exact.Tri
+import Chassis.Exact.Interval
+import Chassis.Exact.Section
+import Chassis.Rules.Basic
+import Chassis.Rules.Sizes
+import Chassis.Exact.Geometry
+import Chassis.Rules.Frame
+import Chassis.Rules.Geometry
+import Chassis.Rules.Structure
+import Chassis.RuleText
+import Chassis.Catalogue
+import Chassis.Report
