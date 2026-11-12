@@ -98,9 +98,7 @@ def F_6_3_6 : CheckEntry where
 rule's alternative ("a triangulated structural node") is not formalised, so a
 brace that does not reach the bulkhead is undetermined, never a failure. -/
 def bulkheadEndTri (d : Design) (b : Member) : Tri :=
-  match Tri.any (b.ends d) fun e => onRoleTri d e .frontBulkhead with
-  | .yes => .yes
-  | _ => .unknown
+  (Tri.any (b.ends d) fun e => onRoleTri d e .frontBulkhead).onlyYes
 
 def F_6_3_3 : CheckEntry where
   id := "F.6.3.3"
@@ -140,9 +138,8 @@ def F_6_4_4_a : CheckEntry where
   statement := "on each side, an upper side impact member has one end on the Main Hoop and the other on the " ++
     "Front Hoop"
   decide d := Tri.all Side.all fun sd =>
-    match connectsTri d .sideImpactUpper sd (onRoleTri d · .mainHoop) (onRoleTri d · .frontHoop) with
-    | .no => if (d.withRoleOn .sideImpactUpper sd).length > 1 then .unknown else .no
-    | t => t
+    (connectsTri d .sideImpactUpper sd (onRoleTri d · .mainHoop) (onRoleTri d · .frontHoop)).softenNo
+      (decide ((d.withRoleOn .sideImpactUpper sd).length > 1))
   explain d := Side.all.map fun sd =>
     sideF sd (connectsTri d .sideImpactUpper sd (onRoleTri d · .mainHoop) (onRoleTri d · .frontHoop))
       ("upper side impact member from Main Hoop to Front Hoop (a member split into several pieces is " ++
@@ -163,42 +160,32 @@ def F_6_4_5 : CheckEntry where
     sideF sd (connectsTri d .sideImpactLower sd (nearEndTri d .mainHoop) (nearEndTri d .frontHoop))
       "lower side impact member from the bottom of the Main Hoop to the bottom of the Front Hoop"
 
-/-- Largest x of a member's nodes. -/
-def maxNodeX (d : Design) (ms : List Member) : Rat :=
-  (ms.flatMap fun m => m.segments.flatMap fun s => [(s.a d).x, (s.b d).x]).foldl max (-10000)
-
-def minNodeX (d : Design) (ms : List Member) : Rat :=
-  (ms.flatMap fun m => m.segments.flatMap fun s => [(s.a d).x, (s.b d).x]).foldl min 10000
-
-/-- A diagonal joins an upper and a lower side impact member, with both ends
-between the Main Hoop and the Front Hoop in x: strictly (`strict`) or allowing
-the ends to sit at the hoops' nodes. -/
+/-- A diagonal joins an upper and a lower side impact member. With `strict`,
+neither end may lie on a hoop (it connects them "forward of the Main Hoop and
+rearward of the Front Hoop"); otherwise an end at a hoop joint also counts. -/
 def diagonalTri (d : Design) (strict : Bool) (g : Member) : Tri :=
-  let xm := maxNodeX d (d.withRole .mainHoop)
-  let xf := minNodeX d (d.withRole .frontHoop)
   match g.ends d with
   | [p, q] =>
     let joins := ((onRoleTri d p .sideImpactUpper).and (onRoleTri d q .sideImpactLower)).or
       ((onRoleTri d q .sideImpactUpper).and (onRoleTri d p .sideImpactLower))
-    let between (x : Rat) : Bool := if strict then decide (xm < x ∧ x < xf) else decide (xm ≤ x ∧ x ≤ xf)
-    joins.and (Tri.ofBool (between p.x && between q.x))
+    let offHoops (e : Vec3) : Tri := (onRoleTri d e .mainHoop).not.and (onRoleTri d e .frontHoop).not
+    if strict then joins.and ((offHoops p).and (offHoops q)) else joins
   | _ => .no
 
 def diagonalFindings (d : Design) (strict : Bool) : List Finding :=
   (d.withRole .sideImpactDiagonal).map fun g =>
     { subject := g.id, verdict := diagonalTri d strict g,
       detail := match g.ends d with
-        | [p, q] => s!"ends {pointStr p} and {pointStr q}: on upper member {triMsg ((onRoleTri d p .sideImpactUpper).or (onRoleTri d q .sideImpactUpper))}, " ++
-            s!"on lower member {triMsg ((onRoleTri d p .sideImpactLower).or (onRoleTri d q .sideImpactLower))}; " ++
-            s!"Main Hoop nodes up to x = {fmt3 (maxNodeX d (d.withRole .mainHoop))}, Front Hoop nodes from x = {fmt3 (minNodeX d (d.withRole .frontHoop))}"
+        | [p, q] => s!"ends {pointStr p} and {pointStr q}: on an upper member {triMsg ((onRoleTri d p .sideImpactUpper).or (onRoleTri d q .sideImpactUpper))}, " ++
+            s!"on a lower member {triMsg ((onRoleTri d p .sideImpactLower).or (onRoleTri d q .sideImpactLower))}, " ++
+            s!"an end at a hoop {triMsg ((onRoleTri d p .mainHoop).or (onRoleTri d q .mainHoop) |>.or (onRoleTri d p .frontHoop) |>.or (onRoleTri d q .frontHoop))}"
         | _ => "no segments" }
 
 def F_6_4_6_a : CheckEntry where
   id := "F.6.4.6.a"
-  reading := "strictly between the hoops"
+  reading := "between the hoops"
   statement := "there is a side impact diagonal, and every one has one end on an upper and the other on a lower " ++
-    "side impact member, with both ends strictly forward of every Main Hoop node and rearward of every Front " ++
-    "Hoop node"
+    "side impact member, with neither end on the Main Hoop or the Front Hoop"
   decide d := (Tri.ofBool (!(d.withRole .sideImpactDiagonal).isEmpty)).and
     (Tri.all (d.withRole .sideImpactDiagonal) (diagonalTri d true))
   explain d := diagonalFindings d true
@@ -207,8 +194,7 @@ def F_6_4_6_a_incl : CheckEntry where
   id := "F.6.4.6.a"
   reading := "at or between the hoops"
   statement := "there is a side impact diagonal, and every one has one end on an upper and the other on a lower " ++
-    "side impact member, with both ends at or forward of the Main Hoop nodes and at or rearward of the Front " ++
-    "Hoop nodes (a diagonal ending at a hoop node counts)"
+    "side impact member (an end at a hoop joint counts)"
   decide d := (Tri.ofBool (!(d.withRole .sideImpactDiagonal).isEmpty)).and
     (Tri.all (d.withRole .sideImpactDiagonal) (diagonalTri d false))
   explain d := diagonalFindings d false

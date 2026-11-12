@@ -45,6 +45,17 @@ def any (l : List α) (f : α → Tri) : Tri := l.foldr (fun x acc => (f x).or a
 /-- `a → b`, read as "if a then b". -/
 def imp (a b : Tri) : Tri := a.not.or b
 
+/-- Keep `yes`; anything else becomes `unknown`. -/
+def onlyYes : Tri → Tri
+  | .yes => .yes
+  | _ => .unknown
+
+/-- Turn `no` into `unknown` when `c` holds (used where a failure might be a
+case the checker cannot see, such as a member split into several pieces). -/
+def softenNo (c : Bool) : Tri → Tri
+  | .no => if c then .unknown else .no
+  | t => t
+
 def toString : Tri → String
   | .yes => "yes" | .no => "no" | .unknown => "unknown"
 

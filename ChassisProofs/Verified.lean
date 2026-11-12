@@ -1,0 +1,91 @@
+import ChassisProofs.Rules.Sizes
+import ChassisProofs.Rules.Geometry
+import ChassisProofs.Rules.Structure
+
+/-!
+# Every check the command runs is proved
+
+`verified` pairs each rule check with its statement over ℝ (`Spec`) and a proof
+that the check's three-valued answer is correct about it: `yes` implies the
+statement, `no` implies its negation, for every design.
+
+`all_checks_verified` holds by `rfl`: the list of checks in `verified` is
+literally `Chassis.allChecks`, the list `chassis-check` runs. A check added to
+the command without a proof here breaks the build.
+-/
+
+namespace Chassis
+
+structure VerifiedRule where
+  entry : CheckEntry
+  Spec : Design → Prop
+  correct : ∀ d, Decides (entry.decide d) (Spec d)
+
+theorem VerifiedRule.sound (r : VerifiedRule) (d : Design) : r.entry.decide d = .yes → r.Spec d :=
+  (r.correct d).yes
+
+theorem VerifiedRule.refute (r : VerifiedRule) (d : Design) : r.entry.decide d = .no → ¬ r.Spec d :=
+  (r.correct d).no
+
+def roleSizeRule (e : CheckEntry) (roles : List Role) (h : ∀ d, e.decide d = Tri.all (d.withRoles roles) roleSizeTri) :
+    VerifiedRule :=
+  ⟨e, RoleSizeSpec roles, fun d => by rw [h]; exact Decides.all (fun m _ => decides_roleSize m)⟩
+
+def verified : List VerifiedRule := [
+  -- A. tube sizes
+  ⟨F_3_2_1, F_3_2_1.Spec, F_3_2_1.decides⟩,
+  ⟨F_3_5_3_a, F_3_5_3_a.Spec, F_3_5_3_a.decides⟩,
+  roleSizeRule F_5_7_1 [.frontHoop] (fun _ => rfl),
+  ⟨F_5_8_1, F_5_8_1.Spec, F_5_8_1.decides⟩,
+  roleSizeRule F_5_9_1_size [.mainHoopBrace] (fun _ => rfl),
+  ⟨F_5_10_1_b, F_5_10_1_b.Spec, F_5_10_1_b.decides⟩,
+  roleSizeRule F_6_1 [.frontBulkhead] (fun _ => rfl),
+  roleSizeRule F_6_2_1 [.frontBulkheadSupport] (fun _ => rfl),
+  roleSizeRule F_6_3_1 [.frontHoopBrace] (fun _ => rfl),
+  roleSizeRule F_6_4_1 [.sideImpactUpper, .sideImpactLower, .sideImpactDiagonal] (fun _ => rfl),
+  ⟨F_6_5_1_a, F_6_5_1_a.Spec, F_6_5_1_a.decides⟩,
+  roleSizeRule F_6_6_1 [.mainHoopBraceSupport] (fun _ => rfl),
+  -- B. lengths and heights
+  ⟨F_5_2_1, F_5_2_1.Spec, F_5_2_1.decides⟩,
+  ⟨F_5_8_4, F_5_8_4.Spec, F_5_8_4.decides⟩,
+  ⟨F_5_9_4, F_5_9_4.Spec, F_5_9_4.decides⟩,
+  ⟨F_6_3_4, F_6_3_4.Spec, F_6_3_4.decides⟩,
+  ⟨F_5_7_4, F_5_7_4.Spec, F_5_7_4.decides⟩,
+  ⟨F_5_7_5, F_5_7_5.Spec, F_5_7_5.decides⟩,
+  ⟨F_6_4_4_b, F_6_4_4_b.Spec, F_6_4_4_b.decides⟩,
+  ⟨V_1_2_side, V_1_2_side.Spec, V_1_2_side.decides⟩,
+  ⟨V_1_2_axle, V_1_2_axle.Spec, V_1_2_axle.decides⟩,
+  ⟨V_1_3_2, V_1_3_2.Spec, V_1_3_2.decides⟩,
+  ⟨V_1_4_2, V_1_4_2.Spec, V_1_4_2.decides⟩,
+  ⟨V_1_4_2_should, V_1_4_2_should.Spec, V_1_4_2_should.decides⟩,
+  -- C. angles
+  ⟨F_5_8_3_a, F_5_8_3_a.Spec, F_5_8_3_a.decides⟩,
+  ⟨F_5_8_3_b, F_5_8_3_b.Spec, F_5_8_3_b.decides⟩,
+  ⟨F_5_7_6, F_5_7_6.Spec, F_5_7_6.decides⟩,
+  ⟨F_5_9_5_3d, F_5_9_5_3d.Spec, F_5_9_5_3d.decides⟩,
+  ⟨F_5_9_5_side, F_5_9_5_side.Spec, F_5_9_5_side.decides⟩,
+  -- D. structure
+  ⟨F_5_6_1, F_5_6_1.Spec, F_5_6_1.decides⟩,
+  ⟨F_5_8_2, F_5_8_2.Spec, F_5_8_2.decides⟩,
+  ⟨F_5_7_3, F_5_7_3.Spec, F_5_7_3.decides⟩,
+  ⟨F_5_9_2, F_5_9_2.Spec, F_5_9_2.decides⟩,
+  ⟨F_5_9_6, F_5_9_6.Spec, F_5_9_6.decides⟩,
+  ⟨F_6_3_2, F_6_3_2.Spec, F_6_3_2.decides⟩,
+  ⟨F_6_3_3, F_6_3_3.Spec, F_6_3_3.decides⟩,
+  ⟨F_6_3_6, F_6_3_6.Spec, F_6_3_6.decides⟩,
+  ⟨F_6_4_3, F_6_4_3.Spec, F_6_4_3.decides⟩,
+  ⟨F_6_4_4_a, F_6_4_4_a.Spec, F_6_4_4_a.decides⟩,
+  ⟨F_6_4_5, F_6_4_5.Spec, F_6_4_5.decides⟩,
+  ⟨F_6_4_6_a, F_6_4_6_a.Spec, F_6_4_6_a.decides⟩,
+  ⟨F_6_4_6_a_incl, F_6_4_6_a_incl.Spec, F_6_4_6_a_incl.decides⟩,
+  ⟨F_6_2_3_count, F_6_2_3_count.Spec, F_6_2_3_count.decides⟩,
+  ⟨F_6_5_1_b, F_6_5_1_b.Spec, F_6_5_1_b.decides⟩,
+  ⟨F_6_6_2_a, F_6_6_2_a.Spec, F_6_6_2_a.decides⟩,
+  ⟨F_6_6_2_b, F_6_6_2_b.Spec, F_6_6_2_b.decides⟩,
+  ⟨F_5_10_1_a, F_5_10_1_a.Spec, F_5_10_1_a.decides⟩
+]
+
+/-- The checks with proofs are exactly the checks the command runs, in order. -/
+theorem all_checks_verified : verified.map (·.entry) = allChecks := rfl
+
+end Chassis

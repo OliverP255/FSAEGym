@@ -6,4 +6,8 @@ import ChassisProofs.Bridge.Geometry
 import ChassisProofs.Bridge.Surface
 import ChassisProofs.Real.Section
 import ChassisProofs.Real.Geometry
+import ChassisProofs.Rules.Common
 import ChassisProofs.Rules.Sizes
+import ChassisProofs.Rules.Geometry
+import ChassisProofs.Rules.Structure
+import ChassisProofs.Verified
