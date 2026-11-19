@@ -429,6 +429,20 @@ theorem frontPlane_tangent_x (d : Design) (i j : ℕ) (v : Vec3) (h : Segment.in
   simp only [Bool.and_eq_true, beq_iff_eq] at h
   simp [tangentR, h.1, h.2]
 
+/-- In a plane containing the lateral (y) direction, every tangent's side view is a
+multiple of `(-n.z, n.x)`. -/
+theorem tilt_tangent (d : Design) (i j : ℕ) (v : Vec3) (hy : (Segment.axisN d (.arc i v j)).y = 0) (p : RV) :
+    ∃ k : ℝ, (tangentR d (.arc i v j) p).x = k * (-((Segment.axisN d (.arc i v j)).z : ℝ)) ∧
+      (tangentR d (.arc i v j) p).z = k * ((Segment.axisN d (.arc i v j)).x : ℝ) := by
+  refine ⟨(p - (Segment.center d (.arc i v j)).toR).y, ?_, ?_⟩ <;>
+    simp [tangentR, RV.cross, hy] <;> ring
+
+theorem inclR_smul (k a b : ℝ) (hk : k ≠ 0) : inclR (k * a) (k * b) = inclR a b := by
+  unfold inclR
+  congr 1
+  rw [show (k * a) ^ 2 + (k * b) ^ 2 = k ^ 2 * (a ^ 2 + b ^ 2) by ring, Real.sqrt_mul (sq_nonneg k),
+    Real.sqrt_sq_eq_abs, abs_mul, mul_div_mul_left _ _ (abs_ne_zero.mpr hk)]
+
 theorem inclR_zero_x (dz : ℝ) (h : dz ≠ 0) : inclR 0 dz = 0 := by
   unfold inclR
   rw [show (0 : ℝ) ^ 2 + dz ^ 2 = dz ^ 2 by ring, Real.sqrt_sq_eq_abs, div_self (abs_ne_zero.mpr h)]
@@ -487,13 +501,38 @@ theorem decides_above (d : Design) (test : ℚ → ℚ → Bool) (θ : ℝ) (hθ
   | arc i v j =>
     unfold aboveTri
     dsimp only
-    split_ifs with hf hlow
+    split_ifs with hf htilt hlow
     · refine ⟨fun _ p _ _ => ?_, (fun h => nomatch h)⟩
       unfold SideWithin
       rw [frontPlane_tangent_x d i j v hf]
       by_cases hz : (tangentR d (.arc i v j) p).z = 0
       · left; exact ⟨rfl, hz⟩
       · right; rw [inclR_zero_x _ hz]; exact hθ
+    · refine ⟨fun _ p _ _ => ?_, (fun h => nomatch h)⟩
+      simp only [Bool.and_eq_true, beq_iff_eq] at htilt
+      obtain ⟨hy, ht⟩ := htilt
+      obtain ⟨k, hx, hz⟩ := tilt_tangent d i j v hy p
+      unfold SideWithin
+      rw [hx, hz]
+      by_cases hk : k = 0
+      · left; simp [hk]
+      by_cases h0 : (Segment.axisN d (.arc i v j)).x = 0 ∧ (Segment.axisN d (.arc i v j)).z = 0
+      · left; simp [h0.1, h0.2]
+      right
+      rw [inclR_smul _ _ _ hk]
+      have hnz : (((-(Segment.axisN d (.arc i v j)).z : ℚ)) : ℝ) ^ 2 +
+          (((Segment.axisN d (.arc i v j)).x : ℚ) : ℝ) ^ 2 ≠ 0 := by
+        intro he; apply h0
+        have h1 : (((Segment.axisN d (.arc i v j)).x : ℚ) : ℝ) = 0 := by
+          nlinarith [sq_nonneg (((-(Segment.axisN d (.arc i v j)).z : ℚ)) : ℝ),
+            sq_nonneg (((Segment.axisN d (.arc i v j)).x : ℚ) : ℝ)]
+        have h2 : (((-(Segment.axisN d (.arc i v j)).z : ℚ)) : ℝ) = 0 := by
+          nlinarith [sq_nonneg (((-(Segment.axisN d (.arc i v j)).z : ℚ)) : ℝ),
+            sq_nonneg (((Segment.axisN d (.arc i v j)).x : ℚ) : ℝ)]
+        exact ⟨by exact_mod_cast h1, by push_cast at h2; exact_mod_cast neg_eq_zero.mp h2⟩
+      have := (htest _ _ hnz).mp ht
+      push_cast at this
+      exact this
     · refine ⟨fun _ p hp hz => ?_, (fun h => nomatch h)⟩
       exfalso
       have hb := (pieceBound d .up 0 (.arc i v j)).1 _ ⟨p, hp, rfl⟩
@@ -563,12 +602,40 @@ theorem decides_below (d : Design) (z0 : ℚ) (s : Segment) : Decides (belowTri 
   | arc i v j =>
     unfold belowTri
     dsimp only
-    split_ifs with hf hhigh
+    split_ifs with hf htilt hhigh
     · refine ⟨fun _ p _ _ hr => ?_, (fun h => nomatch h)⟩
       have hx := frontPlane_tangent_x d i j v hf p
       unfold RearwardOver10 at hr
       rw [hx, zero_mul] at hr
       exact lt_irrefl 0 hr.2.1
+    · refine ⟨fun _ p _ _ hr => ?_, (fun h => nomatch h)⟩
+      simp only [Bool.and_eq_true, beq_iff_eq, Bool.not_eq_true'] at htilt
+      obtain ⟨hy, ht⟩ := htilt
+      obtain ⟨k, hx, hz⟩ := tilt_tangent d i j v hy p
+      unfold RearwardOver10 at hr
+      rw [hx, hz] at hr
+      obtain ⟨hz0, hneg, hgt⟩ := hr
+      have hk : k ≠ 0 := by rintro rfl; simp at hz0
+      have hnx : ((Segment.axisN d (.arc i v j)).x : ℝ) ≠ 0 := by intro h; simp [h] at hz0
+      rw [inclR_smul _ _ _ hk] at hgt
+      have hnz : (((-(Segment.axisN d (.arc i v j)).z : ℚ)) : ℝ) ^ 2 +
+          (((Segment.axisN d (.arc i v j)).x : ℚ) : ℝ) ^ 2 ≠ 0 := by positivity
+      have hback : rearwardOver10 (-(Segment.axisN d (.arc i v j)).z) (Segment.axisN d (.arc i v j)).x = true := by
+        unfold rearwardOver10
+        simp only [Bool.and_eq_true, decide_eq_true_eq, Bool.not_eq_true']
+        refine ⟨⟨by exact_mod_cast hnx, ?_⟩, ?_⟩
+        · have h3 : (0 : ℝ) < k ^ 2 := by positivity
+          have : (((-(Segment.axisN d (.arc i v j)).z : ℚ) * (Segment.axisN d (.arc i v j)).x : ℚ) : ℝ) < 0 := by
+            push_cast
+            nlinarith [hneg]
+          exact_mod_cast this
+        · cases hc : atMost10 (-(Segment.axisN d (.arc i v j)).z) (Segment.axisN d (.arc i v j)).x
+          · rfl
+          · have := (atMost10_iff hnz).mp hc
+            push_cast at this
+            exact absurd this (not_le.mpr hgt)
+      rw [hback] at ht
+      exact Bool.noConfusion ht
     · refine ⟨fun _ p hp hz _ => ?_, (fun h => nomatch h)⟩
       have hb := (pieceBound d .down 0 (.arc i v j)).1 _ ⟨p, hp, rfl⟩
       have hle : ((z0 : ℚ) : ℝ) ≤ -(((pieceSupI d .down 0 (.arc i v j)).hi : ℚ) : ℝ) := by

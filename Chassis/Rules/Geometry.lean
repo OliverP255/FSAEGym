@@ -221,7 +221,9 @@ def aboveTri (d : Design) (test : Rat → Rat → Bool) (z0 : Rat) (s : Segment)
     let t := b - a
     Tri.ofBool (!(decide (z0 < max a.z b.z)) || (t.x == 0 && t.z == 0) || test t.x t.z)
   | .arc _ _ _ =>
+    let n := s.axisN d
     if s.inFrontPlane d then .yes
+    else if n.y == 0 && test (-n.z) n.x then .yes
     else if (pieceSupI d .up 0 s).hi ≤ z0 then .yes else .unknown
 
 /-- Rearward lean of more than 10° for a direction (dx, dz), dz ≠ 0, measured
@@ -239,7 +241,9 @@ def belowTri (d : Design) (z0 : Rat) (s : Segment) : Tri :=
     let t := b - a
     Tri.ofBool (!(decide (min a.z b.z < z0)) || !(rearwardOver10 t.x t.z))
   | .arc _ _ _ =>
+    let n := s.axisN d
     if s.inFrontPlane d then .yes
+    else if n.y == 0 && !(rearwardOver10 (-n.z) n.x) then .yes
     else if z0 ≤ -(pieceSupI d .down 0 s).hi then .yes else .unknown
 
 /-- For every end `e` of a member with role `attach` that lies on hoop `h`,
@@ -260,7 +264,10 @@ def hoopAngleFindings (d : Design) (hoop : Role) (attach : Role) (piece : Rat �
           | .line _ _ => s!"line from z {fmt3 (s.a d).z} to {fmt3 (s.b d).z}: side-view inclination " ++
               s!"{inclinationDeg t.x t.z}° from vertical; attachment height(s) {zs.map (fun e => fmt3 e.z)} mm"
           | .arc _ _ _ => if s.inFrontPlane d then "bend in the front-view plane: vertical in side view"
-              else "bend not in a front-view plane: inclination along the arc is not formalised yet" }
+              else if (s.axisN d).y == 0 then
+                s!"bend in a plane containing the lateral direction: side-view inclination " ++
+                s!"{inclinationDeg (-(s.axisN d).z) (s.axisN d).x}° from vertical"
+              else "bend whose plane does not contain the lateral direction: inclination along the arc is not formalised yet" }
 
 def F_5_8_3_a : CheckEntry where
   id := "F.5.8.3.a"
