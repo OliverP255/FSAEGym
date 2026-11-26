@@ -1,6 +1,7 @@
 import ChassisProofs.Rules.Sizes
 import ChassisProofs.Rules.Geometry
 import ChassisProofs.Rules.Structure
+import ChassisProofs.Idealise
 
 /-!
 # Every check the command runs is proved
@@ -87,5 +88,25 @@ def verified : List VerifiedRule := [
 
 /-- The checks with proofs are exactly the checks the command runs, in order. -/
 theorem all_checks_verified : verified.map (·.entry) = allChecks := rfl
+
+/-! ## Results under A-LATERAL-PLANE
+
+`chassis-check` reports a rule as "under A-LATERAL-PLANE" when its verdict on
+`idealise d` differs from its verdict on `d`, the design as exported. What
+such a pass or fail means: -/
+
+/-- A pass under A-LATERAL-PLANE: the rule's statement holds for a design that
+differs from the exported one only in bend via points, each moved by at most
+10⁻⁹ mm (`idealise_close`). -/
+theorem VerifiedRule.sound_idealised (r : VerifiedRule) (d : Design)
+    (h : r.entry.decide (idealise d) = .yes) :
+    ViaClose bendPlaneTol d (idealise d) ∧ r.Spec (idealise d) :=
+  ⟨idealise_close d, r.sound _ h⟩
+
+/-- A fail under A-LATERAL-PLANE: the rule's statement is false for that design. -/
+theorem VerifiedRule.refute_idealised (r : VerifiedRule) (d : Design)
+    (h : r.entry.decide (idealise d) = .no) :
+    ViaClose bendPlaneTol d (idealise d) ∧ ¬ r.Spec (idealise d) :=
+  ⟨idealise_close d, r.refute _ h⟩
 
 end Chassis

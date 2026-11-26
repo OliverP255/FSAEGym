@@ -25,12 +25,12 @@ CHECK = os.path.join(ROOT, ".lake", "build", "bin", "chassis-check")
 def checker():
     subprocess.run(["lake", "build", "chassis-check"], cwd=ROOT, check=True, capture_output=True)
 
-    def run(text):
+    def run(text, *extra):
         with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
             f.write(text)
             path = f.name
         try:
-            p = subprocess.run([CHECK, path, "--json"], capture_output=True, text=True, timeout=120)
+            p = subprocess.run([CHECK, path, "--json", *extra], capture_output=True, text=True, timeout=120)
             return p.returncode, (json.loads(p.stdout) if p.stdout.strip() else None), p.stderr
         finally:
             os.unlink(path)
@@ -142,23 +142,117 @@ def test_boundary(checker, rid, ok, bad):
     assert rule(o2, rid)["status"] == "fail", (rid, rule(o2, rid))
 
 
-def test_leaning_hoop_bends_with_float_noise_are_undetermined(checker):
-    """A Main Hoop leaning 9.9 degrees: the straight legs pass exactly, but the
-    exported corner bends are only planar to ~1e-14 (rounded decimals), so their
-    tangents cannot be proved within 10 degrees: undetermined, never a false pass.
-    A tolerance reading would turn this into a pass (needs the team's sign-off)."""
-    _, obj, _ = checker(refframe.build(MH_LEAN_X=1050 * tan(9.9)))
-    r = rule(obj, "F.5.8.3.a")
-    assert r["status"] == "undetermined"
-    v = [f["verdict"] for rr in r["readings"] for f in rr["findings"]]
-    assert "no" not in v and v.count("unknown") == 2
-
-
 def test_exactly_at_an_inclusive_limit_passes(checker):
     """160.000 mm below the top surface: "160 mm or less" is inclusive, and the
     top of a horizontal tube is exact (no square root), so this is a proved pass."""
     _, obj, _ = checker(refframe.build(MHB_Z=1002.7))
     assert rule(obj, "F.5.9.4")["status"] == "pass"
+
+
+# ---------------------------------------------------------------- input assumption A-LATERAL-PLANE
+
+LEAN_99 = dict(MH_LEAN_X=1050 * tan(9.9))
+
+
+def lateral(obj):
+    a = [x for x in obj["assumptions"] if x["id"] == "A-LATERAL-PLANE"]
+    return a[0] if a else None
+
+
+def test_leaning_hoop_strict_is_undetermined(checker):
+    """--strict checks the design exactly as exported. A Main Hoop leaning 9.9
+    degrees: the straight legs pass exactly, but the exported corner bends are
+    ~1e-14 mm off a plane containing the lateral direction (rounded decimals),
+    so their side-view tangents cannot be proved within 10 degrees:
+    undetermined, never a false pass."""
+    code, obj, _ = checker(refframe.build(**LEAN_99), "--strict")
+    assert code == 0 and obj["mode"] == "strict"
+    r = rule(obj, "F.5.8.3.a")
+    assert r["status"] == "undetermined" and r["assumptions"] == []
+    v = [f["verdict"] for rr in r["readings"] for f in rr["findings"]]
+    assert "no" not in v and v.count("unknown") == 2
+    a = lateral(obj)
+    assert a["applied"] is False and [b["member"] for b in a["bends"]] == ["MH", "MH"]
+    assert all(x["assumptions"] == [] for x in obj["rules"])
+
+
+def test_leaning_hoop_passes_under_lateral_plane(checker):
+    """Default mode: the two bends are moved onto their lateral planes (by
+    under 1e-13 mm). F.5.8.3.a then passes, marked as depending on
+    A-LATERAL-PLANE with its as-exported status; every other rule is reported
+    exactly as in strict mode, untagged."""
+    _, strict, _ = checker(refframe.build(**LEAN_99), "--strict")
+    code, obj, _ = checker(refframe.build(**LEAN_99))
+    assert code == 0 and obj["mode"] == "default"
+    r = rule(obj, "F.5.8.3.a")
+    assert r["status"] == "pass"
+    assert r["assumptions"] == ["A-LATERAL-PLANE"] and r["asExportedStatus"] == "undetermined"
+    bends = [f["detail"] for rr in r["readings"] for f in rr["findings"] if "bend" in f["detail"]]
+    assert len(bends) == 2
+    assert all("plane containing the lateral direction" in d and "9.900000°" in d for d in bends)
+    assert [x["id"] for x in obj["rules"] if x["assumptions"]] == ["F.5.8.3.a"]
+    others = lambda o: {k: v for k, v in statuses(o).items() if k != "F.5.8.3.a"}
+    assert others(obj) == others(strict)
+    a = lateral(obj)
+    assert a["applied"] is True and a["toleranceMm"] == 1e-9 and a["rejected"] == []
+    assert [(b["member"], b["segment"]) for b in a["bends"]] == [("MH", 1), ("MH", 3)]
+    assert all(0 < b["movedMm"] < 1e-13 for b in a["bends"])
+
+
+def test_lateral_plane_never_rescues_a_real_lean(checker):
+    """10.1 degrees: the straight legs fail exactly, so the rule fails as
+    exported, and the idealised design fails too: no tag, exit code 1."""
+    code, obj, _ = checker(refframe.build(MH_LEAN_X=1050 * tan(10.1)))
+    r = rule(obj, "F.5.8.3.a")
+    assert code == 1 and r["status"] == "fail" and r["assumptions"] == []
+    assert lateral(obj)["applied"] is True
+
+
+def via_offset(text, dx):
+    """The reference frame with the first Main Hoop bend's via point moved dx
+    mm forward, out of the hoop's x = 0 plane (then dx is exactly its distance
+    from the plane through its ends that contains the lateral direction)."""
+    d = json.loads(text)
+    mh = next(m for m in d["members"] if m["id"] == "MH")
+    arc = next(s for s in mh["segments"] if s["kind"] == "arc")
+    a, b = (next(n for n in d["nodes"] if n["id"] == arc[k]) for k in ("from", "to"))
+    assert a["x"] == b["x"] == arc["via"]["x"] == 0
+    arc["via"]["x"] = dx
+    return json.dumps(d)
+
+
+@pytest.mark.parametrize("dx, moved", [(9e-10, True), (1e-9, True), (1.1e-9, False), (1e-6, False)])
+def test_lateral_plane_tolerance(checker, base, dx, moved):
+    """1e-9 mm is inclusive. A bend further off stays undetermined, and the
+    finding says how far off it is and what the assumption would remove."""
+    code, obj, err = checker(via_offset(refframe.build(), dx))
+    assert obj is not None, err
+    r = rule(obj, "F.5.8.3.a")
+    if moved:
+        assert r["status"] == "pass" and r["assumptions"] == ["A-LATERAL-PLANE"]
+        assert r["asExportedStatus"] == "undetermined"
+        assert statuses(obj) == statuses(base)
+        (b,) = lateral(obj)["bends"]
+        assert b["member"] == "MH" and abs(b["movedMm"] - dx) <= 1e-3 * dx
+    else:
+        assert r["status"] == "undetermined" and r["assumptions"] == []
+        assert lateral(obj) is None
+        (d,) = [f["detail"] for rr in r["readings"] for f in rr["findings"] if f["verdict"] == "unknown"]
+        assert "removes up to 1e-9 mm" in d and ("1.1e-9 mm off" in d if dx == 1.1e-9 else "1.0e-6 mm off" in d)
+
+
+def test_lateral_plane_text_report(checker):
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+        f.write(refframe.build(**LEAN_99))
+        path = f.name
+    try:
+        out = subprocess.run([CHECK, path], capture_output=True, text=True, timeout=120).stdout
+        strict = subprocess.run([CHECK, path, "--strict"], capture_output=True, text=True, timeout=120).stdout
+    finally:
+        os.unlink(path)
+    assert "Assumption A-LATERAL-PLANE applied: 2 bends" in out
+    assert "PASS F.5.8.3.a [under A-LATERAL-PLANE; as exported: undetermined]" in out
+    assert "Strict mode: A-LATERAL-PLANE not applied" in strict and "UNDETERMINED F.5.8.3.a\n" in strict
 
 
 # ---------------------------------------------------------------- the agent's own margins
@@ -205,10 +299,25 @@ def test_agent_margins_match(base):
 
 
 def test_json_and_exit_codes(checker, base):
-    assert base["format"] == "fsae-chassis-check"
+    assert base["format"] == "fsae-chassis-check" and base["formatVersion"] == 2
+    assert base["mode"] == "default" and base["assumptions"] == []
+    assert all(r["assumptions"] == [] and "asExportedStatus" not in r for r in base["rules"])
     assert set(base["summary"]) >= {"pass", "fail", "undetermined", "needs_evidence"}
     code, obj, err = checker('{"format": "nope"}')
     assert code == 3 and obj is None and "design rejected" in err
+
+
+def test_strict_equals_default_when_no_bend_moves(checker, base):
+    _, obj, _ = checker(refframe.build(), "--strict")
+    assert obj["mode"] == "strict"
+    obj["mode"] = "default"
+    assert obj == base
+
+
+def test_unknown_option_is_a_usage_error(checker):
+    p = subprocess.run([CHECK, os.path.join(ROOT, "examples", "frame-v2", "design.json"), "--stricter"],
+                       capture_output=True, text=True, timeout=120)
+    assert p.returncode == 2 and "unknown option --stricter" in p.stderr
 
 
 def test_report_covers_every_rule_in_scope(base):

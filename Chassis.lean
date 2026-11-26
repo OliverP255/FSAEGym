@@ -10,6 +10,7 @@ import Chassis.Exact.Section
 import Chassis.Rules.Basic
 import Chassis.Rules.Sizes
 import Chassis.Exact.Geometry
+import Chassis.Idealise
 import Chassis.Rules.Frame
 import Chassis.Rules.Geometry
 import Chassis.Rules.Structure

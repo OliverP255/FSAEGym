@@ -18,6 +18,11 @@ import ChassisProofs
 #print axioms Chassis.all_checks_verified
 #print axioms Chassis.verified
 #print axioms Chassis.diagnose_eq_nil_iff
+#print axioms Chassis.idealise_close
+#print axioms Chassis.idealiseSeg_lateral
+#print axioms Chassis.bendMoves_moved2
+#print axioms Chassis.VerifiedRule.sound_idealised
+#print axioms Chassis.VerifiedRule.refute_idealised
 LEAN
 out=$(lake env lean "$tmp")
 echo "$out"

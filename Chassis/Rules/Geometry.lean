@@ -1,4 +1,5 @@
 import Chassis.Rules.Frame
+import Chassis.Idealise
 
 /-!
 # Batches B and C: lengths, heights and angles
@@ -267,7 +268,11 @@ def hoopAngleFindings (d : Design) (hoop : Role) (attach : Role) (piece : Rat â†
               else if (s.axisN d).y == 0 then
                 s!"bend in a plane containing the lateral direction: side-view inclination " ++
                 s!"{inclinationDeg (-(s.axisN d).z) (s.axisN d).x}Â° from vertical"
-              else "bend whose plane does not contain the lateral direction: inclination along the arc is not formalised yet" }
+              else
+                let off := lateralOffset2 (s.a d) (s.via?.getD Vec3.zero) (s.b d)
+                s!"bend whose plane does not contain the lateral direction (via point {fmtSqrtSci off} mm off " ++
+                s!"the plane through its ends that does; {lateralPlaneId} removes up to 1e-9 mm): " ++
+                "inclination along the arc is not formalised yet" }
 
 def F_5_8_3_a : CheckEntry where
   id := "F.5.8.3.a"
