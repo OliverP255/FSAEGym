@@ -16,6 +16,7 @@ Fusion model ──fsae_export──► design.json ──chassis-check (Lean)�
 ```
 lake build                                                        # checker, parser, proofs' runtime side
 lake exe chassis-check examples/sample-frame.json                # text report; --json, --all, --strict
+lake exe layout-check examples/car-layout/layout.json            # car layout rules before the frame exists
 PYTHONPATH=fusion/FSAEExport python3 -m fsae_export.check examples/sample-frame.json --audit audit.html
 ```
 
@@ -32,6 +33,7 @@ In Fusion, build the frame with `fsae_export.drawing` and check it with `fsae_ex
 | `Chassis/Catalogue.lean` | every rule entry in scope, with its status and the checks for it |
 | `Chassis/Idealise.lean` | input assumptions A-FRONT-PLANE and A-LATERAL-PLANE |
 | `Chassis/Report.lean`, `MainCheck.lean` | `chassis-check`: text and JSON (format 2) reports |
+| `Chassis/Layout.lean`, `Chassis/Rules/Layout.lean`, `MainLayout.lean` | `layout-check`: the car layout (`examples/car-layout/`), its rules and A-PLATE-ON-BULKHEAD |
 | `ChassisProofs/` | the proofs (Mathlib): the real-number model (`Real/`), interval bridges (`Bridge/`), each rule's `Spec` and proof (`Rules/`), `Verified.lean`, `Idealise.lean` |
 | `ChassisProofs/manifest.json` | generated: every check's spec, theorem, location and axioms (cited by the audit page) |
 | `fusion/FSAEExport/fsae_export/` | Python, Fusion-free core: `drawing`, `tagging`, the exporter, `validate` (mirror of the Lean gate), `check` (`check_rules`), `audit` (HTML page) |
@@ -46,7 +48,7 @@ In Fusion, build the frame with `fsae_export.drawing` and check it with `fsae_ex
 ## Build and test
 
 ```
-lake build                            # Chassis, chassis-parse, chassis-check, #guard tests
+lake build                            # Chassis, chassis-parse, chassis-check, layout-check, #guard tests
 lake build ChassisProofs              # every proof (needs Mathlib; slow the first time)
 bash tools/check_proofs.sh            # no sorry/axioms; standard axioms only; manifest up to date
 python3 tools/gen_proof_manifest.py   # after changing any Lean source

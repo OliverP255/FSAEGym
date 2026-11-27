@@ -146,6 +146,52 @@ structure Source where
   exportedAt : String
   deriving DecidableEq, Repr, Inhabited
 
+/-! ## Car layout parts
+
+A car layout (`layout.json`, parsed by `Chassis/Layout.lean`) places components
+as axis-aligned boxes and points before the frame exists. Rules read only the
+`role` and the typed fields below, never a part's name. -/
+
+inductive PartRole where
+  | antiIntrusionPlate | impactAttenuator | pedalBox | other
+  deriving DecidableEq, Repr, Inhabited
+
+inductive PartMaterial where
+  | steel | aluminum | composite | other
+  deriving DecidableEq, Repr, Inhabited
+
+inductive PartConstruction where
+  | solid | other
+  deriving DecidableEq, Repr, Inhabited
+
+inductive AttenuatorKind where
+  | standardHoneycomb | standardFoam | custom
+  deriving DecidableEq, Repr, Inhabited
+
+/-- An axis-aligned box `min ≤ p ≤ max` (componentwise), mm. -/
+structure Part where
+  name : String
+  role : PartRole
+  min : Vec3
+  max : Vec3
+  material : Option PartMaterial := none
+  construction : Option PartConstruction := none
+  kind : Option AttenuatorKind := none
+  /-- For a pedal box: the box is the envelope of the pedals at full travel and
+  every adjustment position (F.8.6.3). -/
+  coversFullTravel : Bool := false
+  deriving DecidableEq, Repr, Inhabited
+
+inductive PointRole where
+  | brakeLight | primaryMasterSwitch | other
+  deriving DecidableEq, Repr, Inhabited
+
+structure NamedPoint where
+  name : String
+  role : PointRole
+  at_ : Vec3
+  deriving DecidableEq, Repr, Inhabited
+
 structure Design where
   source : Source
   vehicle : Vehicle
@@ -155,6 +201,10 @@ structure Design where
   wheels : List Wheel
   certificates : List Certificate
   driverTemplate : Option DriverTemplate := none
+  /-- Layout components (empty for a frame design.json). -/
+  parts : List Part := []
+  /-- Layout points (empty for a frame design.json). -/
+  points : List NamedPoint := []
   deriving DecidableEq, Repr, Inhabited
 
 namespace Design

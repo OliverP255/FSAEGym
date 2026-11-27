@@ -11,5 +11,6 @@ import ChassisProofs.Rules.Sizes
 import ChassisProofs.Rules.Geometry
 import ChassisProofs.Rules.Structure
 import ChassisProofs.Rules.Template
+import ChassisProofs.Rules.Layout
 import ChassisProofs.Idealise
 import ChassisProofs.Verified

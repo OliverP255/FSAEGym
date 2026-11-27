@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.."
 lake build ChassisProofs >/dev/null
 
 bad=$(grep -rnE '\bsorry\b|\badmit\b|native_decide|^\s*axiom\b|implemented_by|@\[extern' \
-        Chassis ChassisProofs ChassisTest Main.lean MainCheck.lean || true)
+        Chassis ChassisProofs ChassisTest Main.lean MainCheck.lean MainLayout.lean || true)
 if [ -n "$bad" ]; then
   echo "forbidden construct found:"; echo "$bad"; exit 1
 fi
@@ -17,6 +17,8 @@ cat > "$tmp" <<'LEAN'
 import ChassisProofs
 #print axioms Chassis.all_checks_verified
 #print axioms Chassis.verified
+#print axioms Chassis.layout_checks_verified
+#print axioms Chassis.layoutVerified
 #print axioms Chassis.diagnose_eq_nil_iff
 #print axioms Chassis.idealise_close
 #print axioms Chassis.frontSnap_close

@@ -18,3 +18,5 @@ import Chassis.Rules.Template
 import Chassis.RuleText
 import Chassis.Catalogue
 import Chassis.Report
+import Chassis.Rules.Layout
+import Chassis.Layout

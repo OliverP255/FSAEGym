@@ -157,9 +157,32 @@ F.5.6.4 to F.5.6.6 refer to the 95th percentile male template. The design may in
   - side-view angles of bends not in a plane containing y;
   - F.6.3.3 when a brace ends at a triangulated node rather than the bulkhead.
 - **Certificates** are parsed and validated, but no rule reads them yet.
+- **Car layout**: section 11. It covers only the rules listed there.
 - **Rule scope**: F.3, F.5, F.6 and V.1 of the Formula SAE Rules 2027 (v1.0), 198 entries, taken from `rules/chassis-requirements.md`. Every entry appears in every report, with a status.
 
-## 11. Adding a rule
+## 11. The car layout, before the frame exists
+
+`layout-check` (`MainLayout.lean`, `Chassis/Layout.lean`) reads a car layout such as `examples/car-layout/layout.json`: wheels, the 95th percentile template's side-view centres, components as axis-aligned boxes, and points. It becomes a `Design` with no nodes or members. Only `layoutChecks` run, and each has a proof. `layout_checks_verified` (by `rfl`) ties them to `layoutVerified`, and V.1.2 and V.1.3.2 are the frame checker's own checks. Rules read a box or point only through its `role` and typed fields (`material`, `construction`, `kind`, `covers`), never its name. Rules that need the frame are listed as waiting for it, with what they need.
+
+| rule | reading | statement over |
+|---|---|---|
+| V.1.2, V.1.3.2 | as for the frame | ℚ |
+| V.1.1.c | no point of any box or point is strictly inside a tyre's zone: in side view from 75 mm ahead of to 75 mm behind the outer diameter, laterally between the wheel planes, at every height, wheels straight. Touching the boundary passes. Only drawn items are covered. | ℝ |
+| F.8.2.1 | solid steel with thickness ≥ 1.5, solid aluminium ≥ 4.0, or composite (F.8.3, reported undetermined). Thickness is the box's smallest extent. | ℚ |
+| F.8.5.7.a | the attenuator's mid-y equals the plate's mid-y, under A-PLATE-ON-BULKHEAD | ℚ |
+| F.8.5.7.b | a Standard Honeycomb box is exactly 200 wide (y) and 100 high (z) | ℚ |
+| F.8.6.3.a | every point of the pedal box, declared the envelope of full travel and every adjustment, is ≥ 25 mm from every point of the plate's rear (min-x) face | ℝ |
+| T.3.4.2.c | highest wheel centre ≤ light z ≤ shoulder circle centre z, and y = 0. "Approximately on the centreline" has no tolerance, so an off-centre light is undetermined. | ℚ |
+| T.9.3.1.a | switch y < 0 (driver's right) | ℚ |
+| T.9.3.1.c | switch z within the shoulder circle's height, centre ± 100 mm | ℚ |
+
+The shoulder readings were chosen with the team. The strict upper limit for the brake light is the circle centre. The circle's own height gives the master switch its tolerance, so no tolerance is invented.
+
+**A-PLATE-ON-BULKHEAD.** A layout has no Front Bulkhead. F.8.5.7.a is checked against the Anti Intrusion Plate, which covers the bulkhead's outside profile symmetrically. The result is always marked as depending on this assumption, and `--strict` reports it undetermined. The assumption moves no geometry, so nothing is proved about it; it is a stated substitution. It goes away once the layout is checked together with the frame.
+
+The layout's gate (min ≤ max, ±10 m bounds, at most one box or point per role, plus the frame gate for wheels and template) is not relied on by any proof. Every layout check is proved correct for every `Design`.
+
+## 12. Adding a rule
 
 1. Write the check, a `CheckEntry` with `decide`, `explain` and a plain-words `statement`, in `Chassis/Rules/`. Add it to `allChecks` in `Chassis/Catalogue.lean`, and remove the rule's catalogue row.
 2. Write its `Spec` over the reals and prove `Decides`, in `ChassisProofs/Rules/`.

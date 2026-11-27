@@ -86,22 +86,26 @@ def entryJ (id reading : String) (e : Expr) : MetaM Json := do
 
 /-- Theorems about the whole run that the audit page cites. -/
 def framework : List Name := [
-  ``Chassis.all_checks_verified, ``Chassis.VerifiedRule.sound, ``Chassis.VerifiedRule.refute,
+  ``Chassis.all_checks_verified, ``Chassis.layout_checks_verified, ``Chassis.VerifiedRule.sound, ``Chassis.VerifiedRule.refute,
   ``Chassis.diagnose_eq_nil_iff,
   ``Chassis.idealise_close, ``Chassis.frontSnap_close, ``Chassis.lateralSnap_close,
   ``Chassis.idealiseSeg_lateral, ``Chassis.bendMoves_moved2,
   ``Chassis.VerifiedRule.sound_idealised, ``Chassis.VerifiedRule.refute_idealised]
 
+def entriesJ (list : Name) (rs : List VerifiedRule) : MetaM (List Json) := do
+  let elems ← listElems (← getConstInfoDefn list).value
+  let ids := rs.map fun r => (r.entry.id, r.entry.reading)
+  unless ids.length == elems.length do throwError "{list}: {ids.length} entries but {elems.length} terms"
+  (ids.zip elems).mapM fun ((id, reading), e) => entryJ id reading e
+
 def run : MetaM Unit := do
   let some out ← IO.getEnv "MANIFEST_OUT" | throwError "set MANIFEST_OUT"
-  let v := (← getConstInfoDefn ``Chassis.verified).value
-  let elems ← listElems v
-  let ids := Chassis.verified.map fun r => (r.entry.id, r.entry.reading)
-  unless ids.length == elems.length do throwError "verified: {ids.length} entries but {elems.length} terms"
-  let checks ← (ids.zip elems).mapM fun ((id, reading), e) => entryJ id reading e
+  let checks ← entriesJ ``Chassis.verified Chassis.verified
+  let layout ← entriesJ ``Chassis.layoutVerified Chassis.layoutVerified
   let fw ← framework.mapM declJ
   let j := Json.mkObj [("format", toJson "fsae-proof-manifest"), ("formatVersion", toJson 1),
-    ("lean", toJson Lean.versionString), ("checks", toJson checks), ("framework", toJson fw)]
+    ("lean", toJson Lean.versionString), ("checks", toJson checks),
+    ("layoutChecks", toJson layout), ("framework", toJson fw)]
   IO.FS.writeFile out (j.pretty ++ "\n")
 
 end Chassis.ManifestGen

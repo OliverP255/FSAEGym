@@ -1,0 +1,287 @@
+{
+ "format": "fsae-car-layout",
+ "formatVersion": 1,
+ "units": "mm",
+ "axes": "x forward, y left, z up; z=0 ground; main hoop at x=0",
+ "wheels": {
+  "FL": {
+   "center": [
+    980.0,
+    580.0,
+    205.5
+   ],
+   "radius": 205.5,
+   "width": 213
+  },
+  "FR": {
+   "center": [
+    980.0,
+    -580.0,
+    205.5
+   ],
+   "radius": 205.5,
+   "width": 213
+  },
+  "RL": {
+   "center": [
+    -650.0,
+    560.0,
+    205.5
+   ],
+   "radius": 205.5,
+   "width": 213
+  },
+  "RR": {
+   "center": [
+    -650.0,
+    -560.0,
+    205.5
+   ],
+   "radius": 205.5,
+   "width": 213
+  }
+ },
+ "wheelbase": 1630.0,
+ "boxes": {
+  "engine CBR600RR": {
+   "min": [
+    -470,
+    -215,
+    110
+   ],
+   "max": [
+    -40,
+    215,
+    660
+   ],
+   "role": "other",
+   "note": "estimates_engines: 430 x 430 x 550; placed 40 mm behind the main hoop"
+  },
+  "intake and plenum, 20 mm restrictor": {
+   "min": [
+    -430,
+    -150,
+    660
+   ],
+   "max": [
+    -80,
+    150,
+    900
+   ],
+   "role": "other",
+   "note": "ESTIMATE size"
+  },
+  "fuel tank": {
+   "min": [
+    40,
+    -170,
+    280
+   ],
+   "max": [
+    230,
+    170,
+    520
+   ],
+   "role": "other",
+   "note": "ESTIMATE 15 L box between seat back and main hoop"
+  },
+  "battery": {
+   "min": [
+    40,
+    -230,
+    100
+   ],
+   "max": [
+    200,
+    -130,
+    200
+   ],
+   "role": "other",
+   "note": "ESTIMATE; right side, low"
+  },
+  "radiator (left side pod)": {
+   "min": [
+    -200,
+    280,
+    150
+   ],
+   "max": [
+    150,
+    380,
+    500
+   ],
+   "role": "other",
+   "note": "ESTIMATE"
+  },
+  "differential TRE MK2": {
+   "min": [
+    -730,
+    -90,
+    125
+   ],
+   "max": [
+    -570,
+    90,
+    285
+   ],
+   "role": "other",
+   "note": "ESTIMATE 160 mm housing on the rear axle"
+  },
+  "seat Kirkey 16": {
+   "min": [
+    230,
+    -200,
+    90
+   ],
+   "max": [
+    700,
+    200,
+    700
+   ],
+   "role": "other",
+   "note": "ESTIMATE envelope"
+  },
+  "pedal box": {
+   "min": [
+    1150,
+    -150,
+    100
+   ],
+   "max": [
+    1400,
+    150,
+    350
+   ],
+   "role": "pedalBox",
+   "covers": "fullTravelAndAdjustment",
+   "note": "front face 1400: 50 mm behind the front bulkhead"
+  },
+  "steering rack": {
+   "min": [
+    960,
+    -250,
+    210
+   ],
+   "max": [
+    1000,
+    250,
+    250
+   ],
+   "role": "other",
+   "note": "on the front axle line"
+  },
+  "anti-intrusion plate 1.5 mm steel": {
+   "min": [
+    1450,
+    -152.7,
+    67.3
+   ],
+   "max": [
+    1451.5,
+    152.7,
+    442.7
+   ],
+   "role": "antiIntrusionPlate",
+   "material": "steel",
+   "construction": "solid",
+   "note": "covers the bulkhead tube outside (welded: centreline is enough)"
+  },
+  "standard impact attenuator": {
+   "min": [
+    1451.5,
+    -100,
+    110
+   ],
+   "max": [
+    1651.5,
+    100,
+    210
+   ],
+   "role": "impactAttenuator",
+   "kind": "standardHoneycomb",
+   "note": "200 wide x 100 high x 200 long"
+  },
+  "exhaust silencer (right)": {
+   "min": [
+    -600,
+    -330,
+    300
+   ],
+   "max": [
+    -250,
+    -230,
+    420
+   ],
+   "role": "other",
+   "note": "ESTIMATE"
+  }
+ },
+ "points": {
+  "engine output sprocket": {
+   "at": [
+    -400,
+    230,
+    260
+   ],
+   "role": "other",
+   "note": "ESTIMATE; left side"
+  },
+  "primary master switch": {
+   "at": [
+    -20,
+    -270,
+    650
+   ],
+   "role": "primaryMasterSwitch",
+   "note": "right side, at the main hoop, shoulder height"
+  },
+  "cockpit main switch": {
+   "at": [
+    760,
+    120,
+    560
+   ],
+   "role": "other",
+   "note": "beside the steering wheel"
+  },
+  "brake light": {
+   "at": [
+    -60,
+    0,
+    900
+   ],
+   "role": "brakeLight",
+   "note": "on the main hoop brace area, centreline"
+  },
+  "steering wheel centre": {
+   "at": [
+    720,
+    0,
+    520
+   ],
+   "role": "other",
+   "note": "layout choice"
+  }
+ },
+ "driver95": {
+  "hips": [
+   420.0,
+   170.0
+  ],
+  "shoulder": [
+   236.44276922620313,
+   624.3200887377259
+  ],
+  "head": [
+   131.55292306974775,
+   883.9315680164264
+  ],
+  "backDeg": 22.0,
+  "pedalFaceX": 1335.0
+ },
+ "notes": [
+  "Wheelbase 1630 (front axle x 980, rear x -650): the CBR600RR sits behind the main hoop, so the rear axle is behind the engine with about 255 mm sprocket-to-diff chain centres.",
+  "Wheels are 411 mm diameter (chosen tyre).",
+  "Mechanical throttle (IC.3.3): the ETC notice of intent deadline passed on 2026-11-09."
+ ]
+}

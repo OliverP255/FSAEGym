@@ -105,6 +105,11 @@ structure Run where
   /-- Why the idealised design was not used, if it is not well-formed. -/
   rejected : List String
   rules : List RuleResult
+  /-- What the rules cover, for the summary line. -/
+  scope : String := "F.3, F.5, F.6 and V.1"
+  /-- Named input assumptions that move no geometry, as (id, statement); applied
+  unless strict. A result that uses one lists it in `assumptions`. -/
+  notes : List (String × String) := []
 
 def verdictsOf (r : RuleResult) : List Tri := r.readings.map (·.verdict)
 
@@ -184,18 +189,25 @@ def assumptionLines (run : Run) : List String :=
       else s!"{ids} not applied: the moved design would be ill-formed ({"; ".intercalate run.rejected})."
     [head] ++ front ++ lateral ++ [""]
 
+def noteLines (run : Run) : List String :=
+  run.notes.flatMap fun (id, st) =>
+    let k := (run.rules.filter (·.assumptions.contains id)).length
+    if run.strict then [s!"Strict mode: {id} not applied; every result is for the input as given.", ""]
+    else [s!"Assumption {id} applied: {k} rule(s) depend on it and are marked [under {id}]. --strict turns " ++
+      "this off.", s!"  {id}: {st}.", ""]
+
 def renderText (run : Run) (verbose : Bool) : String :=
   let rs := run.rules
   let order := [RuleStatus.fail, .interpretation, .undetermined, .warning, .pass, .needsEvidence,
     .notYetFormalised, .notApplicable, .information, .seeSubRules]
-  let summary := s!"{rs.length} rules in F.3, F.5, F.6 and V.1: " ++
+  let summary := s!"{rs.length} rules in {run.scope}: " ++
     ", ".intercalate (order.filterMap fun st =>
       let n := counts rs st
       if n == 0 then none else some s!"{n} {st.label}")
   let shown := if verbose then order else [.fail, .interpretation, .undetermined, .warning, .pass]
   let body := shown.flatMap fun st => (rs.filter (·.status == st)).flatMap fun r =>
     renderRule r (verbose || st != .pass)
-  "\n".intercalate ([summary, ""] ++ assumptionLines run ++ body ++
+  "\n".intercalate ([summary, ""] ++ assumptionLines run ++ noteLines run ++ body ++
     (if verbose then [] else ["", "(needs-evidence, not-yet-formalised and information rules hidden; use --all)"]))
 
 /-! ## JSON -/
@@ -255,14 +267,16 @@ def assumptionsJ (run : Run) : Json :=
   Json.arr ((if run.frontMoves.isEmpty then [] else
       [Json.mkObj (common frontPlaneId frontPlaneStatement ++ [("hoops", Json.arr (run.frontMoves.map frontJ).toArray)])]) ++
     (if run.moves.isEmpty then [] else
-      [Json.mkObj (common lateralPlaneId lateralPlaneStatement ++ [("bends", Json.arr (run.moves.map moveJ).toArray)])])).toArray
+      [Json.mkObj (common lateralPlaneId lateralPlaneStatement ++ [("bends", Json.arr (run.moves.map moveJ).toArray)])]) ++
+    run.notes.map (fun (id, st) => Json.mkObj [("id", Json.str id), ("statement", Json.str st),
+      ("applied", Json.bool !run.strict), ("rejected", Json.arr #[])])).toArray
 
 def reportFormatVersion : Nat := 2
 
 def renderJson (run : Run) : Json :=
   let rs := run.rules
   Json.mkObj [("format", Json.str "fsae-chassis-check"), ("formatVersion", Json.num reportFormatVersion),
-    ("mode", Json.str (if run.strict then "strict" else "default")),
+    ("mode", Json.str (if run.strict then "strict" else "default")), ("scope", Json.str run.scope),
     ("assumptions", assumptionsJ run),
     ("summary", Json.mkObj ([RuleStatus.pass, .fail, .interpretation, .undetermined, .warning, .needsEvidence,
       .notYetFormalised, .notApplicable, .information, .seeSubRules].map fun st => (st.key, Json.num (counts rs st)))),

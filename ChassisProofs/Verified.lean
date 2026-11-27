@@ -2,6 +2,7 @@ import ChassisProofs.Rules.Sizes
 import ChassisProofs.Rules.Geometry
 import ChassisProofs.Rules.Structure
 import ChassisProofs.Rules.Template
+import ChassisProofs.Rules.Layout
 import ChassisProofs.Idealise
 
 /-!
@@ -94,6 +95,29 @@ def verified : List VerifiedRule := [
 
 /-- The checks with proofs are exactly the checks the command runs, in order. -/
 theorem all_checks_verified : verified.map (·.entry) = allChecks := rfl
+
+/-! ## The car layout checks
+
+`layout-check` runs `Chassis.layoutChecks` on a car layout. The same holds:
+every check it runs is proved, and V.1.2 / V.1.3.2 are literally the frame
+checker's own checks and proofs. -/
+
+def layoutVerified : List VerifiedRule := [
+  ⟨V_1_2_side, V_1_2_side.Spec, V_1_2_side.decides⟩,
+  ⟨V_1_2_axle, V_1_2_axle.Spec, V_1_2_axle.decides⟩,
+  ⟨V_1_3_2, V_1_3_2.Spec, V_1_3_2.decides⟩,
+  ⟨V_1_1_c, V_1_1_c.Spec, V_1_1_c.decides⟩,
+  ⟨F_8_2_1, F_8_2_1.Spec, F_8_2_1.decides⟩,
+  ⟨F_8_5_7_a, F_8_5_7_a.Spec, F_8_5_7_a.decides⟩,
+  ⟨F_8_5_7_b, F_8_5_7_b.Spec, F_8_5_7_b.decides⟩,
+  ⟨F_8_6_3_a, F_8_6_3_a.Spec, F_8_6_3_a.decides⟩,
+  ⟨T_3_4_2_c, T_3_4_2_c.Spec, T_3_4_2_c.decides⟩,
+  ⟨T_9_3_1_a, T_9_3_1_a.Spec, T_9_3_1_a.decides⟩,
+  ⟨T_9_3_1_c, T_9_3_1_c.Spec, T_9_3_1_c.decides⟩
+]
+
+/-- The layout checks with proofs are exactly the checks `layout-check` runs, in order. -/
+theorem layout_checks_verified : layoutVerified.map (·.entry) = layoutChecks := rfl
 
 /-! ## Results under the input assumptions
 

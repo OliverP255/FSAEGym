@@ -1,0 +1,245 @@
+import Chassis.Parse
+import Chassis.Report
+import Chassis.Rules.Layout
+
+/-!
+# Car layout: `layout.json` → `Design`, and the rules checked on it
+
+A car layout (for example `examples/car-layout/layout.json`, written by
+`layout.py`) is the first step of the car design: wheels, the 95th percentile
+driver template, components as boxes and a few points. It has no frame, so it
+becomes a `Design` with no nodes or members, and only the rules in
+`layoutChecks` are reported; every frame rule waits for the frame.
+
+The parser is strict in the same way as `Chassis/Parse.lean`: unknown keys,
+missing keys, wrong types and unknown enum strings are errors, and numbers are
+exact rationals. Rules read a part only through its `role` and typed fields
+(`material`, `construction`, `kind`, `covers`), never through its name.
+
+Wheels in a layout are steered straight: each axle direction is y.
+-/
+
+open Lean
+
+namespace Chassis.Layout
+
+open Chassis.Parse
+
+def formatName : String := "fsae-car-layout"
+def formatVersion : Nat := 1
+
+def parseVec (path : String) (j : Json) : M Vec3 := do
+  match ← asArray path j with
+  | [x, y, z] => return ⟨← asRat s!"{path}[0]" x, ← asRat s!"{path}[1]" y, ← asRat s!"{path}[2]" z⟩
+  | _ => throw s!"{path}: expected [x, y, z]"
+
+/-- A side-view point `[x, z]`, placed on the centre plane y = 0. -/
+def parseXZ (path : String) (j : Json) : M Vec3 := do
+  match ← asArray path j with
+  | [x, z] => return ⟨← asRat s!"{path}[0]" x, 0, ← asRat s!"{path}[1]" z⟩
+  | _ => throw s!"{path}: expected [x, z]"
+
+def enumOf (pairs : List (String × α)) : String → Option α := fun s => pairs.lookup s
+
+def partRoles : List (String × PartRole) :=
+  [("antiIntrusionPlate", .antiIntrusionPlate), ("impactAttenuator", .impactAttenuator),
+   ("pedalBox", .pedalBox), ("other", .other)]
+def materials : List (String × PartMaterial) :=
+  [("steel", .steel), ("aluminum", .aluminum), ("composite", .composite), ("other", .other)]
+def constructions : List (String × PartConstruction) := [("solid", .solid), ("other", .other)]
+def kinds : List (String × AttenuatorKind) :=
+  [("standardHoneycomb", .standardHoneycomb), ("standardFoam", .standardFoam), ("custom", .custom)]
+def pointRoles : List (String × PointRole) :=
+  [("brakeLight", .brakeLight), ("primaryMasterSwitch", .primaryMasterSwitch), ("other", .other)]
+
+def optEnum (path : String) (kvs : List (String × Json)) (k what : String) (pairs : List (String × α)) :
+    M (Option α) := do
+  match ← get? path kvs k with
+  | none => pure none
+  | some j => some <$> asEnum s!"{path}.{k}" what (enumOf pairs) (pairs.map (·.1)) j
+
+def parsePart (path name : String) (j : Json) : M Part := do
+  let kvs ← fields path j
+  expectKeys path kvs ["min", "max", "role"] ["material", "construction", "kind", "covers", "note"]
+  let covers ← match ← get? path kvs "covers" with
+    | none => pure false
+    | some c => do
+      let s ← asString s!"{path}.covers" c
+      unless s == "fullTravelAndAdjustment" do
+        throw s!"{path}.covers: unknown value {quote s} (expected \"fullTravelAndAdjustment\")"
+      pure true
+  if let some n := kvs.lookup "note" then discard <| asString s!"{path}.note" n
+  return { name, min := ← field path kvs "min" parseVec, max := ← field path kvs "max" parseVec,
+           role := ← field path kvs "role" (asEnum · "role" (enumOf partRoles) (partRoles.map (·.1))),
+           material := ← optEnum path kvs "material" "material" materials,
+           construction := ← optEnum path kvs "construction" "construction" constructions,
+           kind := ← optEnum path kvs "kind" "attenuator kind" kinds,
+           coversFullTravel := covers }
+
+def parsePointEntry (path name : String) (j : Json) : M NamedPoint := do
+  let kvs ← fields path j
+  expectKeys path kvs ["at", "role"] ["note"]
+  if let some n := kvs.lookup "note" then discard <| asString s!"{path}.note" n
+  return { name, at_ := ← field path kvs "at" parseVec,
+           role := ← field path kvs "role" (asEnum · "role" (enumOf pointRoles) (pointRoles.map (·.1))) }
+
+def parseLayoutWheel (path : String) (pos : WheelPosition) (j : Json) : M Wheel := do
+  let kvs ← fields path j
+  expectKeys path kvs ["center", "radius", "width"]
+  return { position := pos, center := ← field path kvs "center" parseVec, axis := ⟨0, 1, 0⟩,
+           radius := ← field path kvs "radius" asRat, width := ← field path kvs "width" asRat }
+
+def parseTemplate (path : String) (j : Json) : M DriverTemplate := do
+  let kvs ← fields path j
+  expectKeys path kvs ["hips", "shoulder", "head"] ["backDeg", "pedalFaceX"]
+  return { hip := ← field path kvs "hips" parseXZ, shoulder := ← field path kvs "shoulder" parseXZ,
+           head := ← field path kvs "head" parseXZ }
+
+def parseLayoutJson (j : Json) : M Design := do
+  let path := "$"
+  let kvs ← fields path j
+  expectKeys path kvs ["format", "formatVersion", "units", "wheels", "boxes", "points"]
+    ["axes", "wheelbase", "driver95", "notes"]
+  let fmtName ← field path kvs "format" asString
+  unless fmtName == formatName do
+    throw s!"$.format: expected {quote formatName} (got {quote fmtName})"
+  let ver ← field path kvs "formatVersion" asRat
+  unless ver == (formatVersion : Rat) do
+    throw s!"$.formatVersion: this checker reads version {formatVersion} (got {ver})"
+  let u ← field path kvs "units" asString
+  unless u == "mm" do throw s!"$.units: must be \"mm\" (got {quote u})"
+  let wkvs ← fields "$.wheels" (← get path kvs "wheels")
+  let wheels ← wkvs.mapM fun (k, wj) => do
+    match WheelPosition.ofString? k with
+    | some p => parseLayoutWheel s!"$.wheels.{k}" p wj
+    | none => throw s!"$.wheels: unknown wheel {quote k} (expected FL, FR, RL, RR)"
+  let parts ← (← fields "$.boxes" (← get path kvs "boxes")).mapM fun (k, bj) =>
+    parsePart s!"$.boxes[{quote k}]" k bj
+  let points ← (← fields "$.points" (← get path kvs "points")).mapM fun (k, pj) =>
+    parsePointEntry s!"$.points[{quote k}]" k pj
+  let driverTemplate ← match ← get? path kvs "driver95" with
+    | none => pure none
+    | some tj => some <$> parseTemplate "$.driver95" tj
+  return { source := { tool := "car layout", document := "", exporter := "layout.json", exportedAt := "" },
+           vehicle := { powertrain := .IC, construction := .tubeFrame },
+           nodes := [], members := [], steeringWheel := none, wheels, certificates := [],
+           driverTemplate, parts, points }
+
+/-! ## Gate
+
+The frame gate `diagnose` (wheel sizes and set, template bounds) plus the
+layout's own sanity checks below. No rule check relies on them for its proof:
+each check is correct for every `Design` (empty boxes, missing roles and so on
+give vacuous passes or "undetermined"). They exist to catch unit mistakes and
+ambiguous input. -/
+
+def inBounds (v : Vec3) : Bool :=
+  decide (-Limits.coord ≤ v.x ∧ v.x ≤ Limits.coord ∧ -Limits.coord ≤ v.y ∧ v.y ≤ Limits.coord ∧
+    -Limits.coord ≤ v.z ∧ v.z ≤ Limits.coord)
+
+def layoutDiag (d : Design) : List String :=
+  let parts := d.parts.flatMap fun p =>
+    (if decide (p.min.x ≤ p.max.x ∧ p.min.y ≤ p.max.y ∧ p.min.z ≤ p.max.z) then []
+     else [s!"boxes[{quote p.name}]: min must be ≤ max in x, y and z"]) ++
+    (if inBounds p.min && inBounds p.max then [] else [s!"boxes[{quote p.name}]: outside ±10000 mm"])
+  let pts := d.points.flatMap fun q =>
+    if inBounds q.at_ then [] else [s!"points[{quote q.name}]: outside ±10000 mm"]
+  let partRole := [PartRole.antiIntrusionPlate, .impactAttenuator, .pedalBox].flatMap fun r =>
+    let n := (d.parts.filter (·.role == r)).length
+    if n ≤ 1 then [] else [s!"boxes: {n} boxes have role {((partRoles.find? (·.2 == r)).map (·.1)).getD "?"}; give at most one"]
+  let ptRole := [PointRole.brakeLight, .primaryMasterSwitch].flatMap fun r =>
+    let n := (d.points.filter (·.role == r)).length
+    if n ≤ 1 then [] else [s!"points: {n} points have role {((pointRoles.find? (·.2 == r)).map (·.1)).getD "?"}; give at most one"]
+  diagnose d ++ parts ++ pts ++ partRole ++ ptRole
+
+def parseText (text : String) : Except (List String) Design := do
+  match StrictJson.scan text with
+  | .error e => throw [e]
+  | .ok () => pure ()
+  let j ← match Json.parse text with
+    | .ok j => pure j
+    | .error e => throw [s!"invalid JSON: {e}"]
+  let d ← match parseLayoutJson j with
+    | .ok d => pure d
+    | .error e => throw [e]
+  match layoutDiag d with
+  | [] => pure d
+  | errs => throw errs
+
+end Chassis.Layout
+
+namespace Chassis
+
+/-! ## The layout's checks and catalogue -/
+
+/-- Every check `layout-check` runs. Each has a proof (`ChassisProofs/Verified.lean`,
+`layout_checks_verified`). V.1.2 and V.1.3.2 are the frame checker's own checks. -/
+def layoutChecks : List CheckEntry := [
+  V_1_2_side, V_1_2_axle, V_1_3_2, V_1_1_c,
+  F_8_2_1, F_8_5_7_a, F_8_5_7_b, F_8_6_3_a,
+  T_3_4_2_c, T_9_3_1_a, T_9_3_1_c
+]
+
+/-- Rules that wait for parts of the car the layout does not have yet. -/
+def layoutRows : List Row := [
+  ⟨"F.5.6.4", .notYetFormalised, "helmet clear of the hoop lines: waits for the roll hoops"⟩,
+  ⟨"T.1.1", .notYetFormalised, "cockpit templates: waits for the hoops and side structure"⟩,
+  ⟨"T.1.2", .notYetFormalised, "cockpit templates: waits for the hoops and side structure"⟩,
+  ⟨"T.1.5.1", .notYetFormalised, "seat height: waits for the side impact structure"⟩,
+  ⟨"F.8.5.6.a", .notYetFormalised, "attenuator height: waits for the lower side impact structure"⟩,
+  ⟨"F.8.6.3.b", .notYetFormalised, "pedal clearance to the bulkhead structure: waits for the front bulkhead"⟩,
+  ⟨"F.8.6.3.c", .notYetFormalised, "pedal clearance to non-crushable items: waits for the primary structure"⟩,
+  ⟨"F.8.4.3", .notYetFormalised, "bulkhead brace: waits for the front bulkhead"⟩,
+  ⟨"T.1.4.4", .notYetFormalised, "controls below the Front Hoop top: waits for the Front Hoop"⟩,
+  ⟨"T.9.2.1", .notYetFormalised, "battery below the shoulder belt mount: waits for the harness mounts"⟩,
+  ⟨"T.9.3.1.b", .notYetFormalised, "master switch near the Main Hoop: waits for the Main Hoop"⟩,
+  ⟨"IC.1.2", .notYetFormalised, "intake location: waits for the hoops that bound the allowed space"⟩,
+  ⟨"IC.2.2", .notYetFormalised, "fuel system location: waits for the hoops that bound the allowed space"⟩,
+  ⟨"T.1.8", .notYetFormalised, "firewall: not drawn yet"⟩,
+  ⟨"T.5.2", .notYetFormalised, "chain guard: not drawn yet"⟩,
+  ⟨"IC.9.4.2", .notYetFormalised, "cockpit switch next to the wheel: dash not drawn yet"⟩,
+  ⟨"V.1.4", .notYetFormalised, "ground clearance: waits for the suspension"⟩,
+  ⟨"V.3.1.1", .notYetFormalised, "wheel travel: waits for the suspension"⟩,
+  ⟨"V.3.2", .notYetFormalised, "steering: waits for the suspension"⟩
+]
+
+/-- Rule text for ids outside the F and V.1 extract (2027 rules, verbatim). -/
+def layoutTexts : List (String × String) := [
+  ("T.3.4.2.c", "Mounted between the wheel centerline and driver’s shoulder level vertically and approximately " ++
+    "on vehicle centerline laterally."),
+  ("T.9.3.1.a", "On the driver’s right hand side of the vehicle"),
+  ("T.9.3.1.c", "At the driver's shoulder height")
+]
+
+def layoutText (id : String) : String :=
+  match layoutTexts.lookup id with
+  | some t => t
+  | none => ruleText id
+
+/-- Ids reported, in order: the checked rules, then those waiting. -/
+def layoutIds : List String :=
+  (layoutChecks.map (·.id)).eraseDups ++ layoutRows.map (·.pattern)
+
+def evaluateLayoutRule (d : Design) (id : String) : RuleResult :=
+  let checks := layoutChecks.filter (·.id == id)
+  if !checks.isEmpty then
+    let rs := checks.map fun c => { entry := c, verdict := c.decide d, findings := c.explain d }
+    { id, text := layoutText id, status := combine rs, note := "", readings := rs }
+  else
+    let note := ((layoutRows.find? (·.pattern == id)).map (·.note)).getD ""
+    { id, text := layoutText id, status := .notYetFormalised, note, readings := [] }
+
+/-- A layout run. F.8.5.7.a always depends on A-PLATE-ON-BULKHEAD (a layout has
+no bulkhead); `--strict` reports it undetermined instead. -/
+def evaluateLayout (d : Design) (strict : Bool) : Run :=
+  let rs := layoutIds.map (evaluateLayoutRule d)
+  let rs := rs.map fun r =>
+    if r.id != "F.8.5.7.a" then r
+    else if strict then
+      { r with status := .undetermined, readings := [],
+               note := s!"the layout has no Front Bulkhead; --strict does not apply {plateOnBulkheadId}" }
+    else { r with assumptions := [plateOnBulkheadId], asExported := some .undetermined }
+  { strict, frontMoves := [], moves := [], applied := !strict, rejected := [], rules := rs,
+    scope := "the car layout", notes := [(plateOnBulkheadId, plateOnBulkheadStatement)] }
+
+end Chassis

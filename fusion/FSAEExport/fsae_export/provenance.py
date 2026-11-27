@@ -15,7 +15,7 @@ import subprocess
 from typing import Dict, List, Optional
 
 SOURCE_DIRS = ("Chassis", "ChassisProofs")
-SOURCE_FILES = ("Chassis.lean", "ChassisProofs.lean", "Main.lean", "MainCheck.lean", "lakefile.toml",
+SOURCE_FILES = ("Chassis.lean", "ChassisProofs.lean", "Main.lean", "MainCheck.lean", "MainLayout.lean", "lakefile.toml",
                 "lean-toolchain", "lake-manifest.json", "tools/ProofManifest.lean")
 
 

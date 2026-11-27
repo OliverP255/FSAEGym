@@ -49,7 +49,7 @@ def generate() -> dict:
             raise SystemExit("ProofManifest.lean failed:\n" + p.stdout + p.stderr)
         with open(out, encoding="utf-8") as f:
             m = json.load(f)
-    for c in m["checks"]:
+    for c in m["checks"] + m["layoutChecks"]:
         c["spec"]["source"] = _source_text(c["spec"])
         c["spec"]["doc"] = c["spec"]["doc"].strip()
         c["theorem"]["doc"] = c["theorem"]["doc"].strip()
