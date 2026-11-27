@@ -79,10 +79,12 @@ def test_sample_frame_has_no_joint_warnings():
     assert joint_problems(d) == ([], [])
 
 
-def test_agent_frame_regression(lean):
-    """The agent's first frame: valid for Lean, but the side-impact diagonals'
-    lower ends are 2.5 mm off the lower side-impact tubes."""
-    text = open(os.path.join(ROOT, "examples", "agent-frame", "original", "design.json")).read()
+def test_diagonals_off_the_lower_tubes(lean):
+    """The mistake in an AI agent's first frame: valid for Lean, but the
+    side-impact diagonals' lower ends are 2.5 mm (laterally) off the lower
+    side-impact tubes. Reproduced on the reference frame."""
+    import refframe
+    text = refframe.build(SID_LOW_OFFSET=2.5)
     code, out, err = lean(text)
     assert code == 0, err
     d, _ = validate_text(text)

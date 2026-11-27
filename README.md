@@ -15,8 +15,8 @@ Fusion model ──fsae_export──► design.json ──chassis-check (Lean)�
 
 ```
 lake build                                                        # checker, parser, proofs' runtime side
-lake exe chassis-check examples/frame-v2/design.json              # text report; --json, --all, --strict
-PYTHONPATH=fusion/FSAEExport python3 -m fsae_export.check examples/frame-v2/design.json --audit audit.html
+lake exe chassis-check examples/sample-frame.json                # text report; --json, --all, --strict
+PYTHONPATH=fusion/FSAEExport python3 -m fsae_export.check examples/sample-frame.json --audit audit.html
 ```
 
 In Fusion, build the frame with `fsae_export.drawing` and check it with `fsae_export.check.check_rules(design)`. People can run `fusion/FSAECheck` instead. See [docs/fusion-tagging.md](docs/fusion-tagging.md).
@@ -40,7 +40,7 @@ In Fusion, build the frame with `fsae_export.drawing` and check it with `fsae_ex
 | `rules/chassis-requirements.md` | the rule text, verbatim with rule numbers (`chassis-rules.html` is the same as a page) |
 | `docs/` | `formal-model.md` (what is proved), `design-json.md` (file format), `fusion-tagging.md` (building and checking in Fusion) |
 | `schema/design.schema.json` | JSON Schema for design.json (Lean is the authority) |
-| `examples/` | `frame-v2/` (reference frame), `agent-frame/` (an AI agent's first frame, which fails F.6.4.6.a), `sample-frame.json` |
+| `examples/sample-frame.json` | a 27-member sample frame (the reference frame for the rule tests is built by `tests/python/refframe.py`) |
 | `tests/python/` | pytest suite, with a stand-in Fusion API (`fake_adsk`) |
 
 ## Build and test

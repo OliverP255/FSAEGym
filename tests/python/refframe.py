@@ -1,6 +1,7 @@
 """A parametric FSAE tube frame for rule tests.
 
-The defaults reproduce examples/frame-v2 (the AI agent's corrected frame).
+The defaults are an AI agent's corrected frame (formerly examples/frame-v2),
+with a driver template added.
 Each parameter can be changed to build a mutant that breaks one rule. The frame
 is drawn with fsae_export.drawing in the stand-in Fusion and exported, so the
 whole pipeline (draw -> export -> Lean) runs for every mutant.

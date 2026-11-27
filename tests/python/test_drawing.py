@@ -212,32 +212,6 @@ def test_dry_run_reports_problems_without_raising():
     assert not report.ok and "0.3000 mm from the centreline" in report.problems[0]
 
 
-def load_agent_spec():
-    path = os.path.join(ROOT, "examples", "agent-frame", "chassis_spec.py")
-    spec = importlib.util.spec_from_file_location("agent_chassis_spec", path)
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
-
-
-def test_agent_frame_example_builds_clean(tmp_path, lean):
-    """The reworked agent example: 30 tubes, wheels and steering wheel through the
-    drawing helpers in a parametric design; strict dry run passes; Lean accepts."""
-    mod = load_agent_spec()
-    out = tmp_path / "design.json"
-    report = mod.build(adsk.core.Application.get(), str(out))
-    assert report.ok, report.text()
-    assert report.warnings == []
-    text = out.read_text()
-    code, msg, err = lean(text)
-    assert code == 0 and msg.startswith("OK: 32 nodes, 30 members"), (msg, err)
-    obj = json.loads(text)
-    by = {m["id"]: m for m in obj["members"]}
-    assert by["MH"]["section"] == {"shape": "round", "od": 25.4, "wall": 2.4}
-    assert by["FBS_D_R"]["section"]["wall"] == 1.25
-    assert all(ok for _, ok, _ in mod.checks())
-
-
 def test_driver_template():
     d = new()
     drawing.draw_tube(d, "T", [(0, 0, 0), (100, 0, 0)], role="structural")

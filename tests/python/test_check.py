@@ -38,9 +38,17 @@ def reference(tmp_path_factory):
 
 
 @pytest.fixture(scope="session")
-def agent_original(tmp_path_factory):
-    return check_file(os.path.join(ROOT, "examples", "agent-frame", "original", "design.json"),
-                      out_dir=str(tmp_path_factory.mktemp("agent")))
+def diagonals_off(tmp_path_factory):
+    """The reference frame with the side-impact diagonals 2.5 mm off the lower
+    tubes (an AI agent's first-frame mistake): F.6.4.6.a fails."""
+    return check_rules(refframe.build_design(SID_LOW_OFFSET=2.5), out_dir=str(tmp_path_factory.mktemp("diag")))
+
+
+def design_file(tmp_path, **overrides):
+    path = tmp_path / "in" / "design.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(refframe.build(**overrides), encoding="utf-8")
+    return str(path)
 
 
 # ---------------------------------------------------------------- proof manifest
@@ -167,7 +175,7 @@ def test_missing_checker_is_a_clear_error(tmp_path):
 
 def test_stale_manifest_is_reported(tmp_path, monkeypatch):
     monkeypatch.setattr(P, "source_digest", lambda repo: "0" * 64)
-    r = check_file(os.path.join(ROOT, "examples", "frame-v2", "design.json"), out_dir=str(tmp_path))
+    r = check_file(design_file(tmp_path), out_dir=str(tmp_path))
     assert any("proof manifest does not match" in w for w in r.warnings)
     assert "checker warning: the proof manifest does not match" in r.text()
     with open(r.audit_path, encoding="utf-8") as f:
@@ -176,7 +184,7 @@ def test_stale_manifest_is_reported(tmp_path, monkeypatch):
 
 def test_checker_needing_a_rebuild_is_reported(tmp_path, monkeypatch):
     monkeypatch.setattr(P, "checker_needs_rebuild", lambda repo: True)
-    r = check_file(os.path.join(ROOT, "examples", "frame-v2", "design.json"), out_dir=str(tmp_path), audit=False)
+    r = check_file(design_file(tmp_path), out_dir=str(tmp_path), audit=False)
     assert r.warnings == ["chassis-check may be out of date with the Lean sources; run `lake build chassis-check`"]
 
 
@@ -207,17 +215,17 @@ class _TagCheck(html.parser.HTMLParser):
             self.stack.pop()
 
 
-def test_audit_page(agent_original, manifest):
-    with open(agent_original.audit_path, encoding="utf-8") as f:
+def test_audit_page(diagonals_off, manifest):
+    with open(diagonals_off.audit_path, encoding="utf-8") as f:
         page = f.read()
     p = _TagCheck()
     p.feed(page)
     assert p.errors == [] and p.stack == [], p.errors[:5]
     assert len(p.ids) == len(set(p.ids))
     assert "<title>Chassis audit: Untitled</title>" in page and "<script" not in page
-    assert "1 rule fails" in page and agent_original.design_sha256 in page
+    assert "1 rule fails" in page and diagonals_off.design_sha256 in page
     assert "2.497 mm away" in page
-    for r in agent_original.rules("pass", "fail", "warning", "undetermined", "depends_on_interpretation"):
+    for r in diagonals_off.rules("pass", "fail", "warning", "undetermined", "depends_on_interpretation"):
         assert f'id="r-{r["id"].replace(".", "-")}"' in page
     for c in manifest["checks"]:
         assert c["theorem"]["name"] in page and c["spec"]["name"] in page
@@ -241,7 +249,7 @@ def test_audit_page_escapes_text(tmp_path):
 
 def test_command_line(tmp_path):
     env = dict(os.environ, PYTHONPATH=os.path.join(ROOT, "fusion", "FSAEExport"))
-    design = os.path.join(ROOT, "examples", "agent-frame", "original", "design.json")
+    design = design_file(tmp_path, SID_LOW_OFFSET=2.5)
     p = subprocess.run([sys.executable, "-m", "fsae_export.check", design, "--out-dir", str(tmp_path),
                         "--audit", str(tmp_path / "page.html")], capture_output=True, text=True, env=env, timeout=300)
     assert p.returncode == 1, p.stderr

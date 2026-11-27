@@ -1,7 +1,7 @@
 """chassis-check against the reference frame, deliberate mutants, rule
 boundaries, and the AI agent's own hand-computed margins.
 
-Each mutant changes one thing in the reference frame (examples/frame-v2) and
+Each mutant changes one thing in the reference frame (refframe.py) and
 names the rules that must change verdict; every other rule must keep the
 reference frame's verdict.
 """
@@ -96,23 +96,17 @@ def test_reference_frame_main_hoop_base_rounding(base):
     assert all(r["assumptions"] in ([], ["A-FRONT-PLANE"]) for r in base["rules"])
 
 
-def test_reference_matches_frame_v2(checker, base):
-    """frame-v2 (the agent's frame) has no driver template: the template rules
-    are undetermined and say why; every other verdict matches the stand-in export."""
-    with open(os.path.join(ROOT, "examples", "frame-v2", "design.json")) as f:
-        code, obj, _ = checker(f.read())
-    v2, ref = statuses(obj), statuses(base)
-    assert {k: v2[k] for k in TEMPLATE_RULES} == {k: "undetermined" for k in TEMPLATE_RULES}
+def test_no_template_says_why(checker):
+    _, obj, _ = checker(refframe.build(TEMPLATE=None))
     for k in TEMPLATE_RULES:
+        assert rule(obj, k)["status"] == "undetermined"
         (d,) = {f["detail"] for rr in rule(obj, k)["readings"] for f in rr["findings"]}
         assert "no driver template" in d
-    assert {k: v for k, v in v2.items() if k not in TEMPLATE_RULES} == \
-        {k: v for k, v in ref.items() if k not in TEMPLATE_RULES}
 
 
-def test_agent_original_frame_fails_on_the_diagonals(checker):
-    with open(os.path.join(ROOT, "examples", "agent-frame", "original", "design.json")) as f:
-        code, obj, _ = checker(f.read())
+def test_diagonals_off_the_lower_tubes_fail(checker):
+    """An AI agent's first-frame mistake: the diagonals' lower ends 2.5 mm off the lower tubes."""
+    code, obj, _ = checker(refframe.build(SID_LOW_OFFSET=2.5))
     assert code == 1
     s = statuses(obj)
     assert [k for k, v in s.items() if v == "fail"] == ["F.6.4.6.a"]
@@ -465,14 +459,7 @@ def test_front_plane_text_report(checker):
     assert "PASS F.5.6.4.a [under A-FRONT-PLANE; as exported: undetermined]" in out
 
 
-# ---------------------------------------------------------------- the agent's own margins
-
-def load_agent_spec():
-    path = os.path.join(ROOT, "examples", "frame-v2", "chassis_spec.py")
-    spec = importlib.util.spec_from_file_location("frame_v2_spec", path)
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
+# ---------------------------------------------------------------- hand-computed margins
 
 
 def values(obj, rid, reading=""):
@@ -480,32 +467,36 @@ def values(obj, rid, reading=""):
     return [f["value"] for f in rr["findings"] if "value" in f]
 
 
-def test_agent_margins_match(base):
-    """The agent's hand formulas (examples/frame-v2/chassis_spec.py checks())
-    agree with the verified checker's measured values to 1e-6 mm."""
-    a = load_agent_spec()
-    r = a.OD / 2
-    by = {m["id"]: m for m in a.MEMBERS}
+def test_hand_margins_match(base):
+    """Formulas worked by hand from the reference frame's parameters agree with
+    the verified checker's measured values to 1e-6 mm (a check on the
+    measurement reports, independent of the Lean code)."""
+    a = refframe.DEFAULTS
+    od = 25.4                                   # Size A, the hoops
+    r = od / 2
+    by = {m["id"]: m for m in refframe.members(dict(a))}
     tol = 1e-6
     # F.5.8.4 inside width
-    assert all(abs(v - (2 * a.MH_W - a.OD)) < tol for v in values(base, "F.5.8.4"))
+    assert all(abs(v - (2 * a["MH_W"] - od)) < tol for v in values(base, "F.5.8.4"))
     # F.5.9.4 brace attachment below the Main Hoop top surface
     mhb = by["MHB_R"]["pts"]
-    assert all(abs(v - (a.Z_MH_TOP + r - mhb[0][2])) < tol for v in values(base, "F.5.9.4"))
+    assert all(abs(v - (a["Z_MH_TOP"] + r - mhb[0][2])) < tol for v in values(base, "F.5.9.4"))
     # F.6.3.4 Front Hoop brace below the Front Hoop top surface
     fhb = by["FHB_R"]["pts"]
-    assert all(abs(v - (a.Z_FH_TOP + r - fhb[0][2])) < tol for v in values(base, "F.6.3.4"))
-    # F.6.4.4.b upper member top above the lower member bottom
-    assert all(abs(v - ((a.Z_USIM + r) - (a.Z_BASE - r))) < tol for v in values(base, "F.6.4.4.b"))
+    assert all(abs(v - (a["Z_FH_TOP"] + r - fhb[0][2])) < tol for v in values(base, "F.6.3.4"))
+    # F.6.4.4.b upper member top above the lower member bottom (both Size B, 25.4 OD)
+    assert all(abs(v - ((a["Z_USIM"] + r) - (a["Z_BASE"] - r))) < tol for v in values(base, "F.6.4.4.b"))
     # F.5.7.4 Front Hoop top minus steering wheel top
-    sc, sn, sr = a.STEERING["center"], a.STEERING["normal"], a.STEERING["radius"]
-    sw_top = sc[2] + sr * math.sqrt(1 - sn[2] ** 2)
-    assert abs(values(base, "F.5.7.4")[0] - ((a.Z_FH_TOP + r) - sw_top)) < tol
+    n = a["STEER_N"]
+    nz = n[2] / math.sqrt(sum(c * c for c in n))
+    sw_top = a["STEER_C"][2] + a["STEER_R"] * math.sqrt(1 - nz ** 2)
+    assert abs(values(base, "F.5.7.4")[0] - ((a["Z_FH_TOP"] + r) - sw_top)) < tol
     # F.5.9.5 brace angle to the vertical hoop leg (3D)
-    ang = a._ang((0, 0, -1), a._sub(mhb[1], mhb[0]))
-    assert all(abs(v - ang) < 1e-6 for v in values(base, "F.5.9.5", "3D"))
+    v = [q - p for p, q in zip(mhb[0], mhb[1])]
+    ang = math.degrees(math.acos(-v[2] / math.sqrt(sum(c * c for c in v))))
+    assert all(abs(x - ang) < 1e-6 for x in values(base, "F.5.9.5", "3D"))
     # F.5.2.1 smallest bend radius
-    assert abs(min(values(base, "F.5.2.1")) - min(f for m in a.MEMBERS for f in m["fillets"])) < tol
+    assert abs(min(values(base, "F.5.2.1")) - min(m["fillets"] for m in by.values() if m["fillets"])) < tol
 
 
 def test_json_and_exit_codes(checker, base):
@@ -529,7 +520,7 @@ def test_strict_equals_default_when_nothing_moves(checker, base):
 
 
 def test_unknown_option_is_a_usage_error(checker):
-    p = subprocess.run([CHECK, os.path.join(ROOT, "examples", "frame-v2", "design.json"), "--stricter"],
+    p = subprocess.run([CHECK, os.path.join(ROOT, "examples", "sample-frame.json"), "--stricter"],
                        capture_output=True, text=True, timeout=120)
     assert p.returncode == 2 and "unknown option --stricter" in p.stderr
 
