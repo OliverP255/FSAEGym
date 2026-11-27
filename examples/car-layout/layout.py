@@ -56,7 +56,7 @@ POINTS = {
     "engine output sprocket": (-400, 230, 260, "ESTIMATE; left side"),
     "primary master switch": (-20, -270, 650, "right side, at the main hoop, shoulder height"),
     "cockpit main switch": (760, 120, 560, "beside the steering wheel"),
-    "brake light": (-60, 0, 900, "on the main hoop brace area, centreline"),
+    "brake light": (-60, 0, 500, "centreline, between wheel-centre and shoulder height (T.3.4.2.c)"),
     "steering wheel centre": (720, 0, 520, "layout choice"),
 }
 POINT_ROLES = {"primary master switch": "primaryMasterSwitch", "brake light": "brakeLight"}

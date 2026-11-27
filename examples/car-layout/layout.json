@@ -248,10 +248,10 @@
    "at": [
     -60,
     0,
-    900
+    500
    ],
    "role": "brakeLight",
-   "note": "on the main hoop brace area, centreline"
+   "note": "centreline, between wheel-centre and shoulder height (T.3.4.2.c)"
   },
   "steering wheel centre": {
    "at": [

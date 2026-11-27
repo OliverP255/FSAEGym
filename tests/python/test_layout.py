@@ -70,14 +70,15 @@ def base(run, layout):
 
 
 def test_current_layout(base):
-    """Every listed rule passes except the brake light, which is 275.68 mm above the shoulder circle centre."""
+    """Every listed rule passes. The brake light, moved from 900 to 500 mm, is 124.32 mm below the shoulder
+    circle centre."""
     code, obj = base
-    assert code == 1 and obj["scope"] == "the car layout"
+    assert code == 0 and obj["scope"] == "the car layout"
     s = statuses(obj)
-    assert {k: s[k] for k in CHECKED} == {k: ("fail" if k == "T.3.4.2.c" else "pass") for k in CHECKED}
+    assert {k: s[k] for k in CHECKED} == {k: "pass" for k in CHECKED}
     assert all(v == "not_yet_formalised" for k, v in s.items() if k not in CHECKED)
     (f, lat) = rule(obj, "T.3.4.2.c")["readings"][0]["findings"]
-    assert f["verdict"] == "no" and f["value"] == 900 and abs(f["margin"] - (624.3200887377259 - 900)) < 1e-5   # margins are written to 6 decimals
+    assert f["verdict"] == "yes" and f["value"] == 500 and abs(f["margin"] - (624.3200887377259 - 500)) < 1e-5   # margins are written to 6 decimals
     assert lat["verdict"] == "yes"
     (clear,) = rule(obj, "F.8.6.3.a")["readings"][0]["findings"]
     assert abs(clear["value"] - 50) < 1e-9
@@ -121,10 +122,9 @@ def mutate(layout, f):
 SHOULDER_Z = 624.3200887377259
 MUTANTS = [
     # name, change, rules whose status changes, and to what
-    ("brake light at 500 mm", lambda d: setp(d, LIGHT, 2, 500), {"T.3.4.2.c": "pass"}),
-    ("brake light 1 mm left of centre", lambda d: (setp(d, LIGHT, 2, 500), setp(d, LIGHT, 1, 1)),
-     {"T.3.4.2.c": "undetermined"}),
-    ("brake light below the wheel centres", lambda d: setp(d, LIGHT, 2, 200), {}),
+    ("brake light at 900 mm (the first layout)", lambda d: setp(d, LIGHT, 2, 900), {"T.3.4.2.c": "fail"}),
+    ("brake light 1 mm left of centre", lambda d: setp(d, LIGHT, 1, 1), {"T.3.4.2.c": "undetermined"}),
+    ("brake light below the wheel centres", lambda d: setp(d, LIGHT, 2, 200), {"T.3.4.2.c": "fail"}),
     ("switch on the left", lambda d: setp(d, SWITCH, 1, 270), {"T.9.3.1.a": "fail"}),
     ("switch on the centreline", lambda d: setp(d, SWITCH, 1, 0), {"T.9.3.1.a": "fail"}),
     ("switch above the shoulder circle", lambda d: setp(d, SWITCH, 2, 730), {"T.9.3.1.c": "fail"}),
@@ -221,8 +221,8 @@ def test_rejected(run, layout, change, message):
 
 def test_text_report(layout):
     out = subprocess.run([CHECK, LAYOUT], capture_output=True, text=True, timeout=120).stdout
-    assert out.startswith("29 rules in the car layout: 1 FAIL, 9 pass, 19 not yet formalised")
-    assert "FAIL T.3.4.2.c" in out and "PASS F.8.5.7.a [under A-PLATE-ON-BULKHEAD" in out
+    assert out.startswith("29 rules in the car layout: 10 pass, 19 not yet formalised")
+    assert "PASS T.3.4.2.c" in out and "PASS F.8.5.7.a [under A-PLATE-ON-BULKHEAD" in out
     full = subprocess.run([CHECK, LAYOUT, "--all"], capture_output=True, text=True, timeout=120).stdout
     assert "NOT YET FORMALISED F.8.6.3.b (pedal clearance to the bulkhead structure" in full
 
