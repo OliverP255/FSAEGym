@@ -172,13 +172,25 @@ def diagonalTri (d : Design) (strict : Bool) (g : Member) : Tri :=
     if strict then joins.and ((offHoops p).and (offHoops q)) else joins
   | _ => .no
 
+/-- "an end is on X" / "no end is on X (nearest ...)" / undetermined. -/
+def endOnMsg (d : Design) (ps : List Vec3) (r : Role) (what : String) : String :=
+  match Tri.any ps (fun p => onRoleTri d p r) with
+  | .yes => s!"an end is on {what}"
+  | .no => s!"no end is on {what} ({nearestStr d ps r})"
+  | .unknown => s!"whether an end is on {what} is undetermined"
+
 def diagonalFindings (d : Design) (strict : Bool) : List Finding :=
   (d.withRole .sideImpactDiagonal).map fun g =>
     { subject := g.id, verdict := diagonalTri d strict g,
       detail := match g.ends d with
-        | [p, q] => s!"ends {pointStr p} and {pointStr q}: on an upper member {triMsg ((onRoleTri d p .sideImpactUpper).or (onRoleTri d q .sideImpactUpper))}, " ++
-            s!"on a lower member {triMsg ((onRoleTri d p .sideImpactLower).or (onRoleTri d q .sideImpactLower))}, " ++
-            s!"an end at a hoop {triMsg ((onRoleTri d p .mainHoop).or (onRoleTri d q .mainHoop) |>.or (onRoleTri d p .frontHoop) |>.or (onRoleTri d q .frontHoop))}"
+        | [p, q] =>
+          let hoops := Tri.any [p, q] fun e => (onRoleTri d e .mainHoop).or (onRoleTri d e .frontHoop)
+          s!"ends {pointStr p} and {pointStr q}: {endOnMsg d [p, q] .sideImpactUpper "an upper side impact member"}; " ++
+            s!"{endOnMsg d [p, q] .sideImpactLower "a lower side impact member"}" ++
+            (if !strict then "" else match hoops with
+              | .yes => "; an end is on a hoop, which this reading does not allow"
+              | .no => "; neither end is on a hoop"
+              | .unknown => "; whether an end is on a hoop is undetermined")
         | _ => "no segments" }
 
 def F_6_4_6_a : CheckEntry where

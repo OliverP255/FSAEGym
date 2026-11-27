@@ -189,11 +189,21 @@ def floatJ (f : Float) : Json :=
   | .inr n => Json.num n
   | .inl _ => Json.null
 
+def boundJ : Bound → Json
+  | .atLeast l => Json.mkObj [("kind", Json.str "atLeast"), ("limit", floatJ l)]
+  | .atMost l => Json.mkObj [("kind", Json.str "atMost"), ("limit", floatJ l)]
+  | .below l => Json.mkObj [("kind", Json.str "below"), ("limit", floatJ l)]
+  | .within lo hi => Json.mkObj [("kind", Json.str "within"), ("lo", floatJ lo), ("hi", floatJ hi)]
+
+/-- `value` is the measured quantity, `bound` the limit and which side passes,
+`margin` the signed distance to it (positive: passes by that much). -/
 def findingJ (f : Finding) : Json :=
   Json.mkObj ([("subject", Json.str f.subject), ("verdict", Json.str f.verdict.toString),
     ("detail", Json.str f.detail)] ++
     (match f.value with | some v => [("value", floatJ v)] | none => []) ++
-    (match f.limit with | some v => [("limit", floatJ v)] | none => []))
+    (match f.bound with | some b => [("bound", boundJ b)] | none => []) ++
+    (match f.margin with | some m => [("margin", floatJ m)] | none => []) ++
+    (if f.value.isSome then [("unit", Json.str f.unit)] else []))
 
 def ruleJ (r : RuleResult) : Json :=
   Json.mkObj ([("id", Json.str r.id), ("status", Json.str r.status.key), ("note", Json.str r.note),

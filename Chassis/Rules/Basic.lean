@@ -19,6 +19,26 @@ inductive Modality where
   | must | should
   deriving DecidableEq, Repr, Inhabited
 
+/-- Which side of a limit passes. For margins in reports only; verdicts never use it. -/
+inductive Bound where
+  /-- `value ≥ limit` passes. -/
+  | atLeast (limit : Float)
+  /-- `value ≤ limit` passes. -/
+  | atMost (limit : Float)
+  /-- `value < limit` passes. -/
+  | below (limit : Float)
+  /-- `lo ≤ value ≤ hi` passes. -/
+  | within (lo hi : Float)
+  deriving Repr, Inhabited
+
+/-- Signed distance from `v` to the bound: positive on the passing side. -/
+def Bound.margin (b : Bound) (v : Float) : Float :=
+  match b with
+  | .atLeast l => v - l
+  | .atMost l => l - v
+  | .below l => l - v
+  | .within lo hi => min (v - lo) (hi - v)
+
 /-- One observation behind a verdict, e.g. one tube that passes or fails. -/
 structure Finding where
   subject : String
@@ -26,8 +46,24 @@ structure Finding where
   detail : String
   /-- Measured value, if the rule compares a number with a limit (for JSON). -/
   value : Option Float := none
-  limit : Option Float := none
+  /-- The limit the value is compared with, and which side passes. -/
+  bound : Option Bound := none
+  /-- Set only when the margin is not `bound.margin value`, e.g. a zone whose
+  lower and upper ends are measured at different points. -/
+  marginOverride : Option Float := none
+  /-- Unit of `value` and the margin: "mm", "deg", or "" for a ratio. -/
+  unit : String := ""
   deriving Repr, Inhabited
+
+/-- Signed distance to the limit, in the value's unit: positive means the
+finding passes by that much, negative that it fails by that much. Measured with
+floats from the checker's exact or interval values; for reading, not deciding. -/
+def Finding.margin (f : Finding) : Option Float :=
+  match f.marginOverride with
+  | some m => some m
+  | none => match f.value, f.bound with
+    | some v, some b => some (b.margin v)
+    | _, _ => none
 
 structure CheckEntry where
   id : String
@@ -53,6 +89,10 @@ def fmt3 (q : Rat) : String :=
   let fracS := toString frac
   let pad := String.ofList (List.replicate (3 - fracS.length) '0')
   (if neg && n != 0 then "-" else "") ++ toString whole ++ "." ++ pad ++ fracS
+
+/-- A non-negative float rounded to 3 decimal places, for messages. -/
+def fmtF3 (v : Float) : String :=
+  fmt3 (((Float.abs v * 1000).round.toUInt64.toNat : Nat) / (1000 : Rat))
 
 /-- An interval as one number when both ends round the same, else lo..hi. -/
 def fmtI (I : Interval) : String :=

@@ -93,6 +93,12 @@ def members(p: Dict) -> List[dict]:
 
 def build(**overrides) -> str:
     """design.json text for the reference frame with `overrides` applied."""
+    text, _ = export_text(collect(build_design(**overrides)), exported_at="")
+    return text
+
+
+def build_design(**overrides):
+    """The reference frame drawn in the stand-in Fusion, with `overrides` applied."""
     p = dict(DEFAULTS)
     p.update(overrides)
     core.reset_behaviour()
@@ -117,5 +123,4 @@ def build(**overrides) -> str:
     drawing.draw_steering_wheel(design, p["STEER_C"], tuple(c / k for c in n), p["STEER_R"])
     for pos, c in p["WHEELS"]:
         drawing.draw_wheel(design, pos, c, (0, 1, 0), 228.6, 177.8)
-    text, _ = export_text(collect(design), exported_at="")
-    return text
+    return design

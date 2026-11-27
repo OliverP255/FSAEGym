@@ -2,7 +2,7 @@
 
 This guide is for the AI agent driving Fusion through MCP, and for people.
 
-**Short version**: draw every tube with `drawing.draw_tube`, check with `check_design`, then export.
+**Short version**: draw every tube with `drawing.draw_tube`, check the export with `check_design`, then check the rules with `check_rules` (section 7).
 
 ## Units
 
@@ -135,6 +135,56 @@ warnings = export_design(design, r"<path>/design.json", strict=True)
 - The exporter re-reads its own output and checks it again before returning.
 - Then run `lake exe chassis-parse design.json` for Lean's verdict.
 - `python -m fsae_export.validate design.json [--strict]` runs the Python mirror of Lean's checks plus the joint checks on any file.
+
+## 7. Check the rules
+
+```python
+from fsae_export.check import check_rules
+result = check_rules(design)        # exports, runs the Lean checker, writes the audit page
+print(result.text())
+```
+
+`check_rules` exports the design the same way as section 6, runs `chassis-check` on that exact file, and returns a `CheckResult`. Every verdict comes from the Lean checker, and each one is proved correct against a formal reading of the rule.
+
+**What `result.text()` gives you**, problems first:
+- a summary line, e.g. `FSAE rule check: 1 rule(s) FAIL. Formalised rules: 1 FAIL, 1 warning (should), 41 pass`;
+- every failing, undetermined or warning rule, with the rulebook text, each formal reading that does not pass, and each finding that does not pass. A measured finding shows its margin and limit, e.g. `[margin -0.02 mm, limit ≥ 380 mm]`;
+- the tightest passes, the passing measurements closest to a limit, so you can see what a change might break;
+- input assumptions used (see below), export warnings, and checker warnings.
+
+**Reading the result:**
+
+| field | meaning |
+|---|---|
+| `result.ok` | the export worked and no "must" rule fails |
+| `result.failures()` | rules that fail (or fail under some readings) |
+| `result.rule("F.5.8.4")` | one rule's full entry from the report |
+| `result.tightest(5)` | the five passing measurements closest to their limits |
+| `result.report` | the full JSON report (format 2) |
+| `result.audit_path` | the HTML audit page for people |
+| `result.exported`, `result.export_problems` | `False` and the reasons, if the exporter refused; nothing was checked |
+
+**Margins**: positive means it passes by that much, negative that it fails by that much, in the measurement's unit (mm or degrees). A zone like F.6.4.4.b's 290–345 mm reports the distance to the nearer end. Margins are for reading. The verdicts are exact.
+
+**Statuses**:
+- `pass` and `fail` are proved.
+- `undetermined` means the checker could not decide. It is never a pass, and the findings say why.
+- `depends on interpretation` means the rule's readings disagree. Raise it with the team rather than picking one.
+- `warning` means a "should" rule is not met.
+
+**Input assumption A-LATERAL-PLANE**: CAD rounding can leave a bend ~10⁻¹⁴ mm off a plane containing the lateral direction, for example on a leaning hoop. The checker then moves the bend's via point onto that plane, by at most 10⁻⁹ mm, and reports any rule whose result changes as `[under A-LATERAL-PLANE; as exported: ...]`. `check_rules(design, strict=True)` turns this off.
+
+**Options**: `strict=True` (no input assumptions), `export_strict=True` (export warnings stop the check), `certificates=[...]` (as for export), `out_dir=...` (default `<temp>/fsae_check/<document>`), `audit=False`.
+
+**Setup**: the checker must be built once with `lake build chassis-check` in the repository. If it is missing, `check_rules` raises `CheckerError` saying so. If the checker or the proof manifest is out of date with the sources, `result.warnings` says what to run.
+
+**Without Fusion**, on any design.json:
+
+```
+python3 -m fsae_export.check design.json [--strict] [--audit audit.html] [--json]
+```
+
+**People in Fusion** can run `fusion/FSAECheck/FSAECheck.py`. It shows the summary and opens the audit page.
 
 ## Tagging by hand
 

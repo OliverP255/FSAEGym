@@ -46,6 +46,21 @@ def rule(obj, rid):
     return next(r for r in obj["rules"] if r["id"] == rid)
 
 
+def margin_disagreements(obj):
+    """Findings whose margin sign contradicts their exact verdict (beyond float noise)."""
+    bad = []
+    for r in obj["rules"]:
+        for rr in r["readings"]:
+            for f in rr["findings"]:
+                m = f.get("margin")
+                if m is None:
+                    continue
+                assert "bound" in f and f.get("unit") in ("mm", "deg", ""), f
+                if (f["verdict"] == "yes" and m < -1e-6) or (f["verdict"] == "no" and m > 1e-6):
+                    bad.append((r["id"], rr["reading"], f["subject"], f["verdict"], m))
+    return bad
+
+
 @pytest.fixture(scope="session")
 def base(checker):
     code, obj, err = checker(refframe.build())
@@ -54,6 +69,7 @@ def base(checker):
 
 
 def test_reference_frame_passes(base):
+    assert margin_disagreements(base) == []
     s = statuses(base)
     assert [k for k, v in s.items() if v == "fail"] == []
     assert [k for k, v in s.items() if v in ("undetermined", "depends_on_interpretation")] == []
@@ -119,6 +135,7 @@ def test_mutant(checker, base, name, overrides, changes):
     diff = {k: (got[k], want[k]) for k in want if got[k] != want[k]}
     assert diff == {}, diff
     assert code == (1 if "fail" in changes.values() else 0)
+    assert margin_disagreements(obj) == []
 
 
 # ---------------------------------------------------------------- boundaries
@@ -140,6 +157,9 @@ def test_boundary(checker, rid, ok, bad):
     _, o2, e2 = checker(refframe.build(**bad))
     assert rule(o1, rid)["status"] == "pass", (rid, rule(o1, rid))
     assert rule(o2, rid)["status"] == "fail", (rid, rule(o2, rid))
+    assert margin_disagreements(o1) == [] and margin_disagreements(o2) == []
+    margins = lambda o: [f["margin"] for rr in rule(o, rid)["readings"] for f in rr["findings"] if "margin" in f]
+    assert min(margins(o1)) >= 0 > min(margins(o2)), (margins(o1), margins(o2))
 
 
 def test_exactly_at_an_inclusive_limit_passes(checker):

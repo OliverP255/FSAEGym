@@ -1,0 +1,10 @@
+{
+  "autodeskProduct": "Fusion",
+  "type": "script",
+  "author": "",
+  "description": {
+    "": "Check the FSAE chassis rules on the active design with the Lean checker, and open the audit page."
+  },
+  "supportedOS": "windows|mac",
+  "editEnabled": true
+}

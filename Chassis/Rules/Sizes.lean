@@ -121,6 +121,6 @@ def F_3_5_3_a : CheckEntry where
   decide d := Tri.all d.members alWallTri
   explain d := (d.members.filter (fun m => m.material == .aluminum && m.isStructural)).map fun m =>
     { subject := m.id, verdict := alWallTri m, detail := s!"aluminium wall {fmt3 m.profile.wall} mm",
-      value := some (ratF m.profile.wall), limit := some 2 }
+      value := some (ratF m.profile.wall), bound := some (.atLeast 2), unit := "mm" }
 
 end Chassis

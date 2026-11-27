@@ -25,7 +25,7 @@ def F_5_2_1 : CheckEntry where
       let R := Interval.sqrt (s.radius2 d)
       { subject := m.id, verdict := bendTri d m s,
         detail := s!"bend radius {fmtI R} mm, minimum 3 × {fmt3 m.profile.od} = {fmt3 (3 * m.profile.od)} mm",
-        value := some (ratF R.mid), limit := some (ratF (3 * m.profile.od)) }
+        value := some (ratF R.mid), bound := some (.atLeast (ratF (3 * m.profile.od))), unit := "mm" }
 
 /-! ## F.5.8.4 Main Hoop base width -/
 
@@ -44,7 +44,7 @@ def F_5_8_4 : CheckEntry where
     | [p, q] =>
       let w := rabs (p.y - q.y) - m.profile.od
       { subject := m.id, verdict := baseWidthTri d m, detail := s!"inside width at the base {fmt3 w} mm (min 380)",
-        value := some (ratF w), limit := some 380 }
+        value := some (ratF w), bound := some (.atLeast 380), unit := "mm" }
     | _ => { subject := m.id, verdict := .no, detail := "member has no segments" }
 
 /-! ## F.5.9.4 and F.6.3.4: brace attachment below the hoop top -/
@@ -64,7 +64,7 @@ def braceAttachFindings (d : Design) (hoop : Role) (braceRole : Role) (limit : R
       let gap := Interval.sub top (Interval.exact e.z)
       { subject := b.id, verdict := braceAttachTri d hoop limit b,
         detail := s!"attached at z = {fmt3 e.z} mm, {fmtI gap} mm below the top surface ({fmtI top} mm); max {fmt3 limit}",
-        value := some (ratF gap.mid), limit := some (ratF limit) }
+        value := some (ratF gap.mid), bound := some (.atMost (ratF limit)), unit := "mm" }
     | [] => { subject := b.id, verdict := braceAttachTri d hoop limit b,
               detail := s!"no end of this brace lies on the {hoop.toString} centreline" }
 
@@ -103,7 +103,7 @@ def F_5_7_4 : CheckEntry where
       let fh := roleTopI d .frontHoop
       [{ subject := "Front Hoop", verdict := Interval.leI sw.topI fh,
          detail := s!"Front Hoop top {fmtI fh} mm, steering wheel top {fmtI sw.topI} mm",
-         value := some (ratF (Interval.sub fh sw.topI).mid), limit := some 0 }]
+         value := some (ratF (Interval.sub fh sw.topI).mid), bound := some (.atLeast 0), unit := "mm" }]
 
 /-! ## F.5.7.5 Front Hoop at most 250 mm forward of the steering wheel -/
 
@@ -168,7 +168,7 @@ def F_5_7_5 : CheckEntry where
           let gap := Interval.sub (rearI m.r p (s.b d - s.a d)) sw.frontI
           { subject := m.id, verdict := rearOKTri d sw.frontI m.r s,
             detail := s!"rear surface at the centre plane is {fmtI gap} mm forward of the steering wheel (max 250)",
-            value := some (ratF gap.mid), limit := some 250 }
+            value := some (ratF gap.mid), bound := some (.atMost 250), unit := "mm" }
 
 /-! ## F.6.4.4.b upper side impact member height zone -/
 
@@ -198,7 +198,8 @@ def F_6_4_4_b : CheckEntry where
         let hi := Interval.sub (topI d [u]) L
         { subject := u.id, verdict := zoneTri d sd,
           detail := s!"top edge {fmtI lo} to {fmtI hi} mm above the lowest point of the lower member (zone 290 to 345)",
-          value := some (ratF hi.mid), limit := some 345 }
+          value := some (ratF hi.mid), bound := some (.within 290 345),
+          marginOverride := some (min (ratF lo.mid - 290) (345 - ratF hi.mid)), unit := "mm" }
 
 /-! ## Angles of the hoops (F.5.8.3, F.5.7.6) -/
 
@@ -253,16 +254,57 @@ def hoopAboveAttachTri (d : Design) (attach : Role) (piece : Rat → Segment →
   Tri.all (d.withRole attach) fun u => Tri.all (u.ends d) fun e =>
     Tri.imp (onMemberTri d e h) (Tri.all h.segments (piece e.z))
 
-def hoopAngleFindings (d : Design) (hoop : Role) (attach : Role) (piece : Rat → Segment → Tri) : List Finding :=
+/-- Side-view direction (dx, dz) of a piece where the checker decides its angle
+exactly: a line's direction, or the direction of a bend whose plane contains
+the lateral direction. For messages and margins only. -/
+def sideDir? (d : Design) (s : Segment) : Option (Rat × Rat) :=
+  match s with
+  | .line _ _ =>
+    let t := s.b d - s.a d
+    if t.x == 0 && t.z == 0 then none else some (t.x, t.z)
+  | .arc _ _ _ =>
+    if s.inFrontPlane d then some (0, 1)
+    else if (s.axisN d).y == 0 then some (-(s.axisN d).z, (s.axisN d).x) else none
+
+/-- Heights of a piece's defining points (ends, and a bend's via point). -/
+def pieceZs (d : Design) (s : Segment) : List Rat := [(s.a d).z, (s.b d).z] ++ (s.via?.map (·.z)).toList
+
+/-- Margin data for an "above the attachment" angle rule with limit `lim`°:
+the piece's inclination, if some attachment height is below its top. -/
+def aboveMeasure (lim : Float) (d : Design) (zs : List Rat) (s : Segment) : Option (Float × Bound) :=
+  let top := (pieceZs d s).foldl max (s.a d).z
+  if zs.any (· < top) then (sideDir? d s).map fun (dx, dz) => (inclinationDeg dx dz, .below lim)
+  else none
+
+/-- Margin data for F.5.8.3.b: the piece's rearward lean (negative when it leans
+forward), if some attachment height is above its bottom. -/
+def belowMeasure (d : Design) (zs : List Rat) (s : Segment) : Option (Float × Bound) :=
+  let bot := (pieceZs d s).foldl min (s.a d).z
+  if zs.any (bot < ·) then
+    match sideDir? d s with
+    | some (dx, dz) =>
+      if dz == 0 then none else
+        let i := inclinationDeg dx dz
+        some (if dx * dz < 0 then i else -i, .atMost 10)
+    | none => none
+  else none
+
+def hoopAngleFindings (d : Design) (hoop : Role) (attach : Role) (piece : Rat → Segment → Tri)
+    (measure : List Rat → Segment → Option (Float × Bound)) : List Finding :=
   (d.withRole hoop).flatMap fun h =>
     let zs := ((d.withRole attach).flatMap (·.ends d)).filter (fun e => onMemberTri d e h == .yes)
     if zs = [] then [{ subject := h.id, verdict := .yes,
                        detail := s!"no {attach.toString} end lies on this member, so the rule has nothing to constrain" }]
     else h.segments.map fun s =>
       let t := s.b d - s.a d
+      let m := measure (zs.map (·.z)) s
       { subject := h.id, verdict := Tri.all zs (fun e => piece e.z s),
+        value := m.map (·.1), bound := m.map (·.2), unit := "deg",
         detail := match s with
-          | .line _ _ => s!"line from z {fmt3 (s.a d).z} to {fmt3 (s.b d).z}: side-view inclination " ++
+          | .line _ _ =>
+            if t.x == (0 : Rat) && t.z == (0 : Rat) then
+              s!"line at z {fmt3 (s.a d).z} running laterally: a point in side view, so it has no inclination"
+            else s!"line from z {fmt3 (s.a d).z} to {fmt3 (s.b d).z}: side-view inclination " ++
               s!"{inclinationDeg t.x t.z}° from vertical; attachment height(s) {zs.map (fun e => fmt3 e.z)} mm"
           | .arc _ _ _ => if s.inFrontPlane d then "bend in the front-view plane: vertical in side view"
               else if (s.axisN d).y == 0 then
@@ -279,21 +321,21 @@ def F_5_8_3_a : CheckEntry where
   statement := "in side view, every part of the Main Hoop above any point where an upper side impact member " ++
     "attaches to it is inclined less than 10° from vertical"
   decide d := Tri.all (d.withRole .mainHoop) (hoopAboveAttachTri d .sideImpactUpper (aboveTri d within10))
-  explain d := hoopAngleFindings d .mainHoop .sideImpactUpper (aboveTri d within10)
+  explain d := hoopAngleFindings d .mainHoop .sideImpactUpper (aboveTri d within10) (aboveMeasure 10 d)
 
 def F_5_8_3_b : CheckEntry where
   id := "F.5.8.3.b"
   statement := "in side view, no part of the Main Hoop below any point where an upper side impact member " ++
     "attaches to it leans rearward more than 10° from vertical (forward at any angle is allowed)"
   decide d := Tri.all (d.withRole .mainHoop) (hoopAboveAttachTri d .sideImpactUpper (belowTri d))
-  explain d := hoopAngleFindings d .mainHoop .sideImpactUpper (belowTri d)
+  explain d := hoopAngleFindings d .mainHoop .sideImpactUpper (belowTri d) (belowMeasure d)
 
 def F_5_7_6 : CheckEntry where
   id := "F.5.7.6"
   statement := "in side view, every part of the Front Hoop above any point where an upper side impact member " ++
     "attaches to it is inclined less than 20° from vertical"
   decide d := Tri.all (d.withRole .frontHoop) (hoopAboveAttachTri d .sideImpactUpper (aboveTri d within20))
-  explain d := hoopAngleFindings d .frontHoop .sideImpactUpper (aboveTri d within20)
+  explain d := hoopAngleFindings d .frontHoop .sideImpactUpper (aboveTri d within20) (aboveMeasure 20 d)
 
 /-! ## F.5.9.5 brace to hoop angle -/
 
@@ -345,7 +387,7 @@ def braceAngleFindings (d : Design) (test : Vec3 → Vec3 → Bool) (side : Bool
             { subject := b.id, verdict := braceAngleTri d test b,
               detail := if endOn then s!"at {pointStr e} the Main Hoop runs sideways, so it is seen end-on in side view; this reading does not constrain the joint"
                 else s!"angle to the Main Hoop at {pointStr e}: {ang}° (min 30)",
-              value := if endOn then none else some ang, limit := some 30 }
+              value := if endOn then none else some ang, bound := if endOn then none else some (.atLeast 30), unit := "deg" }
     | _ => []
 
 def F_5_9_5_3d : CheckEntry where
@@ -385,7 +427,7 @@ def V_1_2_side : CheckEntry where
       let r := rabs (fr.center.x - rr.center.x)
       [{ subject := "wheelbase", verdict := Tri.ofBool (decide (1525 ≤ l ∧ 1525 ≤ r)),
          detail := s!"left {fmt3 l} mm, right {fmt3 r} mm (min 1525)", value := some (ratF (min l r)),
-         limit := some 1525 }]
+         bound := some (.atLeast 1525), unit := "mm" }]
     | _, _, _, _ => [{ subject := "wheels", verdict := .unknown, detail := "the design has no wheels" }]
 
 def V_1_2_axle : CheckEntry where
@@ -410,7 +452,7 @@ def V_1_3_2 : CheckEntry where
       let r := rabs (rl.center.y - rr.center.y)
       [{ subject := "track", verdict := Tri.ofBool (decide (4 * min f r ≥ 3 * max f r)),
          detail := s!"front {fmt3 f} mm, rear {fmt3 r} mm", value := some (ratF (min f r / max f r)),
-         limit := some 0.75 }]
+         bound := some (.atLeast 0.75) }]
     | _, _, _, _ => [{ subject := "wheels", verdict := .unknown, detail := "the design has no wheels" }]
 
 def groundTri (d : Design) (limit : Rat) : Tri :=
@@ -425,7 +467,7 @@ def groundFindings (d : Design) (limit : Rat) : List Finding :=
     let L := bottomI d sils
     [{ subject := "lower side impact", verdict := groundTri d limit,
        detail := s!"lowest point of the lower side impact members is {fmtI L} mm above the ground (max {fmt3 limit})",
-       value := some (ratF L.mid), limit := some (ratF limit) }]
+       value := some (ratF L.mid), bound := some (.atMost (ratF limit)), unit := "mm" }]
 
 def V_1_4_2 : CheckEntry where
   id := "V.1.4.2"

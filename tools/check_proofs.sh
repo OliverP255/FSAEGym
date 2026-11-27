@@ -30,3 +30,4 @@ if echo "$out" | grep -q "sorryAx"; then echo "sorry in a proof"; exit 1; fi
 extra=$(echo "$out" | grep -o "\[[^]]*\]" | tr -d '[] ' | tr ',' '\n' | sort -u | grep -vxE 'propext|Classical.choice|Quot.sound' || true)
 if [ -n "$extra" ]; then echo "unexpected axioms: $extra"; exit 1; fi
 echo "proofs OK: only propext, Classical.choice, Quot.sound"
+python3 tools/gen_proof_manifest.py --check

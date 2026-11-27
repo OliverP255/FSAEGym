@@ -35,6 +35,9 @@ Fusion model ──FSAEExport──► design.json ──chassis-parse (Lean)─
 ```
 lake build                     # library, chassis-parse, and the #guard tests
 lake exe chassis-parse examples/sample-frame.json
+lake exe chassis-check examples/frame-v2/design.json            # every rule; --json, --strict, --all
+PYTHONPATH=fusion/FSAEExport python3 -m fsae_export.check examples/frame-v2/design.json   # plus the audit page
+python3 tools/gen_proof_manifest.py   # after changing a proof: regenerate ChassisProofs/manifest.json
 python3 -m pytest              # needs pytest and jsonschema; builds chassis-parse itself
 ```
 

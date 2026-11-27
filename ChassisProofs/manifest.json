@@ -1,0 +1,1895 @@
+{
+ "checks": [
+  {
+   "check": "Chassis.F_3_2_1",
+   "id": "F.3.2.1",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 41,
+    "file": "ChassisProofs/Rules/Sizes.lean",
+    "kind": "def",
+    "line": 41,
+    "name": "Chassis.F_3_2_1.Spec",
+    "source": "def F_3_2_1.Spec (d : Design) : Prop := ∀ m ∈ d.members, RoleSizeOK m",
+    "startLine": 41
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 44,
+    "file": "ChassisProofs/Rules/Sizes.lean",
+    "kind": "theorem",
+    "line": 43,
+    "name": "Chassis.F_3_2_1.decides",
+    "startLine": 43
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_3_5_3_a",
+   "id": "F.3.5.3.a",
+   "reading": "non-welded",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "F.3.5.3.a (non-welded reading).",
+    "endLine": 70,
+    "file": "ChassisProofs/Rules/Sizes.lean",
+    "kind": "def",
+    "line": 69,
+    "name": "Chassis.F_3_5_3_a.Spec",
+    "source": "/-- F.3.5.3.a (non-welded reading). -/\ndef F_3_5_3_a.Spec (d : Design) : Prop :=\n  ∀ m ∈ d.members, m.material = .aluminum → m.role ≠ .nonStructural → 2 ≤ m.profile.wall",
+    "startLine": 68
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 74,
+    "file": "ChassisProofs/Rules/Sizes.lean",
+    "kind": "theorem",
+    "line": 72,
+    "name": "Chassis.F_3_5_3_a.decides",
+    "startLine": 72
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_5_7_1",
+   "id": "F.5.7.1",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 35,
+    "file": "ChassisProofs/Rules/Sizes.lean",
+    "kind": "def",
+    "line": 34,
+    "name": "Chassis.RoleSizeSpec",
+    "source": "def RoleSizeSpec (roles : List Role) (d : Design) : Prop :=\n  ∀ m ∈ d.withRoles roles, RoleSizeOK m",
+    "startLine": 34
+   },
+   "specArgs": "[Chassis.Role.frontHoop]",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 32,
+    "file": "ChassisProofs/Rules/Sizes.lean",
+    "kind": "theorem",
+    "line": 22,
+    "name": "Chassis.decides_roleSize",
+    "startLine": 22
+   },
+   "via": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 33,
+    "file": "ChassisProofs/Verified.lean",
+    "kind": "def",
+    "line": 31,
+    "name": "Chassis.roleSizeRule",
+    "startLine": 31
+   }
+  },
+  {
+   "check": "Chassis.F_5_8_1",
+   "id": "F.5.8.1",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 53,
+    "file": "ChassisProofs/Rules/Sizes.lean",
+    "kind": "def",
+    "line": 52,
+    "name": "Chassis.F_5_8_1.Spec",
+    "source": "def F_5_8_1.Spec (d : Design) : Prop :=\n  (d.withRole .mainHoop).length = 1 ∧ ∀ m ∈ d.withRole .mainHoop, SteelSize .A m",
+    "startLine": 52
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 56,
+    "file": "ChassisProofs/Rules/Sizes.lean",
+    "kind": "theorem",
+    "line": 55,
+    "name": "Chassis.F_5_8_1.decides",
+    "startLine": 55
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_5_9_1_size",
+   "id": "F.5.9.1",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 35,
+    "file": "ChassisProofs/Rules/Sizes.lean",
+    "kind": "def",
+    "line": 34,
+    "name": "Chassis.RoleSizeSpec",
+    "source": "def RoleSizeSpec (roles : List Role) (d : Design) : Prop :=\n  ∀ m ∈ d.withRoles roles, RoleSizeOK m",
+    "startLine": 34
+   },
+   "specArgs": "[Chassis.Role.mainHoopBrace]",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 32,
+    "file": "ChassisProofs/Rules/Sizes.lean",
+    "kind": "theorem",
+    "line": 22,
+    "name": "Chassis.decides_roleSize",
+    "startLine": 22
+   },
+   "via": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 33,
+    "file": "ChassisProofs/Verified.lean",
+    "kind": "def",
+    "line": 31,
+    "name": "Chassis.roleSizeRule",
+    "startLine": 31
+   }
+  },
+  {
+   "check": "Chassis.F_5_10_1_b",
+   "id": "F.5.10.1.b",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 58,
+    "file": "ChassisProofs/Rules/Sizes.lean",
+    "kind": "def",
+    "line": 58,
+    "name": "Chassis.F_5_10_1_b.Spec",
+    "source": "def F_5_10_1_b.Spec (d : Design) : Prop := ∀ m ∈ d.withRole .headRestraintProtection, SteelSize .B m",
+    "startLine": 58
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 61,
+    "file": "ChassisProofs/Rules/Sizes.lean",
+    "kind": "theorem",
+    "line": 60,
+    "name": "Chassis.F_5_10_1_b.decides",
+    "startLine": 60
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_6_1",
+   "id": "F.6.1",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 35,
+    "file": "ChassisProofs/Rules/Sizes.lean",
+    "kind": "def",
+    "line": 34,
+    "name": "Chassis.RoleSizeSpec",
+    "source": "def RoleSizeSpec (roles : List Role) (d : Design) : Prop :=\n  ∀ m ∈ d.withRoles roles, RoleSizeOK m",
+    "startLine": 34
+   },
+   "specArgs": "[Chassis.Role.frontBulkhead]",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 32,
+    "file": "ChassisProofs/Rules/Sizes.lean",
+    "kind": "theorem",
+    "line": 22,
+    "name": "Chassis.decides_roleSize",
+    "startLine": 22
+   },
+   "via": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 33,
+    "file": "ChassisProofs/Verified.lean",
+    "kind": "def",
+    "line": 31,
+    "name": "Chassis.roleSizeRule",
+    "startLine": 31
+   }
+  },
+  {
+   "check": "Chassis.F_6_2_1",
+   "id": "F.6.2.1",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 35,
+    "file": "ChassisProofs/Rules/Sizes.lean",
+    "kind": "def",
+    "line": 34,
+    "name": "Chassis.RoleSizeSpec",
+    "source": "def RoleSizeSpec (roles : List Role) (d : Design) : Prop :=\n  ∀ m ∈ d.withRoles roles, RoleSizeOK m",
+    "startLine": 34
+   },
+   "specArgs": "[Chassis.Role.frontBulkheadSupport]",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 32,
+    "file": "ChassisProofs/Rules/Sizes.lean",
+    "kind": "theorem",
+    "line": 22,
+    "name": "Chassis.decides_roleSize",
+    "startLine": 22
+   },
+   "via": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 33,
+    "file": "ChassisProofs/Verified.lean",
+    "kind": "def",
+    "line": 31,
+    "name": "Chassis.roleSizeRule",
+    "startLine": 31
+   }
+  },
+  {
+   "check": "Chassis.F_6_3_1",
+   "id": "F.6.3.1",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 35,
+    "file": "ChassisProofs/Rules/Sizes.lean",
+    "kind": "def",
+    "line": 34,
+    "name": "Chassis.RoleSizeSpec",
+    "source": "def RoleSizeSpec (roles : List Role) (d : Design) : Prop :=\n  ∀ m ∈ d.withRoles roles, RoleSizeOK m",
+    "startLine": 34
+   },
+   "specArgs": "[Chassis.Role.frontHoopBrace]",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 32,
+    "file": "ChassisProofs/Rules/Sizes.lean",
+    "kind": "theorem",
+    "line": 22,
+    "name": "Chassis.decides_roleSize",
+    "startLine": 22
+   },
+   "via": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 33,
+    "file": "ChassisProofs/Verified.lean",
+    "kind": "def",
+    "line": 31,
+    "name": "Chassis.roleSizeRule",
+    "startLine": 31
+   }
+  },
+  {
+   "check": "Chassis.F_6_4_1",
+   "id": "F.6.4.1",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 35,
+    "file": "ChassisProofs/Rules/Sizes.lean",
+    "kind": "def",
+    "line": 34,
+    "name": "Chassis.RoleSizeSpec",
+    "source": "def RoleSizeSpec (roles : List Role) (d : Design) : Prop :=\n  ∀ m ∈ d.withRoles roles, RoleSizeOK m",
+    "startLine": 34
+   },
+   "specArgs": "[Chassis.Role.sideImpactUpper, Chassis.Role.sideImpactLower, Chassis.Role.sideImpactDiagonal]",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 32,
+    "file": "ChassisProofs/Rules/Sizes.lean",
+    "kind": "theorem",
+    "line": 22,
+    "name": "Chassis.decides_roleSize",
+    "startLine": 22
+   },
+   "via": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 33,
+    "file": "ChassisProofs/Verified.lean",
+    "kind": "def",
+    "line": 31,
+    "name": "Chassis.roleSizeRule",
+    "startLine": 31
+   }
+  },
+  {
+   "check": "Chassis.F_6_5_1_a",
+   "id": "F.6.5.1.a",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 63,
+    "file": "ChassisProofs/Rules/Sizes.lean",
+    "kind": "def",
+    "line": 63,
+    "name": "Chassis.F_6_5_1_a.Spec",
+    "source": "def F_6_5_1_a.Spec (d : Design) : Prop := ∀ m ∈ d.withRole .shoulderHarnessBar, SteelSize .A m",
+    "startLine": 63
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 66,
+    "file": "ChassisProofs/Rules/Sizes.lean",
+    "kind": "theorem",
+    "line": 65,
+    "name": "Chassis.F_6_5_1_a.decides",
+    "startLine": 65
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_6_6_1",
+   "id": "F.6.6.1",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 35,
+    "file": "ChassisProofs/Rules/Sizes.lean",
+    "kind": "def",
+    "line": 34,
+    "name": "Chassis.RoleSizeSpec",
+    "source": "def RoleSizeSpec (roles : List Role) (d : Design) : Prop :=\n  ∀ m ∈ d.withRoles roles, RoleSizeOK m",
+    "startLine": 34
+   },
+   "specArgs": "[Chassis.Role.mainHoopBraceSupport]",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 32,
+    "file": "ChassisProofs/Rules/Sizes.lean",
+    "kind": "theorem",
+    "line": 22,
+    "name": "Chassis.decides_roleSize",
+    "startLine": 22
+   },
+   "via": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 33,
+    "file": "ChassisProofs/Verified.lean",
+    "kind": "def",
+    "line": 31,
+    "name": "Chassis.roleSizeRule",
+    "startLine": 31
+   }
+  },
+  {
+   "check": "Chassis.F_5_2_1",
+   "id": "F.5.2.1",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 19,
+    "file": "ChassisProofs/Rules/Geometry.lean",
+    "kind": "def",
+    "line": 17,
+    "name": "Chassis.F_5_2_1.Spec",
+    "source": "def F_5_2_1.Spec (d : Design) : Prop :=\n  ∀ m ∈ d.members.filter (·.isStructural), ∀ s ∈ m.segments, s.isArc = true →\n    (3 * m.profile.od : ℝ) ≤ arcRadiusR d s",
+    "startLine": 17
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 54,
+    "file": "ChassisProofs/Rules/Geometry.lean",
+    "kind": "theorem",
+    "line": 53,
+    "name": "Chassis.F_5_2_1.decides",
+    "startLine": 53
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_5_8_4",
+   "id": "F.5.8.4",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 59,
+    "file": "ChassisProofs/Rules/Geometry.lean",
+    "kind": "def",
+    "line": 58,
+    "name": "Chassis.F_5_8_4.Spec",
+    "source": "def F_5_8_4.Spec (d : Design) : Prop :=\n  ∀ m ∈ d.withRole .mainHoop, PairP (m.ends d) (fun p q => 380 ≤ rabs (p.y - q.y) - m.profile.od) False",
+    "startLine": 58
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 64,
+    "file": "ChassisProofs/Rules/Geometry.lean",
+    "kind": "theorem",
+    "line": 61,
+    "name": "Chassis.F_5_8_4.decides",
+    "startLine": 61
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_5_9_4",
+   "id": "F.5.9.4",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 79,
+    "file": "ChassisProofs/Rules/Geometry.lean",
+    "kind": "def",
+    "line": 79,
+    "name": "Chassis.F_5_9_4.Spec",
+    "source": "def F_5_9_4.Spec (d : Design) : Prop := BraceAttach d .mainHoop .mainHoopBrace 160",
+    "startLine": 79
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 81,
+    "file": "ChassisProofs/Rules/Geometry.lean",
+    "kind": "theorem",
+    "line": 80,
+    "name": "Chassis.F_5_9_4.decides",
+    "startLine": 80
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_6_3_4",
+   "id": "F.6.3.4",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 83,
+    "file": "ChassisProofs/Rules/Geometry.lean",
+    "kind": "def",
+    "line": 83,
+    "name": "Chassis.F_6_3_4.Spec",
+    "source": "def F_6_3_4.Spec (d : Design) : Prop := BraceAttach d .frontHoop .frontHoopBrace 50",
+    "startLine": 83
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 85,
+    "file": "ChassisProofs/Rules/Geometry.lean",
+    "kind": "theorem",
+    "line": 84,
+    "name": "Chassis.F_6_3_4.decides",
+    "startLine": 84
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_5_7_4",
+   "id": "F.5.7.4",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 90,
+    "file": "ChassisProofs/Rules/Geometry.lean",
+    "kind": "def",
+    "line": 89,
+    "name": "Chassis.F_5_7_4.Spec",
+    "source": "def F_5_7_4.Spec (d : Design) : Prop :=\n  ∀ sw, d.steeringWheel = some sw → sw.topR ≤ topR d (d.withRole .frontHoop)",
+    "startLine": 89
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 101,
+    "file": "ChassisProofs/Rules/Geometry.lean",
+    "kind": "theorem",
+    "line": 92,
+    "name": "Chassis.F_5_7_4.decides",
+    "startLine": 92
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_5_7_5",
+   "id": "F.5.7.5",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 117,
+    "file": "ChassisProofs/Rules/Geometry.lean",
+    "kind": "def",
+    "line": 114,
+    "name": "Chassis.F_5_7_5.Spec",
+    "source": "def F_5_7_5.Spec (d : Design) : Prop :=\n  ∀ sw, d.steeringWheel = some sw →\n    (∃ m ∈ d.withRole .frontHoop, ∃ s ∈ m.segments, CrossesP d s) ∧\n    (∀ m ∈ d.withRole .frontHoop, ∀ s ∈ m.segments, RearOKP d sw.frontR m.r s)",
+    "startLine": 114
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 375,
+    "file": "ChassisProofs/Rules/Geometry.lean",
+    "kind": "theorem",
+    "line": 362,
+    "name": "Chassis.F_5_7_5.decides",
+    "startLine": 362
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_6_4_4_b",
+   "id": "F.6.4.4.b",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 383,
+    "file": "ChassisProofs/Rules/Geometry.lean",
+    "kind": "def",
+    "line": 379,
+    "name": "Chassis.F_6_4_4_b.Spec",
+    "source": "def F_6_4_4_b.Spec (d : Design) : Prop :=\n  ∀ sd ∈ Side.all, d.withRoleOn .sideImpactLower sd ≠ [] →\n    ∀ u ∈ d.withRoleOn .sideImpactUpper sd,\n      290 ≤ topEdgeMinR d [u] - bottomR d (d.withRoleOn .sideImpactLower sd) ∧\n      topR d [u] - bottomR d (d.withRoleOn .sideImpactLower sd) ≤ 345",
+    "startLine": 379
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 395,
+    "file": "ChassisProofs/Rules/Geometry.lean",
+    "kind": "theorem",
+    "line": 385,
+    "name": "Chassis.F_6_4_4_b.decides",
+    "startLine": 385
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.V_1_2_side",
+   "id": "V.1.2",
+   "reading": "each side",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 688,
+    "file": "ChassisProofs/Rules/Geometry.lean",
+    "kind": "def",
+    "line": 687,
+    "name": "Chassis.V_1_2_side.Spec",
+    "source": "def V_1_2_side.Spec (d : Design) : Prop :=\n  WheelsP d fun fl fr rl rr => 1525 ≤ rabs (fl.center.x - rl.center.x) ∧ 1525 ≤ rabs (fr.center.x - rr.center.x)",
+    "startLine": 687
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 691,
+    "file": "ChassisProofs/Rules/Geometry.lean",
+    "kind": "theorem",
+    "line": 690,
+    "name": "Chassis.V_1_2_side.decides",
+    "startLine": 690
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.V_1_2_axle",
+   "id": "V.1.2",
+   "reading": "axle midpoints",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 694,
+    "file": "ChassisProofs/Rules/Geometry.lean",
+    "kind": "def",
+    "line": 693,
+    "name": "Chassis.V_1_2_axle.Spec",
+    "source": "def V_1_2_axle.Spec (d : Design) : Prop :=\n  WheelsP d fun fl fr rl rr => 1525 ≤ rabs ((fl.center.x + fr.center.x) / 2 - (rl.center.x + rr.center.x) / 2)",
+    "startLine": 693
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 697,
+    "file": "ChassisProofs/Rules/Geometry.lean",
+    "kind": "theorem",
+    "line": 696,
+    "name": "Chassis.V_1_2_axle.decides",
+    "startLine": 696
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.V_1_3_2",
+   "id": "V.1.3.2",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 702,
+    "file": "ChassisProofs/Rules/Geometry.lean",
+    "kind": "def",
+    "line": 699,
+    "name": "Chassis.V_1_3_2.Spec",
+    "source": "def V_1_3_2.Spec (d : Design) : Prop :=\n  WheelsP d fun fl fr rl rr =>\n    4 * min (rabs (fl.center.y - fr.center.y)) (rabs (rl.center.y - rr.center.y)) ≥\n      3 * max (rabs (fl.center.y - fr.center.y)) (rabs (rl.center.y - rr.center.y))",
+    "startLine": 699
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 705,
+    "file": "ChassisProofs/Rules/Geometry.lean",
+    "kind": "theorem",
+    "line": 704,
+    "name": "Chassis.V_1_3_2.decides",
+    "startLine": 704
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.V_1_4_2",
+   "id": "V.1.4.2",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 717,
+    "file": "ChassisProofs/Rules/Geometry.lean",
+    "kind": "def",
+    "line": 717,
+    "name": "Chassis.V_1_4_2.Spec",
+    "source": "def V_1_4_2.Spec (d : Design) : Prop := GroundP d 90",
+    "startLine": 717
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 718,
+    "file": "ChassisProofs/Rules/Geometry.lean",
+    "kind": "theorem",
+    "line": 718,
+    "name": "Chassis.V_1_4_2.decides",
+    "startLine": 718
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.V_1_4_2_should",
+   "id": "V.1.4.2",
+   "reading": "should: 75 mm",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 720,
+    "file": "ChassisProofs/Rules/Geometry.lean",
+    "kind": "def",
+    "line": 720,
+    "name": "Chassis.V_1_4_2_should.Spec",
+    "source": "def V_1_4_2_should.Spec (d : Design) : Prop := GroundP d 75",
+    "startLine": 720
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 722,
+    "file": "ChassisProofs/Rules/Geometry.lean",
+    "kind": "theorem",
+    "line": 721,
+    "name": "Chassis.V_1_4_2_should.decides",
+    "startLine": 721
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_5_8_3_a",
+   "id": "F.5.8.3.a",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 650,
+    "file": "ChassisProofs/Rules/Geometry.lean",
+    "kind": "def",
+    "line": 649,
+    "name": "Chassis.F_5_8_3_a.Spec",
+    "source": "def F_5_8_3_a.Spec (d : Design) : Prop :=\n  ∀ h ∈ d.withRole .mainHoop, HoopAttachP d .sideImpactUpper (AboveP d (Real.pi / 18)) h",
+    "startLine": 649
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 654,
+    "file": "ChassisProofs/Rules/Geometry.lean",
+    "kind": "theorem",
+    "line": 652,
+    "name": "Chassis.F_5_8_3_a.decides",
+    "startLine": 652
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_5_8_3_b",
+   "id": "F.5.8.3.b",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 657,
+    "file": "ChassisProofs/Rules/Geometry.lean",
+    "kind": "def",
+    "line": 656,
+    "name": "Chassis.F_5_8_3_b.Spec",
+    "source": "def F_5_8_3_b.Spec (d : Design) : Prop :=\n  ∀ h ∈ d.withRole .mainHoop, HoopAttachP d .sideImpactUpper (BelowP d) h",
+    "startLine": 656
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 660,
+    "file": "ChassisProofs/Rules/Geometry.lean",
+    "kind": "theorem",
+    "line": 659,
+    "name": "Chassis.F_5_8_3_b.decides",
+    "startLine": 659
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_5_7_6",
+   "id": "F.5.7.6",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 663,
+    "file": "ChassisProofs/Rules/Geometry.lean",
+    "kind": "def",
+    "line": 662,
+    "name": "Chassis.F_5_7_6.Spec",
+    "source": "def F_5_7_6.Spec (d : Design) : Prop :=\n  ∀ h ∈ d.withRole .frontHoop, HoopAttachP d .sideImpactUpper (AboveP d (Real.pi / 9)) h",
+    "startLine": 662
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 667,
+    "file": "ChassisProofs/Rules/Geometry.lean",
+    "kind": "theorem",
+    "line": 665,
+    "name": "Chassis.F_5_7_6.decides",
+    "startLine": 665
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_5_9_5_3d",
+   "id": "F.5.9.5",
+   "reading": "3D",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 113,
+    "file": "ChassisProofs/Rules/Structure.lean",
+    "kind": "def",
+    "line": 113,
+    "name": "Chassis.F_5_9_5_3d.Spec",
+    "source": "def F_5_9_5_3d.Spec (d : Design) : Prop := BraceAngleP d Angle3DP",
+    "startLine": 113
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 115,
+    "file": "ChassisProofs/Rules/Structure.lean",
+    "kind": "theorem",
+    "line": 114,
+    "name": "Chassis.F_5_9_5_3d.decides",
+    "startLine": 114
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_5_9_5_side",
+   "id": "F.5.9.5",
+   "reading": "side view",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 117,
+    "file": "ChassisProofs/Rules/Structure.lean",
+    "kind": "def",
+    "line": 117,
+    "name": "Chassis.F_5_9_5_side.Spec",
+    "source": "def F_5_9_5_side.Spec (d : Design) : Prop := BraceAngleP d AngleSideP",
+    "startLine": 117
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 119,
+    "file": "ChassisProofs/Rules/Structure.lean",
+    "kind": "theorem",
+    "line": 118,
+    "name": "Chassis.F_5_9_5_side.decides",
+    "startLine": 118
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_5_6_1",
+   "id": "F.5.6.1",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 123,
+    "file": "ChassisProofs/Rules/Structure.lean",
+    "kind": "def",
+    "line": 123,
+    "name": "Chassis.F_5_6_1.Spec",
+    "source": "def F_5_6_1.Spec (d : Design) : Prop := d.withRole .mainHoop ≠ [] ∧ d.withRole .frontHoop ≠ []",
+    "startLine": 123
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 126,
+    "file": "ChassisProofs/Rules/Structure.lean",
+    "kind": "theorem",
+    "line": 125,
+    "name": "Chassis.F_5_6_1.decides",
+    "startLine": 125
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_5_8_2",
+   "id": "F.5.8.2",
+   "reading": "ends on lower side impact members",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 138,
+    "file": "ChassisProofs/Rules/Structure.lean",
+    "kind": "def",
+    "line": 138,
+    "name": "Chassis.F_5_8_2.Spec",
+    "source": "def F_5_8_2.Spec (d : Design) : Prop := HoopFeetP d .mainHoop",
+    "startLine": 138
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 139,
+    "file": "ChassisProofs/Rules/Structure.lean",
+    "kind": "theorem",
+    "line": 139,
+    "name": "Chassis.F_5_8_2.decides",
+    "startLine": 139
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_5_7_3",
+   "id": "F.5.7.3",
+   "reading": "ends on lower side impact members",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 140,
+    "file": "ChassisProofs/Rules/Structure.lean",
+    "kind": "def",
+    "line": 140,
+    "name": "Chassis.F_5_7_3.Spec",
+    "source": "def F_5_7_3.Spec (d : Design) : Prop := HoopFeetP d .frontHoop",
+    "startLine": 140
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 141,
+    "file": "ChassisProofs/Rules/Structure.lean",
+    "kind": "theorem",
+    "line": 141,
+    "name": "Chassis.F_5_7_3.decides",
+    "startLine": 141
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_5_9_2",
+   "id": "F.5.9.2",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 164,
+    "file": "ChassisProofs/Rules/Structure.lean",
+    "kind": "def",
+    "line": 164,
+    "name": "Chassis.F_5_9_2.Spec",
+    "source": "def F_5_9_2.Spec (d : Design) : Prop := BraceOnSideP d .mainHoopBrace .mainHoop false",
+    "startLine": 164
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 165,
+    "file": "ChassisProofs/Rules/Structure.lean",
+    "kind": "theorem",
+    "line": 165,
+    "name": "Chassis.F_5_9_2.decides",
+    "startLine": 165
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_5_9_6",
+   "id": "F.5.9.6",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 169,
+    "file": "ChassisProofs/Rules/Structure.lean",
+    "kind": "def",
+    "line": 169,
+    "name": "Chassis.F_5_9_6.Spec",
+    "source": "def F_5_9_6.Spec (d : Design) : Prop := ∀ m ∈ d.withRole .mainHoopBrace, m.hasArc = false",
+    "startLine": 169
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 171,
+    "file": "ChassisProofs/Rules/Structure.lean",
+    "kind": "theorem",
+    "line": 170,
+    "name": "Chassis.F_5_9_6.decides",
+    "startLine": 170
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_6_3_2",
+   "id": "F.6.3.2",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 166,
+    "file": "ChassisProofs/Rules/Structure.lean",
+    "kind": "def",
+    "line": 166,
+    "name": "Chassis.F_6_3_2.Spec",
+    "source": "def F_6_3_2.Spec (d : Design) : Prop := BraceOnSideP d .frontHoopBrace .frontHoop true",
+    "startLine": 166
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 167,
+    "file": "ChassisProofs/Rules/Structure.lean",
+    "kind": "theorem",
+    "line": 167,
+    "name": "Chassis.F_6_3_2.decides",
+    "startLine": 167
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_6_3_3",
+   "id": "F.6.3.3",
+   "reading": "bulkhead branch only",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 177,
+    "file": "ChassisProofs/Rules/Structure.lean",
+    "kind": "def",
+    "line": 176,
+    "name": "Chassis.F_6_3_3.Spec",
+    "source": "def F_6_3_3.Spec (d : Design) : Prop :=\n  ∀ b ∈ d.withRole .frontHoopBrace, ∃ e ∈ b.ends d, OnRole d e.toR .frontBulkhead",
+    "startLine": 176
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 179,
+    "file": "ChassisProofs/Rules/Structure.lean",
+    "kind": "theorem",
+    "line": 178,
+    "name": "Chassis.F_6_3_3.decides",
+    "startLine": 178
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_6_3_6",
+   "id": "F.6.3.6",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 172,
+    "file": "ChassisProofs/Rules/Structure.lean",
+    "kind": "def",
+    "line": 172,
+    "name": "Chassis.F_6_3_6.Spec",
+    "source": "def F_6_3_6.Spec (d : Design) : Prop := ∀ m ∈ d.withRole .frontHoopBrace, m.hasArc = false",
+    "startLine": 172
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 174,
+    "file": "ChassisProofs/Rules/Structure.lean",
+    "kind": "theorem",
+    "line": 173,
+    "name": "Chassis.F_6_3_6.decides",
+    "startLine": 173
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_6_4_3",
+   "id": "F.6.4.3",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 183,
+    "file": "ChassisProofs/Rules/Structure.lean",
+    "kind": "def",
+    "line": 183,
+    "name": "Chassis.F_6_4_3.Spec",
+    "source": "def F_6_4_3.Spec (d : Design) : Prop := ∀ sd ∈ Side.all, 3 ≤ sisCount d sd",
+    "startLine": 183
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 185,
+    "file": "ChassisProofs/Rules/Structure.lean",
+    "kind": "theorem",
+    "line": 184,
+    "name": "Chassis.F_6_4_3.decides",
+    "startLine": 184
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_6_4_4_a",
+   "id": "F.6.4.4.a",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 197,
+    "file": "ChassisProofs/Rules/Structure.lean",
+    "kind": "def",
+    "line": 196,
+    "name": "Chassis.F_6_4_4_a.Spec",
+    "source": "def F_6_4_4_a.Spec (d : Design) : Prop :=\n  ∀ sd ∈ Side.all, ConnectsP d .sideImpactUpper sd (fun p => OnRole d p.toR .mainHoop) (fun p => OnRole d p.toR .frontHoop)",
+    "startLine": 196
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 201,
+    "file": "ChassisProofs/Rules/Structure.lean",
+    "kind": "theorem",
+    "line": 199,
+    "name": "Chassis.F_6_4_4_a.decides",
+    "startLine": 199
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_6_4_5",
+   "id": "F.6.4.5",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 210,
+    "file": "ChassisProofs/Rules/Structure.lean",
+    "kind": "def",
+    "line": 209,
+    "name": "Chassis.F_6_4_5.Spec",
+    "source": "def F_6_4_5.Spec (d : Design) : Prop :=\n  ∀ sd ∈ Side.all, ConnectsP d .sideImpactLower sd (NearEndP d .mainHoop) (NearEndP d .frontHoop)",
+    "startLine": 209
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 213,
+    "file": "ChassisProofs/Rules/Structure.lean",
+    "kind": "theorem",
+    "line": 212,
+    "name": "Chassis.F_6_4_5.decides",
+    "startLine": 212
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_6_4_6_a",
+   "id": "F.6.4.6.a",
+   "reading": "between the hoops",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 236,
+    "file": "ChassisProofs/Rules/Structure.lean",
+    "kind": "def",
+    "line": 235,
+    "name": "Chassis.F_6_4_6_a.Spec",
+    "source": "def F_6_4_6_a.Spec (d : Design) : Prop :=\n  d.withRole .sideImpactDiagonal ≠ [] ∧ ∀ g ∈ d.withRole .sideImpactDiagonal, DiagonalP d true g",
+    "startLine": 235
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 238,
+    "file": "ChassisProofs/Rules/Structure.lean",
+    "kind": "theorem",
+    "line": 237,
+    "name": "Chassis.F_6_4_6_a.decides",
+    "startLine": 237
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_6_4_6_a_incl",
+   "id": "F.6.4.6.a",
+   "reading": "at or between the hoops",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 241,
+    "file": "ChassisProofs/Rules/Structure.lean",
+    "kind": "def",
+    "line": 240,
+    "name": "Chassis.F_6_4_6_a_incl.Spec",
+    "source": "def F_6_4_6_a_incl.Spec (d : Design) : Prop :=\n  d.withRole .sideImpactDiagonal ≠ [] ∧ ∀ g ∈ d.withRole .sideImpactDiagonal, DiagonalP d false g",
+    "startLine": 240
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 243,
+    "file": "ChassisProofs/Rules/Structure.lean",
+    "kind": "theorem",
+    "line": 242,
+    "name": "Chassis.F_6_4_6_a_incl.decides",
+    "startLine": 242
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_6_2_3_count",
+   "id": "F.6.2.3",
+   "reading": "three members each side",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 248,
+    "file": "ChassisProofs/Rules/Structure.lean",
+    "kind": "def",
+    "line": 247,
+    "name": "Chassis.F_6_2_3_count.Spec",
+    "source": "def F_6_2_3_count.Spec (d : Design) : Prop :=\n  ∀ sd ∈ Side.all, 3 ≤ (d.withRoleOn .frontBulkheadSupport sd).length",
+    "startLine": 247
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 250,
+    "file": "ChassisProofs/Rules/Structure.lean",
+    "kind": "theorem",
+    "line": 249,
+    "name": "Chassis.F_6_2_3_count.decides",
+    "startLine": 249
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_6_5_1_b",
+   "id": "F.6.5.1.b",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 256,
+    "file": "ChassisProofs/Rules/Structure.lean",
+    "kind": "def",
+    "line": 255,
+    "name": "Chassis.F_6_5_1_b.Spec",
+    "source": "def F_6_5_1_b.Spec (d : Design) : Prop :=\n  d.withRole .shoulderHarnessBar ≠ [] ∧ ∀ m ∈ d.withRole .shoulderHarnessBar, ShbP d m",
+    "startLine": 255
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 261,
+    "file": "ChassisProofs/Rules/Structure.lean",
+    "kind": "theorem",
+    "line": 257,
+    "name": "Chassis.F_6_5_1_b.decides",
+    "startLine": 257
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_6_6_2_a",
+   "id": "F.6.6.2.a",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 272,
+    "file": "ChassisProofs/Rules/Structure.lean",
+    "kind": "def",
+    "line": 272,
+    "name": "Chassis.F_6_6_2_a.Spec",
+    "source": "def F_6_6_2_a.Spec (d : Design) : Prop := ∀ sd ∈ Side.all, SupportAtNodeP d .sideImpactUpper sd",
+    "startLine": 272
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 274,
+    "file": "ChassisProofs/Rules/Structure.lean",
+    "kind": "theorem",
+    "line": 273,
+    "name": "Chassis.F_6_6_2_a.decides",
+    "startLine": 273
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_6_6_2_b",
+   "id": "F.6.6.2.b",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 275,
+    "file": "ChassisProofs/Rules/Structure.lean",
+    "kind": "def",
+    "line": 275,
+    "name": "Chassis.F_6_6_2_b.Spec",
+    "source": "def F_6_6_2_b.Spec (d : Design) : Prop := ∀ sd ∈ Side.all, SupportAtNodeP d .sideImpactLower sd",
+    "startLine": 275
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 277,
+    "file": "ChassisProofs/Rules/Structure.lean",
+    "kind": "theorem",
+    "line": 276,
+    "name": "Chassis.F_6_6_2_b.decides",
+    "startLine": 276
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_5_10_1_a",
+   "id": "F.5.10.1.a",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 281,
+    "file": "ChassisProofs/Rules/Structure.lean",
+    "kind": "def",
+    "line": 279,
+    "name": "Chassis.F_5_10_1_a.Spec",
+    "source": "def F_5_10_1_a.Spec (d : Design) : Prop :=\n  ∀ m ∈ d.withRole .headRestraintProtection, ∀ e ∈ m.ends d,\n    ∃ b ∈ d.withRole .mainHoopBrace, ∃ f ∈ b.ends d, OnRole d f.toR .mainHoop ∧ (e - f).normSq ≤ onTol * onTol",
+    "startLine": 279
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 284,
+    "file": "ChassisProofs/Rules/Structure.lean",
+    "kind": "theorem",
+    "line": 282,
+    "name": "Chassis.F_5_10_1_a.decides",
+    "startLine": 282
+   },
+   "via": null
+  }
+ ],
+ "format": "fsae-proof-manifest",
+ "formatVersion": 1,
+ "framework": [
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "doc": "The checks with proofs are exactly the checks the command runs, in order.",
+   "endLine": 90,
+   "file": "ChassisProofs/Verified.lean",
+   "kind": "theorem",
+   "line": 90,
+   "name": "Chassis.all_checks_verified",
+   "startLine": 89
+  },
+  {
+   "axioms": [],
+   "doc": "",
+   "endLine": 26,
+   "file": "ChassisProofs/Verified.lean",
+   "kind": "theorem",
+   "line": 25,
+   "name": "Chassis.VerifiedRule.sound",
+   "startLine": 25
+  },
+  {
+   "axioms": [],
+   "doc": "",
+   "endLine": 29,
+   "file": "ChassisProofs/Verified.lean",
+   "kind": "theorem",
+   "line": 28,
+   "name": "Chassis.VerifiedRule.refute",
+   "startLine": 28
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "doc": "The diagnostics are empty exactly when the design is well-formed.",
+   "endLine": 446,
+   "file": "Chassis/WellFormed.lean",
+   "kind": "theorem",
+   "line": 441,
+   "name": "Chassis.diagnose_eq_nil_iff",
+   "startLine": 440
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "doc": "The idealised design differs from the exported one only in arc via points,\neach moved by at most `bendPlaneTol` = 10⁻⁹ mm.",
+   "endLine": 119,
+   "file": "ChassisProofs/Idealise.lean",
+   "kind": "theorem",
+   "line": 118,
+   "name": "Chassis.idealise_close",
+   "startLine": 116
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "doc": "A bend A-LATERAL-PLANE moves lies, afterwards, exactly in a plane containing\nthe lateral direction: its rotation axis has y = 0.",
+   "endLine": 139,
+   "file": "ChassisProofs/Idealise.lean",
+   "kind": "theorem",
+   "line": 128,
+   "name": "Chassis.idealiseSeg_lateral",
+   "startLine": 126
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "doc": "Every move in the report is a real move of a segment of the design, by the\ndistance it states.",
+   "endLine": 166,
+   "file": "ChassisProofs/Idealise.lean",
+   "kind": "theorem",
+   "line": 160,
+   "name": "Chassis.bendMoves_moved2",
+   "startLine": 158
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "doc": "A pass under A-LATERAL-PLANE: the rule's statement holds for a design that\ndiffers from the exported one only in bend via points, each moved by at most\n10⁻⁹ mm (`idealise_close`).",
+   "endLine": 104,
+   "file": "ChassisProofs/Verified.lean",
+   "kind": "theorem",
+   "line": 101,
+   "name": "Chassis.VerifiedRule.sound_idealised",
+   "startLine": 98
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "doc": "A fail under A-LATERAL-PLANE: the rule's statement is false for that design.",
+   "endLine": 110,
+   "file": "ChassisProofs/Verified.lean",
+   "kind": "theorem",
+   "line": 107,
+   "name": "Chassis.VerifiedRule.refute_idealised",
+   "startLine": 106
+  }
+ ],
+ "lean": "4.35.0",
+ "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+ "sourceDigest": "cc09c805bd3c62a77814d93b82a6ae4e33feb823a059a4817470e3337a2a0643"
+}

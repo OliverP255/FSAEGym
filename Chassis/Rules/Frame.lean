@@ -53,4 +53,25 @@ def triMsg : Tri → String
 
 def pointStr (p : Vec3) : String := s!"({fmt3 p.x}, {fmt3 p.y}, {fmt3 p.z})"
 
+/-- Distance (mm) from `p` to one centreline piece, for messages. On a line it
+is exact up to float rounding. On a bend it is the distance to the bend's whole
+circle, which is never more than the distance to the bend; the flag says so. -/
+def pieceDist (d : Design) (p : Vec3) (s : Segment) : Float × Bool :=
+  match s with
+  | .line _ _ => (Float.sqrt (ratF (lineDist2 p (s.a d) (s.b d))), false)
+  | .arc _ _ _ =>
+    (Float.abs (Float.sqrt (ratF (p - s.center d).normSq) - Float.sqrt (ratF (s.radius2 d))), true)
+
+/-- Distance from the nearer of `ps` to the nearest centreline of a member with
+role `r`, as a message ("2.500 mm", or "at least 2.500 mm" when the nearest
+piece is a bend). -/
+def nearestStr (d : Design) (ps : List Vec3) (r : Role) : String :=
+  let ds := ps.flatMap fun p => (d.withRole r).flatMap fun m => m.segments.map (pieceDist d p)
+  match ds with
+  | [] => s!"there is no {r.toString} member"
+  | x :: xs =>
+    let (v, lb) := xs.foldl (fun acc y => if y.1 < acc.1 then y else acc) x
+    s!"the nearest {r.toString} centreline is {if lb then "at least " else ""}{fmtF3 v} mm away; " ++
+      s!"a joint must be within {fmt3 onTol} mm"
+
 end Chassis
