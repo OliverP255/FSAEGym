@@ -1,6 +1,7 @@
 import Chassis.Rules.Sizes
 import Chassis.Rules.Geometry
 import Chassis.Rules.Structure
+import Chassis.Rules.Template
 import Chassis.RuleText
 
 /-!
@@ -27,7 +28,9 @@ def allChecks : List CheckEntry := [
   F_5_8_3_a, F_5_8_3_b, F_5_7_6, F_5_9_5_3d, F_5_9_5_side,
   -- D. structure
   F_5_6_1, F_5_8_2, F_5_7_3, F_5_9_2, F_5_9_6, F_6_3_2, F_6_3_3, F_6_3_6, F_6_4_3, F_6_4_4_a, F_6_4_5,
-  F_6_4_6_a, F_6_4_6_a_incl, F_6_2_3_count, F_6_5_1_b, F_6_6_2_a, F_6_6_2_b, F_5_10_1_a
+  F_6_4_6_a, F_6_4_6_a_incl, F_6_2_3_count, F_6_5_1_b, F_6_6_2_a, F_6_6_2_b, F_5_10_1_a,
+  -- E. driver template
+  F_5_6_5, F_5_6_4_a, F_5_6_4_b, F_5_6_4_c
 ]
 
 inductive Status where
@@ -102,9 +105,8 @@ def rows : List Row := [
   ⟨"F.5.2.4", .notYetFormalised, "multiple tubes in place of a bend"⟩,
   ⟨"F.5.6.2", .notYetFormalised, "triangulation"⟩,
   ⟨"F.5.6.3*", .notYetFormalised, "triangulation of hoop bends"⟩,
-  ⟨"F.5.6.4*", .notYetFormalised, "driver template clearance: needs the driver template in the design format"⟩,
-  ⟨"F.5.6.5", .notYetFormalised, "driver template: needs the driver template in the design format"⟩,
-  ⟨"F.5.6.6", .notYetFormalised, "driver template position: needs the driver template in the design format"⟩,
+  ⟨"F.5.6.4", .needsEvidence, "the team's own drivers are checked at inspection (IN.9.1); a, b and c check the 95th percentile template"⟩,
+  ⟨"F.5.6.6", .needsEvidence, "the template's position (seat rearmost, pedals forward, hip centre at least 915 mm from the pedals, shoulders on the seat back, head within 25 mm of the head restraint) is taken from the design; the seat, pedals and head restraint are not in the model"⟩,
   ⟨"F.5.7.8", .notYetFormalised, "concave sections across the hoop top"⟩,
   ⟨"F.5.9.3*", .notYetFormalised, "brace direction against hoop lean"⟩,
   ⟨"F.5.10.2", .notYetFormalised, "head restraint mounting is not in the design format"⟩,

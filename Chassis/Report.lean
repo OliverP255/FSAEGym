@@ -93,10 +93,12 @@ def evaluateRule (d : Design) (id : String) : RuleResult :=
 def evaluate (d : Design) : List RuleResult :=
   (ruleTexts.map (·.1)).filter inScope |>.map (evaluateRule d)
 
-/-- One run of the checker: the rule results plus what A-LATERAL-PLANE did. -/
+/-- One run of the checker: the rule results plus what the input assumptions did. -/
 structure Run where
   strict : Bool
-  /-- Bends A-LATERAL-PLANE moves (or would move, in strict mode). -/
+  /-- Hoops A-FRONT-PLANE moves onto a front-view plane (or would, in strict mode). -/
+  frontMoves : List FrontMove
+  /-- Bends A-LATERAL-PLANE moves (or would move, in strict mode), after A-FRONT-PLANE. -/
   moves : List BendMove
   /-- Applied: not strict, some bend moves, and the idealised design is still well-formed. -/
   applied : Bool
@@ -106,21 +108,27 @@ structure Run where
 
 def verdictsOf (r : RuleResult) : List Tri := r.readings.map (·.verdict)
 
-/-- Use the idealised result only for rules whose verdicts it changes. -/
-def mergeIdealised (lit ideal : List RuleResult) : List RuleResult :=
+/-- Use the idealised result only for rules whose verdicts it changes, marked
+with the assumptions that moved anything. -/
+def mergeIdealised (ids : List String) (lit ideal : List RuleResult) : List RuleResult :=
   (lit.zip ideal).map fun (r, r') =>
     if verdictsOf r == verdictsOf r' then r
-    else { r' with assumptions := [lateralPlaneId], asExported := some r.status }
+    else { r' with assumptions := ids, asExported := some r.status }
+
+def Run.ids (run : Run) : List String :=
+  (if run.frontMoves.isEmpty then [] else [frontPlaneId]) ++ (if run.moves.isEmpty then [] else [lateralPlaneId])
 
 def evaluateRun (d : Design) (strict : Bool) : Run :=
-  let moves := bendMoves d
+  let frontMoves := frontMoves d
+  let moves := bendMoves (frontSnapHoops d)
   let lit := evaluate d
-  if strict || moves.isEmpty then { strict, moves, applied := false, rejected := [], rules := lit }
+  let base : Run := { strict, frontMoves, moves, applied := false, rejected := [], rules := lit }
+  if strict || (moves.isEmpty && frontMoves.isEmpty) then base
   else
     let d' := idealise d
     let errs := diagnose d'
-    if !errs.isEmpty then { strict, moves, applied := false, rejected := errs, rules := lit }
-    else { strict, moves, applied := true, rejected := [], rules := mergeIdealised lit (evaluate d') }
+    if !errs.isEmpty then { base with rejected := errs }
+    else { base with applied := true, rules := mergeIdealised base.ids lit (evaluate d') }
 
 /-! ## Text -/
 
@@ -148,25 +156,33 @@ def maxMoved2 (ms : List BendMove) : Rat := ms.foldl (fun acc b => if acc < b.mo
 def movesList (ms : List BendMove) : String :=
   ", ".intercalate (ms.map fun b => s!"{b.label} {fmtSqrtSci b.moved2} mm")
 
-/-- What A-LATERAL-PLANE did, for the top of the text report. -/
+def frontLine (fm : FrontMove) : String :=
+  s!"{fm.role.toString} {fm.points} point(s) moved onto x = {fmt3 fm.x} (at most {fmtSqrtSci fm.moved2} mm)"
+
+/-- What the input assumptions did, for the top of the text report. -/
 def assumptionLines (run : Run) : List String :=
   let ms := run.moves
-  if ms.isEmpty then [] else
-    let n := ms.length
-    let bends := if n == 1 then "1 bend is" else s!"{n} bends are"
-    let its := if n == 1 then "its" else "their"
-    let within := s!"{bends} within 1e-9 mm of a plane through {its} ends that contains the lateral direction " ++
-      s!"(at most {fmtSqrtSci (maxMoved2 ms)} mm off): {movesList ms}."
+  let fs := run.frontMoves
+  if ms.isEmpty && fs.isEmpty then [] else
+    let ids := ", ".intercalate run.ids
+    let plural := if run.ids.length > 1 then "s" else ""
     let k := (run.rules.filter (!·.assumptions.isEmpty)).length
-    if run.applied then
-      [s!"Assumption {lateralPlaneId} applied: {within}",
-       s!"  Their via points were moved onto that plane. {k} rule(s) change verdict and are marked " ++
-       s!"[under {lateralPlaneId}]; every other result is for the design as exported. --strict turns this off.", ""]
-    else if run.strict then
-      [s!"Strict mode: {lateralPlaneId} not applied, every result is for the design as exported. {within}", ""]
-    else
-      [s!"{lateralPlaneId} not applied: moving the via points would make the design ill-formed " ++
-       s!"({"; ".intercalate run.rejected}). {within}", ""]
+    let front := if fs.isEmpty then [] else
+      [s!"  {frontPlaneId}: " ++ "; ".intercalate (fs.map frontLine) ++
+        " (every point of the hoop was within 1e-9 mm of that front-view plane)."]
+    let lateral := if ms.isEmpty then [] else
+      let n := ms.length
+      let bends := if n == 1 then "1 bend is" else s!"{n} bends are"
+      let its := if n == 1 then "its" else "their"
+      [s!"  {lateralPlaneId}: {bends} within 1e-9 mm of a plane through {its} ends that contains the lateral " ++
+        s!"direction (at most {fmtSqrtSci (maxMoved2 ms)} mm off): {movesList ms}."]
+    let head :=
+      if run.applied then
+        s!"Assumption{plural} {ids} applied: {k} rule(s) change verdict and are marked [under ...]; every other " ++
+        "result is for the design as exported. --strict turns this off."
+      else if run.strict then s!"Strict mode: {ids} not applied; every result is for the design as exported."
+      else s!"{ids} not applied: the moved design would be ill-formed ({"; ".intercalate run.rejected})."
+    [head] ++ front ++ lateral ++ [""]
 
 def renderText (run : Run) (verbose : Bool) : String :=
   let rs := run.rules
@@ -226,14 +242,20 @@ def moveJ (b : BendMove) : Json :=
   Json.mkObj [("member", Json.str b.member), ("segment", Json.num b.segment), ("from", Json.str b.fromNode),
     ("to", Json.str b.toNode), ("movedMm", sqrtJ b.moved2)]
 
-/-- Assumptions that bear on this design: empty when no bend is within reach of
-A-LATERAL-PLANE. `applied` says whether the reported results used it. -/
+def frontJ (fm : FrontMove) : Json :=
+  Json.mkObj [("role", Json.str fm.role.toString), ("x", floatJ (ratF fm.x)), ("points", Json.num fm.points),
+    ("maxMovedMm", sqrtJ fm.moved2)]
+
+/-- Assumptions that bear on this design: one entry for each assumption that
+moves anything. `applied` says whether the reported results used them. -/
 def assumptionsJ (run : Run) : Json :=
-  if run.moves.isEmpty then Json.arr #[] else
-    Json.arr #[Json.mkObj [("id", Json.str lateralPlaneId), ("statement", Json.str lateralPlaneStatement),
-      ("toleranceMm", Json.num ⟨1, 9⟩), ("applied", Json.bool run.applied),
-      ("rejected", Json.arr (run.rejected.map Json.str).toArray),
-      ("bends", Json.arr (run.moves.map moveJ).toArray)]]
+  let common (id st : String) : List (String × Json) :=
+    [("id", Json.str id), ("statement", Json.str st), ("toleranceMm", Json.num ⟨1, 9⟩),
+     ("applied", Json.bool run.applied), ("rejected", Json.arr (run.rejected.map Json.str).toArray)]
+  Json.arr ((if run.frontMoves.isEmpty then [] else
+      [Json.mkObj (common frontPlaneId frontPlaneStatement ++ [("hoops", Json.arr (run.frontMoves.map frontJ).toArray)])]) ++
+    (if run.moves.isEmpty then [] else
+      [Json.mkObj (common lateralPlaneId lateralPlaneStatement ++ [("bends", Json.arr (run.moves.map moveJ).toArray)])])).toArray
 
 def reportFormatVersion : Nat := 2
 

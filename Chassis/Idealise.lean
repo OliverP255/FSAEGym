@@ -1,8 +1,9 @@
 import Chassis.Design
 import Chassis.WellFormed
+import Chassis.Rules.Basic
 
 /-!
-# Input assumption A-LATERAL-PLANE
+# Input assumptions A-LATERAL-PLANE and A-FRONT-PLANE
 
 Fusion writes coordinates as shortest round-tripping decimals. A bend that, in
 the CAD model, lies in a plane containing the lateral (y) direction, such as a
@@ -13,23 +14,31 @@ points wherever the rounding put it. A side-view angle rule (F.5.8.3, F.5.7.6)
 then cannot be decided for that bend, and under a literal reading it can even
 fail.
 
-`idealise` moves the via point of each such bend onto the plane through its two
-end nodes that contains the lateral direction, but only if the via point is at
-most `bendPlaneTol` (10⁻⁹ mm) off that plane. Nothing else changes: no node
-moves, lines are untouched, and so is every other part of the design.
-`ChassisProofs/Idealise.lean` proves:
+`lateralSnap` (A-LATERAL-PLANE) moves the via point of each such bend onto the
+plane through its two end nodes that contains the lateral direction, but only
+if the via point is at most `bendPlaneTol` (10⁻⁹ mm) off that plane. No node
+moves and lines are untouched.
 
-* `idealise_close`: the idealised design differs from the exported one only in
-  arc via points, each moved by at most `bendPlaneTol`;
-* `idealiseSeg_lateral`: every moved bend's rotation axis has y = 0 exactly, so
-  its plane contains the lateral direction;
-* `bendMoves_moved2`: each recorded move's distance is the distance the via
-  point actually moved.
+The same rounding leaves a hoop that is vertical in side view with nodes a few
+10⁻¹³ mm off its front-view plane x = x0 (node positions come from whichever
+tube end the exporter merged first). The side-view position of a hoop's top
+(F.5.6.4) is only formalised for a hoop exactly in such a plane. `frontSnap`
+(A-FRONT-PLANE) moves a hoop's centreline points (segment end nodes and bend
+via points) onto x = x0, x only, when all of them are within `bendPlaneTol` of
+it. A moved node can be shared with other members, which then move too.
+
+`idealise` applies A-FRONT-PLANE to the Main Hoop and the Front Hoop, then
+A-LATERAL-PLANE. `ChassisProofs/Idealise.lean` proves that each step moves
+points by at most `bendPlaneTol` and changes nothing else (`frontSnap_close`,
+`lateralSnap_close`, `idealise_close`), that every bend A-LATERAL-PLANE moves
+ends up exactly in a plane containing the lateral direction
+(`idealiseSeg_lateral`), and that the reported distances are the real moves
+(`bendMoves_moved2`).
 
 What is *assumed* is that the moved geometry is the one the designer meant.
 `chassis-check` uses the idealised design only for a rule whose verdict it
-changes, and marks that rule as depending on A-LATERAL-PLANE. `--strict`
-turns the idealisation off.
+changes, and marks that rule with the assumptions that moved anything.
+`--strict` turns the idealisation off.
 -/
 
 namespace Chassis
@@ -77,7 +86,7 @@ def idealiseSeg (d : Design) : Segment → Segment
     if snapsTo (d.pos i) v (d.pos j) then .arc i (snapVia (d.pos i) v (d.pos j)) j else .arc i v j
 
 /-- The design with A-LATERAL-PLANE applied to every bend. -/
-def idealise (d : Design) : Design :=
+def lateralSnap (d : Design) : Design :=
   { d with members := d.members.map fun m => { m with segments := m.segments.map (idealiseSeg d) } }
 
 /-- One bend that A-LATERAL-PLANE moves. -/
@@ -98,9 +107,94 @@ def segMove (d : Design) (m : Member) (j : Nat) : Segment → Option BendMove
              moved2 := lateralOffset2 (d.pos i) v (d.pos k) }
     else none
 
-/-- Every bend `idealise` moves, in design order. -/
+/-- Every bend `lateralSnap` moves, in design order. -/
 def bendMoves (d : Design) : List BendMove :=
   d.members.flatMap fun m => m.segments.zipIdx.filterMap fun p => segMove d m p.2 p.1
+
+/-! ## Input assumption A-FRONT-PLANE -/
+
+def frontPlaneId : String := "A-FRONT-PLANE"
+
+def frontPlaneStatement : String :=
+  "a Main Hoop or Front Hoop whose centreline points (its segments' end nodes and bend via points) all lie " ++
+  "within 1e-9 mm of one front-view plane x = x0 is taken to lie in that plane, and those points are moved " ++
+  "onto it (x only); x0 is the x most of them already have"
+
+/-- Node indices of the segment ends of the members with role `r`. -/
+def roleNodeIdxs (d : Design) (r : Role) : List Nat :=
+  (d.withRole r).flatMap fun m => m.segments.flatMap fun s => [s.start, s.stop]
+
+/-- Via points of the bends of the members with role `r`. -/
+def roleVias (d : Design) (r : Role) : List Vec3 :=
+  (d.withRole r).flatMap fun m => m.segments.filterMap fun s => match s with
+    | .arc _ v _ => some v
+    | .line _ _ => none
+
+/-- The x of every centreline point A-FRONT-PLANE looks at. -/
+def roleXs (d : Design) (r : Role) : List Rat :=
+  (roleNodeIdxs d r).map (fun i => (d.pos i).x) ++ (roleVias d r).map (·.x)
+
+/-- The most common value; ties go to the smallest. -/
+def modeRat (xs : List Rat) : Option Rat :=
+  xs.foldl (fun best x => match best with
+    | none => some x
+    | some b =>
+      let c := xs.count x
+      let cb := xs.count b
+      if cb < c ∨ (cb = c ∧ x < b) then some x else some b) none
+
+def withinTol (x x0 : Rat) : Bool := decide ((x - x0) * (x - x0) ≤ bendPlaneTol * bendPlaneTol)
+
+/-- The plane x = x0 that A-FRONT-PLANE moves role `r`'s points onto, when every
+point is within `bendPlaneTol` of it and some point is not already on it. -/
+def frontPlaneX? (d : Design) (r : Role) : Option Rat :=
+  let xs := roleXs d r
+  match modeRat xs with
+  | none => none
+  | some x0 => if xs.all (withinTol · x0) && xs.any (· != x0) then some x0 else none
+
+def snapNode (idxs : List Nat) (x0 : Rat) (i : Nat) (n : Node) : Node :=
+  if idxs.contains i then { n with pos := { n.pos with x := x0 } } else n
+
+def snapSegX (x0 : Rat) : Segment → Segment
+  | .line i j => .line i j
+  | .arc i v j => .arc i { v with x := x0 } j
+
+/-- A-FRONT-PLANE for the members with role `r`. -/
+def frontSnap (d : Design) (r : Role) : Design :=
+  match frontPlaneX? d r with
+  | none => d
+  | some x0 =>
+    { d with nodes := d.nodes.mapIdx (snapNode (roleNodeIdxs d r) x0),
+             members := d.members.map fun m =>
+               if m.role == r then { m with segments := m.segments.map (snapSegX x0) } else m }
+
+/-- What A-FRONT-PLANE did to one hoop. -/
+structure FrontMove where
+  role : Role
+  x : Rat
+  /-- Nodes and via points moved. -/
+  points : Nat
+  /-- Largest squared move (mm²). -/
+  moved2 : Rat
+  deriving Repr, Inhabited
+
+def frontMove? (d : Design) (r : Role) : Option FrontMove :=
+  (frontPlaneX? d r).map fun x0 =>
+    let nodes := ((roleNodeIdxs d r).eraseDups.map (fun i => (d.pos i).x)).filter (· != x0)
+    let vias := ((roleVias d r).map (·.x)).filter (· != x0)
+    let moved := nodes ++ vias
+    { role := r, x := x0, points := moved.length,
+      moved2 := moved.foldl (fun acc x => if acc < (x - x0) * (x - x0) then (x - x0) * (x - x0) else acc) 0 }
+
+/-- A-FRONT-PLANE for the Main Hoop, then the Front Hoop. -/
+def frontSnapHoops (d : Design) : Design := frontSnap (frontSnap d .mainHoop) .frontHoop
+
+def frontMoves (d : Design) : List FrontMove :=
+  (frontMove? d .mainHoop).toList ++ (frontMove? (frontSnap d .mainHoop) .frontHoop).toList
+
+/-- Both input assumptions: A-FRONT-PLANE, then A-LATERAL-PLANE. -/
+def idealise (d : Design) : Design := lateralSnap (frontSnapHoops d)
 
 /-! ## Messages -/
 

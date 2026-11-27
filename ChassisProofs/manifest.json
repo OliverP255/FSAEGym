@@ -112,12 +112,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 33,
+    "endLine": 34,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 31,
+    "line": 32,
     "name": "Chassis.roleSizeRule",
-    "startLine": 31
+    "startLine": 32
    }
   },
   {
@@ -197,12 +197,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 33,
+    "endLine": 34,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 31,
+    "line": 32,
     "name": "Chassis.roleSizeRule",
-    "startLine": 31
+    "startLine": 32
    }
   },
   {
@@ -282,12 +282,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 33,
+    "endLine": 34,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 31,
+    "line": 32,
     "name": "Chassis.roleSizeRule",
-    "startLine": 31
+    "startLine": 32
    }
   },
   {
@@ -331,12 +331,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 33,
+    "endLine": 34,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 31,
+    "line": 32,
     "name": "Chassis.roleSizeRule",
-    "startLine": 31
+    "startLine": 32
    }
   },
   {
@@ -380,12 +380,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 33,
+    "endLine": 34,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 31,
+    "line": 32,
     "name": "Chassis.roleSizeRule",
-    "startLine": 31
+    "startLine": 32
    }
   },
   {
@@ -429,12 +429,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 33,
+    "endLine": 34,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 31,
+    "line": 32,
     "name": "Chassis.roleSizeRule",
-    "startLine": 31
+    "startLine": 32
    }
   },
   {
@@ -514,12 +514,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 33,
+    "endLine": 34,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 31,
+    "line": 32,
     "name": "Chassis.roleSizeRule",
-    "startLine": 31
+    "startLine": 32
    }
   },
   {
@@ -1765,6 +1765,150 @@
     "startLine": 282
    },
    "via": null
+  },
+  {
+   "check": "Chassis.F_5_6_5",
+   "id": "F.5.6.5",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 344,
+    "file": "ChassisProofs/Rules/Template.lean",
+    "kind": "def",
+    "line": 344,
+    "name": "Chassis.F_5_6_5.Spec",
+    "source": "def F_5_6_5.Spec (d : Design) : Prop := WithTemplate d TemplateDims",
+    "startLine": 344
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 347,
+    "file": "ChassisProofs/Rules/Template.lean",
+    "kind": "theorem",
+    "line": 346,
+    "name": "Chassis.F_5_6_5.decides",
+    "startLine": 346
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_5_6_4_a",
+   "id": "F.5.6.4.a",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 355,
+    "file": "ChassisProofs/Rules/Template.lean",
+    "kind": "def",
+    "line": 355,
+    "name": "Chassis.F_5_6_4_a.Spec",
+    "source": "def F_5_6_4_a.Spec (d : Design) : Prop := WithTemplate d (HelmetBelowHoops d)",
+    "startLine": 355
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 380,
+    "file": "ChassisProofs/Rules/Template.lean",
+    "kind": "theorem",
+    "line": 361,
+    "name": "Chassis.F_5_6_4_a.decides",
+    "startLine": 361
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_5_6_4_b",
+   "id": "F.5.6.4.b",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 396,
+    "file": "ChassisProofs/Rules/Template.lean",
+    "kind": "def",
+    "line": 394,
+    "name": "Chassis.F_5_6_4_b.Spec",
+    "source": "def F_5_6_4_b.Spec (d : Design) : Prop :=\n  WithTemplate d fun t => ∀ b ∈ d.withRole .mainHoopBrace, ∀ pq ∈ b.endPairs d,\n    RearwardP d pq → HelmetBelowBrace d t pq.2",
+    "startLine": 394
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 419,
+    "file": "ChassisProofs/Rules/Template.lean",
+    "kind": "theorem",
+    "line": 417,
+    "name": "Chassis.F_5_6_4_b.decides",
+    "startLine": 417
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_5_6_4_c",
+   "id": "F.5.6.4.c",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 430,
+    "file": "ChassisProofs/Rules/Template.lean",
+    "kind": "def",
+    "line": 428,
+    "name": "Chassis.F_5_6_4_c.Spec",
+    "source": "def F_5_6_4_c.Spec (d : Design) : Prop :=\n  WithTemplate d fun t => (∃ b ∈ d.withRole .mainHoopBrace, ∃ pq ∈ b.endPairs d, ForwardP d pq) →\n    HelmetForwardOfRear d t",
+    "startLine": 428
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 450,
+    "file": "ChassisProofs/Rules/Template.lean",
+    "kind": "theorem",
+    "line": 448,
+    "name": "Chassis.F_5_6_4_c.decides",
+    "startLine": 448
+   },
+   "via": null
   }
  ],
  "format": "fsae-proof-manifest",
@@ -1777,32 +1921,32 @@
     "propext"
    ],
    "doc": "The checks with proofs are exactly the checks the command runs, in order.",
-   "endLine": 90,
+   "endLine": 96,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 90,
+   "line": 96,
    "name": "Chassis.all_checks_verified",
-   "startLine": 89
+   "startLine": 95
   },
   {
    "axioms": [],
    "doc": "",
-   "endLine": 26,
+   "endLine": 27,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 25,
+   "line": 26,
    "name": "Chassis.VerifiedRule.sound",
-   "startLine": 25
+   "startLine": 26
   },
   {
    "axioms": [],
    "doc": "",
-   "endLine": 29,
+   "endLine": 30,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 28,
+   "line": 29,
    "name": "Chassis.VerifiedRule.refute",
-   "startLine": 28
+   "startLine": 29
   },
   {
    "axioms": [
@@ -1811,12 +1955,12 @@
     "propext"
    ],
    "doc": "The diagnostics are empty exactly when the design is well-formed.",
-   "endLine": 446,
+   "endLine": 464,
    "file": "Chassis/WellFormed.lean",
    "kind": "theorem",
-   "line": 441,
+   "line": 459,
    "name": "Chassis.diagnose_eq_nil_iff",
-   "startLine": 440
+   "startLine": 458
   },
   {
    "axioms": [
@@ -1824,12 +1968,40 @@
     "Quot.sound",
     "propext"
    ],
-   "doc": "The idealised design differs from the exported one only in arc via points,\neach moved by at most `bendPlaneTol` = 10⁻⁹ mm.",
-   "endLine": 119,
+   "doc": "",
+   "endLine": 265,
    "file": "ChassisProofs/Idealise.lean",
    "kind": "theorem",
-   "line": 118,
+   "line": 264,
    "name": "Chassis.idealise_close",
+   "startLine": 264
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "doc": "",
+   "endLine": 256,
+   "file": "ChassisProofs/Idealise.lean",
+   "kind": "theorem",
+   "line": 207,
+   "name": "Chassis.frontSnap_close",
+   "startLine": 207
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "doc": "A-LATERAL-PLANE changes only arc via points, each by at most `bendPlaneTol` = 10⁻⁹ mm.",
+   "endLine": 118,
+   "file": "ChassisProofs/Idealise.lean",
+   "kind": "theorem",
+   "line": 117,
+   "name": "Chassis.lateralSnap_close",
    "startLine": 116
   },
   {
@@ -1839,12 +2011,12 @@
     "propext"
    ],
    "doc": "A bend A-LATERAL-PLANE moves lies, afterwards, exactly in a plane containing\nthe lateral direction: its rotation axis has y = 0.",
-   "endLine": 139,
+   "endLine": 138,
    "file": "ChassisProofs/Idealise.lean",
    "kind": "theorem",
-   "line": 128,
+   "line": 127,
    "name": "Chassis.idealiseSeg_lateral",
-   "startLine": 126
+   "startLine": 125
   },
   {
    "axioms": [
@@ -1853,12 +2025,12 @@
     "propext"
    ],
    "doc": "Every move in the report is a real move of a segment of the design, by the\ndistance it states.",
-   "endLine": 166,
+   "endLine": 165,
    "file": "ChassisProofs/Idealise.lean",
    "kind": "theorem",
-   "line": 160,
+   "line": 159,
    "name": "Chassis.bendMoves_moved2",
-   "startLine": 158
+   "startLine": 157
   },
   {
    "axioms": [
@@ -1866,13 +2038,13 @@
     "Quot.sound",
     "propext"
    ],
-   "doc": "A pass under A-LATERAL-PLANE: the rule's statement holds for a design that\ndiffers from the exported one only in bend via points, each moved by at most\n10⁻⁹ mm (`idealise_close`).",
-   "endLine": 104,
+   "doc": "A pass under the input assumptions: the rule's statement holds for a design\nreached from the exported one by A-FRONT-PLANE and A-LATERAL-PLANE, each step\nmoving points by at most 10⁻⁹ mm and changing nothing else (`idealise_close`).",
+   "endLine": 111,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 101,
+   "line": 108,
    "name": "Chassis.VerifiedRule.sound_idealised",
-   "startLine": 98
+   "startLine": 105
   },
   {
    "axioms": [
@@ -1880,16 +2052,16 @@
     "Quot.sound",
     "propext"
    ],
-   "doc": "A fail under A-LATERAL-PLANE: the rule's statement is false for that design.",
-   "endLine": 110,
+   "doc": "A fail under the input assumptions: the rule's statement is false for that design.",
+   "endLine": 117,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 107,
+   "line": 114,
    "name": "Chassis.VerifiedRule.refute_idealised",
-   "startLine": 106
+   "startLine": 113
   }
  ],
  "lean": "4.35.0",
  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
- "sourceDigest": "cc09c805bd3c62a77814d93b82a6ae4e33feb823a059a4817470e3337a2a0643"
+ "sourceDigest": "e31e8122efbca78cc49cdb03fe09948c5ee17b2d64d6e08a1fa65bc5e5ce51ff"
 }

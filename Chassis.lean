@@ -14,6 +14,7 @@ import Chassis.Idealise
 import Chassis.Rules.Frame
 import Chassis.Rules.Geometry
 import Chassis.Rules.Structure
+import Chassis.Rules.Template
 import Chassis.RuleText
 import Chassis.Catalogue
 import Chassis.Report

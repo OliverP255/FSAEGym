@@ -31,6 +31,8 @@ DEFAULTS = dict(
     SECTION={},               # member id -> (od, wall) override
     MATERIAL={},              # member id -> material override
     DROP=(),                  # member ids to leave out
+    # F.5.6.5 driver template: hip centre (x, z), seat back and neck angles from vertical (deg); None for no template
+    TEMPLATE=dict(hip=(487.5, 200.0), back=40.0, neck=15.0),
 )
 
 
@@ -123,4 +125,7 @@ def build_design(**overrides):
     drawing.draw_steering_wheel(design, p["STEER_C"], tuple(c / k for c in n), p["STEER_R"])
     for pos, c in p["WHEELS"]:
         drawing.draw_wheel(design, pos, c, (0, 1, 0), 228.6, 177.8)
+    t = p["TEMPLATE"]
+    if t is not None:
+        drawing.draw_driver_template(design, t["hip"], t["back"], t["neck"])
     return design

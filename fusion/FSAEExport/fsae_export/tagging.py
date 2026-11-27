@@ -85,6 +85,16 @@ def tag_steering_wheel(circle) -> None:
     circle.attributes.add(C.GROUP, "ref", "steeringWheel")
 
 
+def tag_driver_template(circle, part: str) -> None:
+    """Tag one circle of the F.5.6.5 driver template: part is "hip", "shoulder" or
+    "head". Draw the template in a side-view plane, positioned per F.5.6.6."""
+    if part not in C.TEMPLATE_PARTS:
+        raise TagError(f"part must be one of {C.TEMPLATE_PARTS}")
+    _clear(circle)
+    circle.attributes.add(C.GROUP, "ref", "driverTemplate")
+    circle.attributes.add(C.GROUP, "part", part)
+
+
 def tag_wheel(circle, position: str, width_mm) -> None:
     """Tag a tyre's outer circle (drawn in the wheel's centre plane)."""
     if position not in C.WHEEL_POSITIONS:

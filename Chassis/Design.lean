@@ -99,6 +99,17 @@ structure SteeringWheel where
   outerRadius : Rat
   deriving DecidableEq, Repr, Inhabited
 
+/-- The F.5.6.5 driver template (95th percentile male), as placed in the car per
+F.5.6.6: the centres of its hip, shoulder and head circles. The template is
+two-dimensional and sits in a side-view plane (y = const). Its circle sizes
+(200, 200 and 300 mm diameter) are fixed by the rule, so only the centres are
+recorded. Millimetres. -/
+structure DriverTemplate where
+  hip : Vec3
+  shoulder : Vec3
+  head : Vec3
+  deriving DecidableEq, Repr, Inhabited
+
 inductive Powertrain where
   | IC | EV
   deriving DecidableEq, Repr, Inhabited
@@ -143,6 +154,7 @@ structure Design where
   steeringWheel : Option SteeringWheel
   wheels : List Wheel
   certificates : List Certificate
+  driverTemplate : Option DriverTemplate := none
   deriving DecidableEq, Repr, Inhabited
 
 namespace Design

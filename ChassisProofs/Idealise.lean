@@ -50,8 +50,8 @@ private theorem ext' {a b : Vec3} (hx : a.x = b.x) (hy : a.y = b.y) (hz : a.z = 
 
 end Vec3
 
-@[simp] theorem idealise_nodes (d : Design) : (idealise d).nodes = d.nodes := rfl
-@[simp] theorem idealise_pos (d : Design) : (idealise d).pos = d.pos := rfl
+@[simp] theorem lateralSnap_nodes (d : Design) : (lateralSnap d).nodes = d.nodes := rfl
+@[simp] theorem lateralSnap_pos (d : Design) : (lateralSnap d).pos = d.pos := rfl
 
 theorem snapVia_eq (a v b : Vec3) :
     snapVia a v b = v - Vec3.smul (lateralOffsetNum a v b / (lateralNormal a b).normSq) (lateralNormal a b) := rfl
@@ -113,9 +113,8 @@ theorem idealiseSeg_close (d : Design) (s : Segment) : SegClose bendPlaneTol s (
       have : (v - v).normSq = 0 := by simp [Vec3.normSq, Vec3.dot]
       rw [this]; exact mul_self_nonneg _
 
-/-- The idealised design differs from the exported one only in arc via points,
-each moved by at most `bendPlaneTol` = 10⁻⁹ mm. -/
-theorem idealise_close (d : Design) : ViaClose bendPlaneTol d (idealise d) :=
+/-- A-LATERAL-PLANE changes only arc via points, each by at most `bendPlaneTol` = 10⁻⁹ mm. -/
+theorem lateralSnap_close (d : Design) : ViaClose bendPlaneTol d (lateralSnap d) :=
   ⟨idealiseSeg d, idealiseSeg_close d, rfl⟩
 
 /-- The y component of the arc axis is the via point's offset numerator. -/
@@ -126,7 +125,7 @@ theorem arcAxis_y (a v b : Vec3) : (arcAxis a v b).y = lateralOffsetNum a v b :=
 /-- A bend A-LATERAL-PLANE moves lies, afterwards, exactly in a plane containing
 the lateral direction: its rotation axis has y = 0. -/
 theorem idealiseSeg_lateral (d : Design) (s : Segment) (h : idealiseSeg d s ≠ s) :
-    (Segment.axisN (idealise d) (idealiseSeg d s)).y = 0 := by
+    (Segment.axisN (lateralSnap d) (idealiseSeg d s)).y = 0 := by
   cases s with
   | line i j => exact absurd rfl h
   | arc i v j =>
@@ -134,7 +133,7 @@ theorem idealiseSeg_lateral (d : Design) (s : Segment) (h : idealiseSeg d s ≠ 
     split at h
     · next hs =>
       simp only [hs, ite_true, Segment.axisN, Segment.a, Segment.b, Segment.start, Segment.stop,
-        idealise_pos]
+        lateralSnap_pos]
       rw [arcAxis_y, offset_snapVia _ _ _ (snapsTo_spec hs).1]
     · exact absurd rfl h
 
@@ -164,5 +163,105 @@ theorem bendMoves_moved2 (d : Design) (b : BendMove) (hb : b ∈ bendMoves d) :
   simp only [bendMoves, List.mem_flatMap, List.mem_filterMap] at hb
   obtain ⟨m, hm, ⟨s, j⟩, hsj, hmove⟩ := hb
   exact ⟨m, hm, s, List.mem_zipIdx hsj |>.2.2 ▸ List.getElem_mem _, segMove_moved2 d m j s b hmove⟩
+
+/-! ## A-FRONT-PLANE -/
+
+/-- What A-FRONT-PLANE may do to a node: move it in x by at most `tol`. -/
+def NodeXClose (tol : ℚ) (n n' : Node) : Prop :=
+  n'.id = n.id ∧ n'.pos.y = n.pos.y ∧ n'.pos.z = n.pos.z ∧
+    (n'.pos.x - n.pos.x) * (n'.pos.x - n.pos.x) ≤ tol * tol
+
+/-- What A-FRONT-PLANE may do to a segment: a line stays as it is; an arc keeps
+its end nodes and its via point moves in x by at most `tol`. -/
+def SegXClose (tol : ℚ) : Segment → Segment → Prop
+  | .line i j, s' => s' = .line i j
+  | .arc i v j, s' => ∃ v', s' = .arc i v' j ∧ v'.y = v.y ∧ v'.z = v.z ∧ (v'.x - v.x) * (v'.x - v.x) ≤ tol * tol
+
+/-- `d'` is `d` with every node and segment changed as `NodeXClose` / `SegXClose`
+allow; everything else (ids, roles, sections, wheels, ...) is unchanged. -/
+def FrontClose (tol : ℚ) (d d' : Design) : Prop :=
+  ∃ (f : ℕ → Node → Node) (k : Member → Segment → Segment),
+    (∀ i (h : i < d.nodes.length), NodeXClose tol d.nodes[i] (f i d.nodes[i])) ∧
+    (∀ m ∈ d.members, ∀ s ∈ m.segments, SegXClose tol s (k m s)) ∧
+    d' = { d with nodes := d.nodes.mapIdx f,
+                  members := d.members.map fun m => { m with segments := m.segments.map (k m) } }
+
+theorem frontPlaneX_all {d : Design} {r : Role} {x0 : ℚ} (h : frontPlaneX? d r = some x0) :
+    ∀ x ∈ roleXs d r, (x - x0) * (x - x0) ≤ bendPlaneTol * bendPlaneTol := by
+  unfold frontPlaneX? at h
+  simp only at h
+  split at h
+  · cases h
+  · rename_i x1 _
+    split at h
+    · rename_i hc
+      cases h
+      intro x hx
+      have := (List.all_eq_true.mp (Bool.and_eq_true _ _ |>.mp hc).1) x hx
+      simpa [withinTol] using this
+    · cases h
+
+theorem pos_eq_getElem (d : Design) (i : ℕ) (h : i < d.nodes.length) : d.pos i = d.nodes[i].pos := by
+  simp [Design.pos, List.getElem?_eq_getElem h]
+
+theorem frontSnap_close (d : Design) (r : Role) : FrontClose bendPlaneTol d (frontSnap d r) := by
+  unfold frontSnap
+  cases hx : frontPlaneX? d r with
+  | none =>
+    refine ⟨fun _ n => n, fun _ s => s, fun i _ => ?_, fun m _ s _ => ?_, ?_⟩
+    · exact ⟨rfl, rfl, rfl, by simp; exact mul_self_nonneg _⟩
+    · cases s with
+      | line i j => rfl
+      | arc i v j => exact ⟨v, rfl, rfl, rfl, by simp; exact mul_self_nonneg _⟩
+    · have hn : d.nodes.mapIdx (fun _ n => n) = d.nodes :=
+        List.ext_getElem (by simp) (fun i h1 h2 => by simp)
+      simp only [List.map_id', hn]
+  | some x0 =>
+    have hall := frontPlaneX_all hx
+    refine ⟨snapNode (roleNodeIdxs d r) x0, fun m s => if m.role == r then snapSegX x0 s else s,
+      fun i hi => ?_, fun m hm s hs => ?_, ?_⟩
+    · unfold snapNode
+      split
+      · rename_i hin
+        refine ⟨rfl, rfl, rfl, ?_⟩
+        have hmem : (d.pos i).x ∈ roleXs d r :=
+          List.mem_append_left _ (List.mem_map.mpr ⟨i, List.contains_iff_mem.mp hin, rfl⟩)
+        have := hall _ hmem
+        rw [pos_eq_getElem d i hi] at this
+        show (x0 - d.nodes[i].pos.x) * (x0 - d.nodes[i].pos.x) ≤ _
+        nlinarith [this]
+      · exact ⟨rfl, rfl, rfl, by simp; exact mul_self_nonneg _⟩
+    · show SegXClose _ s (if (m.role == r) = true then snapSegX x0 s else s)
+      split
+      · rename_i hr
+        cases s with
+        | line i j => rfl
+        | arc i v j =>
+          refine ⟨_, rfl, rfl, rfl, ?_⟩
+          have hmr : m ∈ d.withRole r := List.mem_filter.mpr ⟨hm, hr⟩
+          have hv : v ∈ roleVias d r :=
+            List.mem_flatMap.mpr ⟨m, hmr, List.mem_filterMap.mpr ⟨_, hs, rfl⟩⟩
+          have := hall v.x (List.mem_append_right _ (List.mem_map.mpr ⟨v, hv, rfl⟩))
+          show (x0 - v.x) * (x0 - v.x) ≤ _
+          nlinarith [this]
+      · cases s with
+        | line i j => rfl
+        | arc i v j => exact ⟨v, rfl, rfl, rfl, by simp; exact mul_self_nonneg _⟩
+    · dsimp only
+      congr 1
+      apply List.map_congr_left
+      intro m _
+      by_cases hr : (m.role == r) = true
+      · simp [hr]
+      · simp [hr]
+
+/-- The idealised design is reached in three steps (A-FRONT-PLANE for the Main
+Hoop, then for the Front Hoop, then A-LATERAL-PLANE), each moving points by at
+most `tol` and changing nothing else. -/
+def IdealiseClose (tol : ℚ) (d d' : Design) : Prop :=
+  ∃ d1 d2, FrontClose tol d d1 ∧ FrontClose tol d1 d2 ∧ ViaClose tol d2 d'
+
+theorem idealise_close (d : Design) : IdealiseClose bendPlaneTol d (idealise d) :=
+  ⟨frontSnap d .mainHoop, frontSnapHoops d, frontSnap_close d _, frontSnap_close _ _, lateralSnap_close _⟩
 
 end Chassis

@@ -64,7 +64,7 @@ def test_manifest_covers_exactly_the_checks_run(manifest, reference):
                                                                     "depends_on_interpretation")
                  for rr in r["readings"]}
     in_manifest = [(c["id"], c["reading"]) for c in manifest["checks"]]
-    assert len(in_manifest) == len(set(in_manifest)) == 47
+    assert len(in_manifest) == len(set(in_manifest)) == 51
     assert set(in_manifest) == in_report
 
 
@@ -80,7 +80,8 @@ def test_manifest_entries_point_at_real_proofs(manifest):
             short = decl["name"].split(".", 1)[1]
             assert short.split(".")[-1] in lines[decl["line"] - 1], decl
     names = {t["name"] for t in manifest["framework"]}
-    assert {"Chassis.all_checks_verified", "Chassis.idealise_close", "Chassis.VerifiedRule.sound_idealised"} <= names
+    assert {"Chassis.all_checks_verified", "Chassis.idealise_close", "Chassis.frontSnap_close",
+            "Chassis.lateralSnap_close", "Chassis.VerifiedRule.sound_idealised"} <= names
     assert all(set(t["axioms"]) <= ALLOWED_AXIOMS for t in manifest["framework"])
 
 
@@ -89,7 +90,7 @@ def test_manifest_entries_point_at_real_proofs(manifest):
 def test_reference_frame_passes(reference):
     r = reference
     assert r.ok and r.exported and r.exit_code == 0
-    assert r.report["summary"]["pass"] == 42 and r.failures() == []
+    assert r.report["summary"]["pass"] == 46 and r.failures() == []
     assert r.warnings == [], r.warnings
     assert r.provenance["manifestDigest"] == P.source_digest(ROOT)
     for path in (r.design_path, r.report_path, r.audit_path):
@@ -97,8 +98,15 @@ def test_reference_frame_passes(reference):
     with open(r.design_path, encoding="utf-8") as f:
         assert P.sha256_text(f.read()) == r.design_sha256
     text = r.text()
-    assert text.startswith("FSAE rule check: no rule fails. Formalised rules: 1 warning (should), 42 pass")
+    assert text.startswith("FSAE rule check: no rule fails. Formalised rules: 1 warning (should), 46 pass")
     assert "WARNING (SHOULD) V.1.4.2" in text and "[margin -12.3 mm, limit ≤ 75 mm]" in text
+    # export rounding at the Main Hoop base (2.8e-13 mm): the helmet line rules pass under A-FRONT-PLANE
+    assert "A-FRONT-PLANE applied" in text and "hoops: mainHoop 2 points onto x = 0 (at most 2.84e-13 mm)" in text
+    assert "results that depend on it: F.5.6.4.a, F.5.6.4.b" in text
+    with open(r.audit_path, encoding="utf-8") as f:
+        page = f.read()
+    assert "Input assumption A-FRONT-PLANE" in page and "Chassis.frontSnap_close" in page
+    assert "under A-FRONT-PLANE; as exported: undetermined" in page
 
 
 def test_tightest_passes(reference):

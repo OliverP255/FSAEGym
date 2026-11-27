@@ -146,7 +146,11 @@ def pieceSupI (d : Design) (e : Dir) (ρ : Rat) (s : Segment) : Interval :=
     let ea := edgeI e ρ a (s.tangentAt d a)
     let eb := edgeI e ρ b (s.tangentAt d b)
     let R := Interval.sqrt (s.radius2 d)
-    let circleHi := e.dot (s.center d) + R.hi + rabs ρ
+    -- The bend's circle reaches e·c + R·k(e, n) in direction e, where k(e, n) =
+    -- √(1 − (e·n̂)²) is how much of e lies in the bend's plane (0 when the plane
+    -- is normal to e); the tube adds at most |ρ|. `min` keeps this never wider
+    -- than the plain e·c + R.
+    let circleHi := e.dot (s.center d) + min R.hi (R.hi * (crossK e (s.axisN d)).hi) + rabs ρ
     ⟨max ea.lo eb.lo, max (max circleHi ea.hi) eb.hi⟩
 
 /-- Max of a list of intervals (lo of maxima, hi of maxima). Empty: [0, 0],

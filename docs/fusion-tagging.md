@@ -76,7 +76,7 @@ Where tubes meet, put the ends exactly on the other tube's centreline. Either sh
 
 Arguments are checked first. A bad member id, a role with no size, fillets that don't fit, a sharp corner or a non-planar bend raises `DrawError` (a `ValueError`) and draws nothing. Each member id may be used once per design.
 
-## 3. Draw the steering wheel and wheels
+## 3. Draw the steering wheel, wheels and driver template
 
 ```python
 drawing.draw_steering_wheel(design, (800, 0, 540), normal=(-0.94, 0, 0.342), outer_radius_mm=135)
@@ -88,6 +88,21 @@ for pos, c in (("FL", (1330, 600, 228.6)), ("FR", (1330, -600, 228.6)),
 - **Steering wheel**: the circle traced by the outer edge of the rim, in the rim's plane.
 - **Tyres**: the outer circle in the wheel's centre plane. `axis` is the axle direction.
 - **Wheel count**: tag all four wheels or none.
+
+```python
+drawing.draw_driver_template(design, hip_xz=(487.5, 200), back_angle_deg=40, neck_angle_deg=15)
+```
+
+- **Driver template**: the F.5.6.5 template (95th percentile male), as three tagged circles in the side-view plane `y = y_mm` (default 0). `hip_xz` is the hip centre. The two angles are the back line (hip to shoulder) and the neck line (shoulder to head), measured from vertical, positive leaning rearward.
+- **Where to put it** (F.5.6.6): seat in its rearmost position, hip on the seat bottom, shoulders against the seat back, head within 25 mm of the head restraint, pedals in their most forward position. The checker cannot see the seat or pedals, so F.5.6.6 is listed as needing evidence. So is F.5.6.4's "all of the team's drivers": the template stands in for them.
+- **What it is checked against**:
+  - F.5.6.4.a: the helmet circle is at least 50 mm below the line from the top of the Main Hoop to the top of the Front Hoop.
+  - F.5.6.4.b: the same, for the line from the top of the Main Hoop to the far end of each rearward Main Hoop Brace.
+  - F.5.6.4.c: if a Main Hoop Brace runs forward, no part of the helmet circle is behind the Main Hoop's rear surface.
+  - F.5.6.5: the template's dimensions.
+
+  Tops are the top outer surfaces. Each line is taken as infinite, and the whole circle must lie below it.
+- **Limitation**: F.5.6.4 is formalised for hoops in front-view planes (vertical in side view). A leaning Main Hoop or Front Hoop gives "undetermined", never a false pass.
 
 ## 4. Tilted tubes: how placement works
 
@@ -147,7 +162,7 @@ print(result.text())
 `check_rules` exports the design the same way as section 6, runs `chassis-check` on that exact file, and returns a `CheckResult`. Every verdict comes from the Lean checker, and each one is proved correct against a formal reading of the rule.
 
 **What `result.text()` gives you**, problems first:
-- a summary line, e.g. `FSAE rule check: 1 rule(s) FAIL. Formalised rules: 1 FAIL, 1 warning (should), 41 pass`;
+- a summary line, e.g. `FSAE rule check: 1 rule(s) FAIL. Formalised rules: 1 FAIL, 1 warning (should), 45 pass`;
 - every failing, undetermined or warning rule, with the rulebook text, each formal reading that does not pass, and each finding that does not pass. A measured finding shows its margin and limit, e.g. `[margin -0.02 mm, limit ≥ 380 mm]`;
 - the tightest passes, the passing measurements closest to a limit, so you can see what a change might break;
 - input assumptions used (see below), export warnings, and checker warnings.
@@ -172,6 +187,8 @@ print(result.text())
 - `depends on interpretation` means the rule's readings disagree. Raise it with the team rather than picking one.
 - `warning` means a "should" rule is not met.
 
+**Input assumption A-FRONT-PLANE**: the F.5.6.4 helmet rules need each hoop in one front-view plane x = x0. CAD rounding can leave a hoop's points ~10⁻¹³ mm off it. If every centreline point of a hoop (its nodes and bend via points) is within 10⁻⁹ mm of one such plane, the checker moves those points onto it, in x only. It marks any rule whose result changes as `[under A-FRONT-PLANE; as exported: ...]`. Nodes are shared, so tubes that end at a moved node move with it. This runs before A-LATERAL-PLANE.
+
 **Input assumption A-LATERAL-PLANE**: CAD rounding can leave a bend ~10⁻¹⁴ mm off a plane containing the lateral direction, for example on a leaning hoop. The checker then moves the bend's via point onto that plane, by at most 10⁻⁹ mm, and reports any rule whose result changes as `[under A-LATERAL-PLANE; as exported: ...]`. `check_rules(design, strict=True)` turns this off.
 
 **Options**: `strict=True` (no input assumptions), `export_strict=True` (export warnings stop the check), `certificates=[...]` (as for export), `out_dir=...` (default `<temp>/fsae_check/<document>`), `audit=False`.
@@ -194,6 +211,7 @@ If you draw curves yourself, tag them with `fsae_export.tagging`:
 tagging.tag_member([line1, arc1, line2], "MH", "mainHoop", size="A")     # or od_mm=..., wall_mm=...
 tagging.tag_steering_wheel(circle)
 tagging.tag_wheel(circle, "FL", 177.8)
+tagging.tag_driver_template(circle, "hip")      # "shoulder", "head"; radii 100, 100, 150 mm, drawn with normal along y
 ```
 
 The rules are the same as above: one smooth open chain per member id, in the root component, with consistent attributes on every curve. The attribute contract (group `fsae`) is in `fsae_export/contract.py`.

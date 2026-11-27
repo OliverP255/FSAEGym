@@ -26,7 +26,7 @@ from . import contract as C
 from . import geometry as G
 from .joints import joint_problems
 from .jsonout import dumps
-from .model import Certificate, Design, Member, Node, Point, Segment, Source, SteeringWheel, Wheel
+from .model import Certificate, Design, DriverTemplate, Member, Node, Point, Segment, Source, SteeringWheel, Wheel
 from .numbers import NumberError, cm_to_mm, float_to_decimal, parse_mm
 from .validate import diagnose, validate_text
 
@@ -196,6 +196,8 @@ def _check_ref_entity(e: RawEntity, problems: List[str]):
         return None
     if ref == "steeringWheel":
         return SteeringWheel(center, normal, radius)
+    if ref == "driverTemplate":
+        return _template_circle(e, center, normal, radius, problems)
     pos = e.attrs["wheel"]
     if pos not in C.WHEEL_POSITIONS:
         problems.append(f"{e.where}: fsae.wheel is {_quote(pos)}; expected one of "
@@ -207,6 +209,57 @@ def _check_ref_entity(e: RawEntity, problems: List[str]):
         problems.append(f"{e.where}: fsae.width: {err}")
         return None
     return Wheel(pos, center, normal, radius, width)
+
+
+@dataclass
+class _TemplateCircle:
+    part: str
+    center: Point
+    where: str
+
+
+# Lateral (y) normals: the template is drawn in a side-view plane. Exporter-only.
+TEMPLATE_NORMAL_TOL = Fraction(1, 10 ** 9)
+
+
+def _template_circle(e: RawEntity, center: Point, normal: Point, radius, problems: List[str]):
+    part = e.attrs["part"]
+    if part not in C.TEMPLATE_PARTS:
+        problems.append(f"{e.where}: fsae.part is {_quote(part)}; expected one of {', '.join(C.TEMPLATE_PARTS)}")
+        return None
+    want = C.TEMPLATE_RADII[part]
+    if abs(Fraction(radius) - want) > C.MERGE_TOL:
+        problems.append(f"{e.where}: the driver template's {part} circle must have radius {want} mm "
+                        f"(F.5.6.5: diameter {2 * want} mm); got {radius} mm")
+        return None
+    nx, ny, nz = (Fraction(x) for x in normal)
+    if ny == 0 or abs(nx) > TEMPLATE_NORMAL_TOL * abs(ny) or abs(nz) > TEMPLATE_NORMAL_TOL * abs(ny):
+        problems.append(f"{e.where}: the driver template's {part} circle must be drawn in a side-view plane "
+                        f"(normal along y); got normal {tuple(normal)}")
+        return None
+    return _TemplateCircle(part, center, e.where)
+
+
+def _template(circles: List["_TemplateCircle"], problems: List[str]) -> Optional[DriverTemplate]:
+    """None, or exactly one circle of each part, all in one side-view plane."""
+    if not circles:
+        return None
+    parts = [c.part for c in circles]
+    bad = False
+    for p in C.TEMPLATE_PARTS:
+        if parts.count(p) != 1:
+            problems.append(f"driver template: {parts.count(p)} circles are tagged fsae.part={p}; "
+                            f"tag exactly one (or no template circles at all)")
+            bad = True
+    if bad:
+        return None
+    by = {c.part: c for c in circles}
+    ys = [Fraction(by[p].center[1]) for p in C.TEMPLATE_PARTS]
+    if max(ys) - min(ys) > C.MERGE_TOL:
+        problems.append(f"driver template: its circles must share one side-view plane (centre y "
+                        f"{', '.join(str(by[p].center[1]) for p in C.TEMPLATE_PARTS)} mm)")
+        return None
+    return DriverTemplate(*(by[p].center for p in C.TEMPLATE_PARTS))
 
 
 # ------------------------------------------------------------------ nodes
@@ -392,6 +445,7 @@ def build_design(raw: RawDesign, certificates: Optional[Sequence[dict]] = None,
     curves: List[_MemberCurve] = []
     steering: List[SteeringWheel] = []
     wheels: List[Wheel] = []
+    template_circles: List[_TemplateCircle] = []
     for e in sorted(raw.entities, key=lambda e: e.token):
         has_member, has_ref = "member" in e.attrs, "ref" in e.attrs
         if has_member and has_ref:
@@ -406,11 +460,14 @@ def build_design(raw: RawDesign, certificates: Optional[Sequence[dict]] = None,
                 steering.append(r)
             elif isinstance(r, Wheel):
                 wheels.append(r)
+            elif isinstance(r, _TemplateCircle):
+                template_circles.append(r)
         else:
             problems.append(f"{e.where}: has fsae attributes {sorted(e.attrs)} but neither "
                             f"fsae.member nor fsae.ref")
     if len(steering) > 1:
         problems.append(f"{len(steering)} circles are tagged fsae.ref=steeringWheel; tag exactly one")
+    template = _template(template_circles, problems)
     positions = [w.position for w in wheels]
     for p in C.WHEEL_POSITIONS:
         if positions.count(p) > 1:
@@ -470,6 +527,7 @@ def build_design(raw: RawDesign, certificates: Optional[Sequence[dict]] = None,
         steering_wheel=steering[0] if steering else None,
         wheels=sorted(wheels, key=lambda w: order[w.position]),
         certificates=certs,
+        driver_template=template,
     )
     problems = diagnose(design)
     if problems:

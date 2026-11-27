@@ -300,3 +300,79 @@ def test_tagging_helpers_validate_before_writing():
     assert {a.name: a.value for a in c.attributes.itemsByGroup("fsae")}["od"] == "25.4"
     tagging.tag_member([c], "T9", "mainHoop", "steel", "round", "25.4", "2.4")  # retag replaces
     assert {a.name: a.value for a in c.attributes.itemsByGroup("fsae")}["member"] == "T9"
+
+
+# ---------------------------------------------------------------- driver template (F.5.6.5)
+
+def template_circles(fb, parts=("hip", "shoulder", "head"), y=0.0, radius=None, normal=(0, 1, 0)):
+    from fsae_export import contract as C, drawing
+    centres = drawing.driver_template_centres((487.5, 200.0), 40.0, 15.0, y)
+    out = {}
+    for p in parts:
+        c = fb.circle(centres[p], normal, radius or float(C.TEMPLATE_RADII[p]))
+        tagging.tag_driver_template(c, p)
+        out[p] = c
+    return centres, out
+
+
+def test_driver_template_is_exported():
+    import json
+    fb = base()
+    tag([line(fb, (0, 0, 0), (500, 0, 0))])
+    centres, _ = template_circles(fb, y=12.5)
+    text, _ = export_text(fusion_adapter.collect(fb.design), exported_at=STAMP)
+    t = json.loads(text)["driverTemplate"]
+    for p in ("hip", "shoulder", "head"):
+        assert [t[p][k] for k in "xyz"] == pytest.approx(centres[p], abs=1e-6)
+
+
+def test_no_template_is_fine():
+    fb = base()
+    tag([line(fb, (0, 0, 0), (500, 0, 0))])
+    text, _ = export_text(fusion_adapter.collect(fb.design), exported_at=STAMP)
+    assert "driverTemplate" not in text
+
+
+@pytest.mark.parametrize("kw, expect", [
+    (dict(parts=("hip", "shoulder")), "driver template: 0 circles are tagged fsae.part=head"),
+    (dict(parts=("hip", "hip", "shoulder", "head")), "driver template: 2 circles are tagged fsae.part=hip"),
+    (dict(radius=101.0, parts=("hip",)), "the driver template's hip circle must have radius 100 mm"),
+    (dict(normal=(1, 0, 0)), "must be drawn in a side-view plane (normal along y)"),
+    (dict(normal=(0, 1, 1e-6)), "must be drawn in a side-view plane (normal along y)"),
+])
+def test_bad_driver_template(kw, expect):
+    fb = base()
+    tag([line(fb, (0, 0, 0), (500, 0, 0))])
+    template_circles(fb, **kw)
+    assert expect in problems(fb)
+
+
+def test_driver_template_circles_in_different_planes():
+    fb = base()
+    tag([line(fb, (0, 0, 0), (500, 0, 0))])
+    from fsae_export import contract as C
+    template_circles(fb, parts=("hip", "shoulder"))
+    c = fb.circle((100.0, 5.0, 846.0), (0, 1, 0), float(C.TEMPLATE_RADII["head"]))
+    tagging.tag_driver_template(c, "head")
+    assert "driver template: its circles must share one side-view plane" in problems(fb)
+
+
+@pytest.mark.parametrize("attrs, expect", [
+    ({"ref": "driverTemplate"}, "missing attribute fsae.part"),
+    ({"ref": "driverTemplate", "part": "neck"}, 'fsae.part is "neck"'),
+])
+def test_bad_driver_template_tags(attrs, expect):
+    fb = base()
+    tag([line(fb, (0, 0, 0), (500, 0, 0))])
+    c = fb.circle((0, 0, 500), (0, 1, 0), 100)
+    for k, v in attrs.items():
+        c.attributes.add("fsae", k, v)
+    assert expect in problems(fb)
+
+
+def test_tag_driver_template_rejects_unknown_part():
+    fb = base()
+    c = fb.circle((0, 0, 500), (0, 1, 0), 100)
+    with pytest.raises(tagging.TagError):
+        tagging.tag_driver_template(c, "neck")
+    assert c.attributes.itemsByGroup("fsae") == []

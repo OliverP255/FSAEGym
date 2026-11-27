@@ -172,6 +172,14 @@ def SteeringOK (s : SteeringWheel) : Prop :=
 
 instance (s : SteeringWheel) : Decidable (SteeringOK s) := by unfold SteeringOK; infer_instance
 
+/-- The template's circle centres are in range. Its F.5.6.5 dimensions are a
+rule check (F.5.6.5), not part of the gate, so a mis-sized template does not
+stop every other rule from being checked. -/
+def TemplateOK (t : DriverTemplate) : Prop :=
+  InBounds t.hip ∧ InBounds t.shoulder ∧ InBounds t.head
+
+instance (t : DriverTemplate) : Decidable (TemplateOK t) := by unfold TemplateOK; infer_instance
+
 def WheelOK (w : Wheel) : Prop :=
   InBounds w.center ∧ w.axis ≠ Vec3.zero ∧
   Limits.wheelRadiusMin ≤ w.radius ∧ w.radius ≤ Limits.wheelRadiusMax ∧
@@ -238,6 +246,7 @@ structure Design.WellFormed (d : Design) : Prop where
   wheels : ∀ w ∈ d.wheels, WheelOK w
   wheelSet : WheelSetOK d.wheels
   certificates : ∀ c ∈ d.certificates, CertOK c
+  template : ∀ t ∈ d.driverTemplate.toList, TemplateOK t
 
 theorem Design.WellFormed.iff (d : Design) :
     d.WellFormed ↔
@@ -246,9 +255,9 @@ theorem Design.WellFormed.iff (d : Design) :
        (∀ m ∈ d.members, validId m.id = true) ∧ (d.members.map (·.id)).Nodup ∧
        (∀ m ∈ d.members, MemberOK d m) ∧ (∀ s ∈ d.steeringWheel.toList, SteeringOK s) ∧
        (∀ w ∈ d.wheels, WheelOK w) ∧ WheelSetOK d.wheels ∧
-       (∀ c ∈ d.certificates, CertOK c)) :=
-  ⟨fun h => ⟨h.1, h.2, h.3, h.4, h.5, h.6, h.7, h.8, h.9, h.10, h.11⟩,
-   fun ⟨a, b, c, e, f, g, k, l, n, o, q⟩ => ⟨a, b, c, e, f, g, k, l, n, o, q⟩⟩
+       (∀ c ∈ d.certificates, CertOK c) ∧ (∀ t ∈ d.driverTemplate.toList, TemplateOK t)) :=
+  ⟨fun h => ⟨h.1, h.2, h.3, h.4, h.5, h.6, h.7, h.8, h.9, h.10, h.11, h.12⟩,
+   fun ⟨a, b, c, e, f, g, k, l, n, o, q, r⟩ => ⟨a, b, c, e, f, g, k, l, n, o, q, r⟩⟩
 
 instance (d : Design) : Decidable d.WellFormed :=
   decidable_of_iff _ (Design.WellFormed.iff d).symm
@@ -391,11 +400,15 @@ def certificatesDiag (d : Design) : List String :=
   collectFrom (fun i c => check (CertOK c)
     (fun _ => s!"certificates[{i}]: need a rule id like F.8.8.2.a (got {quote c.rule}), a quantity and optional subject {idRule}, a non-empty source, and |value| ≤ {fmt Limits.certValue}")) 0 d.certificates
 
+def templateDiag (d : Design) : List String :=
+  collectFrom (fun _ t => check (TemplateOK t)
+    (fun _ => s!"driverTemplate: every centre must be within ±{fmt Limits.coord} mm (got hip {fmtVec t.hip}, shoulder {fmtVec t.shoulder}, head {fmtVec t.head})")) 0 d.driverTemplate.toList
+
 /-- Every problem with a design, as messages naming the JSON location. -/
 def diagnose (d : Design) : List String :=
   nodeIdsDiag d ++ nodeBoundsDiag d ++ nodeIdsUniqueDiag d ++ nodesSeparatedDiag d ++
   memberIdsDiag d ++ memberIdsUniqueDiag d ++ membersDiag d ++
-  steeringDiag d ++ wheelsDiag d ++ wheelSetDiag d ++ certificatesDiag d
+  steeringDiag d ++ wheelsDiag d ++ wheelSetDiag d ++ certificatesDiag d ++ templateDiag d
 
 theorem nodeIdsDiag_eq_nil (d : Design) :
     nodeIdsDiag d = [] ↔ ∀ n ∈ d.nodes, validId n.id = true := by
@@ -437,13 +450,18 @@ theorem certificatesDiag_eq_nil (d : Design) :
   unfold certificatesDiag
   exact collectFrom_eq_nil _ CertOK (fun _ _ => check_eq_nil _ _) _ _
 
+theorem templateDiag_eq_nil (d : Design) :
+    templateDiag d = [] ↔ ∀ t ∈ d.driverTemplate.toList, TemplateOK t := by
+  unfold templateDiag
+  exact collectFrom_eq_nil _ TemplateOK (fun _ _ => check_eq_nil _ _) _ _
+
 /-- The diagnostics are empty exactly when the design is well-formed. -/
 theorem diagnose_eq_nil_iff (d : Design) : diagnose d = [] ↔ d.WellFormed := by
   rw [Design.WellFormed.iff]
   simp only [diagnose, List.append_eq_nil_iff, nodeIdsUniqueDiag, memberIdsUniqueDiag,
     wheelSetDiag, check_eq_nil, nodeIdsDiag_eq_nil, nodeBoundsDiag_eq_nil,
     nodesSeparatedDiag_eq_nil, memberIdsDiag_eq_nil, membersDiag_eq_nil, steeringDiag_eq_nil,
-    wheelsDiag_eq_nil, certificatesDiag_eq_nil, and_assoc]
+    wheelsDiag_eq_nil, certificatesDiag_eq_nil, templateDiag_eq_nil, and_assoc]
 
 end Chassis
 

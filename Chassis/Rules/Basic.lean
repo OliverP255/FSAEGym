@@ -90,9 +90,10 @@ def fmt3 (q : Rat) : String :=
   let pad := String.ofList (List.replicate (3 - fracS.length) '0')
   (if neg && n != 0 then "-" else "") ++ toString whole ++ "." ++ pad ++ fracS
 
-/-- A non-negative float rounded to 3 decimal places, for messages. -/
+/-- A float rounded to 3 decimal places, for messages. -/
 def fmtF3 (v : Float) : String :=
-  fmt3 (((Float.abs v * 1000).round.toUInt64.toNat : Nat) / (1000 : Rat))
+  let q : Rat := ((Float.abs v * 1000).round.toUInt64.toNat : Nat) / (1000 : Rat)
+  fmt3 (if v < 0 then -q else q)
 
 /-- An interval as one number when both ends round the same, else lo..hi. -/
 def fmtI (I : Interval) : String :=

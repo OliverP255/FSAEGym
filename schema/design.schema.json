@@ -384,6 +384,27 @@
           }
         }
       }
+    },
+    "driverTemplate": {
+      "description": "Centres (mm) of the F.5.6.5 95th percentile male template's circles, drawn in one side-view plane: hip and shoulder (200 mm diameter), head with helmet (300 mm). The sizes are fixed by the rule, so only centres are given.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hip",
+        "shoulder",
+        "head"
+      ],
+      "properties": {
+        "hip": {
+          "$ref": "#/$defs/point"
+        },
+        "shoulder": {
+          "$ref": "#/$defs/point"
+        },
+        "head": {
+          "$ref": "#/$defs/point"
+        }
+      }
     }
   }
 }

@@ -1,6 +1,7 @@
 import ChassisProofs.Rules.Sizes
 import ChassisProofs.Rules.Geometry
 import ChassisProofs.Rules.Structure
+import ChassisProofs.Rules.Template
 import ChassisProofs.Idealise
 
 /-!
@@ -83,30 +84,36 @@ def verified : List VerifiedRule := [
   ⟨F_6_5_1_b, F_6_5_1_b.Spec, F_6_5_1_b.decides⟩,
   ⟨F_6_6_2_a, F_6_6_2_a.Spec, F_6_6_2_a.decides⟩,
   ⟨F_6_6_2_b, F_6_6_2_b.Spec, F_6_6_2_b.decides⟩,
-  ⟨F_5_10_1_a, F_5_10_1_a.Spec, F_5_10_1_a.decides⟩
+  ⟨F_5_10_1_a, F_5_10_1_a.Spec, F_5_10_1_a.decides⟩,
+  -- E. driver template
+  ⟨F_5_6_5, F_5_6_5.Spec, F_5_6_5.decides⟩,
+  ⟨F_5_6_4_a, F_5_6_4_a.Spec, F_5_6_4_a.decides⟩,
+  ⟨F_5_6_4_b, F_5_6_4_b.Spec, F_5_6_4_b.decides⟩,
+  ⟨F_5_6_4_c, F_5_6_4_c.Spec, F_5_6_4_c.decides⟩
 ]
 
 /-- The checks with proofs are exactly the checks the command runs, in order. -/
 theorem all_checks_verified : verified.map (·.entry) = allChecks := rfl
 
-/-! ## Results under A-LATERAL-PLANE
+/-! ## Results under the input assumptions
 
-`chassis-check` reports a rule as "under A-LATERAL-PLANE" when its verdict on
+`chassis-check` reports a rule as "under A-FRONT-PLANE" or "under
+A-LATERAL-PLANE" when its verdict on
 `idealise d` differs from its verdict on `d`, the design as exported. What
 such a pass or fail means: -/
 
-/-- A pass under A-LATERAL-PLANE: the rule's statement holds for a design that
-differs from the exported one only in bend via points, each moved by at most
-10⁻⁹ mm (`idealise_close`). -/
+/-- A pass under the input assumptions: the rule's statement holds for a design
+reached from the exported one by A-FRONT-PLANE and A-LATERAL-PLANE, each step
+moving points by at most 10⁻⁹ mm and changing nothing else (`idealise_close`). -/
 theorem VerifiedRule.sound_idealised (r : VerifiedRule) (d : Design)
     (h : r.entry.decide (idealise d) = .yes) :
-    ViaClose bendPlaneTol d (idealise d) ∧ r.Spec (idealise d) :=
+    IdealiseClose bendPlaneTol d (idealise d) ∧ r.Spec (idealise d) :=
   ⟨idealise_close d, r.sound _ h⟩
 
-/-- A fail under A-LATERAL-PLANE: the rule's statement is false for that design. -/
+/-- A fail under the input assumptions: the rule's statement is false for that design. -/
 theorem VerifiedRule.refute_idealised (r : VerifiedRule) (d : Design)
     (h : r.entry.decide (idealise d) = .no) :
-    ViaClose bendPlaneTol d (idealise d) ∧ ¬ r.Spec (idealise d) :=
+    IdealiseClose bendPlaneTol d (idealise d) ∧ ¬ r.Spec (idealise d) :=
   ⟨idealise_close d, r.refute _ h⟩
 
 end Chassis

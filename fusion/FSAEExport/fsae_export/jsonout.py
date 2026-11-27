@@ -62,6 +62,9 @@ def to_obj(d: Design) -> dict:
     if d.steering_wheel is not None:
         s = d.steering_wheel
         out["steeringWheel"] = {"center": _pt(s.center), "normal": _pt(s.normal), "outerRadius": _Num(s.outer_radius)}
+    if d.driver_template is not None:
+        t = d.driver_template
+        out["driverTemplate"] = {"hip": _pt(t.hip), "shoulder": _pt(t.shoulder), "head": _pt(t.head)}
     if d.wheels:
         out["wheels"] = [
             {"position": w.position, "center": _pt(w.center), "axis": _pt(w.axis),

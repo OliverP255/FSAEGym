@@ -146,6 +146,13 @@ def parseSteeringWheel (path : String) (j : Json) : M SteeringWheel := do
            normal := ← field path kvs "normal" parsePoint,
            outerRadius := ← field path kvs "outerRadius" asRat }
 
+def parseDriverTemplate (path : String) (j : Json) : M DriverTemplate := do
+  let kvs ← fields path j
+  expectKeys path kvs ["hip", "shoulder", "head"]
+  return { hip := ← field path kvs "hip" parsePoint,
+           shoulder := ← field path kvs "shoulder" parsePoint,
+           head := ← field path kvs "head" parsePoint }
+
 def parseWheel (path : String) (j : Json) : M Wheel := do
   let kvs ← fields path j
   expectKeys path kvs ["position", "center", "axis", "radius", "width"]
@@ -199,7 +206,7 @@ def parseDesignJson (j : Json) : M Design := do
   let path := "$"
   let kvs ← fields path j
   expectKeys path kvs ["format", "formatVersion", "units", "source", "vehicle", "nodes", "members"]
-    ["steeringWheel", "wheels", "certificates"]
+    ["steeringWheel", "wheels", "certificates", "driverTemplate"]
   let fmtName ← field path kvs "format" asString
   unless fmtName == formatName do
     throw s!"$.format: expected {quote formatName} (got {quote fmtName})"
@@ -224,7 +231,10 @@ def parseDesignJson (j : Json) : M Design := do
   let certificates ← match ← get? path kvs "certificates" with
     | none => pure []
     | some cj => do mapIdx "$.certificates" (← asArray "$.certificates" cj) parseCertificate
-  return { source, vehicle, nodes, members, steeringWheel, wheels, certificates }
+  let driverTemplate ← match ← get? path kvs "driverTemplate" with
+    | none => pure none
+    | some tj => some <$> parseDriverTemplate "$.driverTemplate" tj
+  return { source, vehicle, nodes, members, steeringWheel, wheels, certificates, driverTemplate }
 
 /-- The whole pipeline from text. Errors are returned as a list so the AI loop
 can fix several problems per round. -/

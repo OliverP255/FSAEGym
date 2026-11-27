@@ -28,6 +28,7 @@
 | `steeringWheel` | no | `{"center", "normal", "outerRadius"}` |
 | `wheels` | no | none, or exactly one each of `FL`, `FR`, `RL`, `RR` |
 | `certificates` | no | evidence from FEA or tests, for rules geometry can't settle |
+| `driverTemplate` | no | `{"hip", "shoulder", "head"}`: centres of the F.5.6.5 driver template's circles |
 
 ## Nodes
 
@@ -89,6 +90,19 @@ A tube that ends on the middle of another tube (a T-junction) needs nothing spec
 - **Steering wheel**: the circle swept by the outer edge of the rim. It covers every angular position of the wheel, which is what F.5.7.4 asks about.
 - **Wheels**: each tyre's outer circle in the wheel's centre plane. `axis` is the axle direction.
 - **Normals and axes**: directions only. They need not be unit length but must be non-zero.
+
+## Driver template
+
+```json
+"driverTemplate": {"hip": {"x": 487.5, "y": 0, "z": 200}, "shoulder": {"x": 172.537, "y": 0, "z": 575.362},
+                   "head": {"x": 100.068, "y": 0, "z": 845.821}}
+```
+
+- **What it is**: the F.5.6.5 template (95th percentile male) as placed in the cockpit. Hip and shoulder circles are 200 mm across and the head circle (with helmet) is 300 mm. The rule fixes those sizes, so only the centres are stored.
+- **Shape**: all three centres in one side-view plane (the same `y`), hip to shoulder 490 mm, shoulder to head 280 mm. F.5.6.5 checks this, to 0.001 mm.
+- **Position**: F.5.6.6 says where it goes: seat rearmost, hip on the seat bottom, shoulders on the seat back, head within 25 mm of the head restraint, pedals forward. The seat, pedals and head restraint are not in this format, so the checker takes the position as given and lists F.5.6.6 as needing evidence.
+- **Optional**: without it, F.5.6.4.a–c and F.5.6.5 are undetermined.
+- **Limits**: each centre within ±10000 mm.
 
 ## Certificates
 

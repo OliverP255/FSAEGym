@@ -28,6 +28,35 @@ theorem Dir.dotR_le_sqrt (e : Dir) (v : RV) : e.dotR v ≤ Real.sqrt (RV.normSq 
 
 theorem kR_nonneg (e : Dir) (t : RV) : 0 ≤ kR e t := Real.sqrt_nonneg _
 
+/-- A vector normal to `n` reaches at most `|w|·k(e, n)` in direction `e`
+(Cauchy–Schwarz in the plane normal to `n`). -/
+theorem Dir.dotR_le_inPlane (e : Dir) (w n : RV) (h : RV.dot w n = 0) :
+    e.dotR w ≤ Real.sqrt (RV.normSq w) * kR e n := by
+  by_cases hn : RV.normSq n = 0
+  · have : kR e n = 1 := by unfold kR; rw [hn, div_zero, sub_zero, Real.sqrt_one]
+    rw [this, mul_one]; exact Dir.dotR_le_sqrt e w
+  · have hpos : 0 < RV.normSq n := lt_of_le_of_ne (RV.normSq_nonneg n) (Ne.symm hn)
+    have key : (e.dotR w) ^ 2 ≤ RV.normSq w * (1 - (e.dotR n) ^ 2 / RV.normSq n) := by
+      rw [show RV.normSq w * (1 - (e.dotR n) ^ 2 / RV.normSq n) =
+          (RV.normSq w * RV.normSq n - (e.dotR n) ^ 2 * RV.normSq w) / RV.normSq n by field_simp]
+      rw [le_div_iff₀ hpos]
+      unfold RV.dot at h
+      have hx : (w.x * n.x) ^ 2 = (w.y * n.y + w.z * n.z) ^ 2 := by
+        rw [show w.x * n.x = -(w.y * n.y + w.z * n.z) by linarith]; ring
+      have hy : (w.y * n.y) ^ 2 = (w.x * n.x + w.z * n.z) ^ 2 := by
+        rw [show w.y * n.y = -(w.x * n.x + w.z * n.z) by linarith]; ring
+      have hz : (w.z * n.z) ^ 2 = (w.x * n.x + w.y * n.y) ^ 2 := by
+        rw [show w.z * n.z = -(w.x * n.x + w.y * n.y) by linarith]; ring
+      rw [RV.normSq_eq, RV.normSq_eq]
+      rcases e with ⟨ax, ng⟩
+      cases ax <;> cases ng <;> simp only [Dir.dotR, ite_true, ite_false, Bool.false_eq_true] <;>
+        nlinarith [sq_nonneg (w.y * n.z - w.z * n.y), sq_nonneg (w.x * n.z - w.z * n.x),
+          sq_nonneg (w.x * n.y - w.y * n.x)]
+    calc e.dotR w ≤ |e.dotR w| := le_abs_self _
+      _ = Real.sqrt ((e.dotR w) ^ 2) := (Real.sqrt_sq_eq_abs _).symm
+      _ ≤ Real.sqrt (RV.normSq w * (1 - (e.dotR n) ^ 2 / RV.normSq n)) := Real.sqrt_le_sqrt key
+      _ = Real.sqrt (RV.normSq w) * kR e n := by unfold kR; rw [Real.sqrt_mul (RV.normSq_nonneg w)]
+
 theorem kR_le_one (e : Dir) (t : RV) : kR e t ≤ 1 := by
   unfold kR
   rw [show (1 : ℝ) = Real.sqrt 1 by rw [Real.sqrt_one]]
@@ -117,19 +146,35 @@ theorem pieceBound (d : Design) (e : Dir) (ρ : ℚ) (s : Segment) :
     constructor
     · rintro w ⟨p, hp, rfl⟩
       push_cast [rabs_cast, Dir.cast_dot]
-      rcases hp with rfl | rfl | ⟨hcirc, _, _⟩
+      rcases hp with rfl | rfl | ⟨hcirc, hplane, _⟩
       · have := ha.2; exact le_trans this (le_trans (le_max_right _ _) (le_max_left _ _))
       · have := hb.2; exact le_trans this (le_max_right _ _)
-      · -- e·p ≤ e·c + |p − c| = e·c + R, and ρ·k ≤ |ρ|
+      · -- e·p ≤ e·c + |p − c|·min(1, k(e, n)) ≤ e·c + min(R, R·k), and ρ·k ≤ |ρ|
         set c := (Segment.center d (.arc i v j)).toR
         have h1 : e.dotR p ≤ e.dotR c + Real.sqrt (RV.normSq (p - c)) := by
           have := Dir.dotR_le_sqrt e (p - c); rw [Dir.dotR_sub] at this; linarith
+        have h1' : e.dotR p ≤ e.dotR c +
+            Real.sqrt (RV.normSq (p - c)) * kR e (Segment.axisN d (.arc i v j)).toR := by
+          have := Dir.dotR_le_inPlane e (p - c) (Segment.axisN d (.arc i v j)).toR hplane
+          rw [Dir.dotR_sub] at this; linarith
         have hRr : Real.sqrt (RV.normSq (p - c)) ≤ ((Interval.sqrt (Segment.radius2 d (.arc i v j))).hi : ℝ) := by
           have : RV.normSq (p - c) = ((Segment.radius2 d (.arc i v j) : ℚ) : ℝ) := by
             have hc : c = (circumcentre a v b).toR := rfl
             rw [hc, hcirc]; unfold Segment.radius2; rw [Vec3.cast_normSq, Vec3.toR_sub]; rfl
           rw [this]; exact hR.2
+        have hK := (holds_crossK e (Segment.axisN d (.arc i v j))).2
+        have hmul : Real.sqrt (RV.normSq (p - c)) * kR e (Segment.axisN d (.arc i v j)).toR ≤
+            ((Interval.sqrt (Segment.radius2 d (.arc i v j))).hi : ℝ) *
+              ((crossK e (Segment.axisN d (.arc i v j))).hi : ℝ) :=
+          mul_le_mul hRr hK (kR_nonneg _ _) (le_trans (Real.sqrt_nonneg _) hRr)
         have h3 := rho_k_le (ρ : ℝ) e (tangentR d (.arc i v j) p)
+        have hmin : e.dotR p ≤ e.dotR c + min ((Interval.sqrt (Segment.radius2 d (.arc i v j))).hi : ℝ)
+            (((Interval.sqrt (Segment.radius2 d (.arc i v j))).hi : ℝ) *
+              ((crossK e (Segment.axisN d (.arc i v j))).hi : ℝ)) := by
+          rcases min_cases ((Interval.sqrt (Segment.radius2 d (.arc i v j))).hi : ℝ)
+              (((Interval.sqrt (Segment.radius2 d (.arc i v j))).hi : ℝ) *
+                ((crossK e (Segment.axisN d (.arc i v j))).hi : ℝ)) with ⟨hm, _⟩ | ⟨hm, _⟩ <;>
+            rw [hm] <;> linarith
         unfold edgeR
         refine le_trans ?_ (le_trans (le_max_left _ _) (le_max_left _ _))
         linarith

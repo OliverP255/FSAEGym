@@ -213,11 +213,25 @@ def _assumptions(res, manifest: Optional[dict]) -> str:
     out = []
     for a in res.report.get("assumptions", []):
         dep = [r["id"] for r in res.rules() if a["id"] in r.get("assumptions", [])]
-        rows = "".join(f"<tr><td>{e(b['member'])}</td><td>{e(b['segment'])}</td><td>{e(b['from'])} → "
-                       f"{e(b['to'])}</td><td class=\"num\">{e(fmt_num(b['movedMm']))} mm</td></tr>" for b in a["bends"])
-        thms = " ".join(_decl(_framework(manifest, n), n) for n in
-                        ("Chassis.idealise_close", "Chassis.idealiseSeg_lateral", "Chassis.bendMoves_moved2",
-                         "Chassis.VerifiedRule.sound_idealised"))
+        if "hoops" in a:
+            head = "<th>Hoop</th><th>Points</th><th>Moved onto</th><th>Largest move</th>"
+            rows = "".join(f"<tr><td>{e(h['role'])}</td><td class=\"num\">{e(h['points'])}</td><td>x = "
+                           f"{e(fmt_num(h['x']))} mm</td><td class=\"num\">{e(fmt_num(h['maxMovedMm']))} mm</td></tr>"
+                           for h in a["hoops"])
+            names = ("Chassis.frontSnap_close", "Chassis.idealise_close", "Chassis.VerifiedRule.sound_idealised")
+            proved = ("Proved: only the x coordinates of nodes and bend via points move, each by at most the "
+                      "tolerance, and nothing else in the design changes. Nodes are shared, so a member that ends "
+                      "at a moved hoop node moves with it. The distances above are reported by the checker, not proved.")
+        else:
+            head = "<th>Member</th><th>Segment</th><th>Bend</th><th>Via point moved</th>"
+            rows = "".join(f"<tr><td>{e(b['member'])}</td><td>{e(b['segment'])}</td><td>{e(b['from'])} → "
+                           f"{e(b['to'])}</td><td class=\"num\">{e(fmt_num(b['movedMm']))} mm</td></tr>"
+                           for b in a.get("bends", []))
+            names = ("Chassis.lateralSnap_close", "Chassis.idealiseSeg_lateral", "Chassis.bendMoves_moved2",
+                     "Chassis.idealise_close", "Chassis.VerifiedRule.sound_idealised")
+            proved = ("Proved: only bend via points move, each by at most the tolerance; every moved bend then lies "
+                      "exactly in a plane containing the lateral direction; the distances above are the real moves.")
+        thms = " ".join(_decl(_framework(manifest, n), n) for n in names)
         if a["applied"]:
             state = (f"Applied. {len(dep)} rule result{' depends' if len(dep) == 1 else 's depend'} on it: "
                      + (", ".join(f"<a href=\"#{_anchor(x)}\">{e(x)}</a>" for x in dep) or "none")
@@ -229,11 +243,8 @@ def _assumptions(res, manifest: Optional[dict]) -> str:
         out.append(
             f"<div class=\"box\"><h3>Input assumption {e(a['id'])}</h3><p>{e(a['statement'][0].upper() + a['statement'][1:])}"
             f" (tolerance {e(fmt_num(a['toleranceMm']))} mm).</p><p>{state}</p>"
-            f"<div class=\"tablewrap\"><table><thead><tr><th>Member</th><th>Segment</th><th>Bend</th>"
-            f"<th>Via point moved</th></tr></thead><tbody>{rows}</tbody></table></div>"
-            f"<p class=\"proof\">Proved: only bend via points move, each by at most the tolerance; every moved bend "
-            f"then lies exactly in a plane containing the lateral direction; the distances above are the real "
-            f"moves. {thms}</p></div>")
+            f"<div class=\"tablewrap\"><table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>"
+            f"<p class=\"proof\">{e(proved)} {thms}</p></div>")
     if not out:
         return ""
     return "<section id=\"assumptions\"><h2>Assumptions</h2>" + "".join(out) + "</section>"
@@ -256,6 +267,9 @@ def _trust(res, manifest: Optional[dict]) -> str:
                "stand-in API, and <code>fusion/FSAESelfTest</code> checks them in real Fusion.</li>"
                "<li>Lean's kernel, compiler and JSON parser.</li>"
                "<li>Input assumptions, where a result is marked as depending on one.</li>"
+               "<li>That the driver template in the model sits where F.5.6.6 places it (seat back, pedals and "
+               "head restraint are not in the model), and that it stands for the team's drivers (F.5.6.4). Both "
+               "are listed as needing evidence.</li>"
                "<li>Measured values and margins are floating-point approximations for reading. Verdicts are "
                "exact.</li>")
     s = res.report["summary"]

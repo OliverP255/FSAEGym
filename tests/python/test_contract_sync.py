@@ -83,3 +83,13 @@ def test_exporter_runs_on_python_39_syntax():
     for path in files:
         with open(path, encoding="utf-8") as f:
             ast.parse(f.read(), filename=path, feature_version=(3, 9))
+
+
+def test_driver_template_matches_lean():
+    src = lean("Chassis/Rules/Template.lean")
+    assert lean_rat(src, "hipToShoulder") == C.TEMPLATE_HIP_TO_SHOULDER
+    assert lean_rat(src, "shoulderToHead") == C.TEMPLATE_SHOULDER_TO_HEAD
+    assert lean_rat(src, "helmetRadius") == C.TEMPLATE_RADII["head"]
+    parse = lean("Chassis/Parse.lean")
+    keys = re.search(r'parseDriverTemplate[^\n]*\n[^\n]*\n\s*expectKeys path kvs \[([^\]]*)\]', parse).group(1)
+    assert tuple(k.strip().strip('"') for k in keys.split(",")) == C.TEMPLATE_PARTS

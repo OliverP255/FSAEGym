@@ -21,6 +21,7 @@ MEMBER_ATTRS = ("member", "role", "material", "shape", "od", "wall")
 REF_ATTRS = {
     "steeringWheel": ("ref",),
     "wheel": ("ref", "wheel", "width"),
+    "driverTemplate": ("ref", "part"),
 }
 DESIGN_ATTRS = ("powertrain", "construction")
 
@@ -40,6 +41,13 @@ WHEEL_POSITIONS = ("FL", "FR", "RL", "RR")
 POWERTRAINS = ("IC", "EV")
 CONSTRUCTIONS = ("tubeFrame",)
 CERT_UNITS = ("mm", "deg", "N", "kN", "g", "J", "kg", "MPa", "GPa", "s", "%")
+
+# The F.5.6.5 driver template: circle radii (mm) and centre distances (mm).
+# Mirror of `Chassis.Rules.Template`.
+TEMPLATE_PARTS = ("hip", "shoulder", "head")
+TEMPLATE_RADII = {"hip": Fraction(100), "shoulder": Fraction(100), "head": Fraction(150)}
+TEMPLATE_HIP_TO_SHOULDER = Fraction(490)
+TEMPLATE_SHOULDER_TO_HEAD = Fraction(280)
 
 # Plausibility limits (mm). Mirror of `Chassis.Limits`.
 COORD = Fraction(10000)

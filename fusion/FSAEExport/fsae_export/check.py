@@ -20,7 +20,7 @@ the Lean checker. This module only runs it and presents the report.
 
 Two different "strict" switches:
   * `strict=True`: the checker's `--strict`, the design exactly as exported,
-    without input assumption A-LATERAL-PLANE.
+    without the input assumptions A-FRONT-PLANE and A-LATERAL-PLANE.
   * `export_strict=True`: the exporter treats its warnings (free ends, tube
     ends touching but off a centreline) as errors, and nothing is checked.
 """
@@ -206,10 +206,14 @@ class CheckResult:
             L += [""] + [f"rejected: {e}" for e in self.rejected]
             return "\n".join(L)
         for a in self.report.get("assumptions", []):
-            bends = ", ".join(f"{b['member']} {b['from']}->{b['to']} {fmt_num(b['movedMm'])} mm" for b in a["bends"])
             dep = [r["id"] for r in self.rules() if a["id"] in r.get("assumptions", [])]
-            L += ["", f"{a['id']} {'applied' if a['applied'] else 'NOT applied'}: {a['statement']}.",
-                  f"  bends: {bends}"]
+            L += ["", f"{a['id']} {'applied' if a['applied'] else 'NOT applied'}: {a['statement']}."]
+            if "hoops" in a:
+                L.append("  hoops: " + ", ".join(f"{h['role']} {h['points']} points onto x = {fmt_num(h['x'])} "
+                                                 f"(at most {fmt_num(h['maxMovedMm'])} mm)" for h in a["hoops"]))
+            if "bends" in a:
+                L.append("  bends: " + ", ".join(f"{b['member']} {b['from']}->{b['to']} {fmt_num(b['movedMm'])} mm"
+                                                 for b in a["bends"]))
             if a["applied"]:
                 L.append(f"  results that depend on it: {', '.join(dep) if dep else 'none'}")
         for st in ("fail", "depends_on_interpretation", "undetermined", "warning"):

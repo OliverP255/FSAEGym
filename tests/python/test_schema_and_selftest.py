@@ -35,6 +35,16 @@ def test_sample_and_example_match_schema(lean):
     assert code == 0, err
 
 
+def test_driver_template_matches_schema():
+    import refframe
+    o = as_plain(refframe.build())
+    assert set(o["driverTemplate"]) == {"hip", "shoulder", "head"}
+    jsonschema.validate(o, SCHEMA)
+    del o["driverTemplate"]["head"]
+    with pytest.raises(jsonschema.ValidationError):
+        jsonschema.validate(o, SCHEMA)
+
+
 @pytest.mark.parametrize("path, value", [
     (["units", "length"], "cm"), (["members", 0, "role"], "MainHoop"), (["nodes", 0, "id"], "N 1"),
     (["members", 0, "section", "od"], 2.54), (["formatVersion"], 2), (["extra"], 1),

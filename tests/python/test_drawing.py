@@ -236,3 +236,21 @@ def test_agent_frame_example_builds_clean(tmp_path, lean):
     assert by["MH"]["section"] == {"shape": "round", "od": 25.4, "wall": 2.4}
     assert by["FBS_D_R"]["section"]["wall"] == 1.25
     assert all(ok for _, ok, _ in mod.checks())
+
+
+def test_driver_template():
+    d = new()
+    drawing.draw_tube(d, "T", [(0, 0, 0), (100, 0, 0)], role="structural")
+    circles = drawing.draw_driver_template(d, (487.5, 200.0), 40.0, 15.0, y_mm=-3.0)
+    assert sorted(circles) == ["head", "hip", "shoulder"]
+    obj, _ = exported(d)
+    t = {p: [float(obj["driverTemplate"][p][k]) for k in "xyz"] for p in ("hip", "shoulder", "head")}
+    assert all(v[1] == pytest.approx(-3.0, abs=1e-9) for v in t.values())
+    dist = lambda a, b: math.hypot(a[0] - b[0], a[2] - b[2])
+    assert dist(t["hip"], t["shoulder"]) == pytest.approx(490, abs=1e-6)
+    assert dist(t["shoulder"], t["head"]) == pytest.approx(280, abs=1e-6)
+    # back 40 degrees and neck 15 degrees from vertical, both leaning rearward (-x)
+    sx, sz = t["shoulder"][0] - t["hip"][0], t["shoulder"][2] - t["hip"][2]
+    assert math.degrees(math.atan2(-sx, sz)) == pytest.approx(40, abs=1e-6)
+    kx, kz = t["head"][0] - t["shoulder"][0], t["head"][2] - t["shoulder"][2]
+    assert math.degrees(math.atan2(-kx, kz)) == pytest.approx(15, abs=1e-6)

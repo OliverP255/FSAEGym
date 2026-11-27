@@ -62,6 +62,10 @@ def design (d : Design) : Json :=
     (match d.steeringWheel with
      | some s => [("steeringWheel", Json.mkObj ([("center", vec s.center), ("normal", vec s.normal),
          ("outerRadius", rat s.outerRadius)] : Fields))]
+     | none => []) ++
+    (match d.driverTemplate with
+     | some t => [("driverTemplate", Json.mkObj ([("hip", vec t.hip), ("shoulder", vec t.shoulder),
+         ("head", vec t.head)] : Fields))]
      | none => []))
 
 end Chassis.Canonical

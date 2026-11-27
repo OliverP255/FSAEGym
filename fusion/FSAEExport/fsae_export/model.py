@@ -47,6 +47,14 @@ class SteeringWheel:
 
 
 @dataclass
+class DriverTemplate:
+    """Centres of the F.5.6.5 template's hip, shoulder and head circles (side view)."""
+    hip: Point
+    shoulder: Point
+    head: Point
+
+
+@dataclass
 class Wheel:
     position: str
     center: Point
@@ -83,3 +91,4 @@ class Design:
     steering_wheel: Optional[SteeringWheel] = None
     wheels: List[Wheel] = field(default_factory=list)
     certificates: List[Certificate] = field(default_factory=list)
+    driver_template: Optional[DriverTemplate] = None

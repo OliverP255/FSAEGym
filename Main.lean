@@ -18,7 +18,7 @@ def summary (d : Design) : String :=
     n + (m.segments.filter (fun s => match s with | .arc .. => true | _ => false)).length) 0
   s!"OK: {d.nodes.length} nodes, {d.members.length} members ({segs} segments, {arcs} arcs), " ++
   s!"{d.wheels.length} wheels, steering wheel: {if d.steeringWheel.isSome then "yes" else "no"}, " ++
-  s!"{d.certificates.length} certificates"
+  s!"{d.certificates.length} certificates, driver template: {if d.driverTemplate.isSome then "yes" else "no"}"
 
 def usage : String := "usage: chassis-parse FILE [--canonical]"
 

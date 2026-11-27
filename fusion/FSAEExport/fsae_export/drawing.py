@@ -326,6 +326,40 @@ def draw_steering_wheel(design, center_mm, normal, outer_radius_mm, placement: s
     return circle
 
 
+def driver_template_centres(hip_xz, back_angle_deg: float, neck_angle_deg: float, y_mm: float = 0.0):
+    """Centres (mm) of the F.5.6.5 template's hip, shoulder and head circles.
+
+    hip_xz: (x, z) of the hip circle's centre, placed per F.5.6.6 (on the seat
+    bottom, at least 915 mm from the rearmost face of the pedals in their most
+    forward position). back_angle_deg: the hip-to-shoulder line's angle from
+    vertical, positive leaning rearward (the seat back). neck_angle_deg: the
+    shoulder-to-head line's angle from vertical, positive leaning rearward."""
+    hx, hz = (float(v) for v in hip_xz)
+    b, n = math.radians(back_angle_deg), math.radians(neck_angle_deg)
+    sx, sz = hx - float(C.TEMPLATE_HIP_TO_SHOULDER) * math.sin(b), hz + float(C.TEMPLATE_HIP_TO_SHOULDER) * math.cos(b)
+    kx, kz = sx - float(C.TEMPLATE_SHOULDER_TO_HEAD) * math.sin(n), sz + float(C.TEMPLATE_SHOULDER_TO_HEAD) * math.cos(n)
+    y = float(y_mm)
+    return {"hip": (hx, y, hz), "shoulder": (sx, y, sz), "head": (kx, y, kz)}
+
+
+def draw_driver_template(design, hip_xz, back_angle_deg: float, neck_angle_deg: float, y_mm: float = 0.0,
+                         placement: str = "auto", allow_direct: bool = False):
+    """Draw and tag the F.5.6.5 driver template (95th percentile male) in the
+    side-view plane y = y_mm: hip and shoulder circles of 200 mm diameter, head
+    (with helmet) circle of 300 mm, centres 490 mm and 280 mm apart. Position it
+    per F.5.6.6 (seat rearmost, pedals forward, hip on the seat bottom, shoulders
+    on the seat back, head within 25 mm of the head restraint). Returns the
+    circles by part. See driver_template_centres for the angles."""
+    centres = driver_template_centres(hip_xz, back_angle_deg, neck_angle_deg, y_mm)
+    out = {}
+    for part in C.TEMPLATE_PARTS:
+        circle = _draw_circle(design, f"driver template {part}", centres[part], (0.0, 1.0, 0.0),
+                              float(C.TEMPLATE_RADII[part]), placement, allow_direct)
+        tagging.tag_driver_template(circle, part)
+        out[part] = circle
+    return out
+
+
 def draw_wheel(design, position: str, center_mm, axis, radius_mm, width_mm, placement: str = "auto",
                allow_direct: bool = False):
     """Draw and tag a tyre's outer circle in the wheel's centre plane (axis = axle direction)."""

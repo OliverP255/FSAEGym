@@ -19,7 +19,7 @@ from typing import Any, List, Optional, Tuple
 
 from . import contract as C
 from . import geometry as G
-from .model import Certificate, Design, Member, Node, Segment, Source, SteeringWheel, Wheel
+from .model import Certificate, Design, DriverTemplate, Member, Node, Segment, Source, SteeringWheel, Wheel
 
 MAX_BYTES = 5_000_000
 MAX_DIGITS = 60
@@ -193,7 +193,7 @@ def parse_obj(j: Any) -> Design:
     """Port of Lean `parseDesignJson`. Raises ShapeError."""
     kvs = _fields("$", j)
     _expect_keys("$", kvs, ["format", "formatVersion", "units", "source", "vehicle", "nodes", "members"],
-                 ["steeringWheel", "wheels", "certificates"])
+                 ["steeringWheel", "wheels", "certificates", "driverTemplate"])
     if _str("$.format", kvs["format"]) != C.FORMAT:
         raise ShapeError("$.format: wrong format name")
     if _num("$.formatVersion", kvs["formatVersion"]) != C.FORMAT_VERSION:
@@ -294,7 +294,13 @@ def parse_obj(j: Any) -> Design:
                                      _enum(p + ".unit", "unit", C.CERT_UNITS, ck["unit"]),
                                      _str(p + ".source", ck["source"]),
                                      None if subj is None else _str(p + ".subject", subj)))
-    return Design(source, powertrain, construction, nodes, members, steering, wheels, certs)
+    template = None
+    tj = _get_opt("$", kvs, "driverTemplate")
+    if tj is not None:
+        tk = _fields("$.driverTemplate", tj)
+        _expect_keys("$.driverTemplate", tk, list(C.TEMPLATE_PARTS))
+        template = DriverTemplate(*(_point(f"$.driverTemplate.{p}", tk[p]) for p in C.TEMPLATE_PARTS))
+    return Design(source, powertrain, construction, nodes, members, steering, wheels, certs, template)
 
 
 # ---------------------------------------------------------------- well-formedness
@@ -417,6 +423,10 @@ def diagnose(d: Design) -> List[str]:
                 and (c.subject is None or C.valid_id(c.subject))
                 and -C.CERT_VALUE <= v <= C.CERT_VALUE):
             out.append(f"certificates[{i}]: invalid")
+    if d.driver_template is not None:
+        t = d.driver_template
+        if not (_in_bounds(t.hip) and _in_bounds(t.shoulder) and _in_bounds(t.head)):
+            out.append("driverTemplate: out of range")
     return out
 
 

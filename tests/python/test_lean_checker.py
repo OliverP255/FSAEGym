@@ -415,3 +415,23 @@ def test_separation_checked_between_all_pairs_not_just_neighbours(lean):
     nodes = [(f"N{i}", 0, 100 * i, 0) for i in range(30)] + [("Z", 0, D("2900.0004"), 0), ("E", 1000, 0, 0)]
     text = dump(mini(nodes, [[L(n[0], "E")] for n in nodes[:-1]]))
     assert_rejected(lean, text, 'nodes "N29" and "Z"')
+
+
+TEMPLATE = {"hip": {"x": D("487.5"), "y": D(0), "z": D(200)},
+            "shoulder": {"x": D("172.537"), "y": D(0), "z": D("575.362")},
+            "head": {"x": D("100.068"), "y": D(0), "z": D("845.821")}}
+
+
+def test_driver_template(lean, sample):
+    o = load(sample)
+    o["driverTemplate"] = copy.deepcopy(TEMPLATE)
+    assert_accepted(lean, dump(o))
+    o["driverTemplate"]["head"]["z"] = D("10000.001")
+    assert_rejected(lean, dump(o), "driverTemplate")
+    o = load(sample)
+    o["driverTemplate"] = {k: v for k, v in TEMPLATE.items() if k != "head"}
+    assert_rejected(lean, dump(o), "$.driverTemplate")
+    o["driverTemplate"] = dict(TEMPLATE, neck=TEMPLATE["head"])
+    assert_rejected(lean, dump(o), "$.driverTemplate")
+    o["driverTemplate"] = [TEMPLATE["hip"]]
+    assert_rejected(lean, dump(o), "$.driverTemplate")
