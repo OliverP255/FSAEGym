@@ -1,0 +1,69 @@
+# Car layout in Fusion: edit, export, check
+
+The car layout (wheels, driver template, components and a few points) lives in Fusion. The rule checker reads `examples/car-layout/layout.json`, which is exported from that Fusion model. This page covers drawing the layout, editing it, exporting it and checking it.
+
+Units: mm. Axes: x forward, y left, z up, ground at z = 0, Main Hoop at x = 0.
+
+## 1. One-time setup: draw the tagged layout
+
+The layout must be drawn by the script. Each body carries hidden tags (attribute group `fsae`) that the exporter reads. A layout drawn by hand, or drawn before November 2026, has no tags, and the export would be empty.
+
+1. In Fusion, open **Utilities → Scripts and Add-Ins**.
+2. Add a script that runs:
+   ```python
+   import sys; sys.path.insert(0, "<repo>/examples/car-layout")
+   import layout; layout.build()
+   ```
+   Replace `<repo>` with the path to this repository.
+3. This opens or reuses the document **car-layout 20k**. It contains four components: `components` (boxes), `points` (small spheres), `driver 95th` (template spheres) and `wheels` (tyre cylinders).
+
+Running `build()` again redraws everything from the script and discards CAD edits. Run it only to start over.
+
+## 2. Edit the layout
+
+- **Move or resize any body** with Move or Press/Pull. The export takes each body's position and size from its bounding box. So:
+  - **boxes:** the box is the part's envelope;
+  - **points:** only the sphere's centre matters;
+  - **tyres:** keep each one a cylinder with its axle along y; its radius and width come from its size;
+  - **template spheres:** only the centre matters, and keep it at y = 0.
+- **Keep bodies square to the axes.** A rotated body is exported as the box that encloses it, which makes it larger.
+- **Don't rename** the plate, attenuator, pedal box, brake light or master switch casually: names appear in the report. Rules find these parts by their tag, not by name.
+- **The pedal box** must enclose the pedals at full travel and every adjustment position (rule F.8.6.3).
+- **Adding a new component.** Draw a box body, then tag it from the Text Commands window (**File → View → Show Text Commands**, Python mode):
+  ```python
+  import adsk.core, adsk.fusion, sys; sys.path.insert(0, "<repo>/fusion/FSAEExport")
+  from fsae_export import layout_export as LE
+  body = adsk.core.Application.get().activeProduct.rootComponent.allOccurrences.item(0).component.bRepBodies.itemByName("NEW BODY NAME")
+  LE.tag_body(body, {"layout": "box", "role": "other", "note": "what it is"})
+  ```
+  An untagged body is ignored by the export. That is fine for construction geometry, but a real component must be tagged, or the tyre keep-out check (V.1.1.c) can't see it.
+
+| tag `layout` | other tags |
+|---|---|
+| `box` | `role`: `antiIntrusionPlate`, `impactAttenuator`, `pedalBox` or `other`. Optional: `material` (`steel`, `aluminum`, `composite`, `other`), `construction` (`solid`, `other`), `kind` (`standardHoneycomb`, `standardFoam`, `custom`), `covers` (`fullTravelAndAdjustment`, pedal box only), `note` |
+| `point` | `role`: `brakeLight`, `primaryMasterSwitch` or `other`. Optional: `note` |
+| `wheel` | `wheel`: `FL`, `FR`, `RL` or `RR` |
+| `template` | `part`: `hips`, `shoulder` or `head` |
+
+## 3. Export
+
+In a Fusion script or the Text Commands window:
+```python
+import sys; sys.path.insert(0, "<repo>/examples/car-layout")
+import layout; layout.export()
+```
+This writes `examples/car-layout/layout.json` with `"source": "fusion"`. If it raises an error, the message names the body and the problem, for example a bad role or two `FL` wheels.
+
+## 4. Check
+
+In a terminal at the repository root:
+```bash
+lake exe layout-check examples/car-layout/layout.json
+```
+The first line gives the summary, for example `10 pass, 19 not yet formalised`. A `FAIL` line names the rule, the part and the limit, for example `brake light: z = 900.000: must be from 205.500 to 624.320`. Add `--all` to also see the rules that wait for the frame. Exit code 1 means a rule failed. Exit code 3 means the file was rejected, and the errors say why.
+
+The rules checked now: V.1.1.c, V.1.2, V.1.3.2, F.8.2.1, F.8.5.7.a–b, F.8.6.3.a, T.3.4.2.c, T.9.3.1.a and c. How each one is read is in `docs/formal-model.md`, section 11.
+
+## 5. Commit
+
+Commit `layout.json` after each export that you want to keep. Don't run `python3 examples/car-layout/layout.py` afterwards: it would replace the CAD layout with the script's, so it refuses unless you pass `--force`.
