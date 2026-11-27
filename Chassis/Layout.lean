@@ -99,13 +99,16 @@ def parseLayoutJson (j : Json) : M Design := do
   let path := "$"
   let kvs ← fields path j
   expectKeys path kvs ["format", "formatVersion", "units", "wheels", "boxes", "points"]
-    ["axes", "wheelbase", "driver95", "notes"]
+    ["axes", "wheelbase", "driver95", "notes", "source"]
   let fmtName ← field path kvs "format" asString
   unless fmtName == formatName do
     throw s!"$.format: expected {quote formatName} (got {quote fmtName})"
   let ver ← field path kvs "formatVersion" asRat
   unless ver == (formatVersion : Rat) do
     throw s!"$.formatVersion: this checker reads version {formatVersion} (got {ver})"
+  let src ← match ← get? path kvs "source" with
+    | none => pure "layout.json"
+    | some sj => asString "$.source" sj
   let u ← field path kvs "units" asString
   unless u == "mm" do throw s!"$.units: must be \"mm\" (got {quote u})"
   let wkvs ← fields "$.wheels" (← get path kvs "wheels")
@@ -120,7 +123,7 @@ def parseLayoutJson (j : Json) : M Design := do
   let driverTemplate ← match ← get? path kvs "driver95" with
     | none => pure none
     | some tj => some <$> parseTemplate "$.driver95" tj
-  return { source := { tool := "car layout", document := "", exporter := "layout.json", exportedAt := "" },
+  return { source := { tool := "car layout", document := "", exporter := src, exportedAt := "" },
            vehicle := { powertrain := .IC, construction := .tubeFrame },
            nodes := [], members := [], steeringWheel := none, wheels, certificates := [],
            driverTemplate, parts, points }

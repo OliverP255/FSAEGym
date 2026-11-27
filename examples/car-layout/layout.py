@@ -1,7 +1,8 @@
 """Package layout for the USD 20,000 car (mm; x forward, y left, z up, z = 0 ground; main hoop at x = 0).
 
     python3 examples/car-layout/layout.py          # writes layout.json, prints overlaps
-    In Fusion (MCP):  import layout; layout.build()  # draws every item as a named body
+    In Fusion (MCP):  import layout; layout.build()  # draws every item as a named, tagged body
+                      layout.export()                # reads the bodies back into layout.json
 
 Parts come from examples/parts-selection/usd-20000/parts_list.csv. Every position below is a
 layout choice or an estimate: the rules that can be checked before the frame exists are checked by
@@ -10,9 +11,12 @@ layout choice or an estimate: the rules that can be checked before the frame exi
 import json
 import math
 import os
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, os.path.join(REPO, "fusion", "FSAEExport"))
+from fsae_export import layout_export  # noqa: E402
 
 # ---- wheels: Hoosier 16.0x7.5-10 R20 on Keizer 10 in 4-lug (medium tier)
 TYRE_R, TYRE_W = 411 / 2, 213            # wheels_tyres.csv: outer diameter 411, section width 213
@@ -89,7 +93,7 @@ def overlaps():
 
 def to_json():
     return {
-        "format": "fsae-car-layout", "formatVersion": 1,
+        "format": "fsae-car-layout", "formatVersion": 1, "source": "layout.py",
         "units": "mm", "axes": "x forward, y left, z up; z=0 ground; main hoop at x=0",
         "wheels": {k: {"center": [x, y, z], "radius": TYRE_R, "width": TYRE_W} for k, (x, y, z) in WHEELS.items()},
         "wheelbase": X_FRONT_AXLE - X_REAR_AXLE,
@@ -104,6 +108,20 @@ def to_json():
 
 
 # ---------------------------------------------------------------- Fusion
+
+def body_tags():
+    """Layout attributes (group fsae) for every body build() draws: what the exporter reads back."""
+    tags = {}
+    for k, v in BOXES.items():
+        tags[k] = {"layout": "box", "role": "other", **BOX_FIELDS.get(k, {}), "note": v[6]}
+    for k, v in POINTS.items():
+        tags[k] = {"layout": "point", "role": POINT_ROLES.get(k, "other"), "note": v[3]}
+    for k, part in zip(SPHERES, ("hips", "shoulder", "head")):
+        tags[k] = {"layout": "template", "part": part}
+    for k in WHEELS:
+        tags[f"tyre {k}"] = {"layout": "wheel", "wheel": k}
+    return tags
+
 
 def build(name="car-layout 20k"):
     """Draw the layout in a new Fusion document: one component per group, every item a named body."""
@@ -126,6 +144,8 @@ def build(name="car-layout 20k"):
         occ.component.name = gname
         return occ.component
 
+    tags = body_tags()
+
     def add(comp, body, bname):
         bf = comp.features.baseFeatures.add()
         bf.startEdit()
@@ -133,6 +153,7 @@ def build(name="car-layout 20k"):
         bf.finishEdit()
         b = comp.bRepBodies.item(comp.bRepBodies.count - 1)
         b.name = bname
+        layout_export.tag_body(b, tags[bname])
         return b
 
     def box(comp, bname, x0, x1, y0, y1, z0, z1):
@@ -162,7 +183,25 @@ def build(name="car-layout 20k"):
     return design
 
 
+def export(path=os.path.join(HERE, "layout.json")):
+    """In Fusion: read the drawn layout back (moved or resized bodies included) and write layout.json.
+    Then check it with `.lake/build/bin/layout-check examples/car-layout/layout.json`."""
+    import adsk.core
+    import adsk.fusion
+    design = adsk.fusion.Design.cast(adsk.core.Application.get().activeProduct)
+    return layout_export.export_layout(design, path)
+
+
 if __name__ == "__main__":
-    with open(os.path.join(HERE, "layout.json"), "w") as f:
+    out = os.path.join(HERE, "layout.json")
+    try:
+        with open(out) as f:
+            current = json.load(f).get("source")
+    except (OSError, ValueError):
+        current = None
+    if current == "fusion" and "--force" not in sys.argv:
+        sys.exit("layout.json was exported from Fusion (the CAD model is the source); "
+                 "re-export with layout.export() in Fusion, or pass --force to overwrite it from this script")
+    with open(out, "w") as f:
         json.dump(to_json(), f, indent=1)
     print("wheelbase", X_FRONT_AXLE - X_REAR_AXLE, "| overlaps:", overlaps() or "none")

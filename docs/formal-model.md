@@ -180,6 +180,8 @@ The shoulder readings were chosen with the team. The strict upper limit for the 
 
 **A-PLATE-ON-BULKHEAD.** A layout has no Front Bulkhead. F.8.5.7.a is checked against the Anti Intrusion Plate, which covers the bulkhead's outside profile symmetrically. The result is always marked as depending on this assumption, and `--strict` reports it undetermined. The assumption moves no geometry, so nothing is proved about it; it is a stated substitution. It goes away once the layout is checked together with the frame.
 
+**Where layout.json comes from.** The Fusion model is the source. `layout.py build()` draws the layout as named bodies, tagged in attribute group `fsae` (`layout` = box, point, wheel or template, plus the typed fields). `layout.py export()` reads them back with `fsae_export.layout_export`, taking geometry from each body's bounding box, so a moved or resized body is what gets checked. It writes `"source": "fusion"`. Running `python3 layout.py` writes the script's own layout (`"source": "layout.py"`), as a seed before drawing, and refuses to overwrite a Fusion export without `--force`. Like the frame exporter, this export is trusted, not proved. Its only change is rounding to 1e-6 mm.
+
 The layout's gate (min ≤ max, ±10 m bounds, at most one box or point per role, plus the frame gate for wheels and template) is not relied on by any proof. Every layout check is proved correct for every `Design`.
 
 ## 12. Adding a rule

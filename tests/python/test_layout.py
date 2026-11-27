@@ -228,7 +228,9 @@ def test_text_report(layout):
 
 
 def test_layout_json_is_generated_by_layout_py(layout):
-    """layout.json is what layout.py writes (no hand edits drift apart)."""
+    """Until the layout is exported from Fusion, layout.json is exactly what layout.py writes."""
+    if layout.get("source") == "fusion":
+        pytest.skip("layout.json is a Fusion export; test_layout_export covers the exporter")
     import importlib.util
     spec = importlib.util.spec_from_file_location("car_layout", os.path.join(ROOT, "examples", "car-layout", "layout.py"))
     mod = importlib.util.module_from_spec(spec)

@@ -1,6 +1,7 @@
 {
  "format": "fsae-car-layout",
  "formatVersion": 1,
+ "source": "layout.py",
  "units": "mm",
  "axes": "x forward, y left, z up; z=0 ground; main hoop at x=0",
  "wheels": {
