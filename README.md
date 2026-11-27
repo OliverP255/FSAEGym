@@ -1,69 +1,100 @@
 # FSAE chassis checker
 
-Goal: let an AI design a Formula SAE chassis in Fusion, and prove in Lean whether the design meets the rules.
-
-This repository currently contains the first stage:
+A Formula SAE tube-frame chassis, designed in Fusion (by a person or an AI agent), is checked against the rules. Every verdict is proved correct in Lean.
 
 ```
-Fusion model ──FSAEExport──► design.json ──chassis-parse (Lean)──► ValidDesign
+Fusion model ──fsae_export──► design.json ──chassis-check (Lean)──► report ──► text, JSON, audit page
 ```
 
-`chassis-rules.html` is the rulebook extract the later stages formalise.
+- **Rules covered**: the chassis rules of the Formula SAE Rules 2027 (v1.0): sections F.3, F.5, F.6 and V.1, 198 entries. 47 of them are checked from the geometry, through 51 formal readings.
+- **Rules not covered**: the rest are listed in every report as "needs evidence" (welding, materials, analysis, parts not in the model) or "not yet formalised", each with the reason.
+- **What a verdict means**: a `pass` is a proof that the rule's formal reading holds for the exact geometry in the file, and a `fail` is a proof that it does not. `undetermined` is never a pass.
+- **Where to start**: [docs/formal-model.md](docs/formal-model.md) says precisely what is proved, what is assumed and what is out of scope.
+
+## Quick start
+
+```
+lake build                                                        # checker, parser, proofs' runtime side
+lake exe chassis-check examples/frame-v2/design.json              # text report; --json, --all, --strict
+PYTHONPATH=fusion/FSAEExport python3 -m fsae_export.check examples/frame-v2/design.json --audit audit.html
+```
+
+In Fusion, build the frame with `fsae_export.drawing` and check it with `fsae_export.check.check_rules(design)`. People can run `fusion/FSAECheck` instead. See [docs/fusion-tagging.md](docs/fusion-tagging.md).
 
 ## Layout
 
 | path | what |
 |---|---|
-| `Chassis/Design.lean` | the `Design` data model (nodes, members as line/arc chains, wheels, steering wheel, certificates) |
-| `Chassis/WellFormed.lean` | `Design.WellFormed`, `diagnose`, and the proof `diagnose_eq_nil_iff` |
-| `Chassis/StrictJson.lean` | pre-scan: duplicate keys, escaped keys, oversized numbers, nesting depth, size |
-| `Chassis/Parse.lean` | strict JSON → `Design` → `ValidDesign` |
-| `Chassis/Canonical.lean` | prints a parsed design with exact fractions (for tests) |
-| `Main.lean` | `chassis-parse` command |
-| `ChassisTest/` | compile-time `#guard` tests |
-| `fusion/FSAEExport/` | Fusion script plus the `fsae_export` Python package: `drawing` (draw tubes and circles from mm, any plane), `tagging`, `fusion_adapter` (export, dry run), `joints` (tube-end checks), `validate` (Python mirror of the Lean checker) |
-| `fusion/FSAESelfTest/` | run once in real Fusion: checks the exporter, probes which placement methods work, and checks a tilted frame drawn with the helpers |
-| `tests/python/` | pytest suite, including a stand-in `adsk` package |
-| `docs/design-json.md` | the file format |
-| `docs/fusion-tagging.md` | how to build and export a chassis in Fusion (for the AI agent) |
-| `schema/design.schema.json` | JSON Schema for the shape (Lean is the authority) |
-| `examples/sample-frame.json` | a 27-member sample frame |
-| `examples/agent-frame/` | the AI agent's 30-member frame: `original/` as it first produced it, `chassis_spec.py` reworked on the drawing helpers |
+| `Chassis/` | the executable checker, exact over ℚ, no Mathlib |
+| `Chassis/Design.lean`, `Parse.lean`, `StrictJson.lean`, `WellFormed.lean` | data model, strict JSON reader, well-formedness gate |
+| `Chassis/Exact/` | exact geometry and rational interval enclosures |
+| `Chassis/Rules/` | one check per rule reading: tube sizes, hoop geometry, structure, driver template |
+| `Chassis/Catalogue.lean` | every rule entry in scope, with its status and the checks for it |
+| `Chassis/Idealise.lean` | input assumptions A-FRONT-PLANE and A-LATERAL-PLANE |
+| `Chassis/Report.lean`, `MainCheck.lean` | `chassis-check`: text and JSON (format 2) reports |
+| `ChassisProofs/` | the proofs (Mathlib): the real-number model (`Real/`), interval bridges (`Bridge/`), each rule's `Spec` and proof (`Rules/`), `Verified.lean`, `Idealise.lean` |
+| `ChassisProofs/manifest.json` | generated: every check's spec, theorem, location and axioms (cited by the audit page) |
+| `fusion/FSAEExport/fsae_export/` | Python, Fusion-free core: `drawing`, `tagging`, the exporter, `validate` (mirror of the Lean gate), `check` (`check_rules`), `audit` (HTML page) |
+| `fusion/FSAEExport/`, `FSAECheck/`, `FSAESelfTest/` | Fusion scripts: export, check the rules, self-test in real Fusion |
+| `tools/` | proof hygiene (`check_proofs.sh`), manifest generator, rule text generator |
+| `rules/chassis-requirements.md` | the rule text, verbatim with rule numbers (`chassis-rules.html` is the same as a page) |
+| `docs/` | `formal-model.md` (what is proved), `design-json.md` (file format), `fusion-tagging.md` (building and checking in Fusion) |
+| `schema/design.schema.json` | JSON Schema for design.json (Lean is the authority) |
+| `examples/` | `frame-v2/` (reference frame), `agent-frame/` (an AI agent's first frame, which fails F.6.4.6.a), `sample-frame.json` |
+| `tests/python/` | pytest suite, with a stand-in Fusion API (`fake_adsk`) |
 
 ## Build and test
 
 ```
-lake build                     # library, chassis-parse, and the #guard tests
-lake exe chassis-parse examples/sample-frame.json
-lake exe chassis-check examples/frame-v2/design.json            # every rule; --json, --strict, --all
-PYTHONPATH=fusion/FSAEExport python3 -m fsae_export.check examples/frame-v2/design.json   # plus the audit page
-python3 tools/gen_proof_manifest.py   # after changing a proof: regenerate ChassisProofs/manifest.json
-python3 -m pytest              # needs pytest and jsonschema; builds chassis-parse itself
+lake build                            # Chassis, chassis-parse, chassis-check, #guard tests
+lake build ChassisProofs              # every proof (needs Mathlib; slow the first time)
+bash tools/check_proofs.sh            # no sorry/axioms; standard axioms only; manifest up to date
+python3 tools/gen_proof_manifest.py   # after changing any Lean source
+python3 -m pytest                     # 719 tests; needs pytest and jsonschema
 ```
 
-## What is proved, tested, and trusted
+## What is proved, tested and trusted
 
-**Proved in Lean** (no `sorry`; standard axioms only):
+The details are in [docs/formal-model.md](docs/formal-model.md).
 
-- `diagnose_eq_nil_iff`: the error list is empty exactly when `WellFormed` holds.
-  - The only way to obtain a `ValidDesign` is through that list, so a reported error and the gate can never disagree.
-- The fast separation test is equivalent to the definition (`separatedFast_iff`).
-- Every enum's string form round-trips (`*.ofString?_toString`).
-- Lemmas later rule proofs can use, such as segment node indices being in range.
+**Proved in Lean** (no `sorry`; only `propext`, `Classical.choice`, `Quot.sound`):
 
-**Tested** (`python3 -m pytest`, 632 tests):
+- **Each check is correct.** Every check decides its reading's statement over the real numbers: `yes` implies it, `no` refutes it.
+- **Only proved checks run.** `all_checks_verified` (by `rfl`) shows the checks `chassis-check` runs are exactly the proved ones.
+- **The gate is exact.** `diagnose_eq_nil_iff`: a design is accepted exactly when it is well-formed.
+- **Input assumptions are bounded.** Each moves points by at most 10⁻⁹ mm and nothing else (`frontSnap_close`, `lateralSnap_close`, `idealise_close`). A result that depends on one is marked, with its as-exported status.
 
-- **Round trips**: 150 random frames plus the sample, exported through the stand-in Fusion API and parsed by Lean. Every number Lean reads equals the exporter's value exactly, compared as fractions.
-- **Determinism**: shuffling entity order gives byte-identical output. Drawing every curve backwards gives the same nodes, members and segment order. Only arc `via` points move, by float noise under 10⁻⁹ mm.
-- **Lean vs Python**: the Lean checker and its Python mirror give the same verdict on every design in `test_lean_checker.py`, about 680 hand-made and randomly corrupted. `tests/python/long_fuzz.py` runs 4,000 more and found no disagreement.
-- **Boundaries**: tests pin every limit and tolerance on both sides.
-- **Exporter errors**: 50 tests cover tagging mistakes.
-- **Drawing helpers**: every placement path is exercised against the stand-in, under each behaviour real Fusion might show: off-plane sketch points kept, dropped or refused; construction planes misplaced; direct modelling allowed or not. Each test checks the tube lands exactly or nothing is left behind. The reworked agent frame builds clean in strict mode, and Lean accepts it.
-- **Joint checks**: boundaries tested at 0.001 mm, 1 mm and the touching distance, for lines and arcs. A regression test confirms the agent's original frame gets exactly two warnings, for the side-impact diagonals 2.5 mm off the lower tubes.
-- **Self-test**: the whole Fusion self-test runs against the stand-in, so a failure in real Fusion points at a real API difference.
+**Tested** (`python3 -m pytest`, 719 tests):
 
-**Trusted, not verified here:**
+- **Rules**:
+  - mutants of the reference frame, each changing exactly the rules it names;
+  - both sides of each limit (0.01–0.02 mm either side for lengths, 1° for angles);
+  - margins whose sign agrees with the verdict;
+  - the agent's hand-computed margins, which agree with the checker to 10⁻⁶ mm.
+- **Exporter**: round trips through the stand-in Fusion API, read exactly by Lean; determinism; every tagging mistake gives a clear error.
+- **Lean gate vs Python mirror**: hand-made and randomly corrupted designs get the same verdict from both.
+- **Drawing helpers**: every placement path, under each behaviour real Fusion might show.
+- **check_rules and the audit page**: provenance and stale-checker warnings, and the page itself.
 
-- The real Fusion API behaving as the stand-in does, especially sketches, fillets and construction planes. Run `fusion/FSAESelfTest` once in Fusion to check.
-- Python's `repr(float)` being the shortest round-tripping decimal.
-- Lean's `Json.parse`, its compiler and kernel.
+**Trusted, not proved:**
+
+- Fusion's API, checked by `fusion/FSAESelfTest` in real Fusion;
+- Lean's kernel, compiler and JSON parser, and Mathlib;
+- that each formal reading fairly reads the rule text. Readings are stated in plain words in every report;
+- that the design file is the car.
+
+## Status
+
+Done:
+
+- the export pipeline;
+- proofs for all 51 readings;
+- the input assumptions;
+- `check_rules`, the audit page and the proof manifest;
+- the driver template rules (F.5.6.4.a–c, F.5.6.5).
+
+Next:
+
+- triangulation, so that F.5.2.3, F.5.6.2, F.5.6.3, F.6.2.3 and F.6.5.2 can be formalised;
+- leaning hoops for F.5.6.4;
+- rules that read certificates.
