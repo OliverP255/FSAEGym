@@ -1,14 +1,14 @@
 {
  "format": "fsae-car-layout",
  "formatVersion": 1,
- "source": "layout.py",
+ "source": "fusion",
  "units": "mm",
- "axes": "x forward, y left, z up; z=0 ground; main hoop at x=0",
+ "axes": "x forward, y left, z up; z=0 ground",
  "wheels": {
   "FL": {
    "center": [
-    980.0,
-    580.0,
+    960,
+    580,
     205.5
    ],
    "radius": 205.5,
@@ -16,8 +16,8 @@
   },
   "FR": {
    "center": [
-    980.0,
-    -580.0,
+    960,
+    -580,
     205.5
    ],
    "radius": 205.5,
@@ -25,8 +25,8 @@
   },
   "RL": {
    "center": [
-    -650.0,
-    560.0,
+    -620,
+    560,
     205.5
    ],
    "radius": 205.5,
@@ -34,169 +34,168 @@
   },
   "RR": {
    "center": [
-    -650.0,
-    -560.0,
+    -620,
+    -560,
     205.5
    ],
    "radius": 205.5,
    "width": 213
   }
  },
- "wheelbase": 1630.0,
  "boxes": {
   "engine CBR600RR": {
    "min": [
     -470,
     -215,
-    110
+    90
    ],
    "max": [
     -40,
     215,
-    660
+    640
    ],
    "role": "other",
-   "note": "estimates_engines: 430 x 430 x 550; placed 40 mm behind the main hoop"
+   "note": "engines.csv size 430 x 430 x 550 (estimate there); position: layout choice, 40 mm behind the main hoop, sump z 90 ESTIMATE"
   },
   "intake and plenum, 20 mm restrictor": {
    "min": [
-    -430,
+    -340,
     -150,
-    660
+    640
    ],
    "max": [
-    -80,
+    -60,
     150,
-    900
+    760
    ],
    "role": "other",
-   "note": "ESTIMATE size"
+   "note": "ESTIMATE size; kept low and forward for the tyre surface envelope (IC.1.2)"
   },
   "fuel tank": {
    "min": [
-    40,
-    -170,
-    280
+    20,
+    -150,
+    120
    ],
    "max": [
-    230,
     170,
-    520
+    150,
+    400
    ],
    "role": "other",
-   "note": "ESTIMATE 15 L box between seat back and main hoop"
+   "note": "ESTIMATE about 12 L box between the main hoop and the seat back; firewall on the seat back"
   },
   "battery": {
    "min": [
-    40,
-    -230,
+    20,
+    -240,
     100
    ],
    "max": [
-    200,
-    -130,
+    170,
+    -160,
     200
    ],
    "role": "other",
-   "note": "ESTIMATE; right side, low"
+   "note": "ESTIMATE; right side, low, behind the seat back"
   },
   "radiator (left side pod)": {
    "min": [
-    -200,
-    280,
+    -250,
+    260,
     150
    ],
    "max": [
-    150,
-    380,
+    100,
+    360,
     500
    ],
    "role": "other",
-   "note": "ESTIMATE"
+   "note": "ESTIMATE; left side pod"
   },
   "differential TRE MK2": {
    "min": [
-    -730,
+    -700,
     -90,
-    125
+    125.5
    ],
    "max": [
-    -570,
+    -540,
     90,
-    285
+    285.5
    ],
    "role": "other",
    "note": "ESTIMATE 160 mm housing on the rear axle"
   },
   "seat Kirkey 16": {
    "min": [
-    230,
+    180,
     -200,
-    90
+    75.4
    ],
    "max": [
-    700,
+    580,
     200,
-    700
+    760
    ],
    "role": "other",
-   "note": "ESTIMATE envelope"
+   "note": "ESTIMATE envelope; seat bottom on the top of the lowest tube (T.1.5.1.a, tube z ESTIMATE)"
   },
   "pedal box": {
    "min": [
-    1150,
+    1200,
     -150,
-    100
+    80
    ],
    "max": [
-    1400,
+    1450,
     150,
-    350
+    380
    ],
    "role": "pedalBox",
    "covers": "fullTravelAndAdjustment",
-   "note": "front face 1400: 50 mm behind the front bulkhead"
+   "note": "envelope of full travel and every adjustment: rearmost face at most forward 1375 (F.5.6.6 915 mm), full travel ESTIMATE 75 mm, adjustment ESTIMATE 175 mm"
   },
   "steering rack": {
    "min": [
-    960,
-    -250,
-    210
+    940,
+    -230,
+    180
    ],
    "max": [
-    1000,
-    250,
-    250
+    980,
+    230,
+    220
    ],
    "role": "other",
-   "note": "on the front axle line"
+   "note": "ESTIMATE size; on the front axle line, under the shins"
   },
   "anti-intrusion plate 1.5 mm steel": {
    "min": [
-    1450,
+    1480,
     -152.7,
     67.3
    ],
    "max": [
-    1451.5,
+    1481.5,
     152.7,
     442.7
    ],
    "role": "antiIntrusionPlate",
    "material": "steel",
    "construction": "solid",
-   "note": "covers the bulkhead tube outside (welded: centreline is enough)"
+   "note": "1.5 mm steel; profile = bulkhead outside, ESTIMATE 305.4 x 375.4"
   },
   "standard impact attenuator": {
    "min": [
-    1451.5,
+    1481.5,
     -100,
-    110
+    120
    ],
    "max": [
-    1651.5,
+    1681.5,
     100,
-    210
+    220
    ],
    "role": "impactAttenuator",
    "kind": "standardHoneycomb",
@@ -204,60 +203,88 @@
   },
   "exhaust silencer (right)": {
    "min": [
-    -600,
+    -640,
     -330,
     300
    ],
    "max": [
-    -250,
+    -300,
     -230,
     420
    ],
    "role": "other",
    "note": "ESTIMATE"
+  },
+  "ECU": {
+   "min": [
+    20,
+    170,
+    200
+   ],
+   "max": [
+    160,
+    250,
+    260
+   ],
+   "role": "other",
+   "note": "ESTIMATE size and position; left, behind the seat back"
+  },
+  "fuel pump": {
+   "min": [
+    20,
+    160,
+    100
+   ],
+   "max": [
+    100,
+    230,
+    180
+   ],
+   "role": "other",
+   "note": "ESTIMATE size and position; left of the fuel tank, low"
   }
  },
  "points": {
   "engine output sprocket": {
    "at": [
-    -400,
-    230,
-    260
+    -420,
+    150,
+    230
    ],
    "role": "other",
-   "note": "ESTIMATE; left side"
+   "note": "ESTIMATE (no engine CAD in inputs); left side"
   },
   "primary master switch": {
    "at": [
-    -20,
-    -270,
-    650
+    -30,
+    -260,
+    640
    ],
    "role": "primaryMasterSwitch",
    "note": "right side, at the main hoop, shoulder height"
   },
   "cockpit main switch": {
    "at": [
-    760,
-    120,
-    560
+    790,
+    160,
+    520
    ],
    "role": "other",
-   "note": "beside the steering wheel"
+   "note": "beside the steering wheel (layout choice)"
   },
   "brake light": {
    "at": [
-    -60,
-    0,
-    500
+    -30,
+    0.0,
+    560
    ],
    "role": "brakeLight",
-   "note": "centreline, between wheel-centre and shoulder height (T.3.4.2.c)"
+   "note": "centreline, on the main hoop, between wheel centre and shoulder height"
   },
   "steering wheel centre": {
    "at": [
-    720,
-    0,
+    760,
+    0.0,
     520
    ],
    "role": "other",
@@ -266,23 +293,16 @@
  },
  "driver95": {
   "hips": [
-   420.0,
-   170.0
+   460,
+   180.4
   ],
   "shoulder": [
-   236.44276922620313,
-   624.3200887377259
+   292.41013,
+   640.849384
   ],
   "head": [
-   131.55292306974775,
-   883.9315680164264
-  ],
-  "backDeg": 22.0,
-  "pedalFaceX": 1335.0
- },
- "notes": [
-  "Wheelbase 1630 (front axle x 980, rear x -650): the CBR600RR sits behind the main hoop, so the rear axle is behind the engine with about 255 mm sprocket-to-diff chain centres.",
-  "Wheels are 411 mm diameter (chosen tyre).",
-  "Mechanical throttle (IC.3.3): the ETC notice of intent deadline passed on 2026-11-09."
- ]
+   196.64449,
+   903.963318
+  ]
+ }
 }
