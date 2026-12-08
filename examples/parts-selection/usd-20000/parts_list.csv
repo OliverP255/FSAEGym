@@ -1,0 +1,46 @@
+category,tier,item,qty,unit_usd,line_usd,mass_kg
+arm restraints,low,SFI 3.3 arm restraints,1,33.39,33.39,0.3
+axles and CV/tripod joints,low,Pair of half shafts with joints (low),1,250.0,250.0,9.0
+bodywork,low,Nose and side panels (low),1,225.0,225.0,6.0
+brake caliper,low,Wilwood GP200 caliper 120-16888 (each),4,177.42,709.68,1.64
+"brake pads, lines, fittings, bias bar",medium,Brake plumbing and pads (medium),1,270.0,270.0,1.5
+brake rotor,low,"Brake rotor, about 7-8.5 in (low)",4,25.0,100.0,3.6
+cooling system,medium,"Radiator, fan, hoses (medium)",1,360.0,360.0,5.0
+damper,low,"DNM Burner RCP2S coil shock 200 mm, 550 lb spring",4,147.0,588.0,3.6
+differential,medium,"TRE MK2 Quaife ATB chain drive differential, FSAE",1,2450.0,2450.0,
+"driver suit, gloves, shoes, balaclava",low,Driver apparel set (low),2,350.0,700.0,
+ECU,medium,ECUMaster EMU Black with wideband,1,1099.0,1099.0,0.5
+engine,medium,"Honda CBR600RR engine, 2013-25 fit, 6k (per title)",1,2299.99,2299.99,58.0
+exhaust and muffler,low,Exhaust and silencer (low),1,180.0,180.0,6.0
+"fasteners, tabs, bearings, consumables",low,Hardware and welding consumables (low),1,450.0,450.0,6.0
+fire extinguishers and kill switches,low,Extinguishers and master switches (low),1,180.0,180.0,2.0
+"firewall, floor, seat mounts, shields",low,Closeout panels (low),1,120.0,120.0,6.0
+fuel pump,medium,Walbro fuel pump (medium),1,134.99,134.99,0.8
+"fuel tank, lines, regulator",low,Tank and plumbing (low),1,150.0,150.0,3.0
+harness,low,RaceQuip SFI 16.1 6-point camlock harness,1,219.95,219.95,2.2
+helmet,low,Zamp RZ-18H SA2020,2,300.0,600.0,
+hub and bearing,low,"Used ATV/UTV hub and bearing, adapted",4,60.0,240.0,7.2
+impact attenuator and anti-intrusion plate,low,Attenuator and plate (low),1,120.0,120.0,2.5
+intake with restrictor,low,"Intake, plenum, throttle, 20 mm restrictor (low)",1,150.0,150.0,3.0
+master cylinder,low,"Wilwood compact remote master cylinder, 0.625 in bore",2,75.06,150.12,
+oil system modifications,low,Baffled or modified sump (low),1,90.0,90.0,1.0
+pedal assembly,low,Fabricated pedal box (materials) plus balance bar,1,120.0,120.0,3.0
+rim,medium,Keizer 10in FSAE 4-lug,4,225.0,900.0,
+rod ends and spherical bearings,low,"Rod end / spherical bearing, carbon steel 3/8 in",32,14.47,463.04,1.92
+seat,low,Kirkey 16 series economy aluminium seat,1,175.0,175.0,5.0
+shipping and sales tax allowance,medium,Freight and tax allowance (medium),1,1500.0,1500.0,
+spares and contingency,medium,Spares and contingency (medium),1,2000.0,2000.0,
+spring,low,Spring included with damper (coil or air),4,0.0,0.0,
+sprockets and chain,low,520 chain and sprocket set (low),1,90.0,90.0,2.5
+steering rack,low,Go-kart rack and pinion,1,129.95,129.95,1.5
+"steering wheel, column, u-joints, quick release",low,Steering column package (low),1,60.0,60.0,2.0
+tooling and jig materials,low,Chassis jig and tooling consumables (low),1,200.0,200.0,
+tubes,medium,4130 1 in x 0.049 in (R1X049-41) (16.6 m),1,238.04,238.04,9.5
+tubes,medium,4130 1 in x 0.065 in (R1X065-41) (13.7 m),1,238.24,238.24,10.2
+tubes,medium,4130 1 in x 0.095 in (R1X095-41) (6.6 m),1,101.77,101.77,7.0
+tyre,medium,Hoosier FSAE 16.0x7.5-10 R20 (43075R20),4,320.0,1280.0,14.4
+upright,low,Fabricated steel upright (materials),4,60.0,240.0,8.0
+wet tyre,medium,No wet tyre set (run dry tyres only),4,0.0,0.0,
+wheel centre,medium,Wheel centre for shell rims,4,0.0,0.0,2.0
+wideband sensor,low,Wideband sensor only,1,80.0,80.0,0.1
+"wiring, battery, switches, sensors",low,Electrical package (low),1,300.0,300.0,7.0
