@@ -1,0 +1,134 @@
+"""Tube frame for the USD 20,000 car, drawn around examples/car-layout/layout.json.
+
+    In Fusion (MCP):  import frame; frame.build()     # new document: tubes, wheels, steering wheel, template
+                      frame.export()                  # examples/car-frame/design.json (strict)
+    Check:            lake exe chassis-check examples/car-frame/design.json
+                      lake exe layout-check examples/car-layout/layout.json --frame examples/car-frame/design.json
+
+mm; x forward, y left, z up; ground z = 0; Main Hoop at x = 0. Wheels, the driver template and the
+steering wheel centre are read from layout.json, so the frame and the layout agree. Tubes are
+round 4130 steel, 1 in (25.4 mm) OD, in the three walls of the parts list (tubes.csv): 2.413
+(0.095 in), 1.651 (0.065 in), 1.245 (0.049 in). Every other number below is a layout choice,
+with the rule it is sized for, or marked ESTIMATE.
+
+The frame is drawn in its own document: the frame exporter reads every `fsae` attribute in a
+design, so the layout's tagged bodies must not share it.
+"""
+import json
+import math
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(HERE))
+LAYOUT = os.path.join(REPO, "examples", "car-layout", "layout.json")
+sys.path.insert(0, os.path.join(REPO, "fusion", "FSAEExport"))
+
+OD = 25.4                                     # tubes.csv: 1 in OD
+WALL = {"A": 2.413, "B": 1.651, "C": 1.245}   # tubes.csv: 0.095, 0.065, 0.049 in
+R_TUBE = OD / 2
+
+P = dict(
+    MH_W=280.0,        # Main Hoop half width (centreline): engine 430 wide fits inside (F.5.8.4 needs 380 inside)
+    FH_W=230.0,        # Front Hoop half width at its base
+    Z_BASE=62.7,       # Lower Side Impact centreline: bottom at E-RH 50 (V.1.4.2), top at 75.4 = seat bottom (T.1.5.1.a)
+    Z_USIM=355.0,      # Upper Side Impact centreline: top edge 367.7, inside 340..395 (F.6.4.4.b)
+    Z_MH_TOP=1250.0,   # Main Hoop top centreline: helmet 50 mm under the hoop line (F.5.6.4.a)
+    MHB_Z=1140.0,      # Main Hoop Brace attachment: 122.7 below the top surface (F.5.9.4, 160 max), on the straight below the bend
+    X_REAR=-760.0,     # rear brace node: 47 mm behind the differential (ESTIMATE housing)
+    Z_REAR=260.0,
+    X_FH=900.0,        # Front Hoop: 94 mm ahead of the steering wheel rim front (F.5.7.5, 250 max)
+    Z_FH_TOP=700.0,    # Front Hoop top centreline: top 712.7, above the wheel rim top 646.9 (F.5.7.4)
+    FHB_Y=100.0,       # Front Hoop Brace half width at the hoop top
+    X_FB=1637.3,       # Front Bulkhead centreline: front face 1650 = the Anti Intrusion Plate's rear face
+    FB_W=165.0,        # bulkhead half width: outside profile y +-177.7 (= plate); supports clear the pedal box
+    Z_FB_TOP=430.0,    # bulkhead top: outside profile z 50..442.7 (= plate)
+    Z_SHB=760.0,       # Shoulder Harness Bar: 119 mm above the shoulder circle centre (ESTIMATE harness geometry)
+    MH_FILLET=100.0, FH_FILLET=80.0,
+    STEER_R=135.0,     # ESTIMATE rim outer radius
+    STEER_N=(-0.94, 0.0, 0.342),   # ESTIMATE rim plane, 20 deg from vertical
+)
+
+
+def layout():
+    with open(LAYOUT) as f:
+        return json.load(f)
+
+
+def members(p=P):
+    """[(id, role, size, points, fillets)]: the reference topology of the rule tests, sized to this car."""
+    out = []
+
+    def M(mid, role, size, pts, fillets=None):
+        out.append((mid, role, size, [tuple(float(c) for c in q) for q in pts], fillets))
+
+    def hw(x):          # side impact half width: Main Hoop to Front Hoop, linear
+        return p["MH_W"] + (p["FH_W"] - p["MH_W"]) * x / p["X_FH"]
+
+    zb, zu, zt = p["Z_BASE"], p["Z_USIM"], p["Z_MH_TOP"]
+    M("MH", "mainHoop", "A", [(0, -p["MH_W"], zb), (0, -p["MH_W"], zt), (0, p["MH_W"], zt), (0, p["MH_W"], zb)],
+      p["MH_FILLET"])
+    M("FH", "frontHoop", "A", [(p["X_FH"], -p["FH_W"], zb), (p["X_FH"], -p["FH_W"], p["Z_FH_TOP"]),
+                               (p["X_FH"], p["FH_W"], p["Z_FH_TOP"]), (p["X_FH"], p["FH_W"], zb)], p["FH_FILLET"])
+    M("SHB", "shoulderHarnessBar", "A", [(0, -p["MH_W"], p["Z_SHB"]), (0, p["MH_W"], p["Z_SHB"])])
+    M("MH_BASE", "structural", "C", [(0, -p["MH_W"], zb), (0, p["MH_W"], zb)])
+    M("FH_BASE", "structural", "C", [(p["X_FH"], -p["FH_W"], zb), (p["X_FH"], p["FH_W"], zb)])
+    rw = p["MH_W"] - 50
+    M("REAR_X", "structural", "C", [(p["X_REAR"], -rw, p["Z_REAR"]), (p["X_REAR"], rw, p["Z_REAR"])])
+    xf, w, ft = p["X_FB"], p["FB_W"], p["Z_FB_TOP"]
+    M("FB_B", "frontBulkhead", "B", [(xf, -w, zb), (xf, w, zb)])
+    M("FB_T", "frontBulkhead", "B", [(xf, -w, ft), (xf, w, ft)])
+    M("FB_R", "frontBulkhead", "B", [(xf, -w, zb), (xf, -w, ft)])
+    M("FB_L", "frontBulkhead", "B", [(xf, w, zb), (xf, w, ft)])
+    M("FB_D", "frontBulkheadDiagonal", "C", [(xf, -w, zb), (xf, w, ft)])     # F.8.4.3.a (Standard Honeycomb)
+    for sfx, s in (("R", -1), ("L", 1)):
+        def S(x, z, half=None):
+            return (x, s * (hw(x) if half is None else half), z)
+        M(f"SIL_{sfx}", "sideImpactLower", "B", [S(0, zb), S(p["X_FH"], zb)])
+        M(f"SIU_{sfx}", "sideImpactUpper", "B", [S(0, zu), S(p["X_FH"], zu)])
+        M(f"SID_{sfx}", "sideImpactDiagonal", "B", [S(50, zb), S(p["X_FH"] - 50, zu)])
+        rear = (p["X_REAR"], s * rw, p["Z_REAR"])
+        M(f"MHB_{sfx}", "mainHoopBrace", "B", [(0, s * p["MH_W"], p["MHB_Z"]), rear])
+        M(f"MHBS_L_{sfx}", "mainHoopBraceSupport", "C", [rear, S(0, zb)])
+        M(f"MHBS_U_{sfx}", "mainHoopBraceSupport", "C", [rear, S(0, zu)])
+        fb_top = S(xf, ft, w)
+        M(f"FHB_{sfx}", "frontHoopBrace", "B", [S(p["X_FH"], p["Z_FH_TOP"], p["FHB_Y"]), fb_top])
+        M(f"FBS_U_{sfx}", "frontBulkheadSupport", "C", [fb_top, S(p["X_FH"], zu)])
+        M(f"FBS_L_{sfx}", "frontBulkheadSupport", "C", [S(xf, zb, w), S(p["X_FH"], zb)])
+        M(f"FBS_D_{sfx}", "frontBulkheadSupport", "C", [S(xf, zb, w), S(p["X_FH"], zu)])
+    return out
+
+
+def draw(design, p=P, lay=None):
+    """Draw the frame, wheels, steering wheel and driver template into `design` with fsae_export.drawing."""
+    from fsae_export import drawing
+    lay = lay or layout()
+    drawing.set_vehicle(design, "IC")
+    for mid, role, size, pts, fil in members(p):
+        drawing.draw_tube(design, mid, pts, fil, role=role, od_mm=OD, wall_mm=WALL[size])
+    sw = lay["points"]["steering wheel centre"]["at"]
+    n = p["STEER_N"]
+    k = math.sqrt(sum(c * c for c in n))
+    drawing.draw_steering_wheel(design, tuple(sw), tuple(c / k for c in n), p["STEER_R"])
+    for pos, wl in sorted(lay["wheels"].items()):
+        drawing.draw_wheel(design, pos, tuple(wl["center"]), (0, 1, 0), wl["radius"], wl["width"])
+    t = lay["driver95"]
+    hip, sh, hd = t["hips"], t["shoulder"], t["head"]
+    back = math.degrees(math.atan2(hip[0] - sh[0], sh[1] - hip[1]))
+    neck = math.degrees(math.atan2(sh[0] - hd[0], hd[1] - sh[1]))
+    drawing.draw_driver_template(design, tuple(hip), back, neck)
+    return design
+
+
+def build(p=P):
+    """In Fusion: a new document holding the frame."""
+    from fsae_export import drawing
+    design = drawing.new_design()
+    draw(design, p)
+    return design
+
+
+def export(path=os.path.join(HERE, "design.json")):
+    """In Fusion: export the active frame design (strict: warnings are errors)."""
+    from fsae_export.fusion_adapter import active_design, export_design
+    return export_design(active_design(), path, strict=True)

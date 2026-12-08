@@ -1,0 +1,491 @@
+{
+  "format": "fsae-chassis-design",
+  "formatVersion": 1,
+  "units": {"length": "mm"},
+  "source": {"tool": "Autodesk Fusion", "document": "car-frame 20k", "exporter": "fsae_export 1.0.0", "exportedAt": "2026-12-08T03:06:41+00:00"},
+  "vehicle": {"powertrain": "IC", "construction": "tubeFrame"},
+  "nodes": [
+    {"id": "N1", "x": -760, "y": -230, "z": 260},
+    {"id": "N2", "x": -760, "y": 230, "z": 260},
+    {"id": "N3", "x": 0, "y": -280, "z": 62.700000000000005},
+    {"id": "N4", "x": 0, "y": -280, "z": 355},
+    {"id": "N5", "x": 0, "y": -280, "z": 760},
+    {"id": "N6", "x": 0, "y": -280, "z": 1140},
+    {"id": "N7", "x": 0, "y": -280, "z": 1150.0000000000001},
+    {"id": "N8", "x": 0, "y": -180.00000000000004, "z": 1249.9999999999999},
+    {"id": "N9", "x": 0, "y": 179.99999999999996, "z": 1250},
+    {"id": "N10", "x": 0, "y": 280, "z": 62.700000000000005},
+    {"id": "N11", "x": 0, "y": 280, "z": 355},
+    {"id": "N12", "x": 0, "y": 280, "z": 760},
+    {"id": "N13", "x": 0, "y": 280, "z": 1140},
+    {"id": "N14", "x": 0, "y": 280.00000000000007, "z": 1150},
+    {"id": "N15", "x": 50, "y": -277.22222222222225, "z": 62.700000000000005},
+    {"id": "N16", "x": 50, "y": 277.22222222222225, "z": 62.700000000000005},
+    {"id": "N17", "x": 850, "y": -232.7777777777778, "z": 355},
+    {"id": "N18", "x": 850, "y": 232.7777777777778, "z": 355},
+    {"id": "N19", "x": 900, "y": -230, "z": 62.700000000000005},
+    {"id": "N20", "x": 900, "y": -230, "z": 355},
+    {"id": "N21", "x": 900, "y": -230, "z": 620},
+    {"id": "N22", "x": 900, "y": -150.00000000000004, "z": 700},
+    {"id": "N23", "x": 900, "y": -100, "z": 700},
+    {"id": "N24", "x": 900, "y": 100, "z": 700},
+    {"id": "N25", "x": 900, "y": 150, "z": 700},
+    {"id": "N26", "x": 900, "y": 230, "z": 62.700000000000005},
+    {"id": "N27", "x": 900, "y": 230, "z": 355},
+    {"id": "N28", "x": 900, "y": 230.0000000000001, "z": 620},
+    {"id": "N29", "x": 1637.3000000000002, "y": -165, "z": 62.700000000000005},
+    {"id": "N30", "x": 1637.3000000000002, "y": -165, "z": 430},
+    {"id": "N31", "x": 1637.3000000000002, "y": 165, "z": 62.700000000000005},
+    {"id": "N32", "x": 1637.3000000000002, "y": 165, "z": 430}
+  ],
+  "members": [
+    {
+      "id": "FBS_D_L",
+      "role": "frontBulkheadSupport",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.245},
+      "segments": [
+        {"kind": "line", "from": "N27", "to": "N31"}
+      ],
+      "sourceIds": [
+        "/v4BAAAARlJLZXkAH4sIAAAAAAAA/zNQsFAwAEJDBSMgBrOMLIAsQwUTkIiZwmnNvZUTJvheneqy/ve7vE9aQBVGCsZmCpbmKUbJFuaGuomJBga6JsbJlrpJBgZJuoYpxklm5mlGqRaWJmC1QDMY0ADYPgMFsHWmhkYQa83NzBSMTMwVDAAwDhXUkwAAAA=="
+      ]
+    },
+    {
+      "id": "FBS_D_R",
+      "role": "frontBulkheadSupport",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.245},
+      "segments": [
+        {"kind": "line", "from": "N20", "to": "N29"}
+      ],
+      "sourceIds": [
+        "/v4BAAAARlJLZXkAH4sIAAAAAAAA/zNQsFAwAEJDBSMgBrOMLIAsQwUTkIiZwmnNvZUTJvheneqy/ve7vE9aQBVGCsZmCpbmKUbJFuaGuomJBga6JsbJlrpJBgZJuoYpxklm5mlGqRaWJmC1QDMY0ADYPgMFsHWmhkYQa40NzBSMDMwVDADswfTAkwAAAA=="
+      ]
+    },
+    {
+      "id": "FBS_L_L",
+      "role": "frontBulkheadSupport",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.245},
+      "segments": [
+        {"kind": "line", "from": "N26", "to": "N31"}
+      ],
+      "sourceIds": [
+        "/v4BAAAARlJLZXkAH4sIAAAAAAAA/zNQsFAwAEJDBSMgBrOMLIAsQwUTkIiZwmnNvZUTJvheneqy/ve7vE9aQBVGCsZmCpbmKUbJFuaGuomJBga6JsbJlrpJBgZJuoYpxklm5mlGqRaWJmC1QDMY0ADYPgMFsHWmhkYQa82NgKpNjBUMACydhjSTAAAA"
+      ]
+    },
+    {
+      "id": "FBS_L_R",
+      "role": "frontBulkheadSupport",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.245},
+      "segments": [
+        {"kind": "line", "from": "N19", "to": "N29"}
+      ],
+      "sourceIds": [
+        "/v4BAAAARlJLZXkAH4sIAAAAAAAA/zNQsFAwAEJDBSMgBrOMLIAsQwUTkIiZwmnNvZUTJvheneqy/ve7vE9aQBVGCsZmCpbmKUbJFuaGuomJBga6JsbJlrpJBgZJuoYpxklm5mlGqRaWJmC1QDMY0ADYPgMFsHWmhkZQa82Aqg2MFQwAzkE5dZMAAAA="
+      ]
+    },
+    {
+      "id": "FBS_U_L",
+      "role": "frontBulkheadSupport",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.245},
+      "segments": [
+        {"kind": "line", "from": "N27", "to": "N32"}
+      ],
+      "sourceIds": [
+        "/v4BAAAARlJLZXkAH4sIAAAAAAAA/zNQsFAwAEJDBSMgBrOMLIAsQwUTkIiZwmnNvZUTJvheneqy/ve7vE9aQBVGCsZmCpbmKUbJFuaGuomJBga6JsbJlrpJBgZJuoYpxklm5mlGqRaWJmC1QDMY0ADYPgMFsHWmhkYQa83MgTYaWyoYAAB3HhIPkwAAAA=="
+      ]
+    },
+    {
+      "id": "FBS_U_R",
+      "role": "frontBulkheadSupport",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.245},
+      "segments": [
+        {"kind": "line", "from": "N20", "to": "N30"}
+      ],
+      "sourceIds": [
+        "/v4BAAAARlJLZXkAH4sIAAAAAAAA/zNQsFAwAEJDBSMgBrOMLIAsQwUTkIiZwmnNvZUTJvheneqy/ve7vE9aQBVGCsZmCpbmKUbJFuaGuomJBga6JsbJlrpJBgZJuoYpxklm5mlGqRaWJmC1QDMY0ADYPgMFsHWmhkZQaw1NFAwtLRUMAEjcjLyTAAAA"
+      ]
+    },
+    {
+      "id": "FB_B",
+      "role": "frontBulkhead",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.651},
+      "segments": [
+        {"kind": "line", "from": "N29", "to": "N31"}
+      ],
+      "sourceIds": [
+        "/v4BAAAARlJLZXkAH4sIAAAAAAAA/zNQsFAwAEJDBSMgBrOMLIAsQwUTkIiZwmnNvZUTJvheneqy/ve7vE9aQBVGCsZmCpbmKUbJFuaGuomJBga6JsbJlrpJBgZJuoYpxklm5mlGqRaWJmC1QDMY0ADYPgMFsHWmhkZg2swMqNQUKAwAJdr39pIAAAA="
+      ]
+    },
+    {
+      "id": "FB_D",
+      "role": "frontBulkheadDiagonal",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.245},
+      "segments": [
+        {"kind": "line", "from": "N29", "to": "N32"}
+      ],
+      "sourceIds": [
+        "/v4BAAAARlJLZXkAH4sIAAAAAAAA/zNQsFAwAEJDBSMgBrOMLIAsQwUTkIiZwmnNvZUTJvheneqy/ve7vE9aQBVGCsZmCpbmKUbJFuaGuomJBga6JsbJlrpJBgZJuoYpxklm5mlGqRaWJmC1QDMY0ADYPgMFsHWmhkZg2sLEDKjUXMEAAIXxZ56SAAAA"
+      ]
+    },
+    {
+      "id": "FB_L",
+      "role": "frontBulkhead",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.651},
+      "segments": [
+        {"kind": "line", "from": "N31", "to": "N32"}
+      ],
+      "sourceIds": [
+        "/v4BAAAARlJLZXkAH4sIAAAAAAAA/zNQsFAwAEJDBSMgBrOMLIAsQwUTkIiZwmnNvZUTJvheneqy/ve7vE9aQBVGCsZmCpbmKUbJFuaGuomJBga6JsbJlrpJBgZJuoYpxklm5mlGqRaWJmC1QDMY0ADYPgMFsHWmhkZg2sIAKGhmrGAAAJli9H6SAAAA"
+      ]
+    },
+    {
+      "id": "FB_R",
+      "role": "frontBulkhead",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.651},
+      "segments": [
+        {"kind": "line", "from": "N29", "to": "N30"}
+      ],
+      "sourceIds": [
+        "/v4BAAAARlJLZXkAH4sIAAAAAAAA/zNQsFAwAEJDBSMgBrOMLIAsQwUTkIiZwmnNvZUTJvheneqy/ve7vE9aQBVGCsZmCpbmKUbJFuaGuomJBga6JsbJlrpJBgZJuoYpxklm5mlGqRaWJmC1QDMY0ADYPgMFsHWmhkZg2tzURMHQ1FLBAAAHrcACkgAAAA=="
+      ]
+    },
+    {
+      "id": "FB_T",
+      "role": "frontBulkhead",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.651},
+      "segments": [
+        {"kind": "line", "from": "N30", "to": "N32"}
+      ],
+      "sourceIds": [
+        "/v4BAAAARlJLZXkAH4sIAAAAAAAA/zNQsFAwAEJDBSMgBrOMLIAsQwUTkIiZwmnNvZUTJvheneqy/ve7vE9aQBVGCsZmCpbmKUbJFuaGuomJBga6JsbJlrpJBgZJuoYpxklm5mlGqRaWJmC1QDMY0ADYPgMFsHWmhkZg2twAaK2pqYIBAHMwmoSSAAAA"
+      ]
+    },
+    {
+      "id": "FH",
+      "role": "frontHoop",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 2.413},
+      "segments": [
+        {"kind": "line", "from": "N19", "to": "N21"},
+        {
+          "kind": "arc",
+          "from": "N21",
+          "via": {"x": 900, "y": -206.56854249492387, "z": 676.5685424949238},
+          "to": "N22"
+        },
+        {"kind": "line", "from": "N22", "to": "N25"},
+        {
+          "kind": "arc",
+          "from": "N25",
+          "via": {"x": 900, "y": 206.56854249492387, "z": 676.5685424949238},
+          "to": "N28"
+        },
+        {"kind": "line", "from": "N28", "to": "N26"}
+      ],
+      "sourceIds": [
+        "/v4BAAAARlJLZXkAH4sIAAAAAAAA/zNQsFAwAEJDBSMgBrOMLIAsQwUTkIiZwmnNvZUTJvheneqy/ve7vE9aQBVGCsZmCpbmKUbJFuaGuomJBga6JsbJlrpJBgZJuoYpxklm5mlGqRaWJmC1QDMY0ADYPgMFsHWmhkZg2tjERMHQ0FLBAADCa+QckgAAAA==",
+        "/v4BAAAARlJLZXkAH4sIAAAAAAAA/zNQsFAwAEJDBSMgBrOMLIAsQwUTkIiZwmnNvZUTJvheneqy/ve7vE9aQBVGCsZmCpbmKUbJFuaGuomJBga6JsbJlrpJBgZJuoYpxklm5mlGqRaWJmC1QDMY0ADYPgMFsHWmhkZg2tjEBGi1uYIBACbpzwSSAAAA",
+        "/v4BAAAARlJLZXkAH4sIAAAAAAAA/zNQsFAwAEJDBSMgBrOMLIAsQwUTkIiZwmnNvZUTJvheneqy/ve7vE9aQBVGCsZmCpbmKUbJFuaGuomJBga6JsbJlrpJBgZJuoYpxklm5mlGqRaWJmC1QDMY0ADYPgMFsHWmhkZg2tjEBGg1UBgAlJVCAJIAAAA=",
+        "/v4BAAAARlJLZXkAH4sIAAAAAAAA/zNQsFAwAEJDBSMgBrOMLIAsQwUTkIiZwmnNvZUTJvheneqy/ve7vE9aQBVGCsZmCpbmKUbJFuaGuomJBga6JsbJlrpJBgZJuoYpxklm5mlGqRaWJmC1QDMY0ADYPgMFsHWmhkZg2tjERMHQGCgMAPHy/riSAAAA",
+        "/v4BAAAARlJLZXkAH4sIAAAAAAAA/zNQsFAwAEJDBSMgBrOMLIAsQwUTkIiZwmnNvZUTJvheneqy/ve7vE9aQBVGCsZmCpbmKUbJFuaGuomJBga6JsbJlrpJBgZJuoYpxklm5mlGqRaWJmC1QDMY0ADYPgMFsHWmhkZg2tjEBGi1sYIBAPpBxgOSAAAA"
+      ]
+    },
+    {
+      "id": "FHB_L",
+      "role": "frontHoopBrace",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.651},
+      "segments": [
+        {"kind": "line", "from": "N24", "to": "N32"}
+      ],
+      "sourceIds": [
+        "/v4BAAAARlJLZXkAH4sIAAAAAAAA/zNQsFAwAEJDBSMgBrOMLIAsQwUTkIiZwmnNvZUTJvheneqy/ve7vE9aQBVGCsZmCpbmKUbJFuaGuomJBga6JsbJlrpJBgZJuoYpxklm5mlGqRaWJmC1QDMY0ADYPgMFsHWmhkYQa82A9hoZmyoYAAADg0iJkwAAAA=="
+      ]
+    },
+    {
+      "id": "FHB_R",
+      "role": "frontHoopBrace",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.651},
+      "segments": [
+        {"kind": "line", "from": "N23", "to": "N30"}
+      ],
+      "sourceIds": [
+        "/v4BAAAARlJLZXkAH4sIAAAAAAAA/zNQsFAwAEJDBSMgBrOMLIAsQwUTkIiZwmnNvZUTJvheneqy/ve7vE9aQBVGCsZmCpbmKUbJFuaGuomJBga6JsbJlrpJBgZJuoYpxklm5mlGqRaWJmC1QDMY0ADYPgMFsHWmhkYQaw3NgPZamioYAACEen5BkwAAAA=="
+      ]
+    },
+    {
+      "id": "FH_BASE",
+      "role": "structural",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.245},
+      "segments": [
+        {"kind": "line", "from": "N19", "to": "N26"}
+      ],
+      "sourceIds": [
+        "/v4BAAAARlJLZXkAH4sIAAAAAAAA/zNQsFAwAEJDBSMgBrOMLIAsQwUTkIiZwmnNvZUTJvheneqy/ve7vE9aQBVGCsZmCpbmKUbJFuaGuomJBga6JsbJlrpJBgZJuoYpxklm5mlGqRaWJmC1QDMY0ADYPgMFsHWmhkYQ2hwoaGKsYAAAXER3L5IAAAA="
+      ]
+    },
+    {
+      "id": "MH",
+      "role": "mainHoop",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 2.413},
+      "segments": [
+        {"kind": "line", "from": "N3", "to": "N7"},
+        {
+          "kind": "arc",
+          "from": "N7",
+          "via": {"x": 0, "y": -250.7106781186546, "z": 1220.7106781186548},
+          "to": "N8"
+        },
+        {"kind": "line", "from": "N8", "to": "N9"},
+        {
+          "kind": "arc",
+          "from": "N9",
+          "via": {"x": 0, "y": 250.7106781186548, "z": 1220.7106781186548},
+          "to": "N14"
+        },
+        {"kind": "line", "from": "N14", "to": "N10"}
+      ],
+      "sourceIds": [
+        "/v4BAAAARlJLZXkAH4sIAAAAAAAA/zNQsFAwAEJDBSMgBrOMLIAsQwUTkIiZwmnNvZUTJvheneqy/ve7vE9aQBVGCsZmCpbmKUbJFuaGuomJBga6JsbJlrpJBgZJuoYpxklm5mlGqRaWJmC1QDMY0ADYPgMFsHWmhkZg2sgAaK2BsYIBALz5Xv2SAAAA",
+        "/v4BAAAARlJLZXkAH4sIAAAAAAAA/zNQsFAwAEJDBSMgBrOMLIAsQwUTkIiZwmnNvZUTJvheneqy/ve7vE9aQBVGCsZmCpbmKUbJFuaGuomJBga6JsbJlrpJBgZJuoYpxklm5mlGqRaWJmC1QDMY0ADYPgMFsHWmhkZg2sgAaK0hUBgAt0pmRpIAAAA=",
+        "/v4BAAAARlJLZXkAH4sIAAAAAAAA/zNQsFAwAEJDBSMgBrOMLIAsQwUTkIiZwmnNvZUTJvheneqy/ve7vE9aQBVGCsZmCpbmKUbJFuaGuomJBga6JsbJlrpJBgZJuoYpxklm5mlGqRaWJmC1QDMY0ADYPgMFsHWmhkZg2sgAaK2BqYIBAA6F0/mSAAAA",
+        "/v4BAAAARlJLZXkAH4sIAAAAAAAA/zNQsFAwAEJDBSMgBrOMLIAsQwUTkIiZwmnNvZUTJvheneqy/ve7vE9aQBVGCsZmCpbmKUbJFuaGuomJBga6JsbJlrpJBgZJuoYpxklm5mlGqRaWJmC1QDMY0ADYPgMFsHWmhkZg2sgAaK2hqYIBAGvib0GSAAAA",
+        "/v4BAAAARlJLZXkAH4sIAAAAAAAA/zNQsFAwAEJDBSMgBrOMLIAsQwUTkIiZwmnNvZUTJvheneqy/ve7vE9aQBVGCsZmCpbmKUbJFuaGuomJBga6JsbJlrpJBgZJuoYpxklm5mlGqRaWJmC1QDMY0ADYPgMFsHWmhkZg2sgAaK2BuYIBAGBRV/qSAAAA"
+      ]
+    },
+    {
+      "id": "MHBS_L_L",
+      "role": "mainHoopBraceSupport",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.245},
+      "segments": [
+        {"kind": "line", "from": "N2", "to": "N10"}
+      ],
+      "sourceIds": [
+        "/v4BAAAARlJLZXkAH4sIAAAAAAAA/zNQsFAwAEJDBSMgBrOMLIAsQwUTkIiZwmnNvZUTJvheneqy/ve7vE9aQBVGCsZmCpbmKUbJFuaGuomJBga6JsbJlrpJBgZJuoYpxklm5mlGqRaWJmC1QDMY0ADYPgMFsHWmhkYQa02BhhoZmSsYAAAOd2iXkwAAAA=="
+      ]
+    },
+    {
+      "id": "MHBS_L_R",
+      "role": "mainHoopBraceSupport",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.245},
+      "segments": [
+        {"kind": "line", "from": "N1", "to": "N3"}
+      ],
+      "sourceIds": [
+        "/v4BAAAARlJLZXkAH4sIAAAAAAAA/zNQsFAwAEJDBSMgBrOMLIAsQwUTkIiZwmnNvZUTJvheneqy/ve7vE9aQBVGCsZmCpbmKUbJFuaGuomJBga6JsbJlrpJBgZJuoYpxklm5mlGqRaWJmC1QDMY0ADYPgMFsHWmhkYQaw3MzRQMLcwVDAAPpqhxkwAAAA=="
+      ]
+    },
+    {
+      "id": "MHBS_U_L",
+      "role": "mainHoopBraceSupport",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.245},
+      "segments": [
+        {"kind": "line", "from": "N2", "to": "N11"}
+      ],
+      "sourceIds": [
+        "/v4BAAAARlJLZXkAH4sIAAAAAAAA/zNQsFAwAEJDBSMgBrOMLIAsQwUTkIiZwmnNvZUTJvheneqy/ve7vE9aQBVGCsZmCpbmKUbJFuaGuomJBga6JsbJlrpJBgZJuoYpxklm5mlGqRaWJmC1QDMY0ADYPgMFsHWmhkYQa00tjBSMjIHiAJxUfIKTAAAA"
+      ]
+    },
+    {
+      "id": "MHBS_U_R",
+      "role": "mainHoopBraceSupport",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.245},
+      "segments": [
+        {"kind": "line", "from": "N1", "to": "N4"}
+      ],
+      "sourceIds": [
+        "/v4BAAAARlJLZXkAH4sIAAAAAAAA/zNQsFAwAEJDBSMgBrOMLIAsQwUTkIiZwmnNvZUTJvheneqy/ve7vE9aQBVGCsZmCpbmKUbJFuaGuomJBga6JsbJlrpJBgZJuoYpxklm5mlGqRaWJmC1QDMY0ADYPgMFsHWmhkYQaw2NgGotgeIA7INNZpMAAAA="
+      ]
+    },
+    {
+      "id": "MHB_L",
+      "role": "mainHoopBrace",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.651},
+      "segments": [
+        {"kind": "line", "from": "N2", "to": "N13"}
+      ],
+      "sourceIds": [
+        "/v4BAAAARlJLZXkAH4sIAAAAAAAA/zNQsFAwAEJDBSMgBrOMLIAsQwUTkIiZwmnNvZUTJvheneqy/ve7vE9aQBVGCsZmCpbmKUbJFuaGuomJBga6JsbJlrpJBgZJuoYpxklm5mlGqRaWJmC1QDMY0ADYPgMFsHWmhkYQa00sgaqNjBUMAGPiCnWTAAAA"
+      ]
+    },
+    {
+      "id": "MHB_R",
+      "role": "mainHoopBrace",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.651},
+      "segments": [
+        {"kind": "line", "from": "N1", "to": "N6"}
+      ],
+      "sourceIds": [
+        "/v4BAAAARlJLZXkAH4sIAAAAAAAA/zNQsFAwAEJDBSMgBrOMLIAsQwUTkIiZwmnNvZUTJvheneqy/ve7vE9aQBVGCsZmCpbmKUbJFuaGuomJBga6JsbJlrpJBgZJuoYpxklm5mlGqRaWJmC1QDMY0ADYPgMFsHWmhkYQaw2MgYSFsYIBABM1O5GTAAAA"
+      ]
+    },
+    {
+      "id": "MH_BASE",
+      "role": "structural",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.245},
+      "segments": [
+        {"kind": "line", "from": "N3", "to": "N10"}
+      ],
+      "sourceIds": [
+        "/v4BAAAARlJLZXkAH4sIAAAAAAAA/zNQsFAwAEJDBSMgBrOMLIAsQwUTkIiZwmnNvZUTJvheneqy/ve7vE9aQBVGCsZmCpbmKUbJFuaGuomJBga6JsbJlrpJBgZJuoYpxklm5mlGqRaWJmC1QDMY0ADYPgMFsHWmhkYQ2shEwdDYUsEAAETTmAOSAAAA"
+      ]
+    },
+    {
+      "id": "REAR_X",
+      "role": "structural",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.245},
+      "segments": [
+        {"kind": "line", "from": "N1", "to": "N2"}
+      ],
+      "sourceIds": [
+        "/v4BAAAARlJLZXkAH4sIAAAAAAAA/zNQsFAwAEJDBSMgBrOMLIAsQwUTkIiZwmnNvZUTJvheneqy/ve7vE9aQBVGCsZmCpbmKUbJFuaGuomJBga6JsbJlrpJBgZJuoYpxklm5mlGqRaWJmC1QDMY0ADYPgMFsHWmhkZg2gyoztDEXMEAAPjsTLSSAAAA"
+      ]
+    },
+    {
+      "id": "SHB",
+      "role": "shoulderHarnessBar",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 2.413},
+      "segments": [
+        {"kind": "line", "from": "N5", "to": "N12"}
+      ],
+      "sourceIds": [
+        "/v4BAAAARlJLZXkAH4sIAAAAAAAA/zNQsFAwAEJDBSMgBrOMLIAsQwUTkIiZwmnNvZUTJvheneqy/ve7vE9aQBVGCsZmCpbmKUbJFuaGuomJBga6JsbJlrpJBgZJuoYpxklm5mlGqRaWJmC1QDMY0ADYPgMFsHWmhkZg2sQcaK2xqYIBAHNauZKSAAAA"
+      ]
+    },
+    {
+      "id": "SID_L",
+      "role": "sideImpactDiagonal",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.651},
+      "segments": [
+        {"kind": "line", "from": "N16", "to": "N18"}
+      ],
+      "sourceIds": [
+        "/v4BAAAARlJLZXkAH4sIAAAAAAAA/zNQsFAwAEJDBSMgBrOMLIAsQwUTkIiZwmnNvZUTJvheneqy/ve7vE9aQBVGCsZmCpbmKUbJFuaGuomJBga6JsbJlrpJBgZJuoYpxklm5mlGqRaWJmC1QDMY0ADYPgMFsHWmhkYQa01MgDYaWioYAACZ+WIFkwAAAA=="
+      ]
+    },
+    {
+      "id": "SID_R",
+      "role": "sideImpactDiagonal",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.651},
+      "segments": [
+        {"kind": "line", "from": "N15", "to": "N17"}
+      ],
+      "sourceIds": [
+        "/v4BAAAARlJLZXkAH4sIAAAAAAAA/zNQsFAwAEJDBSMgBrOMLIAsQwUTkIiZwmnNvZUTJvheneqy/ve7vE9aQBVGCsZmCpbmKUbJFuaGuomJBga6JsbJlrpJBgZJuoYpxklm5mlGqRaWJmC1QDMY0ADYPgMFsHWmhkZg2tLCRMHQ3FLBAADPqw77kgAAAA=="
+      ]
+    },
+    {
+      "id": "SIL_L",
+      "role": "sideImpactLower",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.651},
+      "segments": [
+        {"kind": "line", "from": "N10", "to": "N26"}
+      ],
+      "sourceIds": [
+        "/v4BAAAARlJLZXkAH4sIAAAAAAAA/zNQsFAwAEJDBSMgBrOMLIAsQwUTkIiZwmnNvZUTJvheneqy/ve7vE9aQBVGCsZmCpbmKUbJFuaGuomJBga6JsbJlrpJBgZJuoYpxklm5mlGqRaWJmC1QDMY0ADYPgMFsHWmhkYQa41NjRSMDIHiAEzwasCTAAAA"
+      ]
+    },
+    {
+      "id": "SIL_R",
+      "role": "sideImpactLower",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.651},
+      "segments": [
+        {"kind": "line", "from": "N3", "to": "N19"}
+      ],
+      "sourceIds": [
+        "/v4BAAAARlJLZXkAH4sIAAAAAAAA/zNQsFAwAEJDBSMgBrOMLIAsQwUTkIiZwmnNvZUTJvheneqy/ve7vE9aQBVGCsZmCpbmKUbJFuaGuomJBga6JsbJlrpJBgZJuoYpxklm5mlGqRaWJmC1QDMY0ADYPgMFsHWmhkZg2sISqNQcKAwAkNscTZIAAAA="
+      ]
+    },
+    {
+      "id": "SIU_L",
+      "role": "sideImpactUpper",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.651},
+      "segments": [
+        {"kind": "line", "from": "N11", "to": "N27"}
+      ],
+      "sourceIds": [
+        "/v4BAAAARlJLZXkAH4sIAAAAAAAA/zNQsFAwAEJDBSMgBrOMLIAsQwUTkIiZwmnNvZUTJvheneqy/ve7vE9aQBVGCsZmCpbmKUbJFuaGuomJBga6JsbJlrpJBgZJuoYpxklm5mlGqRaWJmC1QDMY0ADYPgMFsHWmhkYQa40tLRSMDE0VDACRErw0kwAAAA=="
+      ]
+    },
+    {
+      "id": "SIU_R",
+      "role": "sideImpactUpper",
+      "material": "steel",
+      "section": {"shape": "round", "od": 25.4, "wall": 1.651},
+      "segments": [
+        {"kind": "line", "from": "N4", "to": "N20"}
+      ],
+      "sourceIds": [
+        "/v4BAAAARlJLZXkAH4sIAAAAAAAA/zNQsFAwAEJDBSMgBrOMLIAsQwUTkIiZwmnNvZUTJvheneqy/ve7vE9aQBVGCsZmCpbmKUbJFuaGuomJBga6JsbJlrpJBgZJuoYpxklm5mlGqRaWJmC1QDMY0ADYPgMFsHWmhkZg2tIYaK25qYIBAIkk3miSAAAA"
+      ]
+    }
+  ],
+  "steeringWheel": {
+    "center": {"x": 760, "y": 0, "z": 520},
+    "normal": {"x": -0.939735031995499, "y": 0, "z": 0.3419035969983622},
+    "outerRadius": 135
+  },
+  "driverTemplate": {
+    "hip": {"x": 460, "y": 0, "z": 180.40000000000003},
+    "shoulder": {"x": 292.41012991365608, "y": 0, "z": 640.8493842372279},
+    "head": {"x": 196.6444899561435, "y": 0, "z": 903.9633181204948}
+  },
+  "wheels": [
+    {
+      "position": "FL",
+      "center": {"x": 960, "y": 580, "z": 205.5},
+      "axis": {"x": 0, "y": 1, "z": 0},
+      "radius": 205.49999999999997,
+      "width": 213
+    },
+    {
+      "position": "FR",
+      "center": {"x": 960, "y": -580, "z": 205.5},
+      "axis": {"x": 0, "y": 1, "z": 0},
+      "radius": 205.49999999999997,
+      "width": 213
+    },
+    {
+      "position": "RL",
+      "center": {"x": -620, "y": 560, "z": 205.5},
+      "axis": {"x": 0, "y": 1, "z": 0},
+      "radius": 205.49999999999997,
+      "width": 213
+    },
+    {
+      "position": "RR",
+      "center": {"x": -620, "y": -560, "z": 205.5},
+      "axis": {"x": 0, "y": 1, "z": 0},
+      "radius": 205.49999999999997,
+      "width": 213
+    }
+  ]
+}
