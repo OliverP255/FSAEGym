@@ -221,6 +221,7 @@ def boundJ : Bound → Json
   | .atLeast l => Json.mkObj [("kind", Json.str "atLeast"), ("limit", floatJ l)]
   | .atMost l => Json.mkObj [("kind", Json.str "atMost"), ("limit", floatJ l)]
   | .below l => Json.mkObj [("kind", Json.str "below"), ("limit", floatJ l)]
+  | .above l => Json.mkObj [("kind", Json.str "above"), ("limit", floatJ l)]
   | .within lo hi => Json.mkObj [("kind", Json.str "within"), ("lo", floatJ lo), ("hi", floatJ hi)]
 
 /-- `value` is the measured quantity, `bound` the limit and which side passes,

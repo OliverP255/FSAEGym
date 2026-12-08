@@ -156,6 +156,16 @@ inductive PartRole where
   | antiIntrusionPlate | impactAttenuator | pedalBox
   /-- A non-crushable item near the pedals (F.8.6.3.c): master cylinder, reservoir, battery. -/
   | nonCrushable
+  /-- The driver's seat (T.1.5.1). -/
+  | seat
+  /-- A low voltage battery or onboard power supply (T.9.2.1). -/
+  | lowVoltageBattery
+  /-- A vehicle control's envelope over every operational position (T.1.4.4). -/
+  | control
+  /-- Part of the engine air system: throttle, air box, plenum, restrictor (IC.1.2). -/
+  | airIntake
+  /-- Part of the fuel control, delivery or storage system (IC.1.2). -/
+  | fuelSystem
   | other
   deriving DecidableEq, Repr, Inhabited
 
@@ -186,7 +196,10 @@ structure Part where
   deriving DecidableEq, Repr, Inhabited
 
 inductive PointRole where
-  | brakeLight | primaryMasterSwitch | other
+  | brakeLight | primaryMasterSwitch
+  /-- A vehicle control drawn as a point, e.g. the Cockpit Main Switch (T.1.4.4). -/
+  | control
+  | other
   deriving DecidableEq, Repr, Inhabited
 
 structure NamedPoint where

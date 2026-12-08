@@ -1,6 +1,6 @@
 import Chassis.Parse
 import Chassis.Report
-import Chassis.Rules.LayoutFrame
+import Chassis.Rules.Envelope
 
 /-!
 # Car layout: `layout.json` → `Design`, and the rules checked on it
@@ -43,14 +43,17 @@ def enumOf (pairs : List (String × α)) : String → Option α := fun s => pair
 
 def partRoles : List (String × PartRole) :=
   [("antiIntrusionPlate", .antiIntrusionPlate), ("impactAttenuator", .impactAttenuator),
-   ("pedalBox", .pedalBox), ("nonCrushable", .nonCrushable), ("other", .other)]
+   ("pedalBox", .pedalBox), ("nonCrushable", .nonCrushable),
+   ("seat", .seat), ("lowVoltageBattery", .lowVoltageBattery), ("control", .control), ("airIntake", .airIntake),
+   ("fuelSystem", .fuelSystem), ("other", .other)]
 def materials : List (String × PartMaterial) :=
   [("steel", .steel), ("aluminum", .aluminum), ("composite", .composite), ("other", .other)]
 def constructions : List (String × PartConstruction) := [("solid", .solid), ("other", .other)]
 def kinds : List (String × AttenuatorKind) :=
   [("standardHoneycomb", .standardHoneycomb), ("standardFoam", .standardFoam), ("custom", .custom)]
 def pointRoles : List (String × PointRole) :=
-  [("brakeLight", .brakeLight), ("primaryMasterSwitch", .primaryMasterSwitch), ("other", .other)]
+  [("brakeLight", .brakeLight), ("primaryMasterSwitch", .primaryMasterSwitch), ("control", .control),
+   ("other", .other)]
 
 def optEnum (path : String) (kvs : List (String × Json)) (k what : String) (pairs : List (String × α)) :
     M (Option α) := do
@@ -187,8 +190,12 @@ def layoutChecks : List CheckEntry := [
 as well, and the frame checker's driver template rules (on the layout's template). -/
 def layoutFrameChecks : List CheckEntry := layoutChecks ++ [
   F_8_6_3_b, F_8_5_6_a, F_8_4_3,
-  F_5_6_5, F_5_6_4_a, F_5_6_4_b, F_5_6_4_c
+  F_5_6_5, F_5_6_4_a, F_5_6_4_b, F_5_6_4_c,
+  T_1_4_4, T_9_2_1, T_1_5_1, IC_1_2, T_9_3_1_b
 ]
+
+/-- Rules reported with their findings but decided by evidence, not geometry. -/
+def evidenceOnly : List String := ["T.9.3.1.b"]
 
 /-- Rules that wait for parts of the car the layout does not have yet. -/
 def layoutRows : List Row := [
@@ -217,7 +224,19 @@ def layoutTexts : List (String × String) := [
   ("T.3.4.2.c", "Mounted between the wheel centerline and driver’s shoulder level vertically and approximately " ++
     "on vehicle centerline laterally."),
   ("T.9.3.1.a", "On the driver’s right hand side of the vehicle"),
-  ("T.9.3.1.c", "At the driver's shoulder height")
+  ("T.9.3.1.c", "At the driver's shoulder height"),
+  ("T.9.3.1.b", "In proximity to the Main Hoop"),
+  ("T.1.4.4", "All Vehicle Controls must stay below the top-most point of the Front Hoop in any operational position"),
+  ("T.1.5.1", "The Driver’s Seat must be protected by one of the two: a. In side view, the lowest point of any " ++
+    "Driver’s Seat must be no lower than the upper surface of the lowest structural tube or equivalent b. A " ++
+    "longitudinal tube (or tubes) that meets the requirements for Side Impact tubing (F.3.2.1.e), passing " ++
+    "underneath the lowest point of the Driver Seat."),
+  ("T.9.2.1", "All Low Voltage Batteries and onboard power supplies must be fully and securely mounted in the " ++
+    "chassis structure below the height of the Shoulder Belt Mount T.2.6 This chassis structure must be " ++
+    "sufficient for suspension mounting"),
+  ("IC.1.2", "All parts of the engine air system and fuel control, delivery and storage systems (including the " ++
+    "throttle or carburetor, and the complete air intake system, including the air cleaner and any air boxes) " ++
+    "must lie in the Tire Surface Envelope F.1.14")
 ]
 
 def layoutText (id : String) : String :=
@@ -235,7 +254,10 @@ def evaluateLayoutRule (checks : List CheckEntry) (d : Design) (id : String) : R
   let checks := checks.filter (·.id == id)
   if !checks.isEmpty then
     let rs := checks.map fun c => { entry := c, verdict := c.decide d, findings := c.explain d }
-    { id, text := layoutText id, status := combine rs, note := "", readings := rs }
+    if evidenceOnly.contains id then
+      { id, text := layoutText id, status := .needsEvidence, note := "distance reported; no limit in the rule",
+        readings := rs }
+    else { id, text := layoutText id, status := combine rs, note := "", readings := rs }
   else
     let note := ((layoutRows.find? (·.pattern == id)).map (·.note)).getD ""
     { id, text := layoutText id, status := .notYetFormalised, note, readings := [] }

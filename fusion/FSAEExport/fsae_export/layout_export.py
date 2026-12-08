@@ -31,8 +31,9 @@ from . import contract as C
 
 Vec = Tuple[float, float, float]
 
-BOX_ROLES = ("antiIntrusionPlate", "impactAttenuator", "pedalBox", "nonCrushable", "other")
-POINT_ROLES = ("brakeLight", "primaryMasterSwitch", "other")
+BOX_ROLES = ("antiIntrusionPlate", "impactAttenuator", "pedalBox", "nonCrushable", "seat", "lowVoltageBattery",
+             "control", "airIntake", "fuelSystem", "other")
+POINT_ROLES = ("brakeLight", "primaryMasterSwitch", "control", "other")
 BOX_OPTIONAL = ("material", "construction", "kind", "covers", "note")
 TEMPLATE_PARTS = {"hips": "hips", "shoulder": "shoulder", "head": "head"}
 WHEELS = ("FL", "FR", "RL", "RR")

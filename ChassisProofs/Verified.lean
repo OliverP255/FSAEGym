@@ -2,7 +2,7 @@ import ChassisProofs.Rules.Sizes
 import ChassisProofs.Rules.Geometry
 import ChassisProofs.Rules.Structure
 import ChassisProofs.Rules.Template
-import ChassisProofs.Rules.LayoutFrame
+import ChassisProofs.Rules.Envelope
 import ChassisProofs.Idealise
 
 /-!
@@ -129,7 +129,12 @@ def layoutFrameExtra : List VerifiedRule := [
   ⟨F_5_6_5, F_5_6_5.Spec, F_5_6_5.decides⟩,
   ⟨F_5_6_4_a, F_5_6_4_a.Spec, F_5_6_4_a.decides⟩,
   ⟨F_5_6_4_b, F_5_6_4_b.Spec, F_5_6_4_b.decides⟩,
-  ⟨F_5_6_4_c, F_5_6_4_c.Spec, F_5_6_4_c.decides⟩
+  ⟨F_5_6_4_c, F_5_6_4_c.Spec, F_5_6_4_c.decides⟩,
+  ⟨T_1_4_4, T_1_4_4.Spec, T_1_4_4.decides⟩,
+  ⟨T_9_2_1, T_9_2_1.Spec, T_9_2_1.decides⟩,
+  ⟨T_1_5_1, T_1_5_1.Spec, T_1_5_1.decides⟩,
+  ⟨IC_1_2, IC_1_2.Spec, IC_1_2.decides⟩,
+  ⟨T_9_3_1_b, T_9_3_1_b.Spec, T_9_3_1_b.decides⟩
 ]
 
 def layoutFrameVerified : List VerifiedRule := layoutVerified ++ layoutFrameExtra

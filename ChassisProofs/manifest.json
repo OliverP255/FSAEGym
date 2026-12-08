@@ -1949,12 +1949,12 @@
     "propext"
    ],
    "doc": "The checks `layout-check --frame` runs are exactly these proved ones, in order.",
-   "endLine": 138,
+   "endLine": 143,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 138,
+   "line": 143,
    "name": "Chassis.layout_frame_checks_verified",
-   "startLine": 137
+   "startLine": 142
   },
   {
    "axioms": [],
@@ -2067,12 +2067,12 @@
     "propext"
    ],
    "doc": "A pass under the input assumptions: the rule's statement holds for a design\nreached from the exported one by A-FRONT-PLANE and A-LATERAL-PLANE, each step\nmoving points by at most 10⁻⁹ mm and changing nothing else (`idealise_close`).",
-   "endLine": 153,
+   "endLine": 158,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 150,
+   "line": 155,
    "name": "Chassis.VerifiedRule.sound_idealised",
-   "startLine": 147
+   "startLine": 152
   },
   {
    "axioms": [
@@ -2081,12 +2081,12 @@
     "propext"
    ],
    "doc": "A fail under the input assumptions: the rule's statement is false for that design.",
-   "endLine": 159,
+   "endLine": 164,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 156,
+   "line": 161,
    "name": "Chassis.VerifiedRule.refute_idealised",
-   "startLine": 155
+   "startLine": 160
   }
  ],
  "layoutChecks": [
@@ -2773,9 +2773,185 @@
     "startLine": 448
    },
    "via": null
+  },
+  {
+   "check": "Chassis.T_1_4_4",
+   "id": "T.1.4.4",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "The steering wheel's outer circle and every control is strictly below the Front Hoop's top.",
+    "endLine": 53,
+    "file": "ChassisProofs/Rules/Cockpit.lean",
+    "kind": "def",
+    "line": 49,
+    "name": "Chassis.T_1_4_4.Spec",
+    "source": "/-- The steering wheel's outer circle and every control is strictly below the Front Hoop's top. -/\ndef T_1_4_4.Spec (d : Design) : Prop :=\n  d.withRole .frontHoop ≠ [] →\n    ((∀ sw, d.steeringWheel = some sw → sw.topR < topR d (d.withRole .frontHoop)) ∧\n     ((∀ p ∈ partsWith d .control, (p.max.z : ℝ) < topR d (d.withRole .frontHoop)) ∧\n      (∀ q ∈ pointsWith d .control, (q.at_.z : ℝ) < topR d (d.withRole .frontHoop))))",
+    "startLine": 48
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 72,
+    "file": "ChassisProofs/Rules/Cockpit.lean",
+    "kind": "theorem",
+    "line": 55,
+    "name": "Chassis.T_1_4_4.decides",
+    "startLine": 55
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_9_2_1",
+   "id": "T.9.2.1",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "Every battery's top is strictly below the lowest point of the shoulder harness bar's surface.",
+    "endLine": 79,
+    "file": "ChassisProofs/Rules/Cockpit.lean",
+    "kind": "def",
+    "line": 77,
+    "name": "Chassis.T_9_2_1.Spec",
+    "source": "/-- Every battery's top is strictly below the lowest point of the shoulder harness bar's surface. -/\ndef T_9_2_1.Spec (d : Design) : Prop :=\n  d.withRole .shoulderHarnessBar ≠ [] →\n    ∀ b ∈ partsWith d .lowVoltageBattery, (b.max.z : ℝ) < bottomR d (d.withRole .shoulderHarnessBar)",
+    "startLine": 76
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 92,
+    "file": "ChassisProofs/Rules/Cockpit.lean",
+    "kind": "theorem",
+    "line": 81,
+    "name": "Chassis.T_9_2_1.decides",
+    "startLine": 81
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_1_5_1",
+   "id": "T.1.5.1",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "(a): for every seat, the lowest structural tubes under it are nowhere above its bottom\nunder it. (b) is not formalised; this check only ever passes or is undetermined.",
+    "endLine": 117,
+    "file": "ChassisProofs/Rules/Cockpit.lean",
+    "kind": "def",
+    "line": 115,
+    "name": "Chassis.T_1_5_1.Spec",
+    "source": "/-- (a): for every seat, the lowest structural tubes under it are nowhere above its bottom\nunder it. (b) is not formalised; this check only ever passes or is undetermined. -/\ndef T_1_5_1.Spec (d : Design) : Prop :=\n  ∀ seat ∈ partsWith d .seat, ∀ m ∈ underSeat d seat, LowestIn d (underSeat d seat) m →\n    ∀ s ∈ m.segments, SeatSegP d seat m s",
+    "startLine": 113
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 183,
+    "file": "ChassisProofs/Rules/Cockpit.lean",
+    "kind": "theorem",
+    "line": 179,
+    "name": "Chassis.T_1_5_1.decides",
+    "startLine": 179
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.IC_1_2",
+   "id": "IC.1.2",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "Every part tagged airIntake or fuelSystem is inside the Tire Surface Envelope in\nside view (x, z) and in front view (y, z).",
+    "endLine": 48,
+    "file": "ChassisProofs/Rules/Envelope.lean",
+    "kind": "def",
+    "line": 44,
+    "name": "Chassis.IC_1_2.Spec",
+    "source": "/-- Every part tagged airIntake or fuelSystem is inside the Tire Surface Envelope in\nside view (x, z) and in front view (y, z). -/\ndef IC_1_2.Spec (d : Design) : Prop :=\n  mainHoops d ≠ [] → wheelsAlongY d = true → ∀ p ∈ envelopeItems d,\n    p.min.x ≤ p.max.x → p.min.y ≤ p.max.y → p.min.z ≤ p.max.z →\n    RectIn (SideEnv d) ⟨p.min.x, p.min.z⟩ ⟨p.max.x, p.max.z⟩ ∧\n    RectIn (FrontEnv d) ⟨p.min.y, p.min.z⟩ ⟨p.max.y, p.max.z⟩",
+    "startLine": 42
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 496,
+    "file": "ChassisProofs/Rules/Envelope.lean",
+    "kind": "theorem",
+    "line": 467,
+    "name": "Chassis.IC_1_2.decides",
+    "startLine": 467
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_9_3_1_b",
+   "id": "T.9.3.1.b",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 187,
+    "file": "ChassisProofs/Rules/Cockpit.lean",
+    "kind": "def",
+    "line": 187,
+    "name": "Chassis.T_9_3_1_b.Spec",
+    "source": "def T_9_3_1_b.Spec (_ : Design) : Prop := True",
+    "startLine": 187
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 189,
+    "file": "ChassisProofs/Rules/Cockpit.lean",
+    "kind": "theorem",
+    "line": 189,
+    "name": "Chassis.T_9_3_1_b.decides",
+    "startLine": 189
+   },
+   "via": null
   }
  ],
  "lean": "4.35.0",
  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
- "sourceDigest": "f0d08cc0881161eab1675f1fefb4925dd600bb34dd6cf18ac7f31104aa338b6c"
+ "sourceDigest": "9fd0181ce4310ebc7d2427740bc3d28c774650e5d51b6a47425f66febda39dc9"
 }

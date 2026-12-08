@@ -206,4 +206,154 @@ def F_8_4_3 : CheckEntry where
     else [{ subject := "Front Bulkhead", verdict := .yes,
             detail := "not a Standard Honeycomb attenuator, and the profile is within 400 x 350 mm" }]
 
+/-! ## T.1.4.4 controls below the Front Hoop top -/
+
+/-- Decides `x < y` for two interval-enclosed values. -/
+def ltI (a b : Interval) : Tri :=
+  if a.hi < b.lo then .yes else if b.hi ≤ a.lo then .no else .unknown
+
+def partsWith (d : Design) (r : PartRole) : List Part := d.parts.filter (·.role == r)
+def pointsWith (d : Design) (r : PointRole) : List NamedPoint := d.points.filter (·.role == r)
+
+def controlsTri (d : Design) : Tri :=
+  let fh := roleTopI d .frontHoop
+  (match d.steeringWheel with
+   | some sw => ltI sw.topI fh
+   | none => .yes).and
+  ((Tri.all (partsWith d .control) fun p => Interval.gtTri fh p.max.z).and
+   (Tri.all (pointsWith d .control) fun q => Interval.gtTri fh q.at_.z))
+
+def T_1_4_4 : CheckEntry where
+  id := "T.1.4.4"
+  statement := "the steering wheel's outer circle (every angular position) and every part or point tagged control " ++
+    "(its envelope over every operational position) is strictly below the top-most point of the Front Hoop's surface"
+  decide d := if (d.withRole .frontHoop).isEmpty then .unknown else controlsTri d
+  explain d :=
+    if (d.withRole .frontHoop).isEmpty then
+      [{ subject := "Front Hoop", verdict := .unknown, detail := "the design has no Front Hoop" }]
+    else
+      let fh := roleTopI d .frontHoop
+      let gap (z : Rat) : Float := ratF (fh.mid - z)
+      (match d.steeringWheel with
+       | some sw => [{ subject := "steering wheel", verdict := ltI sw.topI fh,
+                       detail := s!"top {fmtI sw.topI} mm, Front Hoop top {fmtI fh} mm",
+                       value := some (ratF (Interval.sub fh sw.topI).mid), bound := some (.above 0), unit := "mm" }]
+       | none => []) ++
+      (partsWith d .control).map (fun p =>
+        { subject := p.name, verdict := Interval.gtTri fh p.max.z,
+          detail := s!"top {fmt3 p.max.z} mm, Front Hoop top {fmtI fh} mm",
+          value := some (gap p.max.z), bound := some (.above 0), unit := "mm" }) ++
+      (pointsWith d .control).map (fun q =>
+        { subject := q.name, verdict := Interval.gtTri fh q.at_.z,
+          detail := s!"z = {fmt3 q.at_.z} mm, Front Hoop top {fmtI fh} mm",
+          value := some (gap q.at_.z), bound := some (.above 0), unit := "mm" })
+
+/-! ## T.9.2.1 batteries below the Shoulder Belt Mount -/
+
+def batteriesTri (d : Design) : Tri :=
+  let bar := bottomI d (d.withRole .shoulderHarnessBar)
+  Tri.all (partsWith d .lowVoltageBattery) fun b => Interval.gtTri bar b.max.z
+
+def T_9_2_1 : CheckEntry where
+  id := "T.9.2.1"
+  statement := "every part tagged lowVoltageBattery has its top strictly below the lowest point of the shoulder " ++
+    "harness bar's surface (the Shoulder Belt Mount height); its mounting in the chassis structure is not checked"
+  decide d :=
+    if (d.withRole .shoulderHarnessBar).isEmpty || (partsWith d .lowVoltageBattery).isEmpty then .unknown
+    else batteriesTri d
+  explain d :=
+    if (d.withRole .shoulderHarnessBar).isEmpty then
+      [{ subject := "shoulder harness bar", verdict := .unknown, detail := "the design has no shoulder harness bar" }]
+    else if (partsWith d .lowVoltageBattery).isEmpty then
+      [{ subject := "battery", verdict := .unknown, detail := "no part is tagged lowVoltageBattery" }]
+    else
+      let bar := bottomI d (d.withRole .shoulderHarnessBar)
+      (partsWith d .lowVoltageBattery).map fun b =>
+        { subject := b.name, verdict := Interval.gtTri bar b.max.z,
+          detail := s!"top {fmt3 b.max.z} mm, shoulder harness bar bottom {fmtI bar} mm",
+          value := some (ratF (bar.mid - b.max.z)), bound := some (.above 0), unit := "mm" }
+
+/-! ## T.1.5.1 seat no lower than the lowest structural tube under it -/
+
+def structural (d : Design) : List Member := d.members.filter (·.isStructural)
+
+def memberBottomI (d : Design) (m : Member) : Interval := bottomI d [m]
+
+/-- Side-view overlap of a centreline's x range with the seat's. -/
+def xOverlap (seat : Part) (a b : Vec3) : Bool :=
+  decide (min a.x b.x ≤ seat.max.x ∧ seat.min.x ≤ max a.x b.x)
+
+/-- Overlap with the tube's surface: the centreline's x range widened by the radius. -/
+def xOverlapR (seat : Part) (a b : Vec3) (r : Rat) : Bool :=
+  decide (min a.x b.x - r ≤ seat.max.x ∧ seat.min.x ≤ max a.x b.x + r)
+
+def segUnder (d : Design) (seat : Part) (m : Member) : Segment → Bool
+  | .line i j => xOverlapR seat (d.pos i) (d.pos j) m.r
+  | .arc .. => true
+
+/-- Structural tubes with a piece under the seat in side view (arcs count, conservatively). -/
+def underSeat (d : Design) (seat : Part) : List Member :=
+  (structural d).filter fun m => m.segments.any (segUnder d seat m)
+
+/-- No tube in `ms` is certainly lower than `m`. -/
+def mayBeLowest (d : Design) (ms : List Member) (m : Member) : Bool :=
+  !ms.any fun m' => decide ((memberBottomI d m').hi < (memberBottomI d m).lo)
+
+/-- `m` is certainly (one of) the lowest in `ms`. -/
+def isLowest (d : Design) (ms : List Member) (m : Member) : Bool :=
+  ms.all fun m' => decide ((memberBottomI d m).hi ≤ (memberBottomI d m').lo)
+
+/-- A straight tube's surface is nowhere higher than its higher end plus the
+radius (a pass); a level tube's top is exactly `z + r` all along, so a level tube
+under the seat and above its bottom is a fail. -/
+def seatSegTri (d : Design) (seat : Part) (m : Member) : Segment → Tri
+  | .line i j =>
+    let a := d.pos i
+    let b := d.pos j
+    if !xOverlapR seat a b m.r || m.r < 0 then .yes
+    else if max a.z b.z + m.r ≤ seat.min.z then .yes
+    else if a.z = b.z && xOverlap seat a b then .no
+    else .unknown
+  | .arc .. => .unknown
+
+def seatMemberTri (d : Design) (seat : Part) (m : Member) : Tri :=
+  let ms := underSeat d seat
+  if !mayBeLowest d ms m then .yes
+  else
+    let t := Tri.all m.segments (seatSegTri d seat m)
+    if isLowest d ms m then t else t.onlyYes
+
+def seatTri (d : Design) (seat : Part) : Tri :=
+  if (underSeat d seat).isEmpty then .unknown else Tri.all (underSeat d seat) (seatMemberTri d seat)
+
+/-- Reading a; reading b (a side impact size tube under the seat) is not formalised,
+so a failure of a is undetermined. -/
+def seatATri (d : Design) : Tri := Tri.all (partsWith d .seat) (seatTri d)
+
+def T_1_5_1 : CheckEntry where
+  id := "T.1.5.1"
+  statement := "(a) in side view, the seat's lowest point is no lower than the upper surface of the lowest " ++
+    "structural tube under the seat, wherever that tube lies under it (level straight tubes; others " ++
+    "undetermined); (b), a side impact size tube under the seat, is not formalised, so a seat failing (a) is " ++
+    "undetermined"
+  decide d := if (partsWith d .seat).isEmpty then .unknown else (seatATri d).softenNo true
+  explain d :=
+    if (partsWith d .seat).isEmpty then [{ subject := "seat", verdict := .unknown, detail := "no part is tagged seat" }]
+    else (partsWith d .seat).flatMap fun seat =>
+      let ms := underSeat d seat
+      if ms.isEmpty then
+        [{ subject := seat.name, verdict := .unknown, detail := "no structural tube lies under the seat in side view" }]
+      else (ms.filter (mayBeLowest d ms)).map fun m =>
+        let tops := m.segments.filterMap fun s => match s with
+          | .line i j => if xOverlapR seat (d.pos i) (d.pos j) m.r
+                         then some (max (d.pos i).z (d.pos j).z + m.r) else none
+          | .arc .. => none
+        let top := tops.foldl max (tops.headD 0)
+        let v := seatMemberTri d seat m
+        { subject := s!"{seat.name} over {m.id}", verdict := v.softenNo true,
+          detail := s!"seat bottom z = {fmt3 seat.min.z}, upper surface of {m.id} (lowest tube under the seat) " ++
+            s!"z = {fmt3 top}; the seat must be no lower" ++
+            (if v == .no then "; (a) fails, and (b) is not formalised" else ""),
+          value := some (ratF (seat.min.z - top)), bound := some (.atLeast 0), unit := "mm" }
+
 end Chassis

@@ -40,8 +40,8 @@ Running `build()` again redraws everything from the script and discards CAD edit
 
 | tag `layout` | other tags |
 |---|---|
-| `box` | `role`: `antiIntrusionPlate`, `impactAttenuator`, `pedalBox`, `nonCrushable` (master cylinders, reservoirs, batteries near the pedals, for F.8.6.3.c) or `other`. Optional: `material` (`steel`, `aluminum`, `composite`, `other`), `construction` (`solid`, `other`), `kind` (`standardHoneycomb`, `standardFoam`, `custom`), `covers` (`fullTravelAndAdjustment`, pedal box only), `note` |
-| `point` | `role`: `brakeLight`, `primaryMasterSwitch` or `other`. Optional: `note` |
+| `box` | `role`: `antiIntrusionPlate`, `impactAttenuator`, `pedalBox`, `nonCrushable` (master cylinders, reservoirs, batteries near the pedals, for F.8.6.3.c), `seat` (T.1.5.1), `lowVoltageBattery` (T.9.2.1), `control` (a control's envelope over every operational position, T.1.4.4), `airIntake` or `fuelSystem` (IC.1.2), or `other`. Optional: `material` (`steel`, `aluminum`, `composite`, `other`), `construction` (`solid`, `other`), `kind` (`standardHoneycomb`, `standardFoam`, `custom`), `covers` (`fullTravelAndAdjustment`, pedal box only), `note` |
+| `point` | `role`: `brakeLight`, `primaryMasterSwitch`, `control` (e.g. the Cockpit Main Switch) or `other`. Optional: `note` |
 | `wheel` | `wheel`: `FL`, `FR`, `RL` or `RR` |
 | `template` | `part`: `hips`, `shoulder` or `head` |
 
@@ -66,7 +66,20 @@ The first line gives the summary, for example `10 pass, 19 not yet formalised`. 
 ```bash
 lake exe layout-check examples/car-layout/layout.json --frame path/to/design.json
 ```
-This adds pedal clearance to the bulkhead tubes (F.8.6.3.b), the attenuator height (F.8.5.6.a), the bulkhead diagonal (F.8.4.3), the attenuator centred on the real bulkhead (F.8.5.7.a), and the helmet clearance to the hoop lines (F.5.6.4.a–c). The wheels and driver template come from the layout.
+This adds controls below the Front Hoop (T.1.4.4), batteries below the shoulder harness bar (T.9.2.1), the seat on the lowest tube (T.1.5.1), the intake and fuel system in the tyre envelope (IC.1.2), the master switch's distance to the Main Hoop (T.9.3.1.b, reported), pedal clearance to the bulkhead tubes (F.8.6.3.b), the attenuator height (F.8.5.6.a), the bulkhead diagonal (F.8.4.3), the attenuator centred on the real bulkhead (F.8.5.7.a), and the helmet clearance to the hoop lines (F.5.6.4.a–c). The wheels and driver template come from the layout.
+
+**Retag the existing layout once** so these rules can see the parts (Text Commands, as in section 2):
+```python
+for name, attrs in {"seat Kirkey 16": {"role": "seat"}, "battery": {"role": "lowVoltageBattery"},
+                    "intake and plenum, 20 mm restrictor": {"role": "airIntake"}, "fuel tank": {"role": "fuelSystem"},
+                    "cockpit main switch": {"role": "control"}}.items():
+    for occ in adsk.core.Application.get().activeProduct.rootComponent.allOccurrences:
+        b = occ.component.bRepBodies.itemByName(name)
+        if b:
+            old = {a.name: a.value for a in b.attributes.itemsByGroup("fsae")}
+            LE.tag_body(b, {**old, **attrs})
+```
+Then export again.
 
 Draw master cylinders and reservoirs as their own boxes with role `nonCrushable`, separate from the pedal box envelope. Until one is tagged, F.8.6.3.c is undetermined.
 

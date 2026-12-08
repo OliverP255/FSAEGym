@@ -54,6 +54,10 @@ BOX_FIELDS = {
     "standard impact attenuator": dict(role="impactAttenuator", kind="standardHoneycomb"),
     # F.8.6.3: the box is the envelope of the pedals at full travel and every adjustment position.
     "pedal box": dict(role="pedalBox", covers="fullTravelAndAdjustment"),
+    "seat Kirkey 16": dict(role="seat"),
+    "battery": dict(role="lowVoltageBattery"),
+    "intake and plenum, 20 mm restrictor": dict(role="airIntake"),
+    "fuel tank": dict(role="fuelSystem"),
 }
 # Points: name -> (x, y, z, note)
 POINTS = {
@@ -63,7 +67,8 @@ POINTS = {
     "brake light": (-60, 0, 500, "centreline, between wheel-centre and shoulder height (T.3.4.2.c)"),
     "steering wheel centre": (720, 0, 520, "layout choice"),
 }
-POINT_ROLES = {"primary master switch": "primaryMasterSwitch", "brake light": "brakeLight"}
+POINT_ROLES = {"primary master switch": "primaryMasterSwitch", "brake light": "brakeLight",
+               "cockpit main switch": "control"}
 SPHERES = {   # driver template circles (F.5.6.5 sizes) shown as spheres at y = 0
     "95th template hips (200 mm)": (HIPS[0], 0, HIPS[1], 100),
     "95th template shoulders (200 mm)": (SHOULDER[0], 0, SHOULDER[1], 100),

@@ -82,7 +82,7 @@ def bound_str(b: Optional[dict], unit: str = "") -> str:
     k = b["kind"]
     if k == "within":
         return f"{fmt_num(b['lo'])} to {fmt_num(b['hi'])}{u}"
-    sym = {"atLeast": "≥", "atMost": "≤", "below": "<"}[k]
+    sym = {"atLeast": "≥", "atMost": "≤", "below": "<", "above": ">"}[k]
     return f"{sym} {fmt_num(b['limit'])}{u}"
 
 

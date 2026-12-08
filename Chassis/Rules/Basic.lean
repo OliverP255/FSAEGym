@@ -27,6 +27,8 @@ inductive Bound where
   | atMost (limit : Float)
   /-- `value < limit` passes. -/
   | below (limit : Float)
+  /-- `value > limit` passes. -/
+  | above (limit : Float)
   /-- `lo ≤ value ≤ hi` passes. -/
   | within (lo hi : Float)
   deriving Repr, Inhabited
@@ -37,6 +39,7 @@ def Bound.margin (b : Bound) (v : Float) : Float :=
   | .atLeast l => v - l
   | .atMost l => l - v
   | .below l => l - v
+  | .above l => v - l
   | .within lo hi => min (v - lo) (hi - v)
 
 /-- One observation behind a verdict, e.g. one tube that passes or fails. -/

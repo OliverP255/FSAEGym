@@ -24,7 +24,10 @@ CHECK = os.path.join(ROOT, ".lake", "build", "bin", "layout-check")
 PLATE = "anti-intrusion plate 1.5 mm steel"
 ATT = "standard impact attenuator"
 PEDALS = "pedal box"
-FRAME_RULES = ["F.8.6.3.b", "F.8.5.6.a", "F.8.4.3", "F.5.6.5", "F.5.6.4.a", "F.5.6.4.b", "F.5.6.4.c"]
+FRAME_RULES = ["F.8.6.3.b", "F.8.5.6.a", "F.8.4.3", "F.5.6.5", "F.5.6.4.a", "F.5.6.4.b", "F.5.6.4.c",
+               "T.1.4.4", "T.9.2.1", "T.1.5.1", "IC.1.2"]
+SEAT = "seat Kirkey 16"
+INTAKE = "intake and plenum, 20 mm restrictor"
 
 
 @pytest.fixture(scope="session")
@@ -45,6 +48,11 @@ def layout(frame):
     B[PEDALS].update(min=[1200, -150, 100], max=[1450, 150, 350])
     B["steering rack"].update(min=[1300, -250, 210], max=[1340, 250, 250])
     B["master cylinder"] = {"min": [1300, -100, 380], "max": [1400, 100, 420], "role": "nonCrushable"}
+    B[SEAT].update(role="seat", min=[230, -200, 113], max=[700, 200, 700])   # side tubes' top is 112.7(+6e-14)
+    B["battery"]["role"] = "lowVoltageBattery"                                # top 200; harness bar bottom 727.3
+    B[INTAKE].update(role="airIntake", min=[-100, -100, 700], max=[-20, 100, 800])
+    B["fuel tank"]["role"] = "fuelSystem"
+    lay["points"]["cockpit main switch"]["role"] = "control"                  # z 560; Front Hoop top 732.7
     return lay
 
 
@@ -198,6 +206,89 @@ def test_no_frame_rules_without_frame(layout):
     s = statuses(obj)
     assert s["F.8.6.3.b"] == "not_yet_formalised" and "F.5.6.4.a" not in s
     assert rule(obj, "F.8.5.7.a")["assumptions"] == ["A-PLATE-ON-BULKHEAD"]
+
+
+def test_master_switch_proximity_is_reported_not_decided(base):
+    _, obj = base
+    r = rule(obj, "T.9.3.1.b")
+    assert r["status"] == "needs_evidence"
+    (f,) = [f for rr in r["readings"] for f in rr["findings"]]
+    assert f["unit"] == "mm" and f["value"] > 0 and "no limit in the rule" in f["detail"]
+
+
+def point_z(name, z):
+    def f(lay):
+        lay["points"][name]["at"][2] = z
+    return f
+
+
+def battery_top(z):
+    def f(lay):
+        lay["boxes"]["battery"]["max"][2] = z
+    return f
+
+
+@pytest.mark.parametrize("rid, ok, bad", [
+    # the Front Hoop's top (732.7) is on a bend, enclosed to well under 0.01 mm
+    ("T.1.4.4", point_z("cockpit main switch", 732.69), point_z("cockpit main switch", 732.71)),
+    ("T.9.2.1", battery_top(727.29), battery_top(727.3)),                                         # strictly below
+])
+def test_strict_heights(run, layout, frame, rid, ok, bad):
+    _, o1, _ = run(mutated(layout, ok), with_diagonal(frame))
+    _, o2, _ = run(mutated(layout, bad), with_diagonal(frame))
+    assert rule(o1, rid)["status"] == "pass" and rule(o2, rid)["status"] == "fail"
+    assert margin_disagreements(o1) == [] and margin_disagreements(o2) == []
+
+
+def level_side_tubes(frame):
+    """The reference frame with its 6e-14 mm export rounding at z = 100 removed."""
+    f = copy.deepcopy(frame)
+    for n in f["nodes"]:
+        if abs(n["z"] - 100) < 1e-9:
+            n["z"] = 100
+    return f
+
+
+def seat_bottom(z):
+    def f(lay):
+        lay["boxes"][SEAT]["min"][2] = z
+    return f
+
+
+def test_seat_exactly_at_the_tube_top_passes(run, layout, frame):
+    """T.1.5.1.a is inclusive: a seat exactly on the level side tubes' top (112.7) passes. 0.01 mm lower
+    is never a pass (it is undetermined: (b) is not formalised, and sloped tubes from the same corner
+    nodes tie for lowest)."""
+    f = with_diagonal(level_side_tubes(frame))
+    _, at, _ = run(mutated(layout, seat_bottom(112.7)), f)
+    _, below, _ = run(mutated(layout, seat_bottom(112.69)), f)
+    assert rule(at, "T.1.5.1")["status"] == "pass"
+    r = rule(below, "T.1.5.1")
+    assert r["status"] == "undetermined"
+    assert any("z = 112.700" in x["detail"] for rr in r["readings"] for x in rr["findings"])
+
+
+def test_seat_at_the_limit_with_export_rounding_is_undetermined(run, layout, frame):
+    """With the side tubes 6e-14 mm off level, 112.7 cannot be proved either way."""
+    _, obj, _ = run(mutated(layout, seat_bottom(112.7)), with_diagonal(frame))
+    assert rule(obj, "T.1.5.1")["status"] == "undetermined"
+
+
+def test_intake_outside_the_envelope_fails(run, layout, frame):
+    """The intake's top above the Main Hoop's top (1162.7) is outside in side and front view: a proved fail."""
+    lay = mutated(layout, lambda l: l["boxes"][INTAKE].update(min=[-100, -100, 1100], max=[-20, 100, 1200]))
+    _, obj, _ = run(lay, with_diagonal(frame))
+    r = rule(obj, "IC.1.2")
+    assert r["status"] == "fail"
+    (bad,) = [f for rr in r["readings"] for f in rr["findings"] if f["verdict"] == "no"]
+    assert "1200.000) outside" in bad["detail"]
+
+
+def test_intake_behind_the_rear_axle_fails_in_side_view(run, layout, frame):
+    lay = mutated(layout, lambda l: l["boxes"][INTAKE].update(min=[-430, -150, 660], max=[-80, 150, 900]))
+    _, obj, _ = run(lay, with_diagonal(frame))
+    (bad,) = [f for rr in rule(obj, "IC.1.2")["readings"] for f in rr["findings"] if f["verdict"] == "no"]
+    assert "side view" in bad["detail"] and "front view inside" in bad["detail"]
 
 
 def test_usage_and_rejection(layout, frame):
