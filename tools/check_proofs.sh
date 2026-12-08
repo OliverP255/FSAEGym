@@ -24,6 +24,7 @@ import ChassisProofs
 #print axioms Chassis.diagnose_eq_nil_iff
 #print axioms Chassis.idealise_close
 #print axioms Chassis.frontSnap_close
+#print axioms Chassis.levelSnap_close
 #print axioms Chassis.lateralSnap_close
 #print axioms Chassis.idealiseSeg_lateral
 #print axioms Chassis.bendMoves_moved2

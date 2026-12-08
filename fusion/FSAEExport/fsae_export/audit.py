@@ -222,6 +222,14 @@ def _assumptions(res, manifest: Optional[dict]) -> str:
             proved = ("Proved: only the x coordinates of nodes and bend via points move, each by at most the "
                       "tolerance, and nothing else in the design changes. Nodes are shared, so a member that ends "
                       "at a moved hoop node moves with it. The distances above are reported by the checker, not proved.")
+        elif "tubes" in a:
+            head = "<th>Height</th><th>Nodes moved</th><th>Largest move</th>"
+            rows = "".join(f"<tr><td>z = {e(fmt_num(t['z']))} mm</td><td class=\"num\">{e(t['nodes'])}</td>"
+                           f"<td class=\"num\">{e(fmt_num(t['maxMovedMm']))} mm</td></tr>" for t in a["tubes"])
+            names = ("Chassis.levelSnap_close", "Chassis.idealise_close", "Chassis.VerifiedRule.sound_idealised")
+            proved = ("Proved: only the z coordinates of nodes move, each by at most the tolerance, and nothing "
+                      "else in the design changes. Nodes are shared, so every member ending at a moved node moves "
+                      "with it. The distances above are reported by the checker, not proved.")
         else:
             head = "<th>Member</th><th>Segment</th><th>Bend</th><th>Via point moved</th>"
             rows = "".join(f"<tr><td>{e(b['member'])}</td><td>{e(b['segment'])}</td><td>{e(b['from'])} → "

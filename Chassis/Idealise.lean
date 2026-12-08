@@ -193,8 +193,69 @@ def frontSnapHoops (d : Design) : Design := frontSnap (frontSnap d .mainHoop) .f
 def frontMoves (d : Design) : List FrontMove :=
   (frontMove? d .mainHoop).toList ++ (frontMove? (frontSnap d .mainHoop) .frontHoop).toList
 
-/-- Both input assumptions: A-FRONT-PLANE, then A-LATERAL-PLANE. -/
-def idealise (d : Design) : Design := lateralSnap (frontSnapHoops d)
+/-! ## Input assumption A-LEVEL-TUBE -/
+
+def levelTubeId : String := "A-LEVEL-TUBE"
+
+def levelTubeStatement : String :=
+  "a straight structural tube whose two ends differ in height by at most 1e-9 mm is taken to be level: its " ++
+  "end nodes, with every node joined to them through such tubes, are moved to one height z0 (z only), when " ++
+  "every one of them is within 1e-9 mm of it; z0 is the z most of them already have"
+
+/-- Straight structural tube pieces whose two ends are within the tolerance in height. -/
+def levelEdges (d : Design) : List (Nat × Nat) :=
+  (d.members.filter (·.isStructural)).flatMap fun m => m.segments.filterMap fun s => match s with
+    | .line i j => if withinTol (d.pos i).z (d.pos j).z then some (i, j) else none
+    | .arc .. => none
+
+def growLevel (es : List (Nat × Nat)) (c : List Nat) : List Nat :=
+  (c ++ es.filterMap fun (i, j) => if c.contains i then some j else if c.contains j then some i else none).eraseDups
+
+/-- The nodes joined to `c` through `es`. -/
+def closeLevel (es : List (Nat × Nat)) : Nat → List Nat → List Nat
+  | 0, c => c
+  | k + 1, c => let c' := growLevel es c; if c'.length = c.length then c else closeLevel es k c'
+
+/-- The height A-LEVEL-TUBE moves node `i` to, if any. -/
+def levelZ? (d : Design) (es : List (Nat × Nat)) (i : Nat) : Option Rat :=
+  if !es.any (fun (a, b) => a == i || b == i) then none else
+  let zs := (closeLevel es (2 * es.length + 1) [i]).map fun j => (d.pos j).z
+  match modeRat zs with
+  | none => none
+  | some z0 => if zs.all (withinTol · z0) && zs.any (· != z0) then some z0 else none
+
+/-- Move node `n` to height `z0`, only if it is within the tolerance of it. -/
+def levelNode (z? : Option Rat) (n : Node) : Node :=
+  match z? with
+  | some z0 => if withinTol n.pos.z z0 then { n with pos := { n.pos with z := z0 } } else n
+  | none => n
+
+/-- A-LEVEL-TUBE: nodes move in z only; nothing else changes. -/
+def levelSnap (d : Design) : Design :=
+  let es := levelEdges d
+  { d with nodes := d.nodes.mapIdx fun i n => levelNode (levelZ? d es i) n }
+
+/-- What A-LEVEL-TUBE did at one height. -/
+structure LevelMove where
+  z : Rat
+  /-- Nodes moved. -/
+  nodes : Nat
+  /-- Largest squared move (mm²). -/
+  moved2 : Rat
+  deriving Repr, Inhabited
+
+def levelMoves (d : Design) : List LevelMove :=
+  let es := levelEdges d
+  let moved := (List.range d.nodes.length).filterMap fun i =>
+    (levelZ? d es i).bind fun z0 =>
+      if (d.pos i).z != z0 && withinTol (d.pos i).z z0 then some (z0, ((d.pos i).z - z0) * ((d.pos i).z - z0))
+      else none
+  (moved.map (·.1)).eraseDups.map fun z0 =>
+    let at_ := moved.filter (·.1 == z0)
+    { z := z0, nodes := at_.length, moved2 := at_.foldl (fun acc m => if acc < m.2 then m.2 else acc) 0 }
+
+/-- The input assumptions in order: A-FRONT-PLANE, A-LEVEL-TUBE, A-LATERAL-PLANE. -/
+def idealise (d : Design) : Design := lateralSnap (levelSnap (frontSnapHoops d))
 
 /-! ## Messages -/
 

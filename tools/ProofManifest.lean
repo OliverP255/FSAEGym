@@ -88,7 +88,7 @@ def entryJ (id reading : String) (e : Expr) : MetaM Json := do
 def framework : List Name := [
   ``Chassis.all_checks_verified, ``Chassis.layout_checks_verified, ``Chassis.layout_frame_checks_verified, ``Chassis.VerifiedRule.sound, ``Chassis.VerifiedRule.refute,
   ``Chassis.diagnose_eq_nil_iff,
-  ``Chassis.idealise_close, ``Chassis.frontSnap_close, ``Chassis.lateralSnap_close,
+  ``Chassis.idealise_close, ``Chassis.frontSnap_close, ``Chassis.levelSnap_close, ``Chassis.lateralSnap_close,
   ``Chassis.idealiseSeg_lateral, ``Chassis.bendMoves_moved2,
   ``Chassis.VerifiedRule.sound_idealised, ``Chassis.VerifiedRule.refute_idealised]
 

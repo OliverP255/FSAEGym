@@ -255,13 +255,43 @@ theorem frontSnap_close (d : Design) (r : Role) : FrontClose bendPlaneTol d (fro
       · simp [hr]
       · simp [hr]
 
-/-- The idealised design is reached in three steps (A-FRONT-PLANE for the Main
-Hoop, then for the Front Hoop, then A-LATERAL-PLANE), each moving points by at
-most `tol` and changing nothing else. -/
+/-! ## A-LEVEL-TUBE -/
+
+/-- What A-LEVEL-TUBE may do to a node: move it in z by at most `tol`. -/
+def NodeZClose (tol : ℚ) (n n' : Node) : Prop :=
+  n'.id = n.id ∧ n'.pos.x = n.pos.x ∧ n'.pos.y = n.pos.y ∧
+    (n'.pos.z - n.pos.z) * (n'.pos.z - n.pos.z) ≤ tol * tol
+
+/-- `d'` is `d` with every node changed as `NodeZClose` allows; members, wheels
+and everything else unchanged. -/
+def LevelClose (tol : ℚ) (d d' : Design) : Prop :=
+  ∃ f : ℕ → Node → Node, (∀ i (h : i < d.nodes.length), NodeZClose tol d.nodes[i] (f i d.nodes[i])) ∧
+    d' = { d with nodes := d.nodes.mapIdx f }
+
+theorem levelNode_close (z? : Option ℚ) (n : Node) : NodeZClose bendPlaneTol n (levelNode z? n) := by
+  unfold levelNode
+  split
+  · rename_i z0
+    split
+    · rename_i h
+      simp only [withinTol, decide_eq_true_eq] at h
+      refine ⟨rfl, rfl, rfl, ?_⟩
+      show (z0 - n.pos.z) * (z0 - n.pos.z) ≤ _
+      nlinarith [h]
+    · exact ⟨rfl, rfl, rfl, by simp; exact mul_self_nonneg _⟩
+  · exact ⟨rfl, rfl, rfl, by simp; exact mul_self_nonneg _⟩
+
+theorem levelSnap_close (d : Design) : LevelClose bendPlaneTol d (levelSnap d) :=
+  ⟨fun i n => levelNode (levelZ? d (levelEdges d) i) n, fun i _ => levelNode_close _ _, rfl⟩
+
+/-- The idealised design is reached in four steps (A-FRONT-PLANE for the Main
+Hoop, then for the Front Hoop, A-LEVEL-TUBE, then A-LATERAL-PLANE), each moving
+points by at most `tol` and changing nothing else. -/
 def IdealiseClose (tol : ℚ) (d d' : Design) : Prop :=
-  ∃ d1 d2, FrontClose tol d d1 ∧ FrontClose tol d1 d2 ∧ ViaClose tol d2 d'
+  ∃ d1 d2 d3, FrontClose tol d d1 ∧ FrontClose tol d1 d2 ∧ LevelClose tol d2 d3 ∧ ViaClose tol d3 d'
 
 theorem idealise_close (d : Design) : IdealiseClose bendPlaneTol d (idealise d) :=
-  ⟨frontSnap d .mainHoop, frontSnapHoops d, frontSnap_close d _, frontSnap_close _ _, lateralSnap_close _⟩
+  ⟨frontSnap d .mainHoop, frontSnapHoops d, levelSnap (frontSnapHoops d), frontSnap_close d _, frontSnap_close _ _,
+    levelSnap_close _, lateralSnap_close _⟩
 
 end Chassis

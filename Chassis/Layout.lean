@@ -277,12 +277,13 @@ def evaluateLayout (d : Design) (strict : Bool) (frame : Bool := false) : Run :=
   let ids := layoutIds checks
   let ev (x : Design) := ids.map (evaluateLayoutRule checks x)
   let frontMoves := frontMoves d
-  let moves := bendMoves (frontSnapHoops d)
+  let levelMoves := levelMoves (frontSnapHoops d)
+  let moves := bendMoves (levelSnap (frontSnapHoops d))
   let lit := ev d
-  let base : Run := { strict, frontMoves, moves, applied := false, rejected := [], rules := lit,
+  let base : Run := { strict, frontMoves, moves, levelMoves, applied := false, rejected := [], rules := lit,
                       scope := if frame then "the car layout and frame" else "the car layout" }
   let run : Run :=
-    if strict || (moves.isEmpty && frontMoves.isEmpty) then base
+    if strict || (moves.isEmpty && frontMoves.isEmpty && levelMoves.isEmpty) then base
     else
       let d' := idealise d
       let errs := diagnose d'

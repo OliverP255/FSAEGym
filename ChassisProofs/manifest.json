@@ -1997,12 +1997,12 @@
     "propext"
    ],
    "doc": "",
-   "endLine": 265,
+   "endLine": 295,
    "file": "ChassisProofs/Idealise.lean",
    "kind": "theorem",
-   "line": 264,
+   "line": 293,
    "name": "Chassis.idealise_close",
-   "startLine": 264
+   "startLine": 293
   },
   {
    "axioms": [
@@ -2017,6 +2017,20 @@
    "line": 207,
    "name": "Chassis.frontSnap_close",
    "startLine": 207
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "doc": "",
+   "endLine": 285,
+   "file": "ChassisProofs/Idealise.lean",
+   "kind": "theorem",
+   "line": 284,
+   "name": "Chassis.levelSnap_close",
+   "startLine": 284
   },
   {
    "axioms": [
@@ -2066,7 +2080,7 @@
     "Quot.sound",
     "propext"
    ],
-   "doc": "A pass under the input assumptions: the rule's statement holds for a design\nreached from the exported one by A-FRONT-PLANE and A-LATERAL-PLANE, each step\nmoving points by at most 10⁻⁹ mm and changing nothing else (`idealise_close`).",
+   "doc": "A pass under the input assumptions: the rule's statement holds for a design\nreached from the exported one by A-FRONT-PLANE, A-LEVEL-TUBE and A-LATERAL-PLANE, each step\nmoving points by at most 10⁻⁹ mm and changing nothing else (`idealise_close`).",
    "endLine": 158,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
@@ -2953,5 +2967,5 @@
  ],
  "lean": "4.35.0",
  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
- "sourceDigest": "9fd0181ce4310ebc7d2427740bc3d28c774650e5d51b6a47425f66febda39dc9"
+ "sourceDigest": "fe1b711f9bc3aa0f667a068302703934dcd06538ddbf1646a8f033377ab5e86f"
 }

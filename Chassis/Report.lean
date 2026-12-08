@@ -98,8 +98,10 @@ structure Run where
   strict : Bool
   /-- Hoops A-FRONT-PLANE moves onto a front-view plane (or would, in strict mode). -/
   frontMoves : List FrontMove
-  /-- Bends A-LATERAL-PLANE moves (or would move, in strict mode), after A-FRONT-PLANE. -/
+  /-- Bends A-LATERAL-PLANE moves (or would move, in strict mode), after A-FRONT-PLANE and A-LEVEL-TUBE. -/
   moves : List BendMove
+  /-- Heights A-LEVEL-TUBE levels tubes to (or would, in strict mode), after A-FRONT-PLANE. -/
+  levelMoves : List LevelMove := []
   /-- Applied: not strict, some bend moves, and the idealised design is still well-formed. -/
   applied : Bool
   /-- Why the idealised design was not used, if it is not well-formed. -/
@@ -121,14 +123,16 @@ def mergeIdealised (ids : List String) (lit ideal : List RuleResult) : List Rule
     else { r' with assumptions := ids, asExported := some r.status }
 
 def Run.ids (run : Run) : List String :=
-  (if run.frontMoves.isEmpty then [] else [frontPlaneId]) ++ (if run.moves.isEmpty then [] else [lateralPlaneId])
+  (if run.frontMoves.isEmpty then [] else [frontPlaneId]) ++ (if run.levelMoves.isEmpty then [] else [levelTubeId]) ++
+    (if run.moves.isEmpty then [] else [lateralPlaneId])
 
 def evaluateRun (d : Design) (strict : Bool) : Run :=
   let frontMoves := frontMoves d
-  let moves := bendMoves (frontSnapHoops d)
+  let levelMoves := levelMoves (frontSnapHoops d)
+  let moves := bendMoves (levelSnap (frontSnapHoops d))
   let lit := evaluate d
-  let base : Run := { strict, frontMoves, moves, applied := false, rejected := [], rules := lit }
-  if strict || (moves.isEmpty && frontMoves.isEmpty) then base
+  let base : Run := { strict, frontMoves, moves, levelMoves, applied := false, rejected := [], rules := lit }
+  if strict || (moves.isEmpty && frontMoves.isEmpty && levelMoves.isEmpty) then base
   else
     let d' := idealise d
     let errs := diagnose d'
@@ -165,16 +169,23 @@ def frontLine (fm : FrontMove) : String :=
   s!"{fm.role.toString} {fm.points} point(s) moved onto x = {fmt3 fm.x} (at most {fmtSqrtSci fm.moved2} mm)"
 
 /-- What the input assumptions did, for the top of the text report. -/
+def levelLine (lm : LevelMove) : String :=
+  s!"{lm.nodes} node(s) moved to z = {fmt3 lm.z} (at most {fmtSqrtSci lm.moved2} mm)"
+
 def assumptionLines (run : Run) : List String :=
   let ms := run.moves
   let fs := run.frontMoves
-  if ms.isEmpty && fs.isEmpty then [] else
+  let ls := run.levelMoves
+  if ms.isEmpty && fs.isEmpty && ls.isEmpty then [] else
     let ids := ", ".intercalate run.ids
     let plural := if run.ids.length > 1 then "s" else ""
     let k := (run.rules.filter (!·.assumptions.isEmpty)).length
     let front := if fs.isEmpty then [] else
       [s!"  {frontPlaneId}: " ++ "; ".intercalate (fs.map frontLine) ++
         " (every point of the hoop was within 1e-9 mm of that front-view plane)."]
+    let level := if ls.isEmpty then [] else
+      [s!"  {levelTubeId}: " ++ "; ".intercalate (ls.map levelLine) ++
+        " (straight structural tubes whose ends were within 1e-9 mm in height)."]
     let lateral := if ms.isEmpty then [] else
       let n := ms.length
       let bends := if n == 1 then "1 bend is" else s!"{n} bends are"
@@ -187,7 +198,7 @@ def assumptionLines (run : Run) : List String :=
         "result is for the design as exported. --strict turns this off."
       else if run.strict then s!"Strict mode: {ids} not applied; every result is for the design as exported."
       else s!"{ids} not applied: the moved design would be ill-formed ({"; ".intercalate run.rejected})."
-    [head] ++ front ++ lateral ++ [""]
+    [head] ++ front ++ level ++ lateral ++ [""]
 
 def noteLines (run : Run) : List String :=
   run.notes.flatMap fun (id, st) =>
@@ -255,6 +266,9 @@ def moveJ (b : BendMove) : Json :=
   Json.mkObj [("member", Json.str b.member), ("segment", Json.num b.segment), ("from", Json.str b.fromNode),
     ("to", Json.str b.toNode), ("movedMm", sqrtJ b.moved2)]
 
+def levelJ (lm : LevelMove) : Json :=
+  Json.mkObj [("z", floatJ (ratF lm.z)), ("nodes", Json.num lm.nodes), ("maxMovedMm", sqrtJ lm.moved2)]
+
 def frontJ (fm : FrontMove) : Json :=
   Json.mkObj [("role", Json.str fm.role.toString), ("x", floatJ (ratF fm.x)), ("points", Json.num fm.points),
     ("maxMovedMm", sqrtJ fm.moved2)]
@@ -267,6 +281,8 @@ def assumptionsJ (run : Run) : Json :=
      ("applied", Json.bool run.applied), ("rejected", Json.arr (run.rejected.map Json.str).toArray)]
   Json.arr ((if run.frontMoves.isEmpty then [] else
       [Json.mkObj (common frontPlaneId frontPlaneStatement ++ [("hoops", Json.arr (run.frontMoves.map frontJ).toArray)])]) ++
+    (if run.levelMoves.isEmpty then [] else
+      [Json.mkObj (common levelTubeId levelTubeStatement ++ [("tubes", Json.arr (run.levelMoves.map levelJ).toArray)])]) ++
     (if run.moves.isEmpty then [] else
       [Json.mkObj (common lateralPlaneId lateralPlaneStatement ++ [("bends", Json.arr (run.moves.map moveJ).toArray)])]) ++
     run.notes.map (fun (id, st) => Json.mkObj [("id", Json.str id), ("statement", Json.str st),

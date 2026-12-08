@@ -20,7 +20,7 @@ the Lean checker. This module only runs it and presents the report.
 
 Two different "strict" switches:
   * `strict=True`: the checker's `--strict`, the design exactly as exported,
-    without the input assumptions A-FRONT-PLANE and A-LATERAL-PLANE.
+    without the input assumptions A-FRONT-PLANE, A-LEVEL-TUBE and A-LATERAL-PLANE.
   * `export_strict=True`: the exporter treats its warnings (free ends, tube
     ends touching but off a centreline) as errors, and nothing is checked.
 """
@@ -211,6 +211,9 @@ class CheckResult:
             if "hoops" in a:
                 L.append("  hoops: " + ", ".join(f"{h['role']} {h['points']} points onto x = {fmt_num(h['x'])} "
                                                  f"(at most {fmt_num(h['maxMovedMm'])} mm)" for h in a["hoops"]))
+            if "tubes" in a:
+                L.append("  tubes: " + ", ".join(f"{t['nodes']} nodes to z = {fmt_num(t['z'])} "
+                                                 f"(at most {fmt_num(t['maxMovedMm'])} mm)" for t in a["tubes"]))
             if "bends" in a:
                 L.append("  bends: " + ", ".join(f"{b['member']} {b['from']}->{b['to']} {fmt_num(b['movedMm'])} mm"
                                                  for b in a["bends"]))

@@ -145,12 +145,12 @@ theorem layout_frame_checks_verified : layoutFrameVerified.map (·.entry) = layo
 /-! ## Results under the input assumptions
 
 `chassis-check` reports a rule as "under A-FRONT-PLANE" or "under
-A-LATERAL-PLANE" when its verdict on
+A-LATERAL-PLANE" (or A-LEVEL-TUBE) when its verdict on
 `idealise d` differs from its verdict on `d`, the design as exported. What
 such a pass or fail means: -/
 
 /-- A pass under the input assumptions: the rule's statement holds for a design
-reached from the exported one by A-FRONT-PLANE and A-LATERAL-PLANE, each step
+reached from the exported one by A-FRONT-PLANE, A-LEVEL-TUBE and A-LATERAL-PLANE, each step
 moving points by at most 10⁻⁹ mm and changing nothing else (`idealise_close`). -/
 theorem VerifiedRule.sound_idealised (r : VerifiedRule) (d : Design)
     (h : r.entry.decide (idealise d) = .yes) :
