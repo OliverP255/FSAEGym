@@ -7,7 +7,7 @@
  "wheels": {
   "FL": {
    "center": [
-    960,
+    1160,
     580,
     205.5
    ],
@@ -16,7 +16,7 @@
   },
   "FR": {
    "center": [
-    960,
+    1160,
     -580,
     205.5
    ],
@@ -158,17 +158,17 @@
   },
   "steering rack": {
    "min": [
-    940,
+    1140,
     -200,
-    180
+    160
    ],
    "max": [
-    980,
+    1180,
     200,
-    220
+    200
    ],
    "role": "other",
-   "note": "ESTIMATE size; on the front axle line, under the shins; ends inside the front upper wishbone rails"
+   "note": "ESTIMATE size; on the front axle line, under the shins and under the front upper wishbone rails"
   },
   "anti-intrusion plate 1.5 mm steel": {
    "min": [

@@ -71,7 +71,22 @@ NOT_ON_CAR = {"driver suit, gloves, shoes, balaclava", "helmet", "shipping and s
 BLANK = {   # mass not given in the parts list: ESTIMATE (kg, whole car)
     "differential": 8.0, "rim": 4 * 2.5, "master cylinder": 2 * 0.5,
 }
-DRIVER = (95.0, (LAY["driver95"]["hips"][0] + 150.0, 0.0, LAY["driver95"]["hips"][1] + 120.0))   # E-DRV-LM; CG ESTIMATE
+def driver_cg():
+    """95th percentile driver's CG from body segments placed on the template (side view).
+    Segment mass fractions and positions are ESTIMATE; hips, shoulders and head are layout.json's
+    template; the feet are at the pedal face, 915 mm ahead of the hips (F.5.6.6)."""
+    (hx, hz), sh, hd = LAY["driver95"]["hips"], LAY["driver95"]["shoulder"], LAY["driver95"]["head"]
+    pedal = hx + 915
+    segs = [(0.50, ((hx + sh[0]) / 2, (hz + sh[1]) / 2)),   # trunk
+            (0.08, tuple(hd)),                                # head and helmet
+            (0.10, (sh[0] + 300, sh[1] - 150)),               # arms, hands on the wheel
+            (0.20, (hx + 220, hz + 40)),                      # thighs
+            (0.09, (pedal - 330, hz + 30)),                   # shanks
+            (0.03, (pedal - 60, hz + 20))]                    # feet
+    return (sum(f * p[0] for f, p in segs), 0.0, sum(f * p[1] for f, p in segs))
+
+
+DRIVER = (95.0, driver_cg())   # E-DRV-LM; CG ESTIMATE (segments)
 FUEL = (8.9, box("fuel tank"))   # ESTIMATE 12 L x 0.745 kg/L
 
 
