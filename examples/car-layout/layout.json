@@ -96,7 +96,7 @@
     -160,
     200
    ],
-   "role": "other",
+   "role": "nonCrushable",
    "note": "ESTIMATE; right side, low, behind the seat back"
   },
   "radiator (left side pod)": {
@@ -172,28 +172,28 @@
   },
   "anti-intrusion plate 1.5 mm steel": {
    "min": [
-    1480,
+    1650,
     -152.7,
     67.3
    ],
    "max": [
-    1481.5,
+    1651.5,
     152.7,
     442.7
    ],
    "role": "antiIntrusionPlate",
    "material": "steel",
    "construction": "solid",
-   "note": "1.5 mm steel; profile = bulkhead outside, ESTIMATE 305.4 x 375.4"
+   "note": "1.5 mm steel on the bulkhead front; profile = bulkhead outside, ESTIMATE 305.4 x 375.4; x 1650 leaves room for the master cylinders"
   },
   "standard impact attenuator": {
    "min": [
-    1481.5,
+    1651.5,
     -100,
     120
    ],
    "max": [
-    1681.5,
+    1851.5,
     100,
     220
    ],
@@ -242,6 +242,62 @@
    ],
    "role": "other",
    "note": "ESTIMATE size and position; left of the fuel tank, low"
+  },
+  "master cylinder (front brakes)": {
+   "min": [
+    1480,
+    15,
+    200
+   ],
+   "max": [
+    1610,
+    55,
+    240
+   ],
+   "role": "nonCrushable",
+   "note": "Wilwood compact remote 0.625 in (components.csv); size ESTIMATE 130 x 40 x 40; ahead of the pedals, 30 mm clear"
+  },
+  "master cylinder (rear brakes)": {
+   "min": [
+    1480,
+    -55,
+    200
+   ],
+   "max": [
+    1610,
+    -15,
+    240
+   ],
+   "role": "nonCrushable",
+   "note": "Wilwood compact remote 0.625 in (components.csv); size ESTIMATE 130 x 40 x 40; ahead of the pedals, 30 mm clear"
+  },
+  "brake fluid reservoir (front)": {
+   "min": [
+    1490,
+    20,
+    300
+   ],
+   "max": [
+    1540,
+    60,
+    360
+   ],
+   "role": "nonCrushable",
+   "note": "remote reservoir; size and position ESTIMATE"
+  },
+  "brake fluid reservoir (rear)": {
+   "min": [
+    1490,
+    -60,
+    300
+   ],
+   "max": [
+    1540,
+    -20,
+    360
+   ],
+   "role": "nonCrushable",
+   "note": "remote reservoir; size and position ESTIMATE"
   }
  },
  "points": {
