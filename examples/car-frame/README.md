@@ -1,0 +1,56 @@
+# Car frame, suspension and mass
+
+The tube frame for the USD 20,000 car, drawn around `examples/car-layout/layout.json`.
+mm; x forward, y left, z up; ground z = 0; Main Hoop at x = 0.
+
+| file | what |
+|---|---|
+| `frame.py` | the frame's members (1 in 4130, the parts list's three walls), drawn in Fusion with `fsae_export.drawing` |
+| `design.json` | the frame exported from Fusion (strict), checked by `chassis-check` and `layout-check --frame` |
+| `suspension.py` | double wishbone hard points, pushrods, rockers and dampers; roll centres, camber, motion ratios |
+| `mass.py` | mass, weight distribution and CG height against E-MASS, E-WDIST, E-CGH |
+
+## Process
+
+1. Edit the layout in Fusion (`docs/car-layout-cad.md`) and export `layout.json`.
+2. In Fusion, with the frame document **car-frame 20k** active: `import frame; frame.redraw(); frame.export()`.
+   `redraw()` clears that document and draws it again from `frame.py` and `layout.json` (wheels,
+   driver template, steering wheel). In a new document use `frame.build()` instead. The frame has
+   its own document: the frame exporter reads every `fsae` attribute in a design, so the layout's
+   tagged bodies must not share it.
+3. Check:
+   ```bash
+   lake exe chassis-check examples/car-frame/design.json
+   lake exe layout-check examples/car-layout/layout.json --frame examples/car-frame/design.json
+   python3 examples/car-frame/suspension.py
+   python3 examples/car-frame/mass.py
+   python3 examples/parts-selection/select_parts.py --budget 20000
+   ```
+
+## Mounts
+
+Pick-ups and mounts sit on welded tabs on the named tubes. Tab sizes and offsets are ESTIMATE.
+
+| mount | on | where |
+|---|---|---|
+| front wishbones | FBS_L (lower, tab 25 up), FSU (upper) | x 1010 and 1310 / 1010 and 1230 |
+| rear wishbones | RL (lower, tab 35 up), MHBS_U (upper) | x -500 and -740 |
+| front rockers | tabs on FBS_U at the FDX node | pivot (1160, ±200, 415) |
+| front dampers | centre bracket on FDX | (1160, ±28.5, 481) |
+| rear rockers | tabs on MHBS_U at the RDX node | pivot (-520, ±230, 375) |
+| rear dampers | centre bracket on RDX | (-520, ±58.5, 447) |
+| engine, front | tabs on the Main Hoop legs and MH_BASE | engine front face x -40 |
+| engine, rear lower | tabs on RL | x about -470, 27 mm brackets to the engine sides |
+| engine, rear upper | tabs on MHBS_U | x about -470 |
+| differential | carrier plates from REAR_X and REAR_XL | housing x -700..-540 |
+| steering rack | brackets hung from FSU | rack ends y ±200 |
+| impact attenuator | bolted through the plate to the Front Bulkhead (F.8.5) | plate x 1650 |
+
+The engine mount positions are estimates: no engine CAD is held (`inputs/README.md`).
+
+## Not yet done
+
+- Steering geometry: tie rods, Ackermann, bump steer, tyre clearance at full lock (E-STEER 28°).
+- Suspension kinematics are a front-view (2D) estimate for camber; motion ratios are 3D.
+- The rear pushrod passes 38.5 mm from the half-shaft axis (ESTIMATE shaft radius 15 mm).
+- The dampers use 145.5..195.7 mm of their 143..200 mm stroke over ±28 mm wheel travel.

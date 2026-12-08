@@ -64,7 +64,7 @@ WHERE = {
     "firewall, floor, seat mounts, shields": (250.0, 0.0, 200.0),   # ESTIMATE
     "fasteners, tabs, bearings, consumables": None,          # at the frame's centroid
     "rod ends and spherical bearings": None,                 # split front/rear at the wishbones (below)
-    "damper": None,                                          # split front/rear (below)
+    "damper": None,                                          # one quarter at each damper box
 }
 NOT_ON_CAR = {"driver suit, gloves, shoes, balaclava", "helmet", "shipping and sales tax allowance",
               "spares and contingency", "tooling and jig materials", "tubes", "wet tyre", "spring"}
@@ -88,6 +88,7 @@ def driver_cg():
 
 DRIVER = (95.0, driver_cg())   # E-DRV-LM; CG ESTIMATE (segments)
 FUEL = (8.9, box("fuel tank"))   # ESTIMATE 12 L x 0.745 kg/L
+ROCKER_KG, PUSHROD_KG = 0.3, 0.2  # ESTIMATE each: plate rocker; 16 mm steel tube pushrod with rod ends
 
 
 def frame_items():
@@ -116,13 +117,19 @@ def items():
         m = float(p["mass_kg"]) if p["mass_kg"] else BLANK.get(cat)
         if m is None:
             raise SystemExit(f"no mass for {cat!r}: add an ESTIMATE to BLANK")
-        if cat in CORNERS or cat in ("rod ends and spherical bearings", "damper"):
+        if cat == "damper":
+            out += [(f"damper {c}", m / 4, box(f"damper {c}")) for c in ("FL", "FR", "RL", "RR")]
+        elif cat in CORNERS or cat == "rod ends and spherical bearings":
             out += [(f"{cat} (front)", m / 2, FRONT[0]), (f"{cat} (rear)", m / 2, REAR[0])]
         elif WHERE.get(cat) is None:
             out.append((cat, m, fc))
         else:
             out.append((cat, m, WHERE[cat]))
     out.append(("fuel", *FUEL))
+    for c in ("FL", "FR", "RL", "RR"):     # not in the parts list: ESTIMATE
+        out.append((f"rocker {c}", ROCKER_KG, box(f"rocker {c}")))
+        a, r = box(f"rocker {c}"), (W[c][0], W[c][1] * 0.85, 115.0)
+        out.append((f"pushrod {c}", PUSHROD_KG, tuple((a[k] + r[k]) / 2 for k in range(3))))
     return out
 
 
@@ -142,4 +149,5 @@ if __name__ == "__main__":
     print(f"frame tubes {frame_kg:.1f} kg; parts and fuel {m0 - frame_kg:.1f} kg")
     print(f"car without driver: {m0:.1f} kg (E-MASS 230), CG x {c0[0]:.0f} z {c0[2]:.0f}, rear {r0:.3f}")
     print(f"with 95 kg driver:  {m1:.1f} kg, CG x {c1[0]:.0f} z {c1[2]:.0f} (E-CGH 300), rear {r1:.3f} (E-WDIST 0.53)")
-    print("ESTIMATE masses:", ", ".join(f"{k} {v} kg" for k, v in BLANK.items()), "| fuel", FUEL[0], "kg | driver CG")
+    print("ESTIMATE masses:", ", ".join(f"{k} {v} kg" for k, v in BLANK.items()), "| fuel", FUEL[0],
+          f"kg | rockers 4 x {ROCKER_KG}, pushrods 4 x {PUSHROD_KG} kg | driver CG")

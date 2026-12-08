@@ -158,6 +158,93 @@ def report():
     return rows
 
 
+# ------------------------------------------------------------------ pushrods, rockers, dampers
+# Pushrod from a bracket on the lower wishbone up to a rocker on the frame; the damper runs across
+# the car from the rocker to a centre bracket on the damper cross tube (frame.py FDX, RDX). Rocker
+# axis along x. Damper: DNM 200 mm eye to eye, stroke 57 mm (components.csv, estimate there); static
+# at mid stroke. All bracket offsets are ESTIMATE.
+DAMPER_LONG, DAMPER_STROKE = 200.0, 57.0
+DAMPER_STATIC = DAMPER_LONG - DAMPER_STROKE / 2
+MR_TARGET = 0.9      # damper / wheel: 56 mm of wheel travel uses 50 of the 57 mm stroke
+ROCKERS = {   # A: pushrod bracket on the lower arm; P: rocker pivot; rp: pushrod arm (mm); x: rocker plane
+    "front": dict(A=(1160.0, 495.0, 112.0), P=(1160.0, 200.0, 415.0), rp=55.0),
+    "rear": dict(A=(-606.0, 480.0, 115.0), P=(-520.0, 230.0, 375.0), rp=55.0),    # A ahead of the half shaft, inside the arm
+}
+
+
+def rodrigues(p, c, axis, ang):
+    """Rotate point p about the line through c along unit `axis` by `ang` radians."""
+    v = [p[k] - c[k] for k in range(3)]
+    k_ = axis
+    cs, sn = math.cos(ang), math.sin(ang)
+    dot = sum(v[i] * k_[i] for i in range(3))
+    cr = (k_[1] * v[2] - k_[2] * v[1], k_[2] * v[0] - k_[0] * v[2], k_[0] * v[1] - k_[1] * v[0])
+    return tuple(c[i] + v[i] * cs + cr[i] * sn + k_[i] * dot * (1 - cs) for i in range(3))
+
+
+def unit(v):
+    n = math.sqrt(sum(c * c for c in v))
+    return tuple(c / n for c in v)
+
+
+def solve(f, lo, hi):
+    flo = f(lo)
+    for _ in range(100):
+        mid = (lo + hi) / 2
+        if (f(mid) > 0) == (flo > 0):
+            lo, flo = mid, f(mid)
+        else:
+            hi = mid
+    return (lo + hi) / 2
+
+
+def damper_geometry(name, rd):
+    """Rocker points and damper mount for damper arm `rd` (signed, along z from the pivot)."""
+    h, r = hard_points(name), ROCKERS[name]
+    A, P = r["A"], r["P"]
+    d = unit(tuple(P[k] - A[k] for k in range(3)))
+    n = unit((0.0, d[2], -d[1]))                              # in the rocker plane, square to the pushrod
+    Rp = tuple(P[k] + r["rp"] * n[k] for k in range(3))
+    Rd = (P[0], P[1], P[2] + rd)
+    D = (P[0], P[1] - DAMPER_STATIC, P[2] + rd)                # centre bracket, damper across the car
+    return h, A, P, Rp, Rd, D
+
+
+def damper_lengths(name, rd, travels=(-TRAVEL, -1.0, 0.0, 1.0, TRAVEL)):
+    h, A, P, Rp, Rd, D = damper_geometry(name, rd)
+    L1, L2 = h["lower_in"]
+    ax = unit(tuple(L2[k] - L1[k] for k in range(3)))
+    bj0 = h["lower_bj"]
+    rod = math.dist(A, Rp)
+    out = {}
+    for dz in travels:
+        phi = solve(lambda a: rodrigues(bj0, L1, ax, a)[2] - bj0[2] - dz, -0.6, 0.6) if dz else 0.0
+        A2 = rodrigues(A, L1, ax, phi)
+        th = solve(lambda t: math.dist(A2, rodrigues(Rp, P, (1.0, 0.0, 0.0), t)) - rod, -0.8, 0.8) if dz else 0.0
+        out[dz] = math.dist(rodrigues(Rd, P, (1.0, 0.0, 0.0), th), D)
+    return out
+
+
+def dampers():
+    rows = {}
+    for name in ROCKERS:
+        rd = 50.0
+        for _ in range(30):      # scale the damper arm to the target motion ratio
+            L = damper_lengths(name, rd)
+            mr = (L[-1.0] - L[1.0]) / 2
+            if mr < 0:
+                rd = -rd
+                continue
+            if abs(mr - MR_TARGET) < 1e-4:
+                break
+            rd *= MR_TARGET / mr
+        L = damper_lengths(name, rd)
+        h, A, P, Rp, Rd, D = damper_geometry(name, rd)
+        rows[name] = dict(A=A, P=P, Rp=Rp, Rd=Rd, D=D, rd=rd, lengths=L,
+                          mr_bump=(L[0.0] - L[TRAVEL]) / TRAVEL, mr_rebound=(L[-TRAVEL] - L[0.0]) / TRAVEL)
+    return rows
+
+
 if __name__ == "__main__":
     for name, r in report().items():
         t = r["target"]
@@ -172,3 +259,10 @@ if __name__ == "__main__":
         c = r["camber"]
         print(f"  camber change: bump +{TRAVEL:.0f} mm {c[TRAVEL]:+.2f} deg, rebound -{TRAVEL:.0f} mm {c[-TRAVEL]:+.2f} deg")
         print(f"  ball joints at most {r['bj_from_wheel_centre']:.1f} mm from the wheel centre (10 in rim: ESTIMATE 115 usable)")
+    for name, r in dampers().items():
+        L = r["lengths"]
+        print(f"== {name} damper: pushrod bracket {tuple(round(c, 1) for c in r['A'])}, rocker pivot "
+              f"{tuple(round(c, 1) for c in r['P'])}, centre bracket {tuple(round(c, 1) for c in r['D'])}")
+        print(f"  motion ratio (damper/wheel) bump {r['mr_bump']:.3f}, rebound {r['mr_rebound']:.3f}; damper "
+              f"{L[TRAVEL]:.1f}..{L[-TRAVEL]:.1f} mm over +-{TRAVEL:.0f} mm "
+              f"(stroke {DAMPER_LONG - DAMPER_STROKE:.0f}..{DAMPER_LONG:.0f}); wheel travel {2 * TRAVEL:.0f} mm (V.3.1.1: 50 min)")

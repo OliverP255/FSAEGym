@@ -40,6 +40,8 @@ P = dict(
     Z_REAR=330.0,      # rear brace node: the rear upper wishbone pick-ups sit on MHBS_U, above the half shafts
     Z_REAR_LOW=110.0,  # rear lower rail end: carries the rear lower wishbone pick-ups, under the differential
     Z_FSU=220.0,       # front upper wishbone rail: Front Hoop leg to the bulkhead support diagonal (roll centre, E-RCF)
+    X_FDX=1160.0,      # front damper cross tube on the bulkhead upper supports, over the front axle (centre damper bracket)
+    X_RDX=-520.0,      # rear damper cross tube on the brace upper supports: the rear rocker plane, above the differential
     X_FH=900.0,        # Front Hoop: 94 mm ahead of the steering wheel rim front (F.5.7.5, 250 max)
     Z_FH_TOP=700.0,    # Front Hoop top centreline: top 712.7, above the wheel rim top 646.9 (F.5.7.4)
     FHB_Y=100.0,       # Front Hoop Brace half width at the hoop top
@@ -106,6 +108,12 @@ def members(p=P):
         t = (zu - p["Z_FSU"]) / (zu - zb)                                  # where FBS_D is at Z_FSU
         fsu_end = (p["X_FH"] + t * (xf - p["X_FH"]), s * (p["FH_W"] + t * (w - p["FH_W"])), p["Z_FSU"])
         M(f"FSU_{sfx}", "structural", "C", [S(p["X_FH"], p["Z_FSU"], p["FH_W"]), fsu_end])
+    def at_x(mid, x):   # point of a straight member already listed, at fore-aft x
+        a, b = next(m[3] for m in out if m[0] == mid)
+        t = (x - a[0]) / (b[0] - a[0])
+        return tuple(a[k] + t * (b[k] - a[k]) for k in range(3))
+    M("FDX", "structural", "C", [at_x("FBS_U_R", p["X_FDX"]), at_x("FBS_U_L", p["X_FDX"])])
+    M("RDX", "structural", "C", [at_x("MHBS_U_R", p["X_RDX"]), at_x("MHBS_U_L", p["X_RDX"])])
     return out
 
 

@@ -15,7 +15,7 @@ exhaust and muffler,low,Exhaust and silencer (low),1,180.0,180.0,6.0
 "fasteners, tabs, bearings, consumables",low,Hardware and welding consumables (low),1,450.0,450.0,6.0
 fire extinguishers and kill switches,low,Extinguishers and master switches (low),1,180.0,180.0,2.0
 "firewall, floor, seat mounts, shields",low,Closeout panels (low),1,120.0,120.0,6.0
-fuel pump,medium,Walbro fuel pump (medium),1,134.99,134.99,0.8
+fuel pump,low,Walbro fuel pump (low),1,77.99,77.99,0.8
 "fuel tank, lines, regulator",low,Tank and plumbing (low),1,150.0,150.0,3.0
 harness,low,RaceQuip SFI 16.1 6-point camlock harness,1,219.95,219.95,2.2
 helmet,low,Zamp RZ-18H SA2020,2,300.0,600.0,
@@ -27,7 +27,7 @@ oil system modifications,low,Baffled or modified sump (low),1,90.0,90.0,1.0
 pedal assembly,low,Fabricated pedal box (materials) plus balance bar,1,120.0,120.0,3.0
 rim,medium,Keizer 10in FSAE 4-lug,4,225.0,900.0,
 rod ends and spherical bearings,low,"Rod end / spherical bearing, carbon steel 3/8 in",32,14.47,463.04,1.92
-seat,low,Kirkey 16 series economy aluminium seat,1,175.0,175.0,5.0
+seat,medium,Kirkey 55 series aluminium seat,1,196.0,196.0,4.5
 shipping and sales tax allowance,medium,Freight and tax allowance (medium),1,1500.0,1500.0,
 spares and contingency,medium,Spares and contingency (medium),1,2000.0,2000.0,
 spring,low,Spring included with damper (coil or air),4,0.0,0.0,
@@ -35,7 +35,7 @@ sprockets and chain,low,520 chain and sprocket set (low),1,90.0,90.0,2.5
 steering rack,low,Go-kart rack and pinion,1,129.95,129.95,1.5
 "steering wheel, column, u-joints, quick release",low,Steering column package (low),1,60.0,60.0,2.0
 tooling and jig materials,low,Chassis jig and tooling consumables (low),1,200.0,200.0,
-tubes,medium,4130 1 in x 0.049 in (R1X049-41) (16.6 m),1,238.04,238.04,9.5
+tubes,medium,4130 1 in x 0.049 in (R1X049-41) (17.8 m),1,255.25,255.25,10.1
 tubes,medium,4130 1 in x 0.065 in (R1X065-41) (13.7 m),1,238.24,238.24,10.2
 tubes,medium,4130 1 in x 0.095 in (R1X095-41) (6.6 m),1,101.77,101.77,7.0
 tyre,medium,Hoosier FSAE 16.0x7.5-10 R20 (43075R20),4,320.0,1280.0,14.4

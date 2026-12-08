@@ -298,6 +298,118 @@
    ],
    "role": "nonCrushable",
    "note": "remote reservoir; size and position ESTIMATE"
+  },
+  "damper FL": {
+   "min": [
+    1135,
+    18.5,
+    455.689337
+   ],
+   "max": [
+    1185,
+    210,
+    505.689337
+   ],
+   "role": "other",
+   "note": "DNM 200 mm coil-over (components.csv); front rocker to the centre bracket; motion ratio 0.93; size ESTIMATE"
+  },
+  "rocker FL": {
+   "min": [
+    1150,
+    188,
+    403
+   ],
+   "max": [
+    1170,
+    251.407626,
+    492.689337
+   ],
+   "role": "other",
+   "note": "ESTIMATE plate rocker envelope; pivot on a tab on the frame, axis along x"
+  },
+  "damper FR": {
+   "min": [
+    1135,
+    -210,
+    455.689337
+   ],
+   "max": [
+    1185,
+    -18.5,
+    505.689337
+   ],
+   "role": "other",
+   "note": "DNM 200 mm coil-over (components.csv); front rocker to the centre bracket; motion ratio 0.93; size ESTIMATE"
+  },
+  "rocker FR": {
+   "min": [
+    1150,
+    -251.407626,
+    403
+   ],
+   "max": [
+    1170,
+    -188,
+    492.689337
+   ],
+   "role": "other",
+   "note": "ESTIMATE plate rocker envelope; pivot on a tab on the frame, axis along x"
+  },
+  "damper RL": {
+   "min": [
+    -545,
+    48.5,
+    422.006509
+   ],
+   "max": [
+    -495,
+    240,
+    472.006509
+   ],
+   "role": "other",
+   "note": "DNM 200 mm coil-over (components.csv); rear rocker to the centre bracket; motion ratio 0.93; size ESTIMATE"
+  },
+  "rocker RL": {
+   "min": [
+    -530,
+    218,
+    363
+   ],
+   "max": [
+    -510,
+    281.645819,
+    459.006509
+   ],
+   "role": "other",
+   "note": "ESTIMATE plate rocker envelope; pivot on a tab on the frame, axis along x"
+  },
+  "damper RR": {
+   "min": [
+    -545,
+    -240,
+    422.006509
+   ],
+   "max": [
+    -495,
+    -48.5,
+    472.006509
+   ],
+   "role": "other",
+   "note": "DNM 200 mm coil-over (components.csv); rear rocker to the centre bracket; motion ratio 0.93; size ESTIMATE"
+  },
+  "rocker RR": {
+   "min": [
+    -530,
+    -281.645819,
+    363
+   ],
+   "max": [
+    -510,
+    -218,
+    459.006509
+   ],
+   "role": "other",
+   "note": "ESTIMATE plate rocker envelope; pivot on a tab on the frame, axis along x"
   }
  },
  "points": {
