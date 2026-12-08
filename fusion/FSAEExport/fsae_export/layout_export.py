@@ -132,11 +132,13 @@ def tag_body(body, attrs: Dict[str, str]) -> None:
 def _records(design) -> List[BodyRecord]:
     recs = []
     root = design.rootComponent
-    # Occurrence bodies are proxies, so their bounding boxes are in model coordinates.
+    # Occurrence bodies are proxies, so their bounding boxes are in model coordinates. Attributes
+    # live on the native body only: a proxy's attribute list is empty.
     for bodies in [root.bRepBodies] + [o.bRepBodies for o in root.allOccurrences]:
         for i in range(bodies.count):
             body = bodies.item(i)
-            attrs = {a.name: a.value for a in body.attributes.itemsByGroup(C.GROUP)}
+            native = body.nativeObject or body
+            attrs = {a.name: a.value for a in native.attributes.itemsByGroup(C.GROUP)}
             if "layout" not in attrs:
                 continue
             bb = body.boundingBox

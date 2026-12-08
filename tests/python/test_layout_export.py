@@ -178,6 +178,14 @@ class _Body:
         self.name = rec.name
         self.attributes = _Attrs()
         self.boundingBox = type("BB", (), {"minPoint": _P(*rec.lo_cm), "maxPoint": _P(*rec.hi_cm)})()
+        self.nativeObject = None
+
+
+class _Proxy:
+    """An occurrence's body as Fusion returns it: model-space geometry, but no attributes of its own."""
+    def __init__(self, native):
+        self.name, self.boundingBox, self.nativeObject = native.name, native.boundingBox, native
+        self.attributes = _Attrs()
 
 
 class _Bodies:
@@ -195,7 +203,7 @@ def test_export_layout_walks_the_occurrences(tmp_path):
     for b, r in zip(bodies, recs):
         LE.tag_body(b, {"layout": "stale"})
         LE.tag_body(b, r.attrs)                       # replaces earlier tags (none, for the untagged body)
-    occs = [type("Occ", (), {"bRepBodies": _Bodies(bodies[i::2])})() for i in range(2)]
+    occs = [type("Occ", (), {"bRepBodies": _Bodies([_Proxy(b) for b in bodies[i::2]])})() for i in range(2)]
     root = type("Root", (), {"bRepBodies": _Bodies([]), "allOccurrences": occs})()
     design = type("Design", (), {"rootComponent": root})()
     path = tmp_path / "layout.json"

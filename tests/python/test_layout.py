@@ -50,8 +50,20 @@ def run():
 
 @pytest.fixture(scope="session")
 def layout():
-    with open(LAYOUT, encoding="utf-8") as f:
-        return json.load(f)
+    """The fixed reference: layout.py's own layout (the seed build() draws). The committed
+    layout.json is the team's live Fusion export and changes as the car does."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("car_layout", os.path.join(ROOT, "examples", "car-layout", "layout.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return json.loads(json.dumps(mod.to_json()))
+
+
+@pytest.fixture(scope="session")
+def ref_path(layout, tmp_path_factory):
+    p = tmp_path_factory.mktemp("layout") / "layout.json"
+    p.write_text(json.dumps(layout))
+    return str(p)
 
 
 def statuses(obj):
@@ -219,23 +231,23 @@ def test_rejected(run, layout, change, message):
     assert code == 3 and obj is None and message in err, err
 
 
-def test_text_report(layout):
-    out = subprocess.run([CHECK, LAYOUT], capture_output=True, text=True, timeout=120).stdout
+def test_text_report(ref_path):
+    out = subprocess.run([CHECK, ref_path], capture_output=True, text=True, timeout=120).stdout
     assert out.startswith("29 rules in the car layout: 10 pass, 19 not yet formalised")
     assert "PASS T.3.4.2.c" in out and "PASS F.8.5.7.a [under A-PLATE-ON-BULKHEAD" in out
-    full = subprocess.run([CHECK, LAYOUT, "--all"], capture_output=True, text=True, timeout=120).stdout
+    full = subprocess.run([CHECK, ref_path, "--all"], capture_output=True, text=True, timeout=120).stdout
     assert "NOT YET FORMALISED F.8.6.3.b (pedal clearance to the bulkhead structure" in full
 
 
-def test_layout_json_is_generated_by_layout_py(layout):
-    """Until the layout is exported from Fusion, layout.json is exactly what layout.py writes."""
-    if layout.get("source") == "fusion":
-        pytest.skip("layout.json is a Fusion export; test_layout_export covers the exporter")
-    import importlib.util
-    spec = importlib.util.spec_from_file_location("car_layout", os.path.join(ROOT, "examples", "car-layout", "layout.py"))
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    assert json.loads(json.dumps(mod.to_json())) == layout
+def test_committed_layout_is_accepted(run):
+    """The committed layout.json (a Fusion export, or layout.py's seed) parses and checks.
+    Its verdicts are the design's, not the tests': only acceptance and margin signs are pinned."""
+    with open(LAYOUT, encoding="utf-8") as f:
+        live = json.load(f)
+    assert live.get("source") in ("fusion", "layout.py")
+    code, obj, err = run(live)
+    assert code in (0, 1) and obj is not None, err
+    assert margin_disagreements(obj) == []
 
 
 def test_shoulder_radius_matches_contract():
