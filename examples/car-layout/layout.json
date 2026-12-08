@@ -159,16 +159,16 @@
   "steering rack": {
    "min": [
     940,
-    -230,
+    -200,
     180
    ],
    "max": [
     980,
-    230,
+    200,
     220
    ],
    "role": "other",
-   "note": "ESTIMATE size; on the front axle line, under the shins"
+   "note": "ESTIMATE size; on the front axle line, under the shins; ends inside the front upper wishbone rails"
   },
   "anti-intrusion plate 1.5 mm steel": {
    "min": [
