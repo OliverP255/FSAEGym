@@ -1,6 +1,7 @@
 """Tube frame for the USD 20,000 car, drawn around examples/car-layout/layout.json.
 
     In Fusion (MCP):  import frame; frame.build()     # new document: tubes, wheels, steering wheel, template
+                      frame.redraw()                  # or: clear the active frame document and draw again
                       frame.export()                  # examples/car-frame/design.json (strict)
     Check:            lake exe chassis-check examples/car-frame/design.json
                       lake exe layout-check examples/car-layout/layout.json --frame examples/car-frame/design.json
@@ -33,10 +34,12 @@ P = dict(
     FH_W=230.0,        # Front Hoop half width at its base
     Z_BASE=62.7,       # Lower Side Impact centreline: bottom at E-RH 50 (V.1.4.2), top at 75.4 = seat bottom (T.1.5.1.a)
     Z_USIM=355.0,      # Upper Side Impact centreline: top edge 367.7, inside 340..395 (F.6.4.4.b)
-    Z_MH_TOP=1250.0,   # Main Hoop top centreline: helmet 50 mm under the hoop line (F.5.6.4.a)
-    MHB_Z=1140.0,      # Main Hoop Brace attachment: 122.7 below the top surface (F.5.9.4, 160 max), on the straight below the bend
+    Z_MH_TOP=1270.0,   # Main Hoop top centreline: helmet about 65 mm under the hoop line (F.5.6.4.a, 50 min)
+    MHB_Z=1160.0,      # Main Hoop Brace attachment: 122.7 below the top surface (F.5.9.4, 160 max), on the straight below the bend
     X_REAR=-760.0,     # rear brace node: 47 mm behind the differential (ESTIMATE housing)
-    Z_REAR=260.0,
+    Z_REAR=330.0,      # rear brace node: the rear upper wishbone pick-ups sit on MHBS_U, above the half shafts
+    Z_REAR_LOW=110.0,  # rear lower rail end: carries the rear lower wishbone pick-ups, under the differential
+    Z_FSU=220.0,       # front upper wishbone rail: Front Hoop leg to the bulkhead support diagonal (roll centre, E-RCF)
     X_FH=900.0,        # Front Hoop: 94 mm ahead of the steering wheel rim front (F.5.7.5, 250 max)
     Z_FH_TOP=700.0,    # Front Hoop top centreline: top 712.7, above the wheel rim top 646.9 (F.5.7.4)
     FHB_Y=100.0,       # Front Hoop Brace half width at the hoop top
@@ -75,6 +78,7 @@ def members(p=P):
     M("FH_BASE", "structural", "C", [(p["X_FH"], -p["FH_W"], zb), (p["X_FH"], p["FH_W"], zb)])
     rw = p["MH_W"] - 50
     M("REAR_X", "structural", "C", [(p["X_REAR"], -rw, p["Z_REAR"]), (p["X_REAR"], rw, p["Z_REAR"])])
+    M("REAR_XL", "structural", "C", [(p["X_REAR"], -rw, p["Z_REAR_LOW"]), (p["X_REAR"], rw, p["Z_REAR_LOW"])])
     xf, w, ft = p["X_FB"], p["FB_W"], p["Z_FB_TOP"]
     M("FB_B", "frontBulkhead", "B", [(xf, -w, zb), (xf, w, zb)])
     M("FB_T", "frontBulkhead", "B", [(xf, -w, ft), (xf, w, ft)])
@@ -91,11 +95,17 @@ def members(p=P):
         M(f"MHB_{sfx}", "mainHoopBrace", "B", [(0, s * p["MH_W"], p["MHB_Z"]), rear])
         M(f"MHBS_L_{sfx}", "mainHoopBraceSupport", "C", [rear, S(0, zb)])
         M(f"MHBS_U_{sfx}", "mainHoopBraceSupport", "C", [rear, S(0, zu)])
+        rear_low = (p["X_REAR"], s * rw, p["Z_REAR_LOW"])
+        M(f"RL_{sfx}", "structural", "C", [S(0, zb), rear_low])           # rear lower rail
+        M(f"RV_{sfx}", "structural", "C", [rear_low, rear])                # rear upright
         fb_top = S(xf, ft, w)
         M(f"FHB_{sfx}", "frontHoopBrace", "B", [S(p["X_FH"], p["Z_FH_TOP"], p["FHB_Y"]), fb_top])
         M(f"FBS_U_{sfx}", "frontBulkheadSupport", "C", [fb_top, S(p["X_FH"], zu)])
         M(f"FBS_L_{sfx}", "frontBulkheadSupport", "C", [S(xf, zb, w), S(p["X_FH"], zb)])
         M(f"FBS_D_{sfx}", "frontBulkheadSupport", "C", [S(xf, zb, w), S(p["X_FH"], zu)])
+        t = (zu - p["Z_FSU"]) / (zu - zb)                                  # where FBS_D is at Z_FSU
+        fsu_end = (p["X_FH"] + t * (xf - p["X_FH"]), s * (p["FH_W"] + t * (w - p["FH_W"])), p["Z_FSU"])
+        M(f"FSU_{sfx}", "structural", "C", [S(p["X_FH"], p["Z_FSU"], p["FH_W"]), fsu_end])
     return out
 
 
@@ -125,6 +135,25 @@ def build(p=P):
     from fsae_export import drawing
     design = drawing.new_design()
     draw(design, p)
+    return design
+
+
+def redraw():
+    """In Fusion: clear the active frame document's timeline and draw the frame again (destructive)."""
+    import adsk.core
+    import adsk.fusion
+    from fsae_export import drawing
+    design = adsk.fusion.Design.cast(adsk.core.Application.get().activeProduct)
+    if design.timeline.count:
+        design.timeline.item(0).rollTo(True)
+        design.timeline.deleteAllAfterMarker()
+    # Fusion keeps the deleted tubes' fsae attributes, with no parent; the exporter warns about them
+    for a in list(design.findAttributes("fsae", "")):
+        if a.parent is None:
+            a.deleteMe()
+    drawing._offset_planes.clear()
+    drawing._chosen.clear()
+    draw(design)
     return design
 
 
