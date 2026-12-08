@@ -102,16 +102,16 @@
   "radiator (left side pod)": {
    "min": [
     -250,
-    260,
+    310,
     150
    ],
    "max": [
     100,
-    360,
+    410,
     500
    ],
    "role": "other",
-   "note": "ESTIMATE; left side pod"
+   "note": "ESTIMATE; left side pod, outboard of the frame (Main Hoop outer face y 292.7)"
   },
   "differential TRE MK2": {
    "min": [
@@ -173,18 +173,18 @@
   "anti-intrusion plate 1.5 mm steel": {
    "min": [
     1650,
-    -152.7,
-    67.3
+    -177.7,
+    50
    ],
    "max": [
     1651.5,
-    152.7,
+    177.7,
     442.7
    ],
    "role": "antiIntrusionPlate",
    "material": "steel",
    "construction": "solid",
-   "note": "1.5 mm steel on the bulkhead front; profile = bulkhead outside, ESTIMATE 305.4 x 375.4; x 1650 leaves room for the master cylinders"
+   "note": "1.5 mm steel on the bulkhead front; profile = bulkhead outside y +-177.7, z 50..442.7 (examples/car-frame)"
   },
   "standard impact attenuator": {
    "min": [
@@ -204,16 +204,16 @@
   "exhaust silencer (right)": {
    "min": [
     -640,
-    -330,
+    -410,
     300
    ],
    "max": [
     -300,
-    -230,
+    -310,
     420
    ],
    "role": "other",
-   "note": "ESTIMATE"
+   "note": "ESTIMATE; right side, outboard of the rear frame"
   },
   "ECU": {
    "min": [
@@ -313,11 +313,11 @@
   "primary master switch": {
    "at": [
     -30,
-    -260,
+    -310,
     640
    ],
    "role": "primaryMasterSwitch",
-   "note": "right side, at the main hoop, shoulder height"
+   "note": "right side, outboard of the Main Hoop, shoulder height"
   },
   "cockpit main switch": {
    "at": [
