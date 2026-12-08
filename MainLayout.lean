@@ -2,14 +2,20 @@ import Chassis
 import Chassis.Layout
 
 /-!
-`layout-check FILE [--json] [--all] [--strict]`
+`layout-check FILE [--frame DESIGN] [--json] [--all] [--strict]`
 
 Parses a car layout (`layout.json`, format `fsae-car-layout`) and reports the
 rules that can be checked before the frame exists (`Chassis.layoutChecks`),
 then the rules that wait for the frame (shown with `--all`).
 
-`--strict` does not apply input assumption A-PLATE-ON-BULKHEAD, so F.8.5.7.a is
-undetermined.
+`--frame DESIGN` adds a frame `design.json` (format `fsae-chassis-design`): its
+tubes join the layout's wheels, template, parts and points, and the rules that
+need both are checked too (`layoutFrameChecks`). The layout's wheels and driver
+template are used; the frame's own are ignored.
+
+`--strict` applies no input assumption: A-PLATE-ON-BULKHEAD (F.8.5.7.a is then
+undetermined without a bulkhead) and, with a frame, A-FRONT-PLANE and
+A-LATERAL-PLANE.
 
 Exit codes: 0 no rule fails, 1 at least one "must" rule fails, 2 usage or file
 error, 3 the layout was rejected by the parser.
@@ -17,9 +23,17 @@ error, 3 the layout was rejected by the parser.
 
 open Chassis
 
-def usage : String := "usage: layout-check FILE [--json] [--all] [--strict]"
+def usage : String := "usage: layout-check FILE [--frame DESIGN] [--json] [--all] [--strict]"
 
-def main (args : List String) : IO UInt32 := do
+/-- Split `--frame PATH` out of the arguments. -/
+def takeFrame : List String → Option String × List String
+  | "--frame" :: p :: rest => let (_, r) := takeFrame rest; (some p, r)
+  | a :: rest => let (f, r) := takeFrame rest; (f, a :: r)
+  | [] => (none, [])
+
+def main (args0 : List String) : IO UInt32 := do
+  if args0.getLast? == some "--frame" then do IO.eprintln usage; return 2
+  let (framePath, args) := takeFrame args0
   let json := args.contains "--json"
   let all := args.contains "--all"
   let strict := args.contains "--strict"
@@ -35,8 +49,26 @@ def main (args : List String) : IO UInt32 := do
     for e in errs do IO.eprintln s!"error: {e}"
     IO.eprintln s!"{errs.length} problem(s); layout rejected before any rule was checked"
     return 3
-  | .ok d =>
-    let run := evaluateLayout d strict
+  | .ok lay =>
+    let d ← match framePath with
+      | none => pure (some lay)
+      | some fp => do
+        let ftext ← try IO.FS.readFile fp catch e => do
+          IO.eprintln s!"error: cannot read {fp}: {e}"; return 2
+        match Parse.parseText ftext with
+        | .error errs =>
+          for e in errs do IO.eprintln s!"error: {fp}: {e}"
+          IO.eprintln s!"{errs.length} problem(s); frame rejected before any rule was checked"
+          pure none
+        | .ok vd =>
+          let m := mergeFrame vd.1 lay
+          match Layout.layoutDiag m with
+          | [] => pure (some m)
+          | errs =>
+            for e in errs do IO.eprintln s!"error: frame and layout together: {e}"
+            pure none
+    let some d := d | return 3
+    let run := evaluateLayout d strict framePath.isSome
     if json then IO.println (renderJson run).compress
     else IO.println (renderText run all)
     return (if run.rules.any (·.status == .fail) then 1 else 0)

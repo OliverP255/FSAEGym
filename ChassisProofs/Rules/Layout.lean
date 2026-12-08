@@ -203,21 +203,33 @@ theorem F_8_2_1.decides (d : Design) : Decides (F_8_2_1.decide d) (F_8_2_1.Spec 
 
 /-! ## F.8.5.7 -/
 
-/-- The attenuator's lateral centre is the plate's (A-PLATE-ON-BULKHEAD). -/
+/-- The attenuator's lateral centre is the Front Bulkhead's (middle of its nodes'
+y extent, straight members only); with no bulkhead, the plate's (A-PLATE-ON-BULKHEAD). -/
 def F_8_5_7_a.Spec (d : Design) : Prop :=
-  match d.part? .impactAttenuator, d.part? .antiIntrusionPlate with
-  | some a, some p => a.midY = p.midY
-  | _, _ => True
+  match d.part? .impactAttenuator with
+  | some a =>
+    if d.withRole .frontBulkhead = [] then
+      (match d.part? .antiIntrusionPlate with | some p => a.midY = p.midY | none => True)
+    else bulkheadBent d = false → a.midY = bulkheadMidY d
+  | none => True
 
 theorem F_8_5_7_a.decides (d : Design) : Decides (F_8_5_7_a.decide d) (F_8_5_7_a.Spec d) := by
-  show Decides (match d.part? .impactAttenuator, d.part? .antiIntrusionPlate with
-    | some a, some p => Tri.ofBool (decide (a.midY = p.midY)) | _, _ => .unknown) _
+  show Decides (match d.part? .impactAttenuator with | some a => attCentreTri d a | none => .unknown) _
   unfold F_8_5_7_a.Spec
-  rcases d.part? .impactAttenuator with _ | a <;> rcases d.part? .antiIntrusionPlate with _ | p
+  rcases d.part? .impactAttenuator with _ | a
   · exact Decides.unknown _
-  · exact Decides.unknown _
-  · exact Decides.unknown _
-  · exact Decides.ofBoolDecide
+  · show Decides (attCentreTri d a) _
+    unfold attCentreTri
+    by_cases he : d.withRole .frontBulkhead = []
+    · simp only [he, List.isEmpty_nil, ite_true]
+      rcases d.part? .antiIntrusionPlate with _ | p
+      · exact Decides.unknown _
+      · exact Decides.ofBoolDecide
+    · have he' : (d.withRole .frontBulkhead).isEmpty = false := by simpa using he
+      simp only [he, he', ite_false, Bool.false_eq_true]
+      cases hb : bulkheadBent d
+      · exact (Decides.ofBoolDecide).congr ⟨fun h _ => h, fun h => h rfl⟩
+      · exact Decides.unknown _
 
 def F_8_5_7_b.Spec (d : Design) : Prop :=
   match d.part? .impactAttenuator with

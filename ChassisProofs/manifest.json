@@ -1935,12 +1935,26 @@
     "propext"
    ],
    "doc": "The layout checks with proofs are exactly the checks `layout-check` runs, in order.",
-   "endLine": 120,
+   "endLine": 121,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 120,
+   "line": 121,
    "name": "Chassis.layout_checks_verified",
-   "startLine": 119
+   "startLine": 120
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "doc": "The checks `layout-check --frame` runs are exactly these proved ones, in order.",
+   "endLine": 138,
+   "file": "ChassisProofs/Verified.lean",
+   "kind": "theorem",
+   "line": 138,
+   "name": "Chassis.layout_frame_checks_verified",
+   "startLine": 137
   },
   {
    "axioms": [],
@@ -2053,12 +2067,12 @@
     "propext"
    ],
    "doc": "A pass under the input assumptions: the rule's statement holds for a design\nreached from the exported one by A-FRONT-PLANE and A-LATERAL-PLANE, each step\nmoving points by at most 10⁻⁹ mm and changing nothing else (`idealise_close`).",
-   "endLine": 135,
+   "endLine": 153,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 132,
+   "line": 150,
    "name": "Chassis.VerifiedRule.sound_idealised",
-   "startLine": 129
+   "startLine": 147
   },
   {
    "axioms": [
@@ -2067,12 +2081,12 @@
     "propext"
    ],
    "doc": "A fail under the input assumptions: the rule's statement is false for that design.",
-   "endLine": 141,
+   "endLine": 159,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 138,
+   "line": 156,
    "name": "Chassis.VerifiedRule.refute_idealised",
-   "startLine": 137
+   "startLine": 155
   }
  ],
  "layoutChecks": [
@@ -2266,13 +2280,13 @@
      "Quot.sound",
      "propext"
     ],
-    "doc": "The attenuator's lateral centre is the plate's (A-PLATE-ON-BULKHEAD).",
-    "endLine": 210,
+    "doc": "The attenuator's lateral centre is the Front Bulkhead's (middle of its nodes'\ny extent, straight members only); with no bulkhead, the plate's (A-PLATE-ON-BULKHEAD).",
+    "endLine": 214,
     "file": "ChassisProofs/Rules/Layout.lean",
     "kind": "def",
-    "line": 207,
+    "line": 208,
     "name": "Chassis.F_8_5_7_a.Spec",
-    "source": "/-- The attenuator's lateral centre is the plate's (A-PLATE-ON-BULKHEAD). -/\ndef F_8_5_7_a.Spec (d : Design) : Prop :=\n  match d.part? .impactAttenuator, d.part? .antiIntrusionPlate with\n  | some a, some p => a.midY = p.midY\n  | _, _ => True",
+    "source": "/-- The attenuator's lateral centre is the Front Bulkhead's (middle of its nodes'\ny extent, straight members only); with no bulkhead, the plate's (A-PLATE-ON-BULKHEAD). -/\ndef F_8_5_7_a.Spec (d : Design) : Prop :=\n  match d.part? .impactAttenuator with\n  | some a =>\n    if d.withRole .frontBulkhead = [] then\n      (match d.part? .antiIntrusionPlate with | some p => a.midY = p.midY | none => True)\n    else bulkheadBent d = false → a.midY = bulkheadMidY d\n  | none => True",
     "startLine": 206
    },
    "specArgs": "",
@@ -2283,12 +2297,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 220,
+    "endLine": 232,
     "file": "ChassisProofs/Rules/Layout.lean",
     "kind": "theorem",
-    "line": 212,
+    "line": 216,
     "name": "Chassis.F_8_5_7_a.decides",
-    "startLine": 212
+    "startLine": 216
    },
    "via": null
   },
@@ -2303,13 +2317,13 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 225,
+    "endLine": 237,
     "file": "ChassisProofs/Rules/Layout.lean",
     "kind": "def",
-    "line": 222,
+    "line": 234,
     "name": "Chassis.F_8_5_7_b.Spec",
     "source": "def F_8_5_7_b.Spec (d : Design) : Prop :=\n  match d.part? .impactAttenuator with\n  | some a => a.kind = some .standardHoneycomb → a.width = 200 ∧ a.height = 100\n  | none => True",
-    "startLine": 222
+    "startLine": 234
    },
    "specArgs": "",
    "theorem": {
@@ -2319,12 +2333,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 235,
+    "endLine": 247,
     "file": "ChassisProofs/Rules/Layout.lean",
     "kind": "theorem",
-    "line": 227,
+    "line": 239,
     "name": "Chassis.F_8_5_7_b.decides",
-    "startLine": 227
+    "startLine": 239
    },
    "via": null
   },
@@ -2365,22 +2379,23 @@
    "via": null
   },
   {
-   "check": "Chassis.T_3_4_2_c",
-   "id": "T.3.4.2.c",
+   "check": "Chassis.F_8_6_3_c",
+   "id": "F.8.6.3.c",
    "reading": "",
    "spec": {
     "axioms": [
+     "Classical.choice",
      "Quot.sound",
      "propext"
     ],
     "doc": "",
-    "endLine": 246,
-    "file": "ChassisProofs/Rules/Layout.lean",
+    "endLine": 135,
+    "file": "ChassisProofs/Rules/LayoutFrame.lean",
     "kind": "def",
-    "line": 243,
-    "name": "Chassis.T_3_4_2_c.Spec",
-    "source": "def T_3_4_2_c.Spec (d : Design) : Prop :=\n  match d.driverTemplate, d.point? .brakeLight with\n  | some t, some l => LightP d t l.at_\n  | _, _ => True",
-    "startLine": 243
+    "line": 132,
+    "name": "Chassis.F_8_6_3_c.Spec",
+    "source": "def F_8_6_3_c.Spec (d : Design) : Prop :=\n  match d.part? .pedalBox with\n  | some pb => pb.coversFullTravel = true → ∀ q ∈ nonCrushables d, ClearP (pedalBoxOf pb) (pedalBoxOf q)\n  | none => True",
+    "startLine": 132
    },
    "specArgs": "",
    "theorem": {
@@ -2390,12 +2405,47 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 266,
+    "endLine": 150,
+    "file": "ChassisProofs/Rules/LayoutFrame.lean",
+    "kind": "theorem",
+    "line": 137,
+    "name": "Chassis.F_8_6_3_c.decides",
+    "startLine": 137
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_3_4_2_c",
+   "id": "T.3.4.2.c",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 258,
+    "file": "ChassisProofs/Rules/Layout.lean",
+    "kind": "def",
+    "line": 255,
+    "name": "Chassis.T_3_4_2_c.Spec",
+    "source": "def T_3_4_2_c.Spec (d : Design) : Prop :=\n  match d.driverTemplate, d.point? .brakeLight with\n  | some t, some l => LightP d t l.at_\n  | _, _ => True",
+    "startLine": 255
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 278,
     "file": "ChassisProofs/Rules/Layout.lean",
     "kind": "theorem",
-    "line": 256,
+    "line": 268,
     "name": "Chassis.T_3_4_2_c.decides",
-    "startLine": 256
+    "startLine": 268
    },
    "via": null
   },
@@ -2409,13 +2459,13 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 273,
+    "endLine": 285,
     "file": "ChassisProofs/Rules/Layout.lean",
     "kind": "def",
-    "line": 270,
+    "line": 282,
     "name": "Chassis.T_9_3_1_a.Spec",
     "source": "def T_9_3_1_a.Spec (d : Design) : Prop :=\n  match d.point? .primaryMasterSwitch with\n  | some s => s.at_.y < 0\n  | none => True",
-    "startLine": 270
+    "startLine": 282
    },
    "specArgs": "",
    "theorem": {
@@ -2425,12 +2475,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 281,
+    "endLine": 293,
     "file": "ChassisProofs/Rules/Layout.lean",
     "kind": "theorem",
-    "line": 275,
+    "line": 287,
     "name": "Chassis.T_9_3_1_a.decides",
-    "startLine": 275
+    "startLine": 287
    },
    "via": null
   },
@@ -2445,13 +2495,13 @@
      "propext"
     ],
     "doc": "Within the height of the template's shoulder circle.",
-    "endLine": 287,
+    "endLine": 299,
     "file": "ChassisProofs/Rules/Layout.lean",
     "kind": "def",
-    "line": 284,
+    "line": 296,
     "name": "Chassis.T_9_3_1_c.Spec",
     "source": "/-- Within the height of the template's shoulder circle. -/\ndef T_9_3_1_c.Spec (d : Design) : Prop :=\n  match d.driverTemplate, d.point? .primaryMasterSwitch with\n  | some t, some s => t.shoulder.z - shoulderRadius ≤ s.at_.z ∧ s.at_.z ≤ t.shoulder.z + shoulderRadius\n  | _, _ => True",
-    "startLine": 283
+    "startLine": 295
    },
    "specArgs": "",
    "theorem": {
@@ -2461,17 +2511,271 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 297,
+    "endLine": 309,
     "file": "ChassisProofs/Rules/Layout.lean",
     "kind": "theorem",
-    "line": 289,
+    "line": 301,
     "name": "Chassis.T_9_3_1_c.decides",
-    "startLine": 289
+    "startLine": 301
+   },
+   "via": null
+  }
+ ],
+ "layoutFrameChecks": [
+  {
+   "check": "Chassis.F_8_6_3_b",
+   "id": "F.8.6.3.b",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "The pedal box (declared full travel and adjustment) is at least 25 mm from the\noutside of every straight, round Front Bulkhead and bulkhead diagonal tube.",
+    "endLine": 111,
+    "file": "ChassisProofs/Rules/LayoutFrame.lean",
+    "kind": "def",
+    "line": 107,
+    "name": "Chassis.F_8_6_3_b.Spec",
+    "source": "/-- The pedal box (declared full travel and adjustment) is at least 25 mm from the\noutside of every straight, round Front Bulkhead and bulkhead diagonal tube. -/\ndef F_8_6_3_b.Spec (d : Design) : Prop :=\n  match d.part? .pedalBox with\n  | some pb => pb.coversFullTravel = true →\n      ∀ m ∈ bulkheadStructure d, ∀ s ∈ m.segments, SegClearP d pedalClearance (pedalBoxOf pb) m s\n  | none => True",
+    "startLine": 105
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 128,
+    "file": "ChassisProofs/Rules/LayoutFrame.lean",
+    "kind": "theorem",
+    "line": 113,
+    "name": "Chassis.F_8_6_3_b.decides",
+    "startLine": 113
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_8_5_6_a",
+   "id": "F.8.5.6.a",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "The attenuator's bottom is at most 175 mm above the lowest point of the Lower Side Impact members.",
+    "endLine": 158,
+    "file": "ChassisProofs/Rules/LayoutFrame.lean",
+    "kind": "def",
+    "line": 155,
+    "name": "Chassis.F_8_5_6_a.Spec",
+    "source": "/-- The attenuator's bottom is at most 175 mm above the lowest point of the Lower Side Impact members. -/\ndef F_8_5_6_a.Spec (d : Design) : Prop :=\n  match d.part? .impactAttenuator with\n  | some a => d.withRole .sideImpactLower ≠ [] → (a.min.z : ℝ) ≤ bottomR d (d.withRole .sideImpactLower) + 175\n  | none => True",
+    "startLine": 154
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 174,
+    "file": "ChassisProofs/Rules/LayoutFrame.lean",
+    "kind": "theorem",
+    "line": 160,
+    "name": "Chassis.F_8_5_6_a.decides",
+    "startLine": 160
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_8_4_3",
+   "id": "F.8.4.3",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "With a Standard Honeycomb attenuator or a large bulkhead, a diagonal joins two opposite corners.",
+    "endLine": 180,
+    "file": "ChassisProofs/Rules/LayoutFrame.lean",
+    "kind": "def",
+    "line": 179,
+    "name": "Chassis.F_8_4_3.Spec",
+    "source": "/-- With a Standard Honeycomb attenuator or a large bulkhead, a diagonal joins two opposite corners. -/\ndef F_8_4_3.Spec (d : Design) : Prop :=\n  d.withRole .frontBulkhead ≠ [] → NeedsDiagonal d → HasDiagonal d",
+    "startLine": 178
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 195,
+    "file": "ChassisProofs/Rules/LayoutFrame.lean",
+    "kind": "theorem",
+    "line": 182,
+    "name": "Chassis.F_8_4_3.decides",
+    "startLine": 182
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_5_6_5",
+   "id": "F.5.6.5",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 344,
+    "file": "ChassisProofs/Rules/Template.lean",
+    "kind": "def",
+    "line": 344,
+    "name": "Chassis.F_5_6_5.Spec",
+    "source": "def F_5_6_5.Spec (d : Design) : Prop := WithTemplate d TemplateDims",
+    "startLine": 344
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 347,
+    "file": "ChassisProofs/Rules/Template.lean",
+    "kind": "theorem",
+    "line": 346,
+    "name": "Chassis.F_5_6_5.decides",
+    "startLine": 346
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_5_6_4_a",
+   "id": "F.5.6.4.a",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 355,
+    "file": "ChassisProofs/Rules/Template.lean",
+    "kind": "def",
+    "line": 355,
+    "name": "Chassis.F_5_6_4_a.Spec",
+    "source": "def F_5_6_4_a.Spec (d : Design) : Prop := WithTemplate d (HelmetBelowHoops d)",
+    "startLine": 355
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 380,
+    "file": "ChassisProofs/Rules/Template.lean",
+    "kind": "theorem",
+    "line": 361,
+    "name": "Chassis.F_5_6_4_a.decides",
+    "startLine": 361
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_5_6_4_b",
+   "id": "F.5.6.4.b",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 396,
+    "file": "ChassisProofs/Rules/Template.lean",
+    "kind": "def",
+    "line": 394,
+    "name": "Chassis.F_5_6_4_b.Spec",
+    "source": "def F_5_6_4_b.Spec (d : Design) : Prop :=\n  WithTemplate d fun t => ∀ b ∈ d.withRole .mainHoopBrace, ∀ pq ∈ b.endPairs d,\n    RearwardP d pq → HelmetBelowBrace d t pq.2",
+    "startLine": 394
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 419,
+    "file": "ChassisProofs/Rules/Template.lean",
+    "kind": "theorem",
+    "line": 417,
+    "name": "Chassis.F_5_6_4_b.decides",
+    "startLine": 417
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_5_6_4_c",
+   "id": "F.5.6.4.c",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 430,
+    "file": "ChassisProofs/Rules/Template.lean",
+    "kind": "def",
+    "line": 428,
+    "name": "Chassis.F_5_6_4_c.Spec",
+    "source": "def F_5_6_4_c.Spec (d : Design) : Prop :=\n  WithTemplate d fun t => (∃ b ∈ d.withRole .mainHoopBrace, ∃ pq ∈ b.endPairs d, ForwardP d pq) →\n    HelmetForwardOfRear d t",
+    "startLine": 428
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 450,
+    "file": "ChassisProofs/Rules/Template.lean",
+    "kind": "theorem",
+    "line": 448,
+    "name": "Chassis.F_5_6_4_c.decides",
+    "startLine": 448
    },
    "via": null
   }
  ],
  "lean": "4.35.0",
  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
- "sourceDigest": "0c6693e42aa54a97a71178d02f2304751d1ce222e67b3b43033db69b08bee215"
+ "sourceDigest": "f0d08cc0881161eab1675f1fefb4925dd600bb34dd6cf18ac7f31104aa338b6c"
 }

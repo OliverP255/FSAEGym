@@ -1,6 +1,6 @@
 import Chassis.Parse
 import Chassis.Report
-import Chassis.Rules.Layout
+import Chassis.Rules.LayoutFrame
 
 /-!
 # Car layout: `layout.json` → `Design`, and the rules checked on it
@@ -43,7 +43,7 @@ def enumOf (pairs : List (String × α)) : String → Option α := fun s => pair
 
 def partRoles : List (String × PartRole) :=
   [("antiIntrusionPlate", .antiIntrusionPlate), ("impactAttenuator", .impactAttenuator),
-   ("pedalBox", .pedalBox), ("other", .other)]
+   ("pedalBox", .pedalBox), ("nonCrushable", .nonCrushable), ("other", .other)]
 def materials : List (String × PartMaterial) :=
   [("steel", .steel), ("aluminum", .aluminum), ("composite", .composite), ("other", .other)]
 def constructions : List (String × PartConstruction) := [("solid", .solid), ("other", .other)]
@@ -179,8 +179,15 @@ namespace Chassis
 `layout_checks_verified`). V.1.2 and V.1.3.2 are the frame checker's own checks. -/
 def layoutChecks : List CheckEntry := [
   V_1_2_side, V_1_2_axle, V_1_3_2, V_1_1_c,
-  F_8_2_1, F_8_5_7_a, F_8_5_7_b, F_8_6_3_a,
+  F_8_2_1, F_8_5_7_a, F_8_5_7_b, F_8_6_3_a, F_8_6_3_c,
   T_3_4_2_c, T_9_3_1_a, T_9_3_1_c
+]
+
+/-- With a frame (`--frame`): the layout checks, the rules that need the frame
+as well, and the frame checker's driver template rules (on the layout's template). -/
+def layoutFrameChecks : List CheckEntry := layoutChecks ++ [
+  F_8_6_3_b, F_8_5_6_a, F_8_4_3,
+  F_5_6_5, F_5_6_4_a, F_5_6_4_b, F_5_6_4_c
 ]
 
 /-- Rules that wait for parts of the car the layout does not have yet. -/
@@ -191,7 +198,6 @@ def layoutRows : List Row := [
   ⟨"T.1.5.1", .notYetFormalised, "seat height: waits for the side impact structure"⟩,
   ⟨"F.8.5.6.a", .notYetFormalised, "attenuator height: waits for the lower side impact structure"⟩,
   ⟨"F.8.6.3.b", .notYetFormalised, "pedal clearance to the bulkhead structure: waits for the front bulkhead"⟩,
-  ⟨"F.8.6.3.c", .notYetFormalised, "pedal clearance to non-crushable items: waits for the primary structure"⟩,
   ⟨"F.8.4.3", .notYetFormalised, "bulkhead brace: waits for the front bulkhead"⟩,
   ⟨"T.1.4.4", .notYetFormalised, "controls below the Front Hoop top: waits for the Front Hoop"⟩,
   ⟨"T.9.2.1", .notYetFormalised, "battery below the shoulder belt mount: waits for the harness mounts"⟩,
@@ -219,12 +225,14 @@ def layoutText (id : String) : String :=
   | some t => t
   | none => ruleText id
 
-/-- Ids reported, in order: the checked rules, then those waiting. -/
-def layoutIds : List String :=
-  (layoutChecks.map (·.id)).eraseDups ++ layoutRows.map (·.pattern)
+/-- Ids reported, in order: the checked rules, then those waiting. A waiting row
+is dropped once a check covers it (with the frame, F.5.6.4 by F.5.6.4.a–c). -/
+def layoutIds (checks : List CheckEntry) : List String :=
+  let ids := (checks.map (·.id)).eraseDups
+  ids ++ (layoutRows.map (·.pattern)).filter fun p => !ids.any (fun i => i == p || i.startsWith (p ++ "."))
 
-def evaluateLayoutRule (d : Design) (id : String) : RuleResult :=
-  let checks := layoutChecks.filter (·.id == id)
+def evaluateLayoutRule (checks : List CheckEntry) (d : Design) (id : String) : RuleResult :=
+  let checks := checks.filter (·.id == id)
   if !checks.isEmpty then
     let rs := checks.map fun c => { entry := c, verdict := c.decide d, findings := c.explain d }
     { id, text := layoutText id, status := combine rs, note := "", readings := rs }
@@ -232,17 +240,41 @@ def evaluateLayoutRule (d : Design) (id : String) : RuleResult :=
     let note := ((layoutRows.find? (·.pattern == id)).map (·.note)).getD ""
     { id, text := layoutText id, status := .notYetFormalised, note, readings := [] }
 
-/-- A layout run. F.8.5.7.a always depends on A-PLATE-ON-BULKHEAD (a layout has
-no bulkhead); `--strict` reports it undetermined instead. -/
-def evaluateLayout (d : Design) (strict : Bool) : Run :=
-  let rs := layoutIds.map (evaluateLayoutRule d)
-  let rs := rs.map fun r =>
-    if r.id != "F.8.5.7.a" then r
-    else if strict then
-      { r with status := .undetermined, readings := [],
-               note := s!"the layout has no Front Bulkhead; --strict does not apply {plateOnBulkheadId}" }
-    else { r with assumptions := [plateOnBulkheadId], asExported := some .undetermined }
-  { strict, frontMoves := [], moves := [], applied := !strict, rejected := [], rules := rs,
-    scope := "the car layout", notes := [(plateOnBulkheadId, plateOnBulkheadStatement)] }
+/-- The frame's nodes, members, steering wheel and certificates, with the
+layout's wheels, driver template, parts and points. -/
+def mergeFrame (frame layout : Design) : Design :=
+  { frame with wheels := layout.wheels, driverTemplate := layout.driverTemplate,
+               parts := layout.parts, points := layout.points }
+
+/-- A layout run, with or without a frame. F.8.5.7.a depends on
+A-PLATE-ON-BULKHEAD when the design has no Front Bulkhead (`--strict` reports it
+undetermined instead). With a frame, the frame's input assumptions
+(A-FRONT-PLANE, A-LATERAL-PLANE) apply as in `chassis-check`. -/
+def evaluateLayout (d : Design) (strict : Bool) (frame : Bool := false) : Run :=
+  let checks := if frame then layoutFrameChecks else layoutChecks
+  let ids := layoutIds checks
+  let ev (x : Design) := ids.map (evaluateLayoutRule checks x)
+  let frontMoves := frontMoves d
+  let moves := bendMoves (frontSnapHoops d)
+  let lit := ev d
+  let base : Run := { strict, frontMoves, moves, applied := false, rejected := [], rules := lit,
+                      scope := if frame then "the car layout and frame" else "the car layout" }
+  let run : Run :=
+    if strict || (moves.isEmpty && frontMoves.isEmpty) then base
+    else
+      let d' := idealise d
+      let errs := diagnose d'
+      if !errs.isEmpty then { base with rejected := errs }
+      else { base with applied := true, rules := mergeIdealised base.ids lit (ev d') }
+  if !(d.withRole .frontBulkhead).isEmpty then run
+  else
+    { run with
+      rules := run.rules.map fun r =>
+        if r.id != "F.8.5.7.a" then r
+        else if strict then
+          { r with status := .undetermined, readings := [],
+                   note := s!"the design has no Front Bulkhead; --strict does not apply {plateOnBulkheadId}" }
+        else { r with assumptions := r.assumptions ++ [plateOnBulkheadId], asExported := some .undetermined },
+      notes := [(plateOnBulkheadId, plateOnBulkheadStatement)] }
 
 end Chassis

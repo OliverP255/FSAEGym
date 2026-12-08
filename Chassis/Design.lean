@@ -153,7 +153,10 @@ as axis-aligned boxes and points before the frame exists. Rules read only the
 `role` and the typed fields below, never a part's name. -/
 
 inductive PartRole where
-  | antiIntrusionPlate | impactAttenuator | pedalBox | other
+  | antiIntrusionPlate | impactAttenuator | pedalBox
+  /-- A non-crushable item near the pedals (F.8.6.3.c): master cylinder, reservoir, battery. -/
+  | nonCrushable
+  | other
   deriving DecidableEq, Repr, Inhabited
 
 inductive PartMaterial where

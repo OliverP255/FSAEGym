@@ -1,0 +1,213 @@
+"""layout-check --frame: the reference frame (tests/python/refframe.py) with a
+layout placed around its Front Bulkhead (x = 1500, y ±150, z 100..450, 25.4 mm
+round tubes), checking the rules that need both.
+
+The plate is welded to the bulkhead tubes' front (x = 1512.7), so their rear
+face is at x = 1487.3: a pedal box ending at x = 1462.3 is exactly 25 mm away.
+"""
+
+import copy
+import json
+import os
+import subprocess
+import tempfile
+
+import pytest
+
+import refframe
+from test_layout import load_reference_layout
+from test_rules import margin_disagreements
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+CHECK = os.path.join(ROOT, ".lake", "build", "bin", "layout-check")
+
+PLATE = "anti-intrusion plate 1.5 mm steel"
+ATT = "standard impact attenuator"
+PEDALS = "pedal box"
+FRAME_RULES = ["F.8.6.3.b", "F.8.5.6.a", "F.8.4.3", "F.5.6.5", "F.5.6.4.a", "F.5.6.4.b", "F.5.6.4.c"]
+
+
+@pytest.fixture(scope="session")
+def frame():
+    return json.loads(refframe.build())
+
+
+@pytest.fixture(scope="session")
+def layout(frame):
+    lay = load_reference_layout()
+    lay["wheels"] = {w["position"]: {"center": [w["center"][k] for k in "xyz"], "radius": w["radius"],
+                                     "width": w["width"]} for w in frame["wheels"]}
+    t = frame["driverTemplate"]
+    lay["driver95"] = {p: [t[q]["x"], t[q]["z"]] for p, q in (("hips", "hip"), ("shoulder", "shoulder"), ("head", "head"))}
+    B = lay["boxes"]
+    B[PLATE].update(min=[1512.7, -162.7, 87.3], max=[1514.2, 162.7, 462.7])
+    B[ATT].update(min=[1514.2, -100, 110], max=[1714.2, 100, 210])
+    B[PEDALS].update(min=[1200, -150, 100], max=[1450, 150, 350])
+    B["steering rack"].update(min=[1300, -250, 210], max=[1340, 250, 250])
+    B["master cylinder"] = {"min": [1300, -100, 380], "max": [1400, 100, 420], "role": "nonCrushable"}
+    return lay
+
+
+@pytest.fixture(scope="session")
+def run():
+    subprocess.run(["lake", "build", "layout-check"], cwd=ROOT, check=True, capture_output=True)
+
+    def go(layout, frame, *extra):
+        paths = []
+        try:
+            for obj in (layout, frame):
+                with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+                    json.dump(obj, f)
+                    paths.append(f.name)
+            p = subprocess.run([CHECK, paths[0], "--frame", paths[1], "--json", *extra],
+                               capture_output=True, text=True, timeout=120)
+            return p.returncode, (json.loads(p.stdout) if p.stdout.strip() else None), p.stderr
+        finally:
+            for q in paths:
+                os.unlink(q)
+
+    return go
+
+
+def statuses(obj):
+    return {r["id"]: r["status"] for r in obj["rules"]}
+
+
+def rule(obj, rid):
+    return next(r for r in obj["rules"] if r["id"] == rid)
+
+
+def with_diagonal(frame, pairs=(("N29", "N32"),)):
+    f = copy.deepcopy(frame)
+    for k, (a, b) in enumerate(pairs):
+        f["members"].append({"id": f"FBD{k}", "role": "frontBulkheadDiagonal", "material": "steel",
+                             "section": {"shape": "round", "od": 25.4, "wall": 1.25},
+                             "segments": [{"kind": "line", "from": a, "to": b}]})
+    return f
+
+
+@pytest.fixture(scope="session")
+def base(run, layout, frame):
+    code, obj, err = run(layout, with_diagonal(frame))
+    assert obj is not None, err
+    return code, obj
+
+
+def test_layout_and_frame_pass(base):
+    code, obj = base
+    s = statuses(obj)
+    assert obj["scope"] == "the car layout and frame" and code == 0
+    assert {k: s[k] for k in FRAME_RULES} == {k: "pass" for k in FRAME_RULES}
+    assert [k for k, v in s.items() if v in ("fail", "undetermined", "depends_on_interpretation")] == []
+    assert "F.5.6.4" not in s and "F.8.6.3.b" in s       # the waiting row is replaced by the checks
+    assert margin_disagreements(obj) == []
+
+
+def test_attenuator_centred_on_the_real_bulkhead(base, run, layout, frame):
+    """With a bulkhead in the design, F.8.5.7.a needs no assumption."""
+    _, obj = base
+    r = rule(obj, "F.8.5.7.a")
+    assert r["status"] == "pass" and r["assumptions"] == []
+    assert all(a["id"] != "A-PLATE-ON-BULKHEAD" for a in obj["assumptions"])
+    lay = copy.deepcopy(layout)
+    for k in ("min", "max"):
+        lay["boxes"][ATT][k][1] += 1
+    _, o, _ = run(lay, with_diagonal(frame))
+    assert rule(o, "F.8.5.7.a")["status"] == "fail"
+
+
+def test_template_rules_use_the_frame_assumptions(base, run, layout, frame):
+    _, obj = base
+    for rid in ("F.5.6.4.a", "F.5.6.4.b"):
+        assert rule(obj, rid)["assumptions"] == ["A-FRONT-PLANE"]
+    _, strict, _ = run(layout, with_diagonal(frame), "--strict")
+    assert rule(strict, "F.5.6.4.a")["status"] == "undetermined"
+
+
+def pedal_front(x):
+    def f(lay):
+        lay["boxes"][PEDALS]["max"][0] = x
+    return f
+
+
+def att_bottom(z):
+    def f(lay):
+        lay["boxes"][ATT].update(min=[1514.2, -100, z], max=[1714.2, 100, z + 100])
+    return f
+
+
+def mutated(layout, f):
+    lay = copy.deepcopy(layout)
+    f(lay)
+    return lay
+
+
+@pytest.mark.parametrize("rid, ok, bad", [
+    ("F.8.6.3.b", pedal_front(1462.3), pedal_front(1462.31)),      # exactly 25 mm to the tube outside passes
+    ("F.8.5.6.a", att_bottom(262.29), att_bottom(262.31)),          # SIL bottom 87.3 + 175
+    ("F.8.6.3.c", lambda l: l["boxes"]["master cylinder"]["min"].__setitem__(2, 375),   # 25 above the pedal box
+     lambda l: l["boxes"]["master cylinder"]["min"].__setitem__(2, 374.99)),
+])
+def test_boundary(run, layout, frame, rid, ok, bad):
+    _, o1, e1 = run(mutated(layout, ok), with_diagonal(frame))
+    _, o2, e2 = run(mutated(layout, bad), with_diagonal(frame))
+    assert rule(o1, rid)["status"] == "pass", (rule(o1, rid), e1)
+    assert rule(o2, rid)["status"] == "fail", (rule(o2, rid), e2)
+    assert margin_disagreements(o1) == [] and margin_disagreements(o2) == []
+
+
+def test_pedals_too_close_to_the_bulkhead_like_the_car(run, layout, frame):
+    """30 mm to the plate's rear face passes F.8.6.3.a; the tubes behind the plate are 4.6 mm away."""
+    lay = mutated(layout, pedal_front(1482.7))
+    _, obj, _ = run(lay, with_diagonal(frame))
+    assert rule(obj, "F.8.6.3.a")["status"] == "pass"
+    r = rule(obj, "F.8.6.3.b")
+    assert r["status"] == "fail"
+    near = min(f["value"] for rr in r["readings"] for f in rr["findings"])
+    assert abs(near - 4.6) < 1e-3
+
+
+@pytest.mark.parametrize("pairs, status", [
+    ((), "undetermined"),                              # no diagonal: needs one, or F.8.4.3.b test evidence
+    ((("N29", "N32"),), "pass"),                       # corner to opposite corner
+    ((("N31", "N30"),), "pass"),                       # the other diagonal
+    ((("N29", "N30"),), "undetermined"),               # along an edge (same y): not a diagonal
+])
+def test_bulkhead_diagonal(run, layout, frame, pairs, status):
+    _, obj, _ = run(layout, with_diagonal(frame, pairs))
+    assert rule(obj, "F.8.4.3")["status"] == status
+
+
+def test_x_brace_through_a_centre_node(run, layout, frame):
+    f = copy.deepcopy(frame)
+    f["nodes"].append({"id": "NC", "x": 1500, "y": 0, "z": 275})
+    f = with_diagonal(f, (("N29", "NC"), ("NC", "N32"), ("N31", "NC"), ("NC", "N30")))
+    _, obj, err = run(layout, f)
+    assert obj is not None, err
+    assert rule(obj, "F.8.4.3")["status"] == "pass"
+
+
+def test_no_frame_rules_without_frame(layout):
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as fh:
+        json.dump(layout, fh)
+        path = fh.name
+    try:
+        obj = json.loads(subprocess.run([CHECK, path, "--json"], capture_output=True, text=True).stdout)
+    finally:
+        os.unlink(path)
+    s = statuses(obj)
+    assert s["F.8.6.3.b"] == "not_yet_formalised" and "F.5.6.4.a" not in s
+    assert rule(obj, "F.8.5.7.a")["assumptions"] == ["A-PLATE-ON-BULKHEAD"]
+
+
+def test_usage_and_rejection(layout, frame):
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as fh:
+        json.dump(layout, fh)
+        path = fh.name
+    try:
+        p = subprocess.run([CHECK, path, "--frame"], capture_output=True, text=True)
+        assert p.returncode == 2 and "usage" in p.stderr
+        p = subprocess.run([CHECK, path, "--frame", path], capture_output=True, text=True)
+        assert p.returncode == 3 and "frame rejected" in p.stderr
+    finally:
+        os.unlink(path)

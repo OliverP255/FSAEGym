@@ -17,6 +17,7 @@ Fusion model ──fsae_export──► design.json ──chassis-check (Lean)�
 lake build                                                        # checker, parser, proofs' runtime side
 lake exe chassis-check examples/sample-frame.json                # text report; --json, --all, --strict
 lake exe layout-check examples/car-layout/layout.json            # car layout rules before the frame exists
+lake exe layout-check examples/car-layout/layout.json --frame design.json   # with the frame: bulkhead, helmet rules
 PYTHONPATH=fusion/FSAEExport python3 -m fsae_export.check examples/sample-frame.json --audit audit.html
 ```
 

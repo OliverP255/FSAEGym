@@ -40,7 +40,7 @@ Running `build()` again redraws everything from the script and discards CAD edit
 
 | tag `layout` | other tags |
 |---|---|
-| `box` | `role`: `antiIntrusionPlate`, `impactAttenuator`, `pedalBox` or `other`. Optional: `material` (`steel`, `aluminum`, `composite`, `other`), `construction` (`solid`, `other`), `kind` (`standardHoneycomb`, `standardFoam`, `custom`), `covers` (`fullTravelAndAdjustment`, pedal box only), `note` |
+| `box` | `role`: `antiIntrusionPlate`, `impactAttenuator`, `pedalBox`, `nonCrushable` (master cylinders, reservoirs, batteries near the pedals, for F.8.6.3.c) or `other`. Optional: `material` (`steel`, `aluminum`, `composite`, `other`), `construction` (`solid`, `other`), `kind` (`standardHoneycomb`, `standardFoam`, `custom`), `covers` (`fullTravelAndAdjustment`, pedal box only), `note` |
 | `point` | `role`: `brakeLight`, `primaryMasterSwitch` or `other`. Optional: `note` |
 | `wheel` | `wheel`: `FL`, `FR`, `RL` or `RR` |
 | `template` | `part`: `hips`, `shoulder` or `head` |
@@ -61,6 +61,14 @@ In a terminal at the repository root:
 lake exe layout-check examples/car-layout/layout.json
 ```
 The first line gives the summary, for example `10 pass, 19 not yet formalised`. A `FAIL` line names the rule, the part and the limit, for example `brake light: z = 900.000: must be from 205.500 to 624.320`. Add `--all` to also see the rules that wait for the frame. Exit code 1 means a rule failed. Exit code 3 means the file was rejected, and the errors say why.
+
+**With the frame.** Once the frame is exported (`design.json`, see `docs/fusion-tagging.md`), check both together:
+```bash
+lake exe layout-check examples/car-layout/layout.json --frame path/to/design.json
+```
+This adds pedal clearance to the bulkhead tubes (F.8.6.3.b), the attenuator height (F.8.5.6.a), the bulkhead diagonal (F.8.4.3), the attenuator centred on the real bulkhead (F.8.5.7.a), and the helmet clearance to the hoop lines (F.5.6.4.a–c). The wheels and driver template come from the layout.
+
+Draw master cylinders and reservoirs as their own boxes with role `nonCrushable`, separate from the pedal box envelope. Until one is tagged, F.8.6.3.c is undetermined.
 
 The rules checked now: V.1.1.c, V.1.2, V.1.3.2, F.8.2.1, F.8.5.7.a–b, F.8.6.3.a, T.3.4.2.c, T.9.3.1.a and c. How each one is read is in `docs/formal-model.md`, section 11.
 

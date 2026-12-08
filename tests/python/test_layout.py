@@ -48,8 +48,7 @@ def run():
     return go
 
 
-@pytest.fixture(scope="session")
-def layout():
+def load_reference_layout():
     """The fixed reference: layout.py's own layout (the seed build() draws). The committed
     layout.json is the team's live Fusion export and changes as the car does."""
     import importlib.util
@@ -57,6 +56,11 @@ def layout():
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return json.loads(json.dumps(mod.to_json()))
+
+
+@pytest.fixture(scope="session")
+def layout():
+    return load_reference_layout()
 
 
 @pytest.fixture(scope="session")
@@ -88,7 +92,8 @@ def test_current_layout(base):
     assert code == 0 and obj["scope"] == "the car layout"
     s = statuses(obj)
     assert {k: s[k] for k in CHECKED} == {k: "pass" for k in CHECKED}
-    assert all(v == "not_yet_formalised" for k, v in s.items() if k not in CHECKED)
+    assert s["F.8.6.3.c"] == "undetermined"      # no part is tagged nonCrushable yet
+    assert all(v == "not_yet_formalised" for k, v in s.items() if k not in CHECKED + ["F.8.6.3.c"])
     (f, lat) = rule(obj, "T.3.4.2.c")["readings"][0]["findings"]
     assert f["verdict"] == "yes" and f["value"] == 500 and abs(f["margin"] - (624.3200887377259 - 500)) < 1e-5   # margins are written to 6 decimals
     assert lat["verdict"] == "yes"
@@ -233,7 +238,7 @@ def test_rejected(run, layout, change, message):
 
 def test_text_report(ref_path):
     out = subprocess.run([CHECK, ref_path], capture_output=True, text=True, timeout=120).stdout
-    assert out.startswith("29 rules in the car layout: 10 pass, 19 not yet formalised")
+    assert out.startswith("29 rules in the car layout: 1 undetermined, 10 pass, 18 not yet formalised")
     assert "PASS T.3.4.2.c" in out and "PASS F.8.5.7.a [under A-PLATE-ON-BULKHEAD" in out
     full = subprocess.run([CHECK, ref_path, "--all"], capture_output=True, text=True, timeout=120).stdout
     assert "NOT YET FORMALISED F.8.6.3.b (pedal clearance to the bulkhead structure" in full

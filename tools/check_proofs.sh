@@ -19,6 +19,8 @@ import ChassisProofs
 #print axioms Chassis.verified
 #print axioms Chassis.layout_checks_verified
 #print axioms Chassis.layoutVerified
+#print axioms Chassis.layout_frame_checks_verified
+#print axioms Chassis.layoutFrameVerified
 #print axioms Chassis.diagnose_eq_nil_iff
 #print axioms Chassis.idealise_close
 #print axioms Chassis.frontSnap_close

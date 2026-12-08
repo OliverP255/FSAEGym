@@ -2,7 +2,7 @@ import ChassisProofs.Rules.Sizes
 import ChassisProofs.Rules.Geometry
 import ChassisProofs.Rules.Structure
 import ChassisProofs.Rules.Template
-import ChassisProofs.Rules.Layout
+import ChassisProofs.Rules.LayoutFrame
 import ChassisProofs.Idealise
 
 /-!
@@ -111,6 +111,7 @@ def layoutVerified : List VerifiedRule := [
   ⟨F_8_5_7_a, F_8_5_7_a.Spec, F_8_5_7_a.decides⟩,
   ⟨F_8_5_7_b, F_8_5_7_b.Spec, F_8_5_7_b.decides⟩,
   ⟨F_8_6_3_a, F_8_6_3_a.Spec, F_8_6_3_a.decides⟩,
+  ⟨F_8_6_3_c, F_8_6_3_c.Spec, F_8_6_3_c.decides⟩,
   ⟨T_3_4_2_c, T_3_4_2_c.Spec, T_3_4_2_c.decides⟩,
   ⟨T_9_3_1_a, T_9_3_1_a.Spec, T_9_3_1_a.decides⟩,
   ⟨T_9_3_1_c, T_9_3_1_c.Spec, T_9_3_1_c.decides⟩
@@ -118,6 +119,23 @@ def layoutVerified : List VerifiedRule := [
 
 /-- The layout checks with proofs are exactly the checks `layout-check` runs, in order. -/
 theorem layout_checks_verified : layoutVerified.map (·.entry) = layoutChecks := rfl
+
+/-- With `--frame`: the layout checks, the rules needing both, and the frame
+checker's own driver template checks and proofs. -/
+def layoutFrameExtra : List VerifiedRule := [
+  ⟨F_8_6_3_b, F_8_6_3_b.Spec, F_8_6_3_b.decides⟩,
+  ⟨F_8_5_6_a, F_8_5_6_a.Spec, F_8_5_6_a.decides⟩,
+  ⟨F_8_4_3, F_8_4_3.Spec, F_8_4_3.decides⟩,
+  ⟨F_5_6_5, F_5_6_5.Spec, F_5_6_5.decides⟩,
+  ⟨F_5_6_4_a, F_5_6_4_a.Spec, F_5_6_4_a.decides⟩,
+  ⟨F_5_6_4_b, F_5_6_4_b.Spec, F_5_6_4_b.decides⟩,
+  ⟨F_5_6_4_c, F_5_6_4_c.Spec, F_5_6_4_c.decides⟩
+]
+
+def layoutFrameVerified : List VerifiedRule := layoutVerified ++ layoutFrameExtra
+
+/-- The checks `layout-check --frame` runs are exactly these proved ones, in order. -/
+theorem layout_frame_checks_verified : layoutFrameVerified.map (·.entry) = layoutFrameChecks := rfl
 
 /-! ## Results under the input assumptions
 

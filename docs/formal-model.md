@@ -180,6 +180,18 @@ The shoulder readings were chosen with the team. The strict upper limit for the 
 
 **A-PLATE-ON-BULKHEAD.** A layout has no Front Bulkhead. F.8.5.7.a is checked against the Anti Intrusion Plate, which covers the bulkhead's outside profile symmetrically. The result is always marked as depending on this assumption, and `--strict` reports it undetermined. The assumption moves no geometry, so nothing is proved about it; it is a stated substitution. It goes away once the layout is checked together with the frame.
 
+| F.8.6.3.c | every point of the pedal box is ≥ 25 mm from every point of every box tagged `nonCrushable` (master cylinders, reservoirs, batteries); undetermined while none is tagged | ℝ |
+
+**With the frame (`layout-check LAYOUT --frame design.json`).** The frame's tubes, steering wheel and certificates join the layout's wheels, template, parts and points. `mergeFrame` uses the layout's wheels and template, and the frame's own are ignored. The frame's input assumptions (A-FRONT-PLANE, A-LATERAL-PLANE) apply as in `chassis-check`. `layoutFrameChecks` adds the following, each proved, tied by `rfl` in `layout_frame_checks_verified`:
+
+| rule | reading | statement over |
+|---|---|---|
+| F.8.6.3.b | every point of the pedal box is ≥ 25 + od/2 from every point of the centreline of every straight round `frontBulkhead` or `frontBulkheadDiagonal` tube, i.e. ≥ 25 mm from its outside. Bent or square tubes are undetermined. A pass is proved from the gap to the centreline's bounding box; a fail from a verified witness pair. | ℝ |
+| F.8.5.6.a | the attenuator box's lowest z ≤ the lowest point of the Lower Side Impact members' bottoms + 175 | ℝ (surface enclosure) |
+| F.8.4.3 | with a Standard Honeycomb attenuator, or an outside profile over 400 × 350 (centreline extent + tube size), two opposite corners of the bulkhead (lowest/highest y and z among its nodes) are joined by one `frontBulkheadDiagonal` member, or by two meeting at a node. The diagonal's tube size and 30 kN attachments are not checked, and F.8.4.3.b testing could stand in, so a missing diagonal is undetermined, never a fail. | ℚ |
+| F.8.5.7.a | as above, but against the Front Bulkhead's lateral centre (middle of its nodes' y extent), with no assumption | ℚ |
+| F.5.6.4.a–c, F.5.6.5 | the frame checker's own checks and proofs, on the layout's template | ℝ |
+
 **Where layout.json comes from.** The Fusion model is the source. `layout.py build()` draws the layout as named bodies, tagged in attribute group `fsae` (`layout` = box, point, wheel or template, plus the typed fields). `layout.py export()` reads them back with `fsae_export.layout_export`, taking geometry from each body's bounding box, so a moved or resized body is what gets checked. It writes `"source": "fusion"`. Running `python3 layout.py` writes the script's own layout (`"source": "layout.py"`), as a seed before drawing, and refuses to overwrite a Fusion export without `--force`. Like the frame exporter, this export is trusted, not proved. Its only change is rounding to 1e-6 mm.
 
 The layout's gate (min ≤ max, ±10 m bounds, at most one box or point per role, plus the frame gate for wheels and template) is not relied on by any proof. Every layout check is proved correct for every `Design`.

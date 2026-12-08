@@ -123,21 +123,50 @@ def plateOnBulkheadStatement : String :=
   "the layout has no Front Bulkhead yet; the Anti Intrusion Plate covers the bulkhead's outside profile " ++
   "symmetrically, so its lateral centre is taken as the bulkhead's"
 
+/-- End node indices of a member (first segment's start, last segment's end). -/
+def Member.endIdx (m : Member) : List Nat :=
+  match m.segments with
+  | [] => []
+  | s :: rest => [s.start, ((s :: rest).getLast (by simp)).stop]
+
+def bulkheadNodes (d : Design) : List Nat := (d.withRole .frontBulkhead).flatMap (·.endIdx)
+
+def ysOf (d : Design) (is : List Nat) : List Rat := is.map fun i => (d.pos i).y
+def zsOf (d : Design) (is : List Nat) : List Rat := is.map fun i => (d.pos i).z
+def lmin (l : List Rat) : Rat := l.foldl min (l.headD 0)
+def lmax (l : List Rat) : Rat := l.foldl max (l.headD 0)
+
+/-- Lateral centre of the Front Bulkhead: middle of its nodes' y extent. -/
+def bulkheadMidY (d : Design) : Rat := (lmin (ysOf d (bulkheadNodes d)) + lmax (ysOf d (bulkheadNodes d))) / 2
+
+def bulkheadBent (d : Design) : Bool := (d.withRole .frontBulkhead).any (·.hasArc)
+
+/-- Against the Front Bulkhead when the design has one (straight members only);
+otherwise against the plate, under A-PLATE-ON-BULKHEAD. -/
+def attCentreTri (d : Design) (a : Part) : Tri :=
+  if (d.withRole .frontBulkhead).isEmpty then
+    match d.part? .antiIntrusionPlate with
+    | some p => Tri.ofBool (decide (a.midY = p.midY))
+    | none => .unknown
+  else if bulkheadBent d then .unknown else Tri.ofBool (decide (a.midY = bulkheadMidY d))
+
 def F_8_5_7_a : CheckEntry where
   id := "F.8.5.7.a"
-  statement := "the Impact Attenuator's lateral centre (mid-y of its box) equals the Anti Intrusion Plate's " ++
-    "(standing in for the Front Bulkhead, A-PLATE-ON-BULKHEAD)"
-  decide d := match d.part? .impactAttenuator, d.part? .antiIntrusionPlate with
-    | some a, some p => Tri.ofBool (decide (a.midY = p.midY))
-    | _, _ => .unknown
-  explain d := match d.part? .impactAttenuator, d.part? .antiIntrusionPlate with
-    | some a, some p =>
-      [{ subject := a.name, verdict := Tri.ofBool (decide (a.midY = p.midY)),
-         detail := s!"attenuator centre y = {fmt3 a.midY}, plate centre y = {fmt3 p.midY} " ++
-           s!"(offset {fmt3 (rabs (a.midY - p.midY))} mm; must be 0)",
-         value := some (ratF (rabs (a.midY - p.midY))), bound := some (.atMost 0), unit := "mm" }]
-    | _, _ => [{ subject := "attenuator", verdict := .unknown,
-                 detail := "the layout needs parts with roles impactAttenuator and antiIntrusionPlate" }]
+  statement := "the Impact Attenuator's lateral centre (mid-y of its box) equals the Front Bulkhead's (middle of " ++
+    "its nodes' y extent); with no bulkhead in the design, the Anti Intrusion Plate's (A-PLATE-ON-BULKHEAD)"
+  decide d := match d.part? .impactAttenuator with
+    | some a => attCentreTri d a
+    | none => .unknown
+  explain d := match d.part? .impactAttenuator with
+    | some a =>
+      let (what, c) := if (d.withRole .frontBulkhead).isEmpty then
+          ("plate", ((d.part? .antiIntrusionPlate).map (·.midY)).getD 0) else ("Front Bulkhead", bulkheadMidY d)
+      [{ subject := a.name, verdict := attCentreTri d a,
+         detail := s!"attenuator centre y = {fmt3 a.midY}, {what} centre y = {fmt3 c} " ++
+           s!"(offset {fmt3 (rabs (a.midY - c))} mm; must be 0)",
+         value := some (ratF (rabs (a.midY - c))), bound := some (.atMost 0), unit := "mm" }]
+    | none => [{ subject := "attenuator", verdict := .unknown,
+                 detail := "the layout needs a part with role impactAttenuator" }]
 
 def Part.width (p : Part) : Rat := p.max.y - p.min.y
 def Part.height (p : Part) : Rat := p.max.z - p.min.z
