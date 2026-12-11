@@ -20,3 +20,4 @@ import Chassis.Catalogue
 import Chassis.Report
 import Chassis.Rules.Layout
 import Chassis.Layout
+import Chassis.Rules.Harness

@@ -1949,12 +1949,12 @@
     "propext"
    ],
    "doc": "The checks `layout-check --frame` runs are exactly these proved ones, in order.",
-   "endLine": 151,
+   "endLine": 157,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 151,
+   "line": 157,
    "name": "Chassis.layout_frame_checks_verified",
-   "startLine": 150
+   "startLine": 156
   },
   {
    "axioms": [],
@@ -2081,12 +2081,12 @@
     "propext"
    ],
    "doc": "A pass under the input assumptions: the rule's statement holds for a design\nreached from the exported one by A-FRONT-PLANE, A-LEVEL-TUBE and A-LATERAL-PLANE, each step\nmoving points by at most 10⁻⁹ mm and changing nothing else (`idealise_close`).",
-   "endLine": 166,
+   "endLine": 172,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 163,
+   "line": 169,
    "name": "Chassis.VerifiedRule.sound_idealised",
-   "startLine": 160
+   "startLine": 166
   },
   {
    "axioms": [
@@ -2095,12 +2095,12 @@
     "propext"
    ],
    "doc": "A fail under the input assumptions: the rule's statement is false for that design.",
-   "endLine": 172,
+   "endLine": 178,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 169,
+   "line": 175,
    "name": "Chassis.VerifiedRule.refute_idealised",
-   "startLine": 168
+   "startLine": 174
   }
  ],
  "layoutChecks": [
@@ -3174,9 +3174,225 @@
     "startLine": 37
    },
    "via": null
+  },
+  {
+   "check": "Chassis.T_2_5_4_a",
+   "id": "T.2.5.4.a",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 201,
+    "file": "ChassisProofs/Rules/Harness.lean",
+    "kind": "def",
+    "line": 198,
+    "name": "Chassis.T_2_5_4_a.Spec",
+    "source": "def T_2_5_4_a.Spec (d : Design) : Prop :=\n  match d.driverTemplate with\n  | none => True\n  | some t => UprightP t → ∀ a ∈ lapAnchors d, LapUprightP t a.at_",
+    "startLine": 198
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 230,
+    "file": "ChassisProofs/Rules/Harness.lean",
+    "kind": "theorem",
+    "line": 208,
+    "name": "Chassis.T_2_5_4_a.decides",
+    "startLine": 208
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_2_5_5",
+   "id": "T.2.5.5",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 206,
+    "file": "ChassisProofs/Rules/Harness.lean",
+    "kind": "def",
+    "line": 203,
+    "name": "Chassis.T_2_5_5.Spec",
+    "source": "def T_2_5_5.Spec (d : Design) : Prop :=\n  match d.driverTemplate with\n  | none => True\n  | some t => ¬ UprightP t → ∀ a ∈ lapAnchors d, LapReclinedP t a.at_",
+    "startLine": 203
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 254,
+    "file": "ChassisProofs/Rules/Harness.lean",
+    "kind": "theorem",
+    "line": 232,
+    "name": "Chassis.T_2_5_5.decides",
+    "startLine": 232
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_2_6_2",
+   "id": "T.2.6.2",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 261,
+    "file": "ChassisProofs/Rules/Harness.lean",
+    "kind": "def",
+    "line": 258,
+    "name": "Chassis.T_2_6_2.Spec",
+    "source": "def T_2_6_2.Spec (d : Design) : Prop :=\n  match shoulderAnchors d with\n  | [a, b] => 175 ≤ shoulderSpacing a b ∧ shoulderSpacing a b ≤ 235\n  | _ => True",
+    "startLine": 258
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 270,
+    "file": "ChassisProofs/Rules/Harness.lean",
+    "kind": "theorem",
+    "line": 263,
+    "name": "Chassis.T_2_6_2.decides",
+    "startLine": 263
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_2_6_3_a",
+   "id": "T.2.6.3.a",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "Every shoulder belt anchor is on the Shoulder Harness Bar's centreline.",
+    "endLine": 273,
+    "file": "ChassisProofs/Rules/Harness.lean",
+    "kind": "def",
+    "line": 273,
+    "name": "Chassis.T_2_6_3_a.Spec",
+    "source": "/-- Every shoulder belt anchor is on the Shoulder Harness Bar's centreline. -/\ndef T_2_6_3_a.Spec (d : Design) : Prop := ∀ a ∈ shoulderAnchors d, OnRole d a.at_.toR .shoulderHarnessBar",
+    "startLine": 272
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 280,
+    "file": "ChassisProofs/Rules/Harness.lean",
+    "kind": "theorem",
+    "line": 275,
+    "name": "Chassis.T_2_6_3_a.decides",
+    "startLine": 275
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_2_7_2_a",
+   "id": "T.2.7.2.a",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 291,
+    "file": "ChassisProofs/Rules/Harness.lean",
+    "kind": "def",
+    "line": 288,
+    "name": "Chassis.T_2_7_2_a.Spec",
+    "source": "def T_2_7_2_a.Spec (d : Design) : Prop :=\n  match d.point? .groin with\n  | none => True\n  | some g => ∀ a ∈ antiSubAnchors d, AntiSubP g.at_ a.at_",
+    "startLine": 288
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 322,
+    "file": "ChassisProofs/Rules/Harness.lean",
+    "kind": "theorem",
+    "line": 309,
+    "name": "Chassis.T_2_7_2_a.decides",
+    "startLine": 309
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_2_4_1",
+   "id": "T.2.4.1",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 333,
+    "file": "ChassisProofs/Rules/Harness.lean",
+    "kind": "def",
+    "line": 333,
+    "name": "Chassis.T_2_4_1.Spec",
+    "source": "def T_2_4_1.Spec (d : Design) : Prop := ∀ a ∈ beltAnchors d, InPrimaryP d a.at_",
+    "startLine": 333
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 365,
+    "file": "ChassisProofs/Rules/Harness.lean",
+    "kind": "theorem",
+    "line": 355,
+    "name": "Chassis.T_2_4_1.decides",
+    "startLine": 355
+   },
+   "via": null
   }
  ],
  "lean": "4.35.0",
  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
- "sourceDigest": "8258be440a90f53cf23bbbedae6d4075dd3ac4f92037fdd7b38a40a227fbab25"
+ "sourceDigest": "ae7b92b1792c0af4f46f7648b3f85f241274808e2c00d717e4260d72de36cbdf"
 }

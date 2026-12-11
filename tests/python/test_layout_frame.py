@@ -107,7 +107,8 @@ def test_layout_and_frame_pass(base):
     assert obj["scope"] == "the car layout and frame" and code == 0
     assert {k: s[k] for k in FRAME_RULES} == {k: "pass" for k in FRAME_RULES}
     # the reference layout has no firewall, head restraint, chain or wheel-travel data: those wait for it
-    no_data = {"T.1.8", "T.2.8", "T.5.2", "V.3.1.1"}
+    no_data = {"T.1.8", "T.2.8", "T.5.2", "V.3.1.1",
+               "T.2.5.4.a", "T.2.5.5", "T.2.6.2", "T.2.6.3.a", "T.2.7.2.a", "T.2.4.1"}   # no harness anchors
     assert [k for k, v in s.items() if v in ("fail", "undetermined", "depends_on_interpretation")
             and k not in no_data] == []
     assert all(s[k] == "undetermined" for k in no_data)

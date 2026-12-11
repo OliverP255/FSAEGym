@@ -1,6 +1,6 @@
 import Chassis.Parse
 import Chassis.Report
-import Chassis.Rules.Envelope
+import Chassis.Rules.Harness
 
 /-!
 # Car layout: `layout.json` → `Design`, and the rules checked on it
@@ -247,7 +247,8 @@ def layoutFrameChecks : List CheckEntry := layoutChecks ++ [
   F_8_6_3_b, F_8_5_6_a, F_8_4_3,
   F_5_6_5, F_5_6_4_a, F_5_6_4_b, F_5_6_4_c,
   T_1_4_4, T_9_2_1, T_1_5_1, IC_1_2, T_9_3_1_b,
-  T_1_8, T_2_8, T_5_2, IC_2_2_2, IC_9_4_2, V_3_1_1
+  T_1_8, T_2_8, T_5_2, IC_2_2_2, IC_9_4_2, V_3_1_1,
+  T_2_5_4_a, T_2_5_5, T_2_6_2, T_2_6_3_a, T_2_7_2_a, T_2_4_1
 ]
 
 /-- Rules reported with their findings but decided by evidence, not geometry. -/
@@ -277,6 +278,17 @@ def layoutTexts : List (String × String) := [
   ("T.9.3.1.a", "On the driver’s right hand side of the vehicle"),
   ("T.9.3.1.c", "At the driver's shoulder height"),
   ("T.9.3.1.b", "In proximity to the Main Hoop"),
+  ("T.2.5.4.a", "With an Upright Driving Position: The Lap Belt Side View Angle must be between 45° and 65° to " ++
+    "the horizontal."),
+  ("T.2.5.5", "With a Reclined Driving Position, the Lap Belt Side View Angle must be between 60° and 80° to " ++
+    "the horizontal."),
+  ("T.2.6.2", "The Shoulder Belt Mount Spacing must be between 175 mm and 235 mm, center to center"),
+  ("T.2.6.3.a", "The Shoulder Belts must attach by one of the four: a. Wrap around the Shoulder Harness " ++
+    "Mounting bar"),
+  ("T.2.7.2.a", "The Anti-Submarine Belts of a 6 point harness must mount in one of the two: a. With the belts " ++
+    "going vertically down from the groin, or with an Anti-Submarine Belt Side View Angle maximum 20° rearwards"),
+  ("T.2.4.1", "The Lap Belt, Shoulder Belts and Anti-Submarine Belt(s) must be securely mounted in the Primary " ++
+    "Structure Envelope"),
   ("T.1.4.4", "All Vehicle Controls must stay below the top-most point of the Front Hoop in any operational position"),
   ("T.1.5.1", "The Driver’s Seat must be protected by one of the two: a. In side view, the lowest point of any " ++
     "Driver’s Seat must be no lower than the upper surface of the lowest structural tube or equivalent b. A " ++
