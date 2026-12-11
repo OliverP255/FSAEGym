@@ -10,6 +10,7 @@ mm; x forward, y left, z up; ground z = 0; Main Hoop at x = 0.
 | `suspension.py` | double wishbone hard points, pushrods, rockers and dampers; roll centres, camber, motion ratios |
 | `mass.py` | mass, weight distribution and CG height against E-MASS, E-WDIST, E-CGH |
 | `steering.py` | rack and tie rods, Ackermann, bump steer, full lock (E-STEER 28°) and the tyre's sweep |
+| `brakes.py` | brake sizing: pedal force and balance-bar bias to lock all four wheels (T.3.1.2.c) |
 | `suspension_json.py` | writes `suspension.json` (format fsae-suspension) for `layout-check --suspension` |
 
 ## Process
@@ -27,6 +28,7 @@ mm; x forward, y left, z up; ground z = 0; Main Hoop at x = 0.
    python3 examples/car-frame/suspension.py
    python3 examples/car-frame/mass.py
    python3 examples/car-frame/steering.py
+   python3 examples/car-frame/brakes.py
    python3 examples/car-frame/suspension_json.py
    python3 examples/parts-selection/select_parts.py --budget 20000
    ```
@@ -57,3 +59,4 @@ The engine mount positions are estimates: no engine CAD is held (`inputs/README.
 - Suspension kinematics are a front-view (2D) estimate for camber; motion ratios are 3D.
 - The rear pushrod passes 38.5 mm from the half-shaft axis (ESTIMATE shaft radius 15 mm).
 - The dampers use 145.5..195.7 mm of their 143..200 mm stroke over ±28 mm wheel travel.
+- Brake bias needs 74% front from a balance bar between two 0.625 in master cylinders (ESTIMATE pads, rotors, pedal ratio): near the end of a typical bar's range.
