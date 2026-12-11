@@ -106,7 +106,11 @@ def test_layout_and_frame_pass(base):
     s = statuses(obj)
     assert obj["scope"] == "the car layout and frame" and code == 0
     assert {k: s[k] for k in FRAME_RULES} == {k: "pass" for k in FRAME_RULES}
-    assert [k for k, v in s.items() if v in ("fail", "undetermined", "depends_on_interpretation")] == []
+    # the reference layout has no firewall, head restraint, chain or wheel-travel data: those wait for it
+    no_data = {"T.1.8", "T.2.8", "T.5.2", "V.3.1.1"}
+    assert [k for k, v in s.items() if v in ("fail", "undetermined", "depends_on_interpretation")
+            and k not in no_data] == []
+    assert all(s[k] == "undetermined" for k in no_data)
     assert "F.5.6.4" not in s and "F.8.6.3.b" in s       # the waiting row is replaced by the checks
     assert margin_disagreements(obj) == []
 

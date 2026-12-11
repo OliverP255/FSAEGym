@@ -15,5 +15,7 @@ import ChassisProofs.Rules.Layout
 import ChassisProofs.Rules.LayoutFrame
 import ChassisProofs.Rules.Cockpit
 import ChassisProofs.Rules.Envelope
+import ChassisProofs.Rules.Seat
+import ChassisProofs.Rules.NewChecks
 import ChassisProofs.Idealise
 import ChassisProofs.Verified

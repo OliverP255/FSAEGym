@@ -434,6 +434,13 @@ def yzCovers (wall hazOv : Part) : Bool :=
   decide (wall.min.y ≤ hazOv.min.y ∧ hazOv.max.y ≤ wall.max.y ∧
           wall.min.z ≤ hazOv.min.z ∧ hazOv.max.z ≤ wall.max.z)
 
+/-- Every x-line from the driver's x range to the hazard's crosses the wall's x range: the
+two are separated in x, and the wall's x range meets the gap between them. -/
+def xBlocks (w driver haz : Part) : Bool :=
+  decide (w.min.x ≤ w.max.x ∧
+    ((driver.max.x ≤ haz.min.x ∧ w.min.x ≤ haz.min.x ∧ driver.max.x ≤ w.max.x) ∨
+     (haz.max.x ≤ driver.min.x ∧ w.min.x ≤ driver.min.x ∧ haz.max.x ≤ w.max.x)))
+
 def firewallBlocks (d : Design) (driver haz : Part) : Tri :=
   let olapMinY := max driver.min.y haz.min.y
   let olapMaxY := min driver.max.y haz.max.y
@@ -445,11 +452,7 @@ def firewallBlocks (d : Design) (driver haz : Part) : Tri :=
     let olapMax : Vec3 := ⟨0, olapMaxY, olapMaxZ⟩
     let overlap : Part := { name := "", role := .other, min := olapMin, max := olapMax }
     let walls := partsWith d .firewall
-    let xBetween (w : Part) := decide (
-      (w.min.x ≤ driver.max.x ∧ haz.max.x ≤ w.max.x) ∨
-      (w.min.x ≤ haz.max.x ∧ driver.max.x ≤ w.max.x) ∨
-      (min driver.min.x haz.min.x ≤ w.min.x ∧ w.max.x ≤ max driver.max.x haz.max.x))
-    if walls.any fun w => yzCovers w overlap && xBetween w then .yes else .unknown
+    if walls.any fun w => yzCovers w overlap && xBlocks w driver haz then .yes else .unknown
 
 def driverRegion (d : Design) : Option Part := do
   let seats := partsWith d .seat
@@ -469,9 +472,9 @@ def firewallTri (d : Design) : Tri :=
 
 def T_1_8 : CheckEntry where
   id := "T.1.8"
-  statement := "for each hazardous part (engine, fuel system, coolant), a firewall panel's box blocks " ++
-    "every axis-aligned line of sight from the driver region to that part in the yz plane " ++
-    "(conservative: only passes are claimed)"
+  statement := "for each hazardous part (engine, fuel system, coolant), every fore-aft line of sight from " ++
+    "the driver region (seat box up to 100 mm above the helmet bottom) to the part passes through a firewall " ++
+    "panel's box (one panel covering their yz overlap; only passes are claimed)"
   decide d :=
     if (partsWith d .firewall).isEmpty then .unknown
     else (firewallTri d).onlyYes
@@ -581,7 +584,7 @@ def chainGuardTri (d : Design) : Tri :=
       let xLo := min driveMinX drivenMinX
       let xHi := max (ch.drive.center.x + ch.drive.radius) (ch.driven.center.x + ch.driven.radius)
       let coverX : Tri := if decide (g.min.x ≤ xLo ∧ xHi ≤ g.max.x) then .yes
-        else if decide (g.max.x < xLo ∨ g.min.x > xHi) then .no else .unknown
+        else if decide (xLo ≤ xHi ∧ (g.max.x < xLo ∨ g.min.x > xHi)) then .no else .unknown
       let driveBotZ := ch.drive.center.z - ch.drive.radius
       let drivenBotZ := ch.driven.center.z - ch.driven.radius
       let guardBotZ := g.min.z

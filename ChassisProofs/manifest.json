@@ -112,12 +112,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 35,
+    "endLine": 37,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 33,
+    "line": 35,
     "name": "Chassis.roleSizeRule",
-    "startLine": 33
+    "startLine": 35
    }
   },
   {
@@ -197,12 +197,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 35,
+    "endLine": 37,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 33,
+    "line": 35,
     "name": "Chassis.roleSizeRule",
-    "startLine": 33
+    "startLine": 35
    }
   },
   {
@@ -282,12 +282,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 35,
+    "endLine": 37,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 33,
+    "line": 35,
     "name": "Chassis.roleSizeRule",
-    "startLine": 33
+    "startLine": 35
    }
   },
   {
@@ -331,12 +331,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 35,
+    "endLine": 37,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 33,
+    "line": 35,
     "name": "Chassis.roleSizeRule",
-    "startLine": 33
+    "startLine": 35
    }
   },
   {
@@ -380,12 +380,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 35,
+    "endLine": 37,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 33,
+    "line": 35,
     "name": "Chassis.roleSizeRule",
-    "startLine": 33
+    "startLine": 35
    }
   },
   {
@@ -429,12 +429,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 35,
+    "endLine": 37,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 33,
+    "line": 35,
     "name": "Chassis.roleSizeRule",
-    "startLine": 33
+    "startLine": 35
    }
   },
   {
@@ -514,12 +514,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 35,
+    "endLine": 37,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 33,
+    "line": 35,
     "name": "Chassis.roleSizeRule",
-    "startLine": 33
+    "startLine": 35
    }
   },
   {
@@ -1921,12 +1921,12 @@
     "propext"
    ],
    "doc": "The checks with proofs are exactly the checks the command runs, in order.",
-   "endLine": 97,
+   "endLine": 99,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 97,
+   "line": 99,
    "name": "Chassis.all_checks_verified",
-   "startLine": 96
+   "startLine": 98
   },
   {
    "axioms": [
@@ -1935,12 +1935,12 @@
     "propext"
    ],
    "doc": "The layout checks with proofs are exactly the checks `layout-check` runs, in order.",
-   "endLine": 121,
+   "endLine": 123,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 121,
+   "line": 123,
    "name": "Chassis.layout_checks_verified",
-   "startLine": 120
+   "startLine": 122
   },
   {
    "axioms": [
@@ -1949,32 +1949,32 @@
     "propext"
    ],
    "doc": "The checks `layout-check --frame` runs are exactly these proved ones, in order.",
-   "endLine": 143,
+   "endLine": 151,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 143,
+   "line": 151,
    "name": "Chassis.layout_frame_checks_verified",
-   "startLine": 142
+   "startLine": 150
   },
   {
    "axioms": [],
    "doc": "",
-   "endLine": 28,
+   "endLine": 30,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 27,
+   "line": 29,
    "name": "Chassis.VerifiedRule.sound",
-   "startLine": 27
+   "startLine": 29
   },
   {
    "axioms": [],
    "doc": "",
-   "endLine": 31,
+   "endLine": 33,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 30,
+   "line": 32,
    "name": "Chassis.VerifiedRule.refute",
-   "startLine": 30
+   "startLine": 32
   },
   {
    "axioms": [
@@ -2081,12 +2081,12 @@
     "propext"
    ],
    "doc": "A pass under the input assumptions: the rule's statement holds for a design\nreached from the exported one by A-FRONT-PLANE, A-LEVEL-TUBE and A-LATERAL-PLANE, each step\nmoving points by at most 10⁻⁹ mm and changing nothing else (`idealise_close`).",
-   "endLine": 158,
+   "endLine": 166,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 155,
+   "line": 163,
    "name": "Chassis.VerifiedRule.sound_idealised",
-   "startLine": 152
+   "startLine": 160
   },
   {
    "axioms": [
@@ -2095,12 +2095,12 @@
     "propext"
    ],
    "doc": "A fail under the input assumptions: the rule's statement is false for that design.",
-   "endLine": 164,
+   "endLine": 172,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 161,
+   "line": 169,
    "name": "Chassis.VerifiedRule.refute_idealised",
-   "startLine": 160
+   "startLine": 168
   }
  ],
  "layoutChecks": [
@@ -2870,14 +2870,14 @@
      "Quot.sound",
      "propext"
     ],
-    "doc": "(a): for every seat, the lowest structural tubes under it are nowhere above its bottom\nunder it. (b) is not formalised; this check only ever passes or is undetermined.",
-    "endLine": 117,
-    "file": "ChassisProofs/Rules/Cockpit.lean",
+    "doc": "(a): for every seat, the lowest structural tubes under it are nowhere above its bottom\nwhere they are under it.",
+    "endLine": 29,
+    "file": "ChassisProofs/Rules/Seat.lean",
     "kind": "def",
-    "line": 115,
+    "line": 27,
     "name": "Chassis.T_1_5_1.Spec",
-    "source": "/-- (a): for every seat, the lowest structural tubes under it are nowhere above its bottom\nunder it. (b) is not formalised; this check only ever passes or is undetermined. -/\ndef T_1_5_1.Spec (d : Design) : Prop :=\n  ∀ seat ∈ partsWith d .seat, ∀ m ∈ underSeat d seat, LowestIn d (underSeat d seat) m →\n    ∀ s ∈ m.segments, SeatSegP d seat m s",
-    "startLine": 113
+    "source": "/-- (a): for every seat, the lowest structural tubes under it are nowhere above its bottom\nwhere they are under it. -/\ndef T_1_5_1.Spec (d : Design) : Prop :=\n  ∀ seat ∈ partsWith d .seat, ∀ m ∈ underSeat d seat, LowestIn d seat (underSeat d seat) m →\n    ∀ s ∈ m.segments, SeatSegP d seat m s",
+    "startLine": 25
    },
    "specArgs": "",
    "theorem": {
@@ -2887,12 +2887,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 183,
-    "file": "ChassisProofs/Rules/Cockpit.lean",
+    "endLine": 281,
+    "file": "ChassisProofs/Rules/Seat.lean",
     "kind": "theorem",
-    "line": 179,
+    "line": 277,
     "name": "Chassis.T_1_5_1.decides",
-    "startLine": 179
+    "startLine": 277
    },
    "via": null
   },
@@ -2939,13 +2939,13 @@
    "spec": {
     "axioms": [],
     "doc": "",
-    "endLine": 187,
+    "endLine": 142,
     "file": "ChassisProofs/Rules/Cockpit.lean",
     "kind": "def",
-    "line": 187,
+    "line": 142,
     "name": "Chassis.T_9_3_1_b.Spec",
     "source": "def T_9_3_1_b.Spec (_ : Design) : Prop := True",
-    "startLine": 187
+    "startLine": 142
    },
    "specArgs": "",
    "theorem": {
@@ -2955,17 +2955,228 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 189,
+    "endLine": 144,
     "file": "ChassisProofs/Rules/Cockpit.lean",
     "kind": "theorem",
-    "line": 189,
+    "line": 144,
     "name": "Chassis.T_9_3_1_b.decides",
-    "startLine": 189
+    "startLine": 144
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_1_8",
+   "id": "T.1.8",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 138,
+    "file": "ChassisProofs/Rules/NewChecks.lean",
+    "kind": "def",
+    "line": 135,
+    "name": "Chassis.T_1_8.Spec",
+    "source": "def T_1_8.Spec (d : Design) : Prop :=\n  match driverRegion d with\n  | none => True\n  | some dr => ∀ h ∈ d.parts.filter (fun p => hazardousRoles.contains p.role), BlockedP d dr h",
+    "startLine": 135
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 202,
+    "file": "ChassisProofs/Rules/NewChecks.lean",
+    "kind": "theorem",
+    "line": 184,
+    "name": "Chassis.T_1_8.decides",
+    "startLine": 184
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_2_8",
+   "id": "T.2.8",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 76,
+    "file": "ChassisProofs/Rules/NewChecks.lean",
+    "kind": "def",
+    "line": 73,
+    "name": "Chassis.T_2_8.Spec",
+    "source": "def T_2_8.Spec (d : Design) : Prop :=\n  match d.driverTemplate with\n  | none => True\n  | some tmpl => ∀ hr ∈ partsWith d .headRestraint, HeadRestraintP tmpl hr",
+    "startLine": 73
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 90,
+    "file": "ChassisProofs/Rules/NewChecks.lean",
+    "kind": "theorem",
+    "line": 78,
+    "name": "Chassis.T_2_8.decides",
+    "startLine": 78
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_5_2",
+   "id": "T.5.2",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "The guard covers the chain from sprocket to sprocket (T.5.2.2.b), reaches no higher\nthan the lowest sprocket point at its bottom (T.5.2.2.c), is at least three chain widths\nwide (T.5.2.7.b) and is centred on the chain plane (T.5.2.7.c).",
+    "endLine": 107,
+    "file": "ChassisProofs/Rules/NewChecks.lean",
+    "kind": "def",
+    "line": 104,
+    "name": "Chassis.T_5_2.Spec",
+    "source": "/-- The guard covers the chain from sprocket to sprocket (T.5.2.2.b), reaches no higher\nthan the lowest sprocket point at its bottom (T.5.2.2.c), is at least three chain widths\nwide (T.5.2.7.b) and is centred on the chain plane (T.5.2.7.c). -/\ndef T_5_2.Spec (d : Design) : Prop :=\n  match d.chain with\n  | none => True\n  | some ch => ∀ g ∈ partsWith d .chainGuard, ChainGuardP ch g",
+    "startLine": 101
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 123,
+    "file": "ChassisProofs/Rules/NewChecks.lean",
+    "kind": "theorem",
+    "line": 109,
+    "name": "Chassis.T_5_2.decides",
+    "startLine": 109
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.IC_2_2_2",
+   "id": "IC.2.2",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "Every intake part is entirely at or above 350 mm, so IC.2.2.2's shielding does not apply.",
+    "endLine": 47,
+    "file": "ChassisProofs/Rules/NewChecks.lean",
+    "kind": "def",
+    "line": 47,
+    "name": "Chassis.IC_2_2_2.Spec",
+    "source": "/-- Every intake part is entirely at or above 350 mm, so IC.2.2.2's shielding does not apply. -/\ndef IC_2_2_2.Spec (d : Design) : Prop := ∀ p ∈ partsWith d .airIntake, p.min.z ≥ (350 : ℚ)",
+    "startLine": 46
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 54,
+    "file": "ChassisProofs/Rules/NewChecks.lean",
+    "kind": "theorem",
+    "line": 49,
+    "name": "Chassis.IC_2_2_2.decides",
+    "startLine": 49
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.IC_9_4_2",
+   "id": "IC.9.4.2",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 58,
+    "file": "ChassisProofs/Rules/NewChecks.lean",
+    "kind": "def",
+    "line": 58,
+    "name": "Chassis.IC_9_4_2.Spec",
+    "source": "def IC_9_4_2.Spec (_ : Design) : Prop := True",
+    "startLine": 58
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 60,
+    "file": "ChassisProofs/Rules/NewChecks.lean",
+    "kind": "theorem",
+    "line": 60,
+    "name": "Chassis.IC_9_4_2.decides",
+    "startLine": 60
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.V_3_1_1",
+   "id": "V.3.1.1",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 35,
+    "file": "ChassisProofs/Rules/NewChecks.lean",
+    "kind": "def",
+    "line": 35,
+    "name": "Chassis.V_3_1_1.Spec",
+    "source": "def V_3_1_1.Spec (d : Design) : Prop := ∀ wt ∈ d.wheelTravel, wt.bump - wt.droop ≥ 50",
+    "startLine": 35
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 42,
+    "file": "ChassisProofs/Rules/NewChecks.lean",
+    "kind": "theorem",
+    "line": 37,
+    "name": "Chassis.V_3_1_1.decides",
+    "startLine": 37
    },
    "via": null
   }
  ],
  "lean": "4.35.0",
  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
- "sourceDigest": "fe1b711f9bc3aa0f667a068302703934dcd06538ddbf1646a8f033377ab5e86f"
+ "sourceDigest": "8258be440a90f53cf23bbbedae6d4075dd3ac4f92037fdd7b38a40a227fbab25"
 }
