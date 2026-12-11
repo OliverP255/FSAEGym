@@ -559,10 +559,10 @@
    "max": [
     115,
     353,
-    495
+    530
    ],
    "role": "fuelSystem",
-   "note": "clear fuel-resistant tube, 40 OD / 38 ID (IC.5.4.1 min 35; ESTIMATE); vertical, cap at z 495, 153 above the tank top (IC.5.4.2); also the sight tube (IC.5.4.4); fill line 12..25 below its top (IC.5.4.5)",
+   "note": "clear fuel-resistant tube, 40 OD / 38 ID (IC.5.4.1 min 35; ESTIMATE); vertical, cap at z 530, 188 above the tank top (IC.5.4.2); also the sight tube, 161 visible (IC.5.4.3, IC.5.4.4); fill line 12..25 below its top (IC.5.4.5)",
    "fuelComponent": "fillerNeck",
    "innerDiameterMm": 38,
    "clear": true
@@ -576,7 +576,7 @@
    "max": [
     119,
     365,
-    545
+    580
    ],
    "role": "firewall",
    "material": "aluminum",
