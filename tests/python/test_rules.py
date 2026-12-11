@@ -448,7 +448,7 @@ def test_lateral_plane_text_report(checker):
     assert "Assumptions A-LEVEL-TUBE, A-LATERAL-PLANE applied: 1 rule(s) change verdict" in out
     assert "  A-LATERAL-PLANE: 2 bends are within 1e-9 mm" in out
     assert "PASS F.5.8.3.a [under A-LEVEL-TUBE, A-LATERAL-PLANE; as exported: undetermined]" in out
-    assert "Strict mode: A-LATERAL-PLANE not applied" in strict and "UNDETERMINED F.5.8.3.a\n" in strict
+    assert "Strict mode: A-LEVEL-TUBE, A-LATERAL-PLANE not applied" in strict and "UNDETERMINED F.5.8.3.a\n" in strict
 
 
 def test_front_plane_text_report(checker):
