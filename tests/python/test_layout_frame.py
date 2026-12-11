@@ -127,7 +127,7 @@ def test_attenuator_centred_on_the_real_bulkhead(base, run, layout, frame):
 def test_template_rules_use_the_frame_assumptions(base, run, layout, frame):
     _, obj = base
     for rid in ("F.5.6.4.a", "F.5.6.4.b"):
-        assert rule(obj, rid)["assumptions"] == ["A-FRONT-PLANE"]
+        assert rule(obj, rid)["assumptions"] == ["A-FRONT-PLANE", "A-LEVEL-TUBE"]
     _, strict, _ = run(layout, with_diagonal(frame), "--strict")
     assert rule(strict, "F.5.6.4.a")["status"] == "undetermined"
 
@@ -268,10 +268,29 @@ def test_seat_exactly_at_the_tube_top_passes(run, layout, frame):
     assert any("z = 112.700" in x["detail"] for rr in r["readings"] for x in rr["findings"])
 
 
-def test_seat_at_the_limit_with_export_rounding_is_undetermined(run, layout, frame):
-    """With the side tubes 6e-14 mm off level, 112.7 cannot be proved either way."""
-    _, obj, _ = run(mutated(layout, seat_bottom(112.7)), with_diagonal(frame))
-    assert rule(obj, "T.1.5.1")["status"] == "undetermined"
+def test_seat_at_the_limit_with_export_rounding_passes_under_level_tube(run, layout, frame):
+    """The side tubes are 6e-14 mm off level as exported, so 112.7 cannot be proved either way
+    (--strict). A-LEVEL-TUBE levels them, and the seat exactly on their top passes, marked."""
+    lay, f = mutated(layout, seat_bottom(112.7)), with_diagonal(frame)
+    _, obj, _ = run(lay, f)
+    r = rule(obj, "T.1.5.1")
+    assert r["status"] == "pass" and "A-LEVEL-TUBE" in r["assumptions"]
+    assert r["asExportedStatus"] == "undetermined"
+    (lv,) = [a for a in obj["assumptions"] if a["id"] == "A-LEVEL-TUBE"]
+    assert lv["applied"] and all(0 < t["maxMovedMm"] < 1e-12 for t in lv["tubes"])
+    _, strict, _ = run(lay, f, "--strict")
+    assert rule(strict, "T.1.5.1")["status"] == "undetermined"
+
+
+def test_level_tube_never_rescues_a_real_slope(run, layout, frame):
+    """Side tubes 0.01 mm off level are far outside 1e-9 mm: nothing moves, the seat stays undetermined."""
+    f = with_diagonal(level_side_tubes(frame))
+    for n in f["nodes"]:
+        if n["z"] == 100 and n["x"] > 100:
+            n["z"] = 100.01
+    _, obj, _ = run(mutated(layout, seat_bottom(112.7)), f)
+    r = rule(obj, "T.1.5.1")
+    assert r["status"] == "undetermined" and "A-LEVEL-TUBE" not in r["assumptions"]
 
 
 def test_intake_outside_the_envelope_fails(run, layout, frame):

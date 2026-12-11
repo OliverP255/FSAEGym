@@ -114,7 +114,8 @@ def test_reference_frame_passes(reference):
     with open(r.audit_path, encoding="utf-8") as f:
         page = f.read()
     assert "Input assumption A-FRONT-PLANE" in page and "Chassis.frontSnap_close" in page
-    assert "under A-FRONT-PLANE; as exported: undetermined" in page
+    assert "under A-FRONT-PLANE, A-LEVEL-TUBE; as exported: undetermined" in page
+    assert "Input assumption A-LEVEL-TUBE" in page and "Chassis.levelSnap_close" in page
 
 
 def test_tightest_passes(reference):
@@ -137,13 +138,13 @@ def test_failure_comes_back_with_its_margin(tmp_path):
 def test_lateral_plane_assumption_and_strict(tmp_path):
     d = check_rules(refframe.build_design(**LEAN_99), out_dir=str(tmp_path / "d"))
     s = check_rules(refframe.build_design(**LEAN_99), out_dir=str(tmp_path / "s"), strict=True)
-    assert d.rule("F.5.8.3.a")["status"] == "pass" and d.rule("F.5.8.3.a")["assumptions"] == ["A-LATERAL-PLANE"]
+    assert d.rule("F.5.8.3.a")["status"] == "pass" and d.rule("F.5.8.3.a")["assumptions"] == ["A-LEVEL-TUBE", "A-LATERAL-PLANE"]
     assert "A-LATERAL-PLANE applied" in d.text() and "results that depend on it: F.5.8.3.a" in d.text()
     assert s.strict and s.rule("F.5.8.3.a")["status"] == "undetermined"
     assert "UNDETERMINED F.5.8.3.a" in s.text() and "A-LATERAL-PLANE NOT applied" in s.text()
     with open(d.audit_path, encoding="utf-8") as f:
         page = f.read()
-    assert "Input assumption A-LATERAL-PLANE" in page and "under A-LATERAL-PLANE; as exported: undetermined" in page
+    assert "Input assumption A-LATERAL-PLANE" in page and "under A-LEVEL-TUBE, A-LATERAL-PLANE; as exported: undetermined" in page
     assert "Chassis.idealise_close" in page and "7.85e-15 mm" in page
 
 

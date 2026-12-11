@@ -87,13 +87,16 @@ def test_reference_frame_main_hoop_base_rounding(base):
     (floating-point rounding, as real Fusion exports have). The helmet line
     rules need the hoop in one front-view plane, so they pass only under
     A-FRONT-PLANE, and say so."""
-    (a,) = base["assumptions"]
+    (a, lv) = base["assumptions"]
     assert a["id"] == "A-FRONT-PLANE" and a["applied"] is True and a["rejected"] == []
+    # the same two base nodes are also 6e-14 mm above z = 100, where the level side tubes start
+    assert lv["id"] == "A-LEVEL-TUBE" and lv["applied"] is True
+    assert [(t["z"], t["nodes"]) for t in lv["tubes"]] == [(100, 2)] and 0 < lv["tubes"][0]["maxMovedMm"] < 1e-12
     (h,) = a["hoops"]
     assert h["role"] == "mainHoop" and h["x"] == 0 and h["points"] == 2 and 0 < h["maxMovedMm"] < 1e-12
     tagged = {r["id"]: r["asExportedStatus"] for r in base["rules"] if r["assumptions"]}
     assert tagged == {"F.5.6.4.a": "undetermined", "F.5.6.4.b": "undetermined"}
-    assert all(r["assumptions"] in ([], ["A-FRONT-PLANE"]) for r in base["rules"])
+    assert all(r["assumptions"] in ([], ["A-FRONT-PLANE", "A-LEVEL-TUBE"]) for r in base["rules"])
 
 
 def test_no_template_says_why(checker):
@@ -296,11 +299,13 @@ def front(obj):
 
 def exact_hoops(text):
     """The reference frame with the export rounding at the Main Hoop base
-    (x = -2.8e-13 mm) removed: then no input assumption moves anything."""
+    (x = -2.8e-13 mm, z = 100 + 6e-14 mm) removed: then no input assumption moves anything."""
     d = json.loads(text)
     for n in d["nodes"]:
         if abs(n["x"]) < 1e-9:
             n["x"] = 0
+        if abs(n["z"] - 100) < 1e-9:
+            n["z"] = 100
     return json.dumps(d)
 
 
@@ -331,7 +336,7 @@ def test_leaning_hoop_passes_under_lateral_plane(checker):
     assert code == 0 and obj["mode"] == "default"
     r = rule(obj, "F.5.8.3.a")
     assert r["status"] == "pass"
-    assert r["assumptions"] == ["A-LATERAL-PLANE"] and r["asExportedStatus"] == "undetermined"
+    assert r["assumptions"] == ["A-LEVEL-TUBE", "A-LATERAL-PLANE"] and r["asExportedStatus"] == "undetermined"
     bends = [f["detail"] for rr in r["readings"] for f in rr["findings"] if "bend" in f["detail"]]
     assert len(bends) == 2
     assert all("plane containing the lateral direction" in d and "9.900000°" in d for d in bends)
@@ -377,7 +382,7 @@ def test_front_plane_tolerance(checker, base, dx, moved):
     assert obj is not None, err
     r = rule(obj, "F.5.8.3.a")
     if moved:
-        assert r["status"] == "pass" and r["assumptions"] == ["A-FRONT-PLANE"]
+        assert r["status"] == "pass" and r["assumptions"] == ["A-FRONT-PLANE", "A-LEVEL-TUBE"]
         assert r["asExportedStatus"] == "undetermined"
         assert statuses(obj) == statuses(base)
         assert lateral(obj) is None
@@ -419,7 +424,7 @@ def test_lateral_plane_tolerance(checker, dx, moved):
     r = rule(obj, "F.5.8.3.a")
     assert front(obj) is None
     if moved:
-        assert r["status"] == "pass" and r["assumptions"] == ["A-LATERAL-PLANE"]
+        assert r["status"] == "pass" and r["assumptions"] == ["A-LEVEL-TUBE", "A-LATERAL-PLANE"]
         assert r["asExportedStatus"] == "undetermined"
         b = lateral(obj)["bends"][0]
         assert (b["member"], b["segment"]) == ("MH", 1) and abs(b["movedMm"] - dx) <= 1e-3 * dx
@@ -440,9 +445,9 @@ def test_lateral_plane_text_report(checker):
         strict = subprocess.run([CHECK, path, "--strict"], capture_output=True, text=True, timeout=120).stdout
     finally:
         os.unlink(path)
-    assert "Assumption A-LATERAL-PLANE applied: 1 rule(s) change verdict" in out
+    assert "Assumptions A-LEVEL-TUBE, A-LATERAL-PLANE applied: 1 rule(s) change verdict" in out
     assert "  A-LATERAL-PLANE: 2 bends are within 1e-9 mm" in out
-    assert "PASS F.5.8.3.a [under A-LATERAL-PLANE; as exported: undetermined]" in out
+    assert "PASS F.5.8.3.a [under A-LEVEL-TUBE, A-LATERAL-PLANE; as exported: undetermined]" in out
     assert "Strict mode: A-LATERAL-PLANE not applied" in strict and "UNDETERMINED F.5.8.3.a\n" in strict
 
 
@@ -454,9 +459,9 @@ def test_front_plane_text_report(checker):
         out = subprocess.run([CHECK, path], capture_output=True, text=True, timeout=120).stdout
     finally:
         os.unlink(path)
-    assert "Assumption A-FRONT-PLANE applied: 2 rule(s) change verdict" in out
+    assert "Assumptions A-FRONT-PLANE, A-LEVEL-TUBE applied: 2 rule(s) change verdict" in out
     assert "  A-FRONT-PLANE: mainHoop 2 point(s) moved onto x = 0.000 (at most 2.8e-13 mm)" in out
-    assert "PASS F.5.6.4.a [under A-FRONT-PLANE; as exported: undetermined]" in out
+    assert "PASS F.5.6.4.a [under A-FRONT-PLANE, A-LEVEL-TUBE; as exported: undetermined]" in out
 
 
 # ---------------------------------------------------------------- hand-computed margins
@@ -501,7 +506,7 @@ def test_hand_margins_match(base):
 
 def test_json_and_exit_codes(checker, base):
     assert base["format"] == "fsae-chassis-check" and base["formatVersion"] == 2
-    assert base["mode"] == "default" and [a["id"] for a in base["assumptions"]] == ["A-FRONT-PLANE"]
+    assert base["mode"] == "default" and [a["id"] for a in base["assumptions"]] == ["A-FRONT-PLANE", "A-LEVEL-TUBE"]
     assert all(("asExportedStatus" in r) == bool(r["assumptions"]) for r in base["rules"])
     assert set(base["summary"]) >= {"pass", "fail", "undetermined", "needs_evidence"}
     code, obj, err = checker('{"format": "nope"}')
