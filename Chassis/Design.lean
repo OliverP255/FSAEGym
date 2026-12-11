@@ -209,6 +209,10 @@ inductive PointRole where
   | brakeLight | primaryMasterSwitch
   /-- A vehicle control drawn as a point, e.g. the Cockpit Main Switch (T.1.4.4). -/
   | control
+  /-- Harness anchors (T.2): where each belt is mounted. -/
+  | lapBeltAnchor | shoulderBeltAnchor | antiSubmarineBeltAnchor
+  /-- Where the anti-submarine belts leave the driver (T.2.7.2). -/
+  | groin
   | other
   deriving DecidableEq, Repr, Inhabited
 

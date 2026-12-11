@@ -54,7 +54,8 @@ def kinds : List (String × AttenuatorKind) :=
   [("standardHoneycomb", .standardHoneycomb), ("standardFoam", .standardFoam), ("custom", .custom)]
 def pointRoles : List (String × PointRole) :=
   [("brakeLight", .brakeLight), ("primaryMasterSwitch", .primaryMasterSwitch), ("control", .control),
-   ("other", .other)]
+   ("lapBeltAnchor", .lapBeltAnchor), ("shoulderBeltAnchor", .shoulderBeltAnchor),
+   ("antiSubmarineBeltAnchor", .antiSubmarineBeltAnchor), ("groin", .groin), ("other", .other)]
 
 def optEnum (path : String) (kvs : List (String × Json)) (k what : String) (pairs : List (String × α)) :
     M (Option α) := do
