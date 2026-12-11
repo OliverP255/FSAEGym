@@ -45,7 +45,8 @@ def partRoles : List (String × PartRole) :=
   [("antiIntrusionPlate", .antiIntrusionPlate), ("impactAttenuator", .impactAttenuator),
    ("pedalBox", .pedalBox), ("nonCrushable", .nonCrushable),
    ("seat", .seat), ("lowVoltageBattery", .lowVoltageBattery), ("control", .control), ("airIntake", .airIntake),
-   ("fuelSystem", .fuelSystem), ("other", .other)]
+   ("fuelSystem", .fuelSystem), ("firewall", .firewall), ("chainGuard", .chainGuard),
+   ("headRestraint", .headRestraint), ("engine", .engine), ("coolant", .coolant), ("other", .other)]
 def materials : List (String × PartMaterial) :=
   [("steel", .steel), ("aluminum", .aluminum), ("composite", .composite), ("other", .other)]
 def constructions : List (String × PartConstruction) := [("solid", .solid), ("other", .other)]
@@ -172,6 +173,59 @@ def parseText (text : String) : Except (List String) Design := do
   | [] => pure d
   | errs => throw errs
 
+/-! ## Suspension data parser
+
+`parseSuspension` reads `suspension.json` for chain and wheel-travel data.
+Only the fields that the layout checks need are read; the rest is ignored. -/
+
+def parseSprocket (path : String) (j : Json) : M Sprocket := do
+  let kvs ← fields path j
+  expectKeys path kvs ["center", "radius"]
+  return { center := ← field path kvs "center" parseVec,
+           radius := ← field path kvs "radius" (asRat ·) }
+
+def parseChain (path : String) (j : Json) : M ChainData := do
+  let kvs ← fields path j
+  expectKeys path kvs ["planeY", "widthMm", "drive", "driven"]
+  return { planeY := ← field path kvs "planeY" (asRat ·),
+           widthMm := ← field path kvs "widthMm" (asRat ·),
+           drive := ← field path kvs "drive" parseSprocket,
+           driven := ← field path kvs "driven" parseSprocket }
+
+def parseWheelTravel (path : String) (corners : Json) : M (List WheelTravel) := do
+  let kvs ← fields path corners
+  let mut result : List WheelTravel := []
+  for ⟨k, v⟩ in kvs do
+    let coKvs ← fields s!"{path}.{k}" v
+    let bump ← field s!"{path}.{k}" coKvs "wheelZFullBump" (asRat ·)
+    let droop ← field s!"{path}.{k}" coKvs "wheelZFullDroop" (asRat ·)
+    result := result ++ [{ id := k, bump, droop }]
+  return result
+
+def parseSuspensionJson (j : Json) : Except String (Option ChainData × List WheelTravel) := do
+  let kvs ← match j with
+    | .obj o => pure o.toList
+    | _ => throw "suspension.json: expected a JSON object"
+  let chain ← match kvs.lookup "chain" with
+    | some cj => match parseChain "chain" cj with
+      | .ok c => pure (some c)
+      | .error e => throw e
+    | none => pure none
+  let travel ← match kvs.lookup "corners" with
+    | some cj => match parseWheelTravel "corners" cj with
+      | .ok t => pure t
+      | .error e => throw e
+    | none => pure []
+  return (chain, travel)
+
+def parseSuspensionText (text : String) : Except (List String) (Option ChainData × List WheelTravel) := do
+  let j ← match Json.parse text with
+    | .ok j => pure j
+    | .error e => throw [s!"invalid JSON: {e}"]
+  match parseSuspensionJson j with
+  | .ok r => pure r
+  | .error e => throw [e]
+
 end Chassis.Layout
 
 namespace Chassis
@@ -191,11 +245,12 @@ as well, and the frame checker's driver template rules (on the layout's template
 def layoutFrameChecks : List CheckEntry := layoutChecks ++ [
   F_8_6_3_b, F_8_5_6_a, F_8_4_3,
   F_5_6_5, F_5_6_4_a, F_5_6_4_b, F_5_6_4_c,
-  T_1_4_4, T_9_2_1, T_1_5_1, IC_1_2, T_9_3_1_b
+  T_1_4_4, T_9_2_1, T_1_5_1, IC_1_2, T_9_3_1_b,
+  T_1_8, T_2_8, T_5_2, IC_2_2_2, IC_9_4_2, V_3_1_1
 ]
 
 /-- Rules reported with their findings but decided by evidence, not geometry. -/
-def evidenceOnly : List String := ["T.9.3.1.b"]
+def evidenceOnly : List String := ["T.9.3.1.b", "IC.9.4.2"]
 
 /-- Rules that wait for parts of the car the layout does not have yet. -/
 def layoutRows : List Row := [
@@ -210,12 +265,7 @@ def layoutRows : List Row := [
   ⟨"T.9.2.1", .notYetFormalised, "battery below the shoulder belt mount: waits for the harness mounts"⟩,
   ⟨"T.9.3.1.b", .notYetFormalised, "master switch near the Main Hoop: waits for the Main Hoop"⟩,
   ⟨"IC.1.2", .notYetFormalised, "intake location: waits for the hoops that bound the allowed space"⟩,
-  ⟨"IC.2.2", .notYetFormalised, "fuel system location: waits for the hoops that bound the allowed space"⟩,
-  ⟨"T.1.8", .notYetFormalised, "firewall: not drawn yet"⟩,
-  ⟨"T.5.2", .notYetFormalised, "chain guard: not drawn yet"⟩,
-  ⟨"IC.9.4.2", .notYetFormalised, "cockpit switch next to the wheel: dash not drawn yet"⟩,
   ⟨"V.1.4", .notYetFormalised, "ground clearance: waits for the suspension"⟩,
-  ⟨"V.3.1.1", .notYetFormalised, "wheel travel: waits for the suspension"⟩,
   ⟨"V.3.2", .notYetFormalised, "steering: waits for the suspension"⟩
 ]
 
@@ -236,7 +286,20 @@ def layoutTexts : List (String × String) := [
     "sufficient for suspension mounting"),
   ("IC.1.2", "All parts of the engine air system and fuel control, delivery and storage systems (including the " ++
     "throttle or carburetor, and the complete air intake system, including the air cleaner and any air boxes) " ++
-    "must lie in the Tire Surface Envelope F.1.14")
+    "must lie in the Tire Surface Envelope F.1.14"),
+  ("T.1.8", "A Firewall(s) must separate the driver compartment from: all components of the Fuel System, " ++
+    "the engine oil, the liquid cooling systems, any lithium batteries (T.1.8.1.a). The Firewall must extend " ++
+    "so that any point on the driver's body less than 100 mm above the bottom of the helmet must not be " ++
+    "in direct line of sight with any part given in T.1.8.1 (T.1.8.2)"),
+  ("T.2.8", "Head Restraint: within 25 mm of the helmet back (T.2.8.6.a), contact point ≥ 50 mm from every " ++
+    "edge (T.2.8.6.b), ≥ 38 mm thick (T.2.8.7.b), ≥ 150 mm wide (T.2.8.7.c), ≥ 280 mm tall (T.2.8.7.d)"),
+  ("T.5.2", "Drivetrain shield: cover chain from drive to driven sprocket (T.5.2.2.b), start and end no " ++
+    "higher than the lowest sprocket point (T.5.2.2.c), 2.66 mm steel min (T.5.2.7.a), width ≥ 3× chain " ++
+    "width (T.5.2.7.b), centred on chain centreline (T.5.2.7.c)"),
+  ("IC.2.2", "Any portion of the air intake system that is less than 350 mm above the ground must be " ++
+    "shielded from side or rear impacts by structure built per F.6.4"),
+  ("IC.9.4.2", "The Cockpit Main Switch must be adjacent to the Steering Wheel"),
+  ("V.3.1.1", "The vehicle must have usable minimum wheel travel of 50 mm, front and rear, with a driver seated")
 ]
 
 def layoutText (id : String) : String :=
@@ -266,7 +329,8 @@ def evaluateLayoutRule (checks : List CheckEntry) (d : Design) (id : String) : R
 layout's wheels, driver template, parts and points. -/
 def mergeFrame (frame layout : Design) : Design :=
   { frame with wheels := layout.wheels, driverTemplate := layout.driverTemplate,
-               parts := layout.parts, points := layout.points }
+               parts := layout.parts, points := layout.points,
+               chain := layout.chain, wheelTravel := layout.wheelTravel }
 
 /-- A layout run, with or without a frame. F.8.5.7.a depends on
 A-PLATE-ON-BULKHEAD when the design has no Front Bulkhead (`--strict` reports it

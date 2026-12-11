@@ -166,6 +166,16 @@ inductive PartRole where
   | airIntake
   /-- Part of the fuel control, delivery or storage system (IC.1.2). -/
   | fuelSystem
+  /-- A firewall panel separating the driver from hazardous systems (T.1.8). -/
+  | firewall
+  /-- The final drivetrain scatter shield (T.5.2). -/
+  | chainGuard
+  /-- The head restraint padding (T.2.8). -/
+  | headRestraint
+  /-- The engine block envelope, for firewall line-of-sight (T.1.8). -/
+  | engine
+  /-- A liquid cooling system component, for firewall line-of-sight (T.1.8). -/
+  | coolant
   | other
   deriving DecidableEq, Repr, Inhabited
 
@@ -208,6 +218,24 @@ structure NamedPoint where
   at_ : Vec3
   deriving DecidableEq, Repr, Inhabited
 
+structure Sprocket where
+  center : Vec3
+  radius : Rat
+  deriving DecidableEq, Repr, Inhabited
+
+structure ChainData where
+  planeY : Rat
+  widthMm : Rat
+  drive : Sprocket
+  driven : Sprocket
+  deriving DecidableEq, Repr, Inhabited
+
+structure WheelTravel where
+  id : String
+  bump : Rat
+  droop : Rat
+  deriving DecidableEq, Repr, Inhabited
+
 structure Design where
   source : Source
   vehicle : Vehicle
@@ -221,6 +249,8 @@ structure Design where
   parts : List Part := []
   /-- Layout points (empty for a frame design.json). -/
   points : List NamedPoint := []
+  chain : Option ChainData := none
+  wheelTravel : List WheelTravel := []
   deriving DecidableEq, Repr, Inhabited
 
 namespace Design

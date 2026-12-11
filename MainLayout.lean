@@ -2,7 +2,7 @@ import Chassis
 import Chassis.Layout
 
 /-!
-`layout-check FILE [--frame DESIGN] [--json] [--all] [--strict]`
+`layout-check FILE [--frame DESIGN] [--suspension SUSP] [--json] [--all] [--strict]`
 
 Parses a car layout (`layout.json`, format `fsae-car-layout`) and reports the
 rules that can be checked before the frame exists (`Chassis.layoutChecks`),
@@ -12,6 +12,8 @@ then the rules that wait for the frame (shown with `--all`).
 tubes join the layout's wheels, template, parts and points, and the rules that
 need both are checked too (`layoutFrameChecks`). The layout's wheels and driver
 template are used; the frame's own are ignored.
+
+`--suspension SUSP` adds chain and wheel-travel data from `suspension.json`.
 
 `--strict` applies no input assumption: A-PLATE-ON-BULKHEAD (F.8.5.7.a is then
 undetermined without a bulkhead) and, with a frame, A-FRONT-PLANE and
@@ -23,17 +25,20 @@ error, 3 the layout was rejected by the parser.
 
 open Chassis
 
-def usage : String := "usage: layout-check FILE [--frame DESIGN] [--json] [--all] [--strict]"
+def usage : String := "usage: layout-check FILE [--frame DESIGN] [--suspension SUSP] [--json] [--all] [--strict]"
 
-/-- Split `--frame PATH` out of the arguments. -/
-def takeFrame : List String → Option String × List String
-  | "--frame" :: p :: rest => let (_, r) := takeFrame rest; (some p, r)
-  | a :: rest => let (f, r) := takeFrame rest; (f, a :: r)
-  | [] => (none, [])
+/-- Split `--KEY PATH` out of the arguments. -/
+def takeOpt (key : String) : List String → Option String × List String
+  | a :: p :: rest =>
+    if a == key then let (_, r) := takeOpt key rest; (some p, r)
+    else let (v, r) := takeOpt key (p :: rest); (v, a :: r)
+  | other => (none, other)
 
 def main (args0 : List String) : IO UInt32 := do
-  if args0.getLast? == some "--frame" then do IO.eprintln usage; return 2
-  let (framePath, args) := takeFrame args0
+  if args0.getLast? == some "--frame" || args0.getLast? == some "--suspension" then
+    do IO.eprintln usage; return 2
+  let (framePath, args1) := takeOpt "--frame" args0
+  let (suspPath, args) := takeOpt "--suspension" args1
   let json := args.contains "--json"
   let all := args.contains "--all"
   let strict := args.contains "--strict"
@@ -50,6 +55,17 @@ def main (args0 : List String) : IO UInt32 := do
     IO.eprintln s!"{errs.length} problem(s); layout rejected before any rule was checked"
     return 3
   | .ok lay =>
+    let lay ← match suspPath with
+      | none => pure lay
+      | some sp => do
+        let stext ← try IO.FS.readFile sp catch e => do
+          IO.eprintln s!"error: cannot read {sp}: {e}"; return 2
+        match Layout.parseSuspensionText stext with
+        | .error errs =>
+          for e in errs do IO.eprintln s!"error: {sp}: {e}"
+          return 3
+        | .ok (chain, travel) =>
+          pure { lay with chain, wheelTravel := travel }
     let d ← match framePath with
       | none => pure (some lay)
       | some fp => do

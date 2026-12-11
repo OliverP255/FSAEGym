@@ -3,6 +3,7 @@ import ChassisProofs.Rules.Geometry
 import ChassisProofs.Rules.Structure
 import ChassisProofs.Rules.Template
 import ChassisProofs.Rules.Envelope
+import ChassisProofs.Rules.Seat
 import ChassisProofs.Idealise
 
 /-!
