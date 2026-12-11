@@ -54,7 +54,7 @@
     215,
     640
    ],
-   "role": "other",
+   "role": "engine",
    "note": "engines.csv size 430 x 430 x 550 (estimate there); position: layout choice, 40 mm behind the main hoop, sump z 90 ESTIMATE"
   },
   "intake and plenum, 20 mm restrictor": {
@@ -110,7 +110,7 @@
     435,
     500
    ],
-   "role": "other",
+   "role": "coolant",
    "note": "ESTIMATE; left side pod, behind the Main Hoop firewall, outboard of the frame"
   },
   "differential TRE MK2": {
@@ -131,7 +131,7 @@
    "min": [
     180,
     -200,
-    75.4
+    76
    ],
    "max": [
     580,
@@ -139,7 +139,7 @@
     760
    ],
    "role": "seat",
-   "note": "ESTIMATE envelope; seat bottom on the top of the lowest tube (T.1.5.1.a, tube z ESTIMATE)"
+   "note": "ESTIMATE envelope; seat bottom z 76, 0.6 mm above the top of the lowest side impact tube (T.1.5.1.a)"
   },
   "pedal box": {
    "min": [
@@ -436,7 +436,7 @@
     282,
     410
    ],
-   "role": "other",
+   "role": "firewall",
    "note": "1.0 mm aluminium (ESTIMATE; T.1.8.3, T.1.8.4 if the battery is lithium); ahead of the fuel tank, fuel pump, ECU and battery"
   },
   "firewall shelf": {
@@ -450,7 +450,7 @@
     282,
     411
    ],
-   "role": "other",
+   "role": "firewall",
    "note": "1.0 mm aluminium (ESTIMATE; T.1.8.3, T.1.8.4 if the battery is lithium); over the fuel tank, Main Hoop to the seat back"
   },
   "firewall main hoop": {
@@ -464,7 +464,7 @@
     290,
     850
    ],
-   "role": "other",
+   "role": "firewall",
    "note": "1.0 mm aluminium (ESTIMATE; T.1.8.3, T.1.8.4 if the battery is lithium); behind the Main Hoop: engine, oil, coolant and the intake fuel rail; top from the T.1.8.2 sight lines"
   },
   "firewall radiator wing": {
@@ -478,8 +478,22 @@
     440,
     560
    ],
-   "role": "other",
+   "role": "firewall",
    "note": "1.0 mm aluminium (ESTIMATE; T.1.8.3, T.1.8.4 if the battery is lithium); in front of the left radiator, outboard of the Main Hoop"
+  },
+  "head restraint": {
+   "min": [
+    -16,
+    -100,
+    764
+   ],
+   "max": [
+    22,
+    100,
+    1044
+   ],
+   "role": "headRestraint",
+   "note": "ESTIMATE; 38 mm CONFOR CF45 foam (T.2.8.7), 200 x 280 mm; front face 25 mm from helmet back (T.2.8.6.a), contact 140 mm from each edge (T.2.8.6.b min 50); inside the rollover envelope"
   },
   "chain guard": {
    "min": [
@@ -492,8 +506,10 @@
     155,
     316
    ],
-   "role": "other",
-   "note": "2.66 mm steel (T.5.2.7.a), 60 mm wide >= 3 x the 520 chain (ESTIMATE 17 mm), centred on the chain plane y 125; drive (ESTIMATE 14T) to driven (ESTIMATE 40T) sprocket, ends below the sprockets (T.5.2.2.c); envelope"
+   "role": "chainGuard",
+   "note": "2.66 mm steel (T.5.2.7.a), 60 mm wide >= 3 x the 520 chain (ESTIMATE 17 mm), centred on the chain plane y 125; drive (ESTIMATE 14T) to driven (ESTIMATE 40T) sprocket, ends below the sprockets (T.5.2.2.c); envelope",
+   "material": "steel",
+   "construction": "solid"
   }
  },
  "points": {

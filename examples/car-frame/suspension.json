@@ -43,5 +43,25 @@
    "damperMinMm": 143,
    "damperMaxMm": 200
   }
+ },
+ "chain": {
+  "planeY": 125,
+  "widthMm": 17,
+  "drive": {
+   "center": [
+    -420,
+    125,
+    230
+   ],
+   "radius": 35.670801
+  },
+  "driven": {
+   "center": [
+    -620,
+    125,
+    205.5
+   ],
+   "radius": 101.167365
+  }
  }
 }

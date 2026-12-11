@@ -23,6 +23,25 @@ def num(v):
     return int(v) if v == int(v) else v
 
 
+CHAIN_PITCH = 15.875             # 520 chain, 5/8 in pitch
+CHAIN_WIDTH = 17.0               # ESTIMATE overall width of a 520 chain
+TEETH = {"drive": 14, "driven": 40}   # ESTIMATE sprockets (gear ratio not in inputs/)
+
+
+def pitch_radius(teeth):
+    return CHAIN_PITCH / (2 * math.sin(math.pi / teeth))
+
+
+def chain():
+    """Chain record: plane y, width, and both sprockets' centres and pitch radii."""
+    drive = S.LAY["points"]["engine output sprocket"]["at"]
+    rl = S.LAY["wheels"]["RL"]["center"]
+    plane = drive[1]
+    return {"planeY": num(plane), "widthMm": num(CHAIN_WIDTH),
+            "drive": {"center": [num(c) for c in drive], "radius": num(pitch_radius(TEETH["drive"]))},
+            "driven": {"center": [num(rl[0]), num(plane), num(rl[2])], "radius": num(pitch_radius(TEETH["driven"]))}}
+
+
 def corners():
     out = {}
     _, inner, outer = St.lock()
@@ -43,7 +62,8 @@ def corners():
 
 
 if __name__ == "__main__":
-    doc = {"format": "fsae-suspension", "formatVersion": 1, "source": "suspension.py", "corners": corners()}
+    doc = {"format": "fsae-suspension", "formatVersion": 1, "source": "suspension.py",
+           "corners": corners(), "chain": chain()}
     path = os.path.join(HERE, "suspension.json")
     with open(path, "w") as f:
         json.dump(doc, f, indent=1)
