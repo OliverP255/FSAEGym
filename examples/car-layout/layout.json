@@ -83,7 +83,8 @@
     342
    ],
    "role": "fuelSystem",
-   "note": "ESTIMATE about 10 L box between the seat back firewall and the Main Hoop, below the upper side impact tubes (F.9.1.1)"
+   "note": "ESTIMATE about 10 L box between the seat back firewall and the Main Hoop, below the upper side impact tubes (F.9.1.1)",
+   "fuelComponent": "tank"
   },
   "battery": {
    "min": [
@@ -170,30 +171,30 @@
    "role": "other",
    "note": "go-kart rack (parts list); size ESTIMATE; 100 mm behind the front axle; ends are the inner tie rod points (steering.py)"
   },
-  "anti-intrusion plate 1.5 mm steel": {
+  "anti-intrusion plate 2.0 mm steel": {
    "min": [
     1650,
     -177.7,
     50
    ],
    "max": [
-    1651.5,
+    1652,
     177.7,
     442.7
    ],
    "role": "antiIntrusionPlate",
    "material": "steel",
    "construction": "solid",
-   "note": "1.5 mm steel on the bulkhead front; profile = bulkhead outside y +-177.7, z 50..442.7 (examples/car-frame)"
+   "note": "2.0 mm steel (F.8.2.1 min 1.5; 0.5 mm over the minimum for sheet tolerance, ESTIMATE) on the bulkhead front; profile = bulkhead outside y +-177.7, z 50..442.7 (examples/car-frame)"
   },
   "standard impact attenuator": {
    "min": [
-    1651.5,
+    1652,
     -100,
     120
    ],
    "max": [
-    1851.5,
+    1852,
     100,
     220
    ],
@@ -241,7 +242,8 @@
     180
    ],
    "role": "fuelSystem",
-   "note": "ESTIMATE size and position; left of the fuel tank, low"
+   "note": "ESTIMATE size and position; left of the fuel tank, low",
+   "fuelComponent": "other"
   },
   "master cylinder (front brakes)": {
    "min": [
@@ -254,8 +256,9 @@
     55,
     240
    ],
-   "role": "nonCrushable",
-   "note": "Wilwood compact remote 0.625 in (components.csv); size ESTIMATE 130 x 40 x 40; ahead of the pedals, 30 mm clear"
+   "role": "brakeMasterCylinder",
+   "note": "Wilwood compact remote 0.625 in (components.csv); size ESTIMATE 130 x 40 x 40; ahead of the pedals, 30 mm clear",
+   "circuit": "front"
   },
   "master cylinder (rear brakes)": {
    "min": [
@@ -268,8 +271,9 @@
     -15,
     240
    ],
-   "role": "nonCrushable",
-   "note": "Wilwood compact remote 0.625 in (components.csv); size ESTIMATE 130 x 40 x 40; ahead of the pedals, 30 mm clear"
+   "role": "brakeMasterCylinder",
+   "note": "Wilwood compact remote 0.625 in (components.csv); size ESTIMATE 130 x 40 x 40; ahead of the pedals, 30 mm clear",
+   "circuit": "rear"
   },
   "brake fluid reservoir (front)": {
    "min": [
@@ -282,8 +286,9 @@
     60,
     360
    ],
-   "role": "nonCrushable",
-   "note": "remote reservoir; size and position ESTIMATE"
+   "role": "brakeReservoir",
+   "note": "remote reservoir; size and position ESTIMATE",
+   "circuit": "front"
   },
   "brake fluid reservoir (rear)": {
    "min": [
@@ -296,8 +301,9 @@
     -20,
     360
    ],
-   "role": "nonCrushable",
-   "note": "remote reservoir; size and position ESTIMATE"
+   "role": "brakeReservoir",
+   "note": "remote reservoir; size and position ESTIMATE",
+   "circuit": "rear"
   },
   "damper RL": {
    "min": [
@@ -523,7 +529,9 @@
     409
    ],
    "role": "fuelSystem",
-   "note": "clear fuel-resistant tube, 40 OD / 38 ID (IC.5.4.1 min 35; ESTIMATE); up from the tank top"
+   "note": "clear fuel-resistant tube, 40 OD / 38 ID (IC.5.4.1 min 35; ESTIMATE); up from the tank top",
+   "fuelComponent": "fillerNeck",
+   "innerDiameterMm": 38
   },
   "fuel filler neck run": {
    "min": [
@@ -537,7 +545,10 @@
     409
    ],
    "role": "fuelSystem",
-   "note": "clear fuel-resistant tube, 40 OD / 38 ID (IC.5.4.1 min 35; ESTIMATE); outboard under the firewall shelf, over SIU_L"
+   "note": "clear fuel-resistant tube, 40 OD / 38 ID (IC.5.4.1 min 35; ESTIMATE); outboard under the firewall shelf, over SIU_L",
+   "fuelComponent": "fillerNeck",
+   "innerDiameterMm": 38,
+   "axisFromVerticalDeg": 90
   },
   "fuel filler neck": {
    "min": [
@@ -551,7 +562,10 @@
     495
    ],
    "role": "fuelSystem",
-   "note": "clear fuel-resistant tube, 40 OD / 38 ID (IC.5.4.1 min 35; ESTIMATE); vertical, cap at z 495, 153 above the tank top (IC.5.4.2); also the sight tube (IC.5.4.4); fill line 12..25 below its top (IC.5.4.5)"
+   "note": "clear fuel-resistant tube, 40 OD / 38 ID (IC.5.4.1 min 35; ESTIMATE); vertical, cap at z 495, 153 above the tank top (IC.5.4.2); also the sight tube (IC.5.4.4); fill line 12..25 below its top (IC.5.4.5)",
+   "fuelComponent": "fillerNeck",
+   "innerDiameterMm": 38,
+   "clear": true
   },
   "firewall filler neck": {
    "min": [
@@ -580,7 +594,7 @@
     130,
     245
    ],
-   "role": "other",
+   "role": "bodywork",
    "note": "bodywork (parts list nose); envelope round the attenuator; forward radii 38 mm min over 45 deg (T.7.2.4) are evidence; light bodywork ahead of the plate (F.8.6.1)"
   },
   "side pod (left)": {
@@ -594,7 +608,7 @@
     450,
     520
    ],
-   "role": "other",
+   "role": "bodywork",
    "note": "bodywork (parts list side panels) round the radiator; outer face y 450, inboard of the rear tyre keep-out zone (V.1.1.c)"
   }
  },
