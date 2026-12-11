@@ -568,6 +568,34 @@
    "material": "aluminum",
    "construction": "solid",
    "note": "1.0 mm aluminium (ESTIMATE); hides the filler neck from the driver (T.1.8.2)"
+  },
+  "nose cone": {
+   "min": [
+    1652,
+    -130,
+    95
+   ],
+   "max": [
+    1880,
+    130,
+    245
+   ],
+   "role": "other",
+   "note": "bodywork (parts list nose); envelope round the attenuator; forward radii 38 mm min over 45 deg (T.7.2.4) are evidence; light bodywork ahead of the plate (F.8.6.1)"
+  },
+  "side pod (left)": {
+   "min": [
+    -390,
+    320,
+    140
+   ],
+   "max": [
+    0.0,
+    450,
+    520
+   ],
+   "role": "other",
+   "note": "bodywork (parts list side panels) round the radiator; outer face y 450, inboard of the rear tyre keep-out zone (V.1.1.c)"
   }
  },
  "points": {
