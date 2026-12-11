@@ -455,12 +455,12 @@
   },
   "firewall main hoop": {
    "min": [
-    -14,
+    -21,
     -290,
     75
    ],
    "max": [
-    -13,
+    -20,
     290,
     850
    ],
@@ -469,17 +469,33 @@
   },
   "firewall radiator wing": {
    "min": [
-    -14,
+    -21,
     318,
     150
    ],
    "max": [
-    -13,
+    -20,
     440,
     560
    ],
    "role": "firewall",
    "note": "1.0 mm aluminium (ESTIMATE; T.1.8.3, T.1.8.4 if the battery is lithium); in front of the left radiator, outboard of the Main Hoop"
+  },
+  "chain guard": {
+   "min": [
+    -730,
+    95,
+    95
+   ],
+   "max": [
+    -375,
+    155,
+    316
+   ],
+   "role": "chainGuard",
+   "material": "steel",
+   "construction": "solid",
+   "note": "2.66 mm steel (T.5.2.7.a), 60 mm wide >= 3 x the 520 chain (ESTIMATE 17 mm), centred on the chain plane y 125; drive (ESTIMATE 14T) to driven (ESTIMATE 40T) sprocket, ends below the sprockets (T.5.2.2.c); envelope"
   },
   "head restraint": {
    "min": [
@@ -494,22 +510,6 @@
    ],
    "role": "headRestraint",
    "note": "ESTIMATE; 38 mm CONFOR CF45 foam (T.2.8.7), 200 x 280 mm; front face 25 mm from helmet back (T.2.8.6.a), contact 140 mm from each edge (T.2.8.6.b min 50); inside the rollover envelope"
-  },
-  "chain guard": {
-   "min": [
-    -730,
-    95,
-    95
-   ],
-   "max": [
-    -375,
-    155,
-    316
-   ],
-   "role": "chainGuard",
-   "note": "2.66 mm steel (T.5.2.7.a), 60 mm wide >= 3 x the 520 chain (ESTIMATE 17 mm), centred on the chain plane y 125; drive (ESTIMATE 14T) to driven (ESTIMATE 40T) sprocket, ends below the sprockets (T.5.2.2.c); envelope",
-   "material": "steel",
-   "construction": "solid"
   }
  },
  "points": {
@@ -557,6 +557,69 @@
    ],
    "role": "other",
    "note": "layout choice"
+  },
+  "lap belt anchor L": {
+   "at": [
+    392.045873,
+    283.219674,
+    62.7
+   ],
+   "role": "lapBeltAnchor",
+   "note": "on SIL_L (tab); the line to the hip circle centre is 60 deg to the horizontal (T.2.5.4.a 45..65)"
+  },
+  "shoulder belt anchor L": {
+   "at": [
+    0.0,
+    100,
+    720
+   ],
+   "role": "shoulderBeltAnchor",
+   "note": "wrap around the Shoulder Harness Bar (T.2.6.3.a); spacing 200 (T.2.6.2 175..235)"
+  },
+  "anti-submarine belt anchor L": {
+   "at": [
+    560,
+    50,
+    62.7
+   ],
+   "role": "antiSubmarineBeltAnchor",
+   "note": "tab on ASB_X; straight down from the groin (T.2.7.2.a), spacing 100"
+  },
+  "lap belt anchor R": {
+   "at": [
+    392.045873,
+    -283.219674,
+    62.7
+   ],
+   "role": "lapBeltAnchor",
+   "note": "on SIL_R (tab); the line to the hip circle centre is 60 deg to the horizontal (T.2.5.4.a 45..65)"
+  },
+  "shoulder belt anchor R": {
+   "at": [
+    0.0,
+    -100,
+    720
+   ],
+   "role": "shoulderBeltAnchor",
+   "note": "wrap around the Shoulder Harness Bar (T.2.6.3.a); spacing 200 (T.2.6.2 175..235)"
+  },
+  "anti-submarine belt anchor R": {
+   "at": [
+    560,
+    -50,
+    62.7
+   ],
+   "role": "antiSubmarineBeltAnchor",
+   "note": "tab on ASB_X; straight down from the groin (T.2.7.2.a), spacing 100"
+  },
+  "groin": {
+   "at": [
+    560,
+    0.0,
+    125
+   ],
+   "role": "groin",
+   "note": "ESTIMATE 95th percentile groin point, over the anti-submarine anchors"
   }
  },
  "driver95": {

@@ -35,9 +35,9 @@ sprockets and chain,low,520 chain and sprocket set (low),1,90.0,90.0,2.5
 steering rack,low,Go-kart rack and pinion,1,129.95,129.95,1.5
 "steering wheel, column, u-joints, quick release",low,Steering column package (low),1,60.0,60.0,2.0
 tooling and jig materials,low,Chassis jig and tooling consumables (low),1,200.0,200.0,
-tubes,medium,4130 1 in x 0.049 in (R1X049-41) (17.8 m),1,255.25,255.25,10.1
-tubes,medium,4130 1 in x 0.065 in (R1X065-41) (13.7 m),1,238.24,238.24,10.2
-tubes,medium,4130 1 in x 0.095 in (R1X095-41) (6.6 m),1,101.77,101.77,7.0
+tubes,medium,4130 1 in x 0.049 in (R1X049-41) (17.6 m),1,252.38,252.38,10.0
+tubes,medium,4130 1 in x 0.065 in (R1X065-41) (14.4 m),1,250.42,250.42,10.7
+tubes,medium,4130 1 in x 0.095 in (R1X095-41) (6.8 m),1,104.86,104.86,7.2
 tyre,medium,Hoosier FSAE 16.0x7.5-10 R20 (43075R20),4,320.0,1280.0,14.4
 upright,low,Fabricated steel upright (materials),4,60.0,240.0,8.0
 wet tyre,medium,No wet tyre set (run dry tyres only),4,0.0,0.0,

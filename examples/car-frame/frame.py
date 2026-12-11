@@ -40,6 +40,7 @@ P = dict(
     Z_REAR=330.0,      # rear brace node: the rear upper wishbone pick-ups sit on MHBS_U, above the half shafts
     Z_REAR_LOW=110.0,  # rear lower rail end: carries the rear lower wishbone pick-ups, under the differential
     Z_FSU=220.0,       # front upper wishbone rail: Front Hoop leg to the bulkhead support diagonal (roll centre, E-RCF)
+    X_ASB=560.0,       # anti-submarine belt cross tube under the seat: belts straight down from the groin (T.2.7.2.a)
     X_RDX=-520.0,      # rear damper cross tube on the brace upper supports: the rear rocker plane, above the differential
     X_FH=900.0,        # Front Hoop: 94 mm ahead of the steering wheel rim front (F.5.7.5, 250 max)
     Z_FH_TOP=700.0,    # Front Hoop top centreline: top 712.7, above the wheel rim top 646.9 (F.5.7.4)
@@ -47,7 +48,7 @@ P = dict(
     X_FB=1637.3,       # Front Bulkhead centreline: front face 1650 = the Anti Intrusion Plate's rear face
     FB_W=165.0,        # bulkhead half width: outside profile y +-177.7 (= plate); supports clear the pedal box
     Z_FB_TOP=430.0,    # bulkhead top: outside profile z 50..442.7 (= plate)
-    Z_SHB=760.0,       # Shoulder Harness Bar: 119 mm above the shoulder circle centre (ESTIMATE harness geometry)
+    Z_SHB=720.0,       # Shoulder Harness Bar: belts from the shoulder circle top run about 1.6 deg down to its top (T.2.6.1: +10..-20)
     MH_FILLET=100.0, FH_FILLET=80.0,
     STEER_R=135.0,     # ESTIMATE rim outer radius
     STEER_N=(-0.94, 0.0, 0.342),   # ESTIMATE rim plane, 20 deg from vertical
@@ -112,6 +113,7 @@ def members(p=P):
         t = (x - a[0]) / (b[0] - a[0])
         return tuple(a[k] + t * (b[k] - a[k]) for k in range(3))
     M("RDX", "structural", "C", [at_x("MHBS_U_R", p["X_RDX"]), at_x("MHBS_U_L", p["X_RDX"])])
+    M("ASB_X", "harnessAttachment", "B", [at_x("SIL_R", p["X_ASB"]), at_x("SIL_L", p["X_ASB"])])
     return out
 
 
