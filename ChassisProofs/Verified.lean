@@ -151,7 +151,8 @@ def layoutFrameExtra : List VerifiedRule := [
   ⟨T_2_4_1, T_2_4_1.Spec, T_2_4_1.decides⟩,
   ⟨T_3_1_9, T_3_1_9.Spec, T_3_1_9.decides⟩,
   ⟨T_3_1_3, T_3_1_3.Spec, T_3_1_3.decides⟩,
-  ⟨T_3_1_4, T_3_1_4.Spec, T_3_1_4.decides⟩
+  ⟨T_3_1_4, T_3_1_4.Spec, T_3_1_4.decides⟩,
+  ⟨T_2_6_1, T_2_6_1.Spec, T_2_6_1.decides⟩
 ]
 
 def layoutFrameVerified : List VerifiedRule := layoutVerified ++ layoutFrameExtra

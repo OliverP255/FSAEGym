@@ -279,6 +279,61 @@ theorem T_2_6_3_a.decides (d : Design) : Decides (T_2_6_3_a.decide d) (T_2_6_3_a
   · exact Decides.unknown _
   · exact (Decides.all fun a _ => decides_onRole d a.at_ .shoulderHarnessBar).onlyYes
 
+/-! ## T.2.6.1 -/
+
+/-- Rearwards, and at most 10° above or 20° below the horizontal (angle from horizontal is
+`inclR dz dx`). -/
+def ShoulderAngleP (t : DriverTemplate) (r : ℚ) (a : Vec3) : Prop :=
+  (shoulderVec t r a).1 < 0 ∧
+    (if 0 ≤ (shoulderVec t r a).2 then inclR (shoulderVec t r a).2 (shoulderVec t r a).1 ≤ Real.pi / 18
+     else inclR (shoulderVec t r a).2 (shoulderVec t r a).1 ≤ Real.pi / 9)
+
+def T_2_6_1.Spec (d : Design) : Prop :=
+  match d.driverTemplate, shbRadius d with
+  | some t, some r => ∀ a ∈ shoulderAnchors d, ShoulderAngleP t r a.at_
+  | _, _ => True
+
+theorem shoulderAngleOK_iff (t : DriverTemplate) (r : ℚ) (a : Vec3) :
+    shoulderAngleOK t r a = true ↔ ShoulderAngleP t r a := by
+  unfold shoulderAngleOK ShoulderAngleP
+  dsimp only
+  set v := shoulderVec t r a
+  simp only [Bool.and_eq_true, decide_eq_true_eq]
+  constructor
+  · rintro ⟨hx, h⟩
+    have hne : (v.2 : ℝ) ^ 2 + (v.1 : ℝ) ^ 2 ≠ 0 := by
+      have : (v.1 : ℝ) < 0 := by exact_mod_cast hx
+      exact ne_of_gt (by nlinarith [sq_nonneg (v.2 : ℝ), mul_pos_of_neg_of_neg this this])
+    refine ⟨hx, ?_⟩
+    by_cases hz : 0 ≤ v.2
+    · simp only [hz, decide_true, ↓reduceIte] at h ⊢; exact (atMost10_iff hne).mp h
+    · simp only [hz, decide_false, Bool.false_eq_true, ↓reduceIte] at h ⊢; exact (atMost20_iff hne).mp h
+  · rintro ⟨hx, h⟩
+    have hne : (v.2 : ℝ) ^ 2 + (v.1 : ℝ) ^ 2 ≠ 0 := by
+      have : (v.1 : ℝ) < 0 := by exact_mod_cast hx
+      exact ne_of_gt (by nlinarith [sq_nonneg (v.2 : ℝ), mul_pos_of_neg_of_neg this this])
+    refine ⟨hx, ?_⟩
+    by_cases hz : 0 ≤ v.2
+    · simp only [hz, decide_true, ↓reduceIte] at h ⊢; exact (atMost10_iff hne).mpr h
+    · simp only [hz, decide_false, Bool.false_eq_true, ↓reduceIte] at h ⊢; exact (atMost20_iff hne).mpr h
+
+theorem T_2_6_1.decides (d : Design) : Decides (T_2_6_1.decide d) (T_2_6_1.Spec d) := by
+  show Decides (match d.driverTemplate, shbRadius d with
+    | some t, some r => if (shoulderAnchors d).isEmpty then .unknown
+      else Tri.ofBool ((shoulderAnchors d).all fun a => shoulderAngleOK t r a.at_)
+    | _, _ => .unknown) _
+  unfold T_2_6_1.Spec
+  rcases d.driverTemplate with _ | t <;> rcases shbRadius d with _ | r
+  · exact Decides.unknown _
+  · exact Decides.unknown _
+  · exact Decides.unknown _
+  · show Decides (if (shoulderAnchors d).isEmpty then .unknown
+      else Tri.ofBool ((shoulderAnchors d).all fun a => shoulderAngleOK t r a.at_)) _
+    split
+    · exact Decides.unknown _
+    · apply Decides.ofBool
+      simp only [List.all_eq_true, shoulderAngleOK_iff]
+
 /-! ## T.2.7.2.a -/
 
 /-- From the groin down to the anchor: vertical or at most 20° rearwards in side view. -/

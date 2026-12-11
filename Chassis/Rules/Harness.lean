@@ -149,6 +149,41 @@ def T_2_6_3_a : CheckEntry where
         detail := if onRoleTri d a.at_ .shoulderHarnessBar == .yes then "on the Shoulder Harness Bar"
           else "not on the Shoulder Harness Bar's centreline (other T.2.6.3 methods need evidence)" }
 
+/-- T.2.6.1: the belt from the top of the shoulder circle rearwards to the top of the
+Shoulder Harness Bar at the anchor. With the side-view vector (dx, dz) from shoulder to
+mount: rearwards (dx < 0), and at most 10° above or 20° below the horizontal. The angle
+from horizontal is the inclination of the swapped vector (dz, dx). -/
+def shbRadius (d : Design) : Option Rat := (d.withRole .shoulderHarnessBar).head?.map (·.r)
+
+def shoulderVec (t : DriverTemplate) (r : Rat) (a : Vec3) : Rat × Rat :=
+  (a.x - t.shoulder.x, (a.z + r) - (t.shoulder.z + 100))
+
+def shoulderAngleOK (t : DriverTemplate) (r : Rat) (a : Vec3) : Bool :=
+  let v := shoulderVec t r a
+  decide (v.1 < 0) && (if decide (0 ≤ v.2) then atMost10 v.2 v.1 else atMost20 v.2 v.1)
+
+def T_2_6_1 : CheckEntry where
+  id := "T.2.6.1"
+  statement := "from the top of the template's shoulder circle rearwards to the top of the Shoulder Harness " ++
+    "Bar at each shoulder belt anchor, the belt is between 10° above and 20° below the horizontal"
+  decide d := match d.driverTemplate, shbRadius d with
+    | some t, some r => if (shoulderAnchors d).isEmpty then .unknown
+      else Tri.ofBool ((shoulderAnchors d).all fun a => shoulderAngleOK t r a.at_)
+    | _, _ => .unknown
+  explain d := match d.driverTemplate, shbRadius d with
+    | some t, some r =>
+      if (shoulderAnchors d).isEmpty then
+        [{ subject := "shoulder belts", verdict := .unknown, detail := "no point tagged shoulderBeltAnchor" }]
+      else (shoulderAnchors d).map fun a =>
+        let v := shoulderVec t r a.at_
+        let deg := Float.atan2 (ratF v.2) (ratF (rabs v.1)) * 180 / 3.141592653589793
+        { subject := a.name, verdict := Tri.ofBool (shoulderAngleOK t r a.at_),
+          detail := s!"{fmtF3 deg}° to the horizontal ({if decide (v.1 < 0) then "rearwards" else "NOT rearwards"}; " ++
+            "+10 to −20)",
+          value := some deg, bound := some (.within (-20) 10), unit := "deg" }
+    | none, _ => [{ subject := "shoulder belts", verdict := .unknown, detail := "no driver template" }]
+    | _, none => [{ subject := "shoulder belts", verdict := .unknown, detail := "no Shoulder Harness Bar" }]
+
 /-! ## Anti-submarine belts -/
 
 def antiSubAnchors (d : Design) : List NamedPoint := pointsWith d .antiSubmarineBeltAnchor

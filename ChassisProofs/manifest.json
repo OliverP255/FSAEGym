@@ -1949,12 +1949,12 @@
     "propext"
    ],
    "doc": "The checks `layout-check --frame` runs are exactly these proved ones, in order.",
-   "endLine": 160,
+   "endLine": 161,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 160,
+   "line": 161,
    "name": "Chassis.layout_frame_checks_verified",
-   "startLine": 159
+   "startLine": 160
   },
   {
    "axioms": [],
@@ -2081,12 +2081,12 @@
     "propext"
    ],
    "doc": "A pass under the input assumptions: the rule's statement holds for a design\nreached from the exported one by A-FRONT-PLANE, A-LEVEL-TUBE and A-LATERAL-PLANE, each step\nmoving points by at most 10⁻⁹ mm and changing nothing else (`idealise_close`).",
-   "endLine": 175,
+   "endLine": 176,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 172,
+   "line": 173,
    "name": "Chassis.VerifiedRule.sound_idealised",
-   "startLine": 169
+   "startLine": 170
   },
   {
    "axioms": [
@@ -2095,12 +2095,12 @@
     "propext"
    ],
    "doc": "A fail under the input assumptions: the rule's statement is false for that design.",
-   "endLine": 181,
+   "endLine": 182,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 178,
+   "line": 179,
    "name": "Chassis.VerifiedRule.refute_idealised",
-   "startLine": 177
+   "startLine": 178
   }
  ],
  "layoutChecks": [
@@ -3330,13 +3330,13 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 291,
+    "endLine": 346,
     "file": "ChassisProofs/Rules/Harness.lean",
     "kind": "def",
-    "line": 288,
+    "line": 343,
     "name": "Chassis.T_2_7_2_a.Spec",
     "source": "def T_2_7_2_a.Spec (d : Design) : Prop :=\n  match d.point? .groin with\n  | none => True\n  | some g => ∀ a ∈ antiSubAnchors d, AntiSubP g.at_ a.at_",
-    "startLine": 288
+    "startLine": 343
    },
    "specArgs": "",
    "theorem": {
@@ -3346,12 +3346,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 322,
+    "endLine": 377,
     "file": "ChassisProofs/Rules/Harness.lean",
     "kind": "theorem",
-    "line": 309,
+    "line": 364,
     "name": "Chassis.T_2_7_2_a.decides",
-    "startLine": 309
+    "startLine": 364
    },
    "via": null
   },
@@ -3366,13 +3366,13 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 333,
+    "endLine": 388,
     "file": "ChassisProofs/Rules/Harness.lean",
     "kind": "def",
-    "line": 333,
+    "line": 388,
     "name": "Chassis.T_2_4_1.Spec",
     "source": "def T_2_4_1.Spec (d : Design) : Prop := ∀ a ∈ beltAnchors d, InPrimaryP d a.at_",
-    "startLine": 333
+    "startLine": 388
    },
    "specArgs": "",
    "theorem": {
@@ -3382,12 +3382,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 365,
+    "endLine": 420,
     "file": "ChassisProofs/Rules/Harness.lean",
     "kind": "theorem",
-    "line": 355,
+    "line": 410,
     "name": "Chassis.T_2_4_1.decides",
-    "startLine": 355
+    "startLine": 410
    },
    "via": null
   },
@@ -3486,9 +3486,45 @@
     "startLine": 37
    },
    "via": null
+  },
+  {
+   "check": "Chassis.T_2_6_1",
+   "id": "T.2.6.1",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 294,
+    "file": "ChassisProofs/Rules/Harness.lean",
+    "kind": "def",
+    "line": 291,
+    "name": "Chassis.T_2_6_1.Spec",
+    "source": "def T_2_6_1.Spec (d : Design) : Prop :=\n  match d.driverTemplate, shbRadius d with\n  | some t, some r => ∀ a ∈ shoulderAnchors d, ShoulderAngleP t r a.at_\n  | _, _ => True",
+    "startLine": 291
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 335,
+    "file": "ChassisProofs/Rules/Harness.lean",
+    "kind": "theorem",
+    "line": 320,
+    "name": "Chassis.T_2_6_1.decides",
+    "startLine": 320
+   },
+   "via": null
   }
  ],
  "lean": "4.35.0",
  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
- "sourceDigest": "185adb0e746be84b105416f9b54e06f5548ba3256d119f9190d83f5640bc7707"
+ "sourceDigest": "567139fe313686bea8e4a02eba9b1780c916cb0b541c0b04477a9428af12d76a"
 }

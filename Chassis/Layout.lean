@@ -268,7 +268,7 @@ def layoutFrameChecks : List CheckEntry := layoutChecks ++ [
   T_1_4_4, T_9_2_1, T_1_5_1, IC_1_2, T_9_3_1_b,
   T_1_8, T_2_8, T_5_2, IC_2_2_2, IC_9_4_2, V_3_1_1,
   T_2_5_4_a, T_2_5_5, T_2_6_2, T_2_6_3_a, T_2_7_2_a, T_2_4_1,
-  T_3_1_9, T_3_1_3, T_3_1_4
+  T_3_1_9, T_3_1_3, T_3_1_4, T_2_6_1
 ]
 
 /-- Rules reported with their findings but decided by evidence, not geometry. -/
@@ -276,7 +276,6 @@ def evidenceOnly : List String := ["T.9.3.1.b", "IC.9.4.2"]
 
 /-- Rules that wait for parts of the car the layout does not have yet. -/
 def layoutRows : List Row := [
-  ⟨"T.2.6.1", .notYetFormalised, "shoulder belt side view angle (+10° to −20°): next in the queue"⟩,
   ⟨"T.2.5.4.b", .notYetFormalised, "lap belt centreline 0–75 mm forward of the seat back junction (should): queued"⟩,
   ⟨"F.5.6.4", .notYetFormalised, "helmet clear of the hoop lines: waits for the roll hoops"⟩,
   ⟨"T.1.1", .notYetFormalised, "cockpit templates: waits for the hoops and side structure"⟩,
@@ -310,6 +309,8 @@ def layoutTexts : List (String × String) := [
     "reservoir"),
   ("T.3.1.9", "In side view any portion of the Brake System that is mounted on the sprung part of the vehicle " ++
     "must not project below the lower surface of the chassis"),
+  ("T.2.6.1", "From the driver’s shoulders rearwards to the mounting point or structural guide, the Shoulder " ++
+    "Belt Side View Angle must be between 10° above the horizontal and 20° below the horizontal."),
   ("T.2.6.2", "The Shoulder Belt Mount Spacing must be between 175 mm and 235 mm, center to center"),
   ("T.2.6.3.a", "The Shoulder Belts must attach by one of the four: a. Wrap around the Shoulder Harness " ++
     "Mounting bar"),
