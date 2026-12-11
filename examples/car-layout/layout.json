@@ -501,15 +501,15 @@
    "min": [
     -16,
     -100,
-    764
+    754
    ],
    "max": [
-    22,
+    34,
     100,
-    1044
+    1054
    ],
    "role": "headRestraint",
-   "note": "ESTIMATE; 38 mm CONFOR CF45 foam (T.2.8.7), 200 x 280 mm; front face 25 mm from helmet back (T.2.8.6.a), contact 140 mm from each edge (T.2.8.6.b min 50); inside the rollover envelope"
+   "note": "ESTIMATE; 50 mm CONFOR CF45 foam (T.2.8.7 min 38), 200 x 300 mm (min 150 x 280); front face about 12.6 mm from the helmet back (T.2.8.6.a 0..25); inside the rollover envelope"
   },
   "fuel filler neck riser": {
    "min": [
