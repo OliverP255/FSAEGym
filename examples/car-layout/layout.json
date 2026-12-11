@@ -68,7 +68,7 @@
     150,
     760
    ],
-   "role": "other",
+   "role": "airIntake",
    "note": "ESTIMATE size; kept low and forward for the tyre surface envelope (IC.1.2)"
   },
   "fuel tank": {
@@ -82,7 +82,7 @@
     150,
     400
    ],
-   "role": "other",
+   "role": "fuelSystem",
    "note": "ESTIMATE about 12 L box between the main hoop and the seat back; firewall on the seat back"
   },
   "battery": {
@@ -96,22 +96,22 @@
     -160,
     200
    ],
-   "role": "nonCrushable",
+   "role": "lowVoltageBattery",
    "note": "ESTIMATE; right side, low, behind the seat back"
   },
   "radiator (left side pod)": {
    "min": [
-    -250,
-    310,
+    -370,
+    335,
     150
    ],
    "max": [
-    100,
-    410,
+    -20,
+    435,
     500
    ],
    "role": "other",
-   "note": "ESTIMATE; left side pod, outboard of the frame (Main Hoop outer face y 292.7)"
+   "note": "ESTIMATE; left side pod, behind the Main Hoop firewall, outboard of the frame"
   },
   "differential TRE MK2": {
    "min": [
@@ -138,7 +138,7 @@
     200,
     760
    ],
-   "role": "other",
+   "role": "seat",
    "note": "ESTIMATE envelope; seat bottom on the top of the lowest tube (T.1.5.1.a, tube z ESTIMATE)"
   },
   "pedal box": {
@@ -158,17 +158,17 @@
   },
   "steering rack": {
    "min": [
-    1140,
+    1040,
     -200,
     160
    ],
    "max": [
-    1180,
+    1080,
     200,
     200
    ],
    "role": "other",
-   "note": "ESTIMATE size; on the front axle line, under the shins and under the front upper wishbone rails"
+   "note": "go-kart rack (parts list); size ESTIMATE; 100 mm behind the front axle; ends are the inner tie rod points (steering.py)"
   },
   "anti-intrusion plate 1.5 mm steel": {
    "min": [
@@ -240,7 +240,7 @@
     230,
     180
    ],
-   "role": "other",
+   "role": "fuelSystem",
    "note": "ESTIMATE size and position; left of the fuel tank, low"
   },
   "master cylinder (front brakes)": {
@@ -299,133 +299,217 @@
    "role": "nonCrushable",
    "note": "remote reservoir; size and position ESTIMATE"
   },
-  "damper FL": {
-   "min": [
-    1135,
-    18.5,
-    455.689337
-   ],
-   "max": [
-    1185,
-    210,
-    505.689337
-   ],
-   "role": "other",
-   "note": "DNM 200 mm coil-over (components.csv); front rocker to the centre bracket; motion ratio 0.93; size ESTIMATE"
-  },
-  "rocker FL": {
-   "min": [
-    1150,
-    188,
-    403
-   ],
-   "max": [
-    1170,
-    251.407626,
-    492.689337
-   ],
-   "role": "other",
-   "note": "ESTIMATE plate rocker envelope; pivot on a tab on the frame, axis along x"
-  },
-  "damper FR": {
-   "min": [
-    1135,
-    -210,
-    455.689337
-   ],
-   "max": [
-    1185,
-    -18.5,
-    505.689337
-   ],
-   "role": "other",
-   "note": "DNM 200 mm coil-over (components.csv); front rocker to the centre bracket; motion ratio 0.93; size ESTIMATE"
-  },
-  "rocker FR": {
-   "min": [
-    1150,
-    -251.407626,
-    403
-   ],
-   "max": [
-    1170,
-    -188,
-    492.689337
-   ],
-   "role": "other",
-   "note": "ESTIMATE plate rocker envelope; pivot on a tab on the frame, axis along x"
-  },
   "damper RL": {
    "min": [
     -545,
-    48.5,
-    422.006509
+    33.5,
+    423.650301
    ],
    "max": [
     -495,
-    240,
-    472.006509
+    255,
+    473.650301
    ],
    "role": "other",
-   "note": "DNM 200 mm coil-over (components.csv); rear rocker to the centre bracket; motion ratio 0.93; size ESTIMATE"
+   "note": "DNM 200 mm coil-over (components.csv); rear; motion ratio 0.93; size ESTIMATE"
   },
   "rocker RL": {
    "min": [
-    -530,
+    -532,
     218,
     363
    ],
    "max": [
-    -510,
+    -508,
     281.645819,
-    459.006509
+    460.650301
    ],
    "role": "other",
-   "note": "ESTIMATE plate rocker envelope; pivot on a tab on the frame, axis along x"
+   "note": "ESTIMATE plate rocker envelope; pivot on a tab on the frame"
   },
   "damper RR": {
    "min": [
     -545,
-    -240,
-    422.006509
+    -255,
+    423.650301
    ],
    "max": [
     -495,
-    -48.5,
-    472.006509
+    -33.5,
+    473.650301
    ],
    "role": "other",
-   "note": "DNM 200 mm coil-over (components.csv); rear rocker to the centre bracket; motion ratio 0.93; size ESTIMATE"
+   "note": "DNM 200 mm coil-over (components.csv); rear; motion ratio 0.93; size ESTIMATE"
   },
   "rocker RR": {
    "min": [
-    -530,
+    -532,
     -281.645819,
     363
    ],
    "max": [
-    -510,
+    -508,
     -218,
-    459.006509
+    460.650301
    ],
    "role": "other",
-   "note": "ESTIMATE plate rocker envelope; pivot on a tab on the frame, axis along x"
+   "note": "ESTIMATE plate rocker envelope; pivot on a tab on the frame"
+  },
+  "damper FL": {
+   "min": [
+    988.5,
+    257.086662,
+    391.8919
+   ],
+   "max": [
+    1210,
+    307.086662,
+    441.8919
+   ],
+   "role": "other",
+   "note": "DNM 200 mm coil-over (components.csv); front, fore-aft above the bulkhead upper support; motion ratio 0.94; size ESTIMATE"
+  },
+  "rocker FL": {
+   "min": [
+    1118.089924,
+    231.200038,
+    404.8919
+   ],
+   "max": [
+    1197,
+    294.086662,
+    484.577546
+   ],
+   "role": "other",
+   "note": "ESTIMATE plate rocker envelope; pivot on a bracket from the bulkhead upper support"
+  },
+  "damper FR": {
+   "min": [
+    988.5,
+    -307.086662,
+    391.8919
+   ],
+   "max": [
+    1210,
+    -257.086662,
+    441.8919
+   ],
+   "role": "other",
+   "note": "DNM 200 mm coil-over (components.csv); front, fore-aft above the bulkhead upper support; motion ratio 0.94; size ESTIMATE"
+  },
+  "rocker FR": {
+   "min": [
+    1118.089924,
+    -294.086662,
+    404.8919
+   ],
+   "max": [
+    1197,
+    -231.200038,
+    484.577546
+   ],
+   "role": "other",
+   "note": "ESTIMATE plate rocker envelope; pivot on a bracket from the bulkhead upper support"
+  },
+  "steering column": {
+   "min": [
+    760,
+    -20,
+    200
+   ],
+   "max": [
+    1060,
+    20,
+    520
+   ],
+   "role": "other",
+   "note": "ESTIMATE envelope of the column and u-joints, wheel centre to pinion; in the T.1.2 centre band"
+  },
+  "firewall seat back": {
+   "min": [
+    175,
+    -282,
+    75
+   ],
+   "max": [
+    176,
+    282,
+    410
+   ],
+   "role": "other",
+   "note": "1.0 mm aluminium (ESTIMATE; T.1.8.3, T.1.8.4 if the battery is lithium); ahead of the fuel tank, fuel pump, ECU and battery"
+  },
+  "firewall shelf": {
+   "min": [
+    13,
+    -282,
+    410
+   ],
+   "max": [
+    176,
+    282,
+    411
+   ],
+   "role": "other",
+   "note": "1.0 mm aluminium (ESTIMATE; T.1.8.3, T.1.8.4 if the battery is lithium); over the fuel tank, Main Hoop to the seat back"
+  },
+  "firewall main hoop": {
+   "min": [
+    -14,
+    -290,
+    75
+   ],
+   "max": [
+    -13,
+    290,
+    850
+   ],
+   "role": "other",
+   "note": "1.0 mm aluminium (ESTIMATE; T.1.8.3, T.1.8.4 if the battery is lithium); behind the Main Hoop: engine, oil, coolant and the intake fuel rail; top from the T.1.8.2 sight lines"
+  },
+  "firewall radiator wing": {
+   "min": [
+    -14,
+    318,
+    150
+   ],
+   "max": [
+    -13,
+    440,
+    560
+   ],
+   "role": "other",
+   "note": "1.0 mm aluminium (ESTIMATE; T.1.8.3, T.1.8.4 if the battery is lithium); in front of the left radiator, outboard of the Main Hoop"
+  },
+  "chain guard": {
+   "min": [
+    -730,
+    95,
+    95
+   ],
+   "max": [
+    -375,
+    155,
+    316
+   ],
+   "role": "other",
+   "note": "2.66 mm steel (T.5.2.7.a), 60 mm wide >= 3 x the 520 chain (ESTIMATE 17 mm), centred on the chain plane y 125; drive (ESTIMATE 14T) to driven (ESTIMATE 40T) sprocket, ends below the sprockets (T.5.2.2.c); envelope"
   }
  },
  "points": {
   "engine output sprocket": {
    "at": [
     -420,
-    150,
+    125,
     230
    ],
    "role": "other",
-   "note": "ESTIMATE (no engine CAD in inputs); left side"
+   "note": "ESTIMATE (no engine CAD in inputs); chain plane y 125, in line with the diff sprocket"
   },
   "primary master switch": {
    "at": [
     -30,
-    -310,
+    -335,
     640
    ],
    "role": "primaryMasterSwitch",
@@ -437,7 +521,7 @@
     160,
     520
    ],
-   "role": "other",
+   "role": "control",
    "note": "beside the steering wheel (layout choice)"
   },
   "brake light": {

@@ -159,17 +159,23 @@ def report():
 
 
 # ------------------------------------------------------------------ pushrods, rockers, dampers
-# Pushrod from a bracket on the lower wishbone up to a rocker on the frame; the damper runs across
-# the car from the rocker to a centre bracket on the damper cross tube (frame.py FDX, RDX). Rocker
-# axis along x. Damper: DNM 200 mm eye to eye, stroke 57 mm (components.csv, estimate there); static
-# at mid stroke. All bracket offsets are ESTIMATE.
+# Pushrod from a bracket on the lower wishbone up to a rocker on the frame. Front: the damper lies
+# fore-aft along the bulkhead upper support, outside the T.1.2 template (|y| > 175); rear: it runs
+# across the car to a centre bracket on RDX. The rocker axis is square to both the pushrod and the
+# damper. Damper: DNM 200 mm eye to eye, stroke 57 mm (components.csv, estimate there); static at
+# mid stroke. All bracket offsets are ESTIMATE.
 DAMPER_LONG, DAMPER_STROKE = 200.0, 57.0
 DAMPER_STATIC = DAMPER_LONG - DAMPER_STROKE / 2
 MR_TARGET = 0.9      # damper / wheel: 56 mm of wheel travel uses 50 of the 57 mm stroke
-ROCKERS = {   # A: pushrod bracket on the lower arm; P: rocker pivot; rp: pushrod arm (mm); x: rocker plane
-    "front": dict(A=(1160.0, 495.0, 112.0), P=(1160.0, 200.0, 415.0), rp=55.0),
-    "rear": dict(A=(-606.0, 480.0, 115.0), P=(-520.0, 230.0, 375.0), rp=55.0),    # A ahead of the half shaft, inside the arm
+ROCKERS = {   # A: pushrod bracket on the lower arm; P: rocker pivot; rp: pushrod arm; ddir: damper from rocker to its mount
+    "front": dict(A=(1160.0, 495.0, 112.0), P=(1185.0, 245.0, 470.0), rp=55.0, ddir=(-1.0, 0.0, 0.0)),  # 27 mm above FBS_U
+    "rear": dict(A=(-606.0, 480.0, 115.0), P=(-520.0, 230.0, 375.0), rp=-55.0, ddir=(0.0, -1.0, 0.0),
+                 axis=(1.0, 0.0, 0.0)),    # A ahead of the half shaft; damper arm up, above the differential
 }
+
+
+def cross(a, b):
+    return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
 
 
 def rodrigues(p, c, axis, ang):
@@ -199,19 +205,20 @@ def solve(f, lo, hi):
 
 
 def damper_geometry(name, rd):
-    """Rocker points and damper mount for damper arm `rd` (signed, along z from the pivot)."""
+    """Rocker axis, points and damper mount for damper arm `rd` (signed)."""
     h, r = hard_points(name), ROCKERS[name]
     A, P = r["A"], r["P"]
-    d = unit(tuple(P[k] - A[k] for k in range(3)))
-    n = unit((0.0, d[2], -d[1]))                              # in the rocker plane, square to the pushrod
-    Rp = tuple(P[k] + r["rp"] * n[k] for k in range(3))
-    Rd = (P[0], P[1], P[2] + rd)
-    D = (P[0], P[1] - DAMPER_STATIC, P[2] + rd)                # centre bracket, damper across the car
-    return h, A, P, Rp, Rd, D
+    pd = unit(tuple(P[k] - A[k] for k in range(3)))
+    dd = unit(r["ddir"])
+    ax = unit(r.get("axis") or cross(pd, dd))                  # rocker axis
+    Rp = tuple(P[k] + r["rp"] * unit(cross(ax, pd))[k] for k in range(3))
+    Rd = tuple(P[k] + rd * unit(cross(ax, dd))[k] for k in range(3))
+    D = tuple(Rd[k] + DAMPER_STATIC * dd[k] for k in range(3))
+    return h, A, P, Rp, Rd, D, ax
 
 
 def damper_lengths(name, rd, travels=(-TRAVEL, -1.0, 0.0, 1.0, TRAVEL)):
-    h, A, P, Rp, Rd, D = damper_geometry(name, rd)
+    h, A, P, Rp, Rd, D, rax = damper_geometry(name, rd)
     L1, L2 = h["lower_in"]
     ax = unit(tuple(L2[k] - L1[k] for k in range(3)))
     bj0 = h["lower_bj"]
@@ -220,8 +227,8 @@ def damper_lengths(name, rd, travels=(-TRAVEL, -1.0, 0.0, 1.0, TRAVEL)):
     for dz in travels:
         phi = solve(lambda a: rodrigues(bj0, L1, ax, a)[2] - bj0[2] - dz, -0.6, 0.6) if dz else 0.0
         A2 = rodrigues(A, L1, ax, phi)
-        th = solve(lambda t: math.dist(A2, rodrigues(Rp, P, (1.0, 0.0, 0.0), t)) - rod, -0.8, 0.8) if dz else 0.0
-        out[dz] = math.dist(rodrigues(Rd, P, (1.0, 0.0, 0.0), th), D)
+        th = solve(lambda t: math.dist(A2, rodrigues(Rp, P, rax, t)) - rod, -0.8, 0.8) if dz else 0.0
+        out[dz] = math.dist(rodrigues(Rd, P, rax, th), D)
     return out
 
 
@@ -239,7 +246,7 @@ def dampers():
                 break
             rd *= MR_TARGET / mr
         L = damper_lengths(name, rd)
-        h, A, P, Rp, Rd, D = damper_geometry(name, rd)
+        h, A, P, Rp, Rd, D, rax = damper_geometry(name, rd)
         rows[name] = dict(A=A, P=P, Rp=Rp, Rd=Rd, D=D, rd=rd, lengths=L,
                           mr_bump=(L[0.0] - L[TRAVEL]) / TRAVEL, mr_rebound=(L[-TRAVEL] - L[0.0]) / TRAVEL)
     return rows

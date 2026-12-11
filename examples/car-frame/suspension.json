@@ -1,0 +1,47 @@
+{
+ "format": "fsae-suspension",
+ "formatVersion": 1,
+ "source": "suspension.py",
+ "corners": {
+  "FL": {
+   "wheelZStatic": 205.5,
+   "wheelZFullBump": 233.5,
+   "wheelZFullDroop": 177.5,
+   "damperMinMm": 143,
+   "damperMaxMm": 200,
+   "kingpinGround": [
+    1168.748866,
+    543.748866
+   ],
+   "maxSteerLeftDeg": 28,
+   "maxSteerRightDeg": 24.404235
+  },
+  "FR": {
+   "wheelZStatic": 205.5,
+   "wheelZFullBump": 233.5,
+   "wheelZFullDroop": 177.5,
+   "damperMinMm": 143,
+   "damperMaxMm": 200,
+   "kingpinGround": [
+    1168.748866,
+    -543.748866
+   ],
+   "maxSteerLeftDeg": 24.404235,
+   "maxSteerRightDeg": 28
+  },
+  "RL": {
+   "wheelZStatic": 205.5,
+   "wheelZFullBump": 233.5,
+   "wheelZFullDroop": 177.5,
+   "damperMinMm": 143,
+   "damperMaxMm": 200
+  },
+  "RR": {
+   "wheelZStatic": 205.5,
+   "wheelZFullBump": 233.5,
+   "wheelZFullDroop": 177.5,
+   "damperMinMm": 143,
+   "damperMaxMm": 200
+  }
+ }
+}
