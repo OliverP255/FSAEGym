@@ -80,10 +80,10 @@
    "max": [
     170,
     150,
-    400
+    342
    ],
    "role": "fuelSystem",
-   "note": "ESTIMATE about 12 L box between the main hoop and the seat back; firewall on the seat back"
+   "note": "ESTIMATE about 10 L box between the seat back firewall and the Main Hoop, below the upper side impact tubes (F.9.1.1)"
   },
   "battery": {
    "min": [
@@ -510,6 +510,64 @@
    ],
    "role": "headRestraint",
    "note": "ESTIMATE; 38 mm CONFOR CF45 foam (T.2.8.7), 200 x 280 mm; front face 25 mm from helmet back (T.2.8.6.a), contact 140 mm from each edge (T.2.8.6.b min 50); inside the rollover envelope"
+  },
+  "fuel filler neck riser": {
+   "min": [
+    75,
+    80,
+    342
+   ],
+   "max": [
+    115,
+    120,
+    409
+   ],
+   "role": "fuelSystem",
+   "note": "clear fuel-resistant tube, 40 OD / 38 ID (IC.5.4.1 min 35; ESTIMATE); up from the tank top"
+  },
+  "fuel filler neck run": {
+   "min": [
+    75,
+    80,
+    369
+   ],
+   "max": [
+    115,
+    353,
+    409
+   ],
+   "role": "fuelSystem",
+   "note": "clear fuel-resistant tube, 40 OD / 38 ID (IC.5.4.1 min 35; ESTIMATE); outboard under the firewall shelf, over SIU_L"
+  },
+  "fuel filler neck": {
+   "min": [
+    75,
+    313,
+    369
+   ],
+   "max": [
+    115,
+    353,
+    495
+   ],
+   "role": "fuelSystem",
+   "note": "clear fuel-resistant tube, 40 OD / 38 ID (IC.5.4.1 min 35; ESTIMATE); vertical, cap at z 495, 153 above the tank top (IC.5.4.2); also the sight tube (IC.5.4.4); fill line 12..25 below its top (IC.5.4.5)"
+  },
+  "firewall filler neck": {
+   "min": [
+    118,
+    295,
+    369
+   ],
+   "max": [
+    119,
+    365,
+    545
+   ],
+   "role": "firewall",
+   "material": "aluminum",
+   "construction": "solid",
+   "note": "1.0 mm aluminium (ESTIMATE); hides the filler neck from the driver (T.1.8.2)"
   }
  },
  "points": {
