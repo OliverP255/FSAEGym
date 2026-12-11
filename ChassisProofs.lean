@@ -18,5 +18,6 @@ import ChassisProofs.Rules.Envelope
 import ChassisProofs.Rules.Seat
 import ChassisProofs.Rules.NewChecks
 import ChassisProofs.Rules.Harness
+import ChassisProofs.Rules.Brakes
 import ChassisProofs.Idealise
 import ChassisProofs.Verified

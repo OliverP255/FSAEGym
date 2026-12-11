@@ -101,7 +101,10 @@ def F_8_6_3_b : CheckEntry where
 
 /-! ## F.8.6.3.c pedal clearance to non-crushable items -/
 
-def nonCrushables (d : Design) : List Part := d.parts.filter (·.role == .nonCrushable)
+/-- Non-crushable items (F.8.6.3.c names batteries, master cylinders and hydraulic reservoirs). -/
+def nonCrushables (d : Design) : List Part :=
+  d.parts.filter fun p => p.role == .nonCrushable || p.role == .lowVoltageBattery ||
+    p.role == .brakeMasterCylinder || p.role == .brakeReservoir
 
 def F_8_6_3_c : CheckEntry where
   id := "F.8.6.3.c"

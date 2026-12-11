@@ -33,10 +33,30 @@ Vec = Tuple[float, float, float]
 
 BOX_ROLES = ("antiIntrusionPlate", "impactAttenuator", "pedalBox", "nonCrushable", "seat", "lowVoltageBattery",
              "control", "airIntake", "fuelSystem", "firewall", "chainGuard", "headRestraint",
-             "engine", "coolant", "other")
+             "engine", "coolant", "brakeMasterCylinder", "brakeReservoir", "bodywork", "other")
 POINT_ROLES = ("brakeLight", "primaryMasterSwitch", "control", "lapBeltAnchor", "shoulderBeltAnchor",
                "antiSubmarineBeltAnchor", "groin", "other")
-BOX_OPTIONAL = ("material", "construction", "kind", "covers", "note")
+BOX_OPTIONAL = ("material", "construction", "kind", "covers", "note", "circuit", "fuelComponent",
+                "innerDiameterMm", "axisFromVerticalDeg", "clear")
+NUMERIC_FIELDS = ("innerDiameterMm", "axisFromVerticalDeg")
+BOOL_FIELDS = ("clear",)
+
+
+def _field(k: str, v):
+    """Fusion attributes are strings: numeric fields become numbers, flags become booleans."""
+    if k in NUMERIC_FIELDS:
+        try:
+            x = float(v)
+        except (TypeError, ValueError):
+            raise LayoutExportError(f"attribute {k!r} must be a number (got {v!r})")
+        return int(x) if x == int(x) else x
+    if k in BOOL_FIELDS:
+        if str(v).lower() in ("true", "1", "yes"):
+            return True
+        if str(v).lower() in ("false", "0", "no"):
+            return False
+        raise LayoutExportError(f"attribute {k!r} must be true or false (got {v!r})")
+    return v
 TEMPLATE_PARTS = {"hips": "hips", "shoulder": "shoulder", "head": "head"}
 WHEELS = ("FL", "FR", "RL", "RR")
 
@@ -82,7 +102,7 @@ def layout_from_records(records: Iterable[BodyRecord]) -> dict:
                 problems.append(f"{where}: role must be one of {', '.join(BOX_ROLES)} (got {role!r})")
                 continue
             e = {"min": _mm3(b.lo_cm), "max": _mm3(b.hi_cm), "role": role}
-            e.update({k: b.attrs[k] for k in BOX_OPTIONAL if k in b.attrs})
+            e.update({k: _field(k, b.attrs[k]) for k in BOX_OPTIONAL if k in b.attrs})
             if b.name in out["boxes"]:
                 problems.append(f"{where}: two boxes have this name")
             out["boxes"][b.name] = e

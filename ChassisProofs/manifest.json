@@ -1949,12 +1949,12 @@
     "propext"
    ],
    "doc": "The checks `layout-check --frame` runs are exactly these proved ones, in order.",
-   "endLine": 157,
+   "endLine": 160,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 157,
+   "line": 160,
    "name": "Chassis.layout_frame_checks_verified",
-   "startLine": 156
+   "startLine": 159
   },
   {
    "axioms": [],
@@ -2081,12 +2081,12 @@
     "propext"
    ],
    "doc": "A pass under the input assumptions: the rule's statement holds for a design\nreached from the exported one by A-FRONT-PLANE, A-LEVEL-TUBE and A-LATERAL-PLANE, each step\nmoving points by at most 10⁻⁹ mm and changing nothing else (`idealise_close`).",
-   "endLine": 172,
+   "endLine": 175,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 169,
+   "line": 172,
    "name": "Chassis.VerifiedRule.sound_idealised",
-   "startLine": 166
+   "startLine": 169
   },
   {
    "axioms": [
@@ -2095,12 +2095,12 @@
     "propext"
    ],
    "doc": "A fail under the input assumptions: the rule's statement is false for that design.",
-   "endLine": 178,
+   "endLine": 181,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 175,
+   "line": 178,
    "name": "Chassis.VerifiedRule.refute_idealised",
-   "startLine": 174
+   "startLine": 177
   }
  ],
  "layoutChecks": [
@@ -3390,9 +3390,105 @@
     "startLine": 355
    },
    "via": null
+  },
+  {
+   "check": "Chassis.T_3_1_9",
+   "id": "T.3.1.9",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "No brake part is lower than the lowest point of the structural tubes' surface.",
+    "endLine": 9,
+    "file": "ChassisProofs/Rules/Brakes.lean",
+    "kind": "def",
+    "line": 8,
+    "name": "Chassis.T_3_1_9.Spec",
+    "source": "/-- No brake part is lower than the lowest point of the structural tubes' surface. -/\ndef T_3_1_9.Spec (d : Design) : Prop :=\n  structural d ≠ [] → ∀ p ∈ brakeParts d, bottomR d (structural d) ≤ (p.min.z : ℝ)",
+    "startLine": 7
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 20,
+    "file": "ChassisProofs/Rules/Brakes.lean",
+    "kind": "theorem",
+    "line": 11,
+    "name": "Chassis.T_3_1_9.decides",
+    "startLine": 11
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_3_1_3",
+   "id": "T.3.1.3",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 23,
+    "file": "ChassisProofs/Rules/Brakes.lean",
+    "kind": "def",
+    "line": 22,
+    "name": "Chassis.T_3_1_3.Spec",
+    "source": "def T_3_1_3.Spec (d : Design) : Prop :=\n  HasCircuit d .brakeMasterCylinder .front ∧ HasCircuit d .brakeMasterCylinder .rear",
+    "startLine": 22
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 30,
+    "file": "ChassisProofs/Rules/Brakes.lean",
+    "kind": "theorem",
+    "line": 25,
+    "name": "Chassis.T_3_1_3.decides",
+    "startLine": 25
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_3_1_4",
+   "id": "T.3.1.4",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "Separate reservoirs for the front and rear circuits (an OEM-style reservoir is evidence,\nso only passes are claimed).",
+    "endLine": 35,
+    "file": "ChassisProofs/Rules/Brakes.lean",
+    "kind": "def",
+    "line": 34,
+    "name": "Chassis.T_3_1_4.Spec",
+    "source": "/-- Separate reservoirs for the front and rear circuits (an OEM-style reservoir is evidence,\nso only passes are claimed). -/\ndef T_3_1_4.Spec (d : Design) : Prop :=\n  HasCircuit d .brakeReservoir .front ∧ HasCircuit d .brakeReservoir .rear",
+    "startLine": 32
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 42,
+    "file": "ChassisProofs/Rules/Brakes.lean",
+    "kind": "theorem",
+    "line": 37,
+    "name": "Chassis.T_3_1_4.decides",
+    "startLine": 37
+   },
+   "via": null
   }
  ],
  "lean": "4.35.0",
  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
- "sourceDigest": "ae7b92b1792c0af4f46f7648b3f85f241274808e2c00d717e4260d72de36cbdf"
+ "sourceDigest": "185adb0e746be84b105416f9b54e06f5548ba3256d119f9190d83f5640bc7707"
 }

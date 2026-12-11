@@ -92,7 +92,7 @@ def test_current_layout(base):
     assert code == 0 and obj["scope"] == "the car layout"
     s = statuses(obj)
     assert {k: s[k] for k in CHECKED} == {k: "pass" for k in CHECKED}
-    assert s["F.8.6.3.c"] == "undetermined"      # no part is tagged nonCrushable yet
+    assert s["F.8.6.3.c"] == "pass"              # the battery counts as non-crushable (F.8.6.3.c names batteries)
     assert all(v == "not_yet_formalised" for k, v in s.items() if k not in CHECKED + ["F.8.6.3.c"])
     (f, lat) = rule(obj, "T.3.4.2.c")["readings"][0]["findings"]
     assert f["verdict"] == "yes" and f["value"] == 500 and abs(f["margin"] - (624.3200887377259 - 500)) < 1e-5   # margins are written to 6 decimals
@@ -155,7 +155,8 @@ MUTANTS = [
     ("plate aluminium 1.5 mm", lambda d: box(d, PLATE).__setitem__("material", "aluminum"), {"F.8.2.1": "fail"}),
     ("plate composite", lambda d: box(d, PLATE).__setitem__("material", "composite"), {"F.8.2.1": "undetermined"}),
     ("plate not solid", lambda d: box(d, PLATE).__setitem__("construction", "other"), {"F.8.2.1": "fail"}),
-    ("pedal box not declared full travel", lambda d: box(d, PEDALS).pop("covers"), {"F.8.6.3.a": "undetermined"}),
+    ("pedal box not declared full travel", lambda d: box(d, PEDALS).pop("covers"),
+     {"F.8.6.3.a": "undetermined", "F.8.6.3.c": "undetermined"}),
     ("wheelbase 1524.99", lambda d: [d["wheels"][w]["center"].__setitem__(0, -544.99) for w in ("RL", "RR")],
      {"V.1.2": "fail"}),
     ("front track 1500", lambda d: [d["wheels"][w]["center"].__setitem__(1, s * 750) for w, s in (("FL", 1), ("FR", -1))],
@@ -238,7 +239,7 @@ def test_rejected(run, layout, change, message):
 
 def test_text_report(ref_path):
     out = subprocess.run([CHECK, ref_path], capture_output=True, text=True, timeout=120).stdout
-    assert out.startswith("24 rules in the car layout: 1 undetermined, 10 pass, 13 not yet formalised")
+    assert out.startswith("26 rules in the car layout: 11 pass, 15 not yet formalised")
     assert "PASS T.3.4.2.c" in out and "PASS F.8.5.7.a [under A-PLATE-ON-BULKHEAD" in out
     full = subprocess.run([CHECK, ref_path, "--all"], capture_output=True, text=True, timeout=120).stdout
     assert "NOT YET FORMALISED F.8.6.3.b (pedal clearance to the bulkhead structure" in full

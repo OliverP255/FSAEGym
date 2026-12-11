@@ -176,6 +176,10 @@ inductive PartRole where
   | engine
   /-- A liquid cooling system component, for firewall line-of-sight (T.1.8). -/
   | coolant
+  /-- A brake master cylinder or brake fluid reservoir (T.3.1); also non-crushable (F.8.6.3.c). -/
+  | brakeMasterCylinder | brakeReservoir
+  /-- Bodywork, nose cone or side pod (F.8.6.1, T.7). -/
+  | bodywork
   | other
   deriving DecidableEq, Repr, Inhabited
 
@@ -192,6 +196,14 @@ inductive AttenuatorKind where
   deriving DecidableEq, Repr, Inhabited
 
 /-- An axis-aligned box `min ≤ p ≤ max` (componentwise), mm. -/
+inductive BrakeCircuit where
+  | front | rear
+  deriving DecidableEq, Repr, Inhabited
+
+inductive FuelComponent where
+  | tank | fillerNeck | sightTube | other
+  deriving DecidableEq, Repr, Inhabited
+
 structure Part where
   name : String
   role : PartRole
@@ -203,6 +215,16 @@ structure Part where
   /-- For a pedal box: the box is the envelope of the pedals at full travel and
   every adjustment position (F.8.6.3). -/
   coversFullTravel : Bool := false
+  /-- Brake circuit of a master cylinder or reservoir (T.3.1.3–4). -/
+  circuit : Option BrakeCircuit := none
+  /-- What part of the fuel system this is (F.9, IC.5). -/
+  fuelComponent : Option FuelComponent := none
+  /-- Inner diameter of a filler neck (IC.5.4.1), mm. -/
+  innerDiameterMm : Option Rat := none
+  /-- Filler neck axis from vertical (IC.5.4.2.a), degrees; absent means vertical. -/
+  axisFromVerticalDeg : Option Rat := none
+  /-- A clear filler neck that also serves as the sight tube (IC.5.4.4). -/
+  clear : Bool := false
   deriving DecidableEq, Repr, Inhabited
 
 inductive PointRole where
