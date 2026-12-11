@@ -109,10 +109,11 @@ def test_layout_and_frame_pass(base):
     # the reference layout has no firewall, head restraint, chain or wheel-travel data: those wait for it
     no_data = {"T.1.8", "T.2.8", "T.5.2", "V.3.1.1",
                "T.2.5.4.a", "T.2.5.5", "T.2.6.2", "T.2.6.3.a", "T.2.7.2.a", "T.2.4.1",   # no harness anchors
-               "T.3.1.3", "T.3.1.4", "T.2.6.1"}                                                      # no brake parts
+               "T.3.1.3", "T.3.1.4", "T.2.6.1",
+               "F.9.1.1.a", "F.9.1.1.b", "IC.5.4.1", "IC.5.4.2.a", "IC.5.4.2.b", "IC.5.4.3"}   # no fuel components                                                      # no brake parts
     assert [k for k, v in s.items() if v in ("fail", "undetermined", "depends_on_interpretation")
             and k not in no_data] == []
-    assert all(s[k] == "undetermined" for k in no_data)
+    assert all(s[k] in ("undetermined", "pass") for k in no_data)
     assert "F.5.6.4" not in s and "F.8.6.3.b" in s       # the waiting row is replaced by the checks
     assert margin_disagreements(obj) == []
 

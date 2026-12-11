@@ -1,6 +1,6 @@
 import Chassis.Parse
 import Chassis.Report
-import Chassis.Rules.Brakes
+import Chassis.Rules.Fuel
 
 /-!
 # Car layout: `layout.json` → `Design`, and the rules checked on it
@@ -268,7 +268,8 @@ def layoutFrameChecks : List CheckEntry := layoutChecks ++ [
   T_1_4_4, T_9_2_1, T_1_5_1, IC_1_2, T_9_3_1_b,
   T_1_8, T_2_8, T_5_2, IC_2_2_2, IC_9_4_2, V_3_1_1,
   T_2_5_4_a, T_2_5_5, T_2_6_2, T_2_6_3_a, T_2_7_2_a, T_2_4_1,
-  T_3_1_9, T_3_1_3, T_3_1_4, T_2_6_1
+  T_3_1_9, T_3_1_3, T_3_1_4, T_2_6_1,
+  F_9_1_2, F_9_1_1_a, F_9_1_1_b, IC_5_4_1, IC_5_4_2_a, IC_5_4_2_b, IC_5_4_3
 ]
 
 /-- Rules reported with their findings but decided by evidence, not geometry. -/
@@ -303,6 +304,20 @@ def layoutTexts : List (String × String) := [
     "the horizontal."),
   ("T.2.5.5", "With a Reclined Driving Position, the Lap Belt Side View Angle must be between 60° and 80° to " ++
     "the horizontal."),
+  ("F.9.1.1.a", "These components must be in the Primary Structure (F.1.10): Any part of the Fuel System that " ++
+    "is below the Upper Side Impact Structure"),
+  ("F.9.1.1.b", "Parts of the Fuel Tank other than the Fuel Filler Neck and Sight Tube above the Upper Side " ++
+    "Impact Structure IC.1.2"),
+  ("F.9.1.2", "In side view, any portion of the Fuel System must not project below the lower surface of the chassis"),
+  ("IC.5.4.1", "All Fuel Tanks must have a Fuel Filler Neck which must be: Minimum 35 mm inner diameter at any " ++
+    "point between the Fuel Tank and the Fuel Filler cap"),
+  ("IC.5.4.2.a", "The portion of the Fuel Filler Neck nearest to the Fuel Filler cap must be: Minimum 125 mm " ++
+    "vertical height above the top level of the Fuel Tank"),
+  ("IC.5.4.2.b", "The portion of the Fuel Filler Neck nearest to the Fuel Filler cap must be: Angled no more " ++
+    "than 30° from the vertical"),
+  ("IC.5.4.3", "The Fuel Filler Neck must be accompanied by a clear fuel resistant sight tube for reading the " ++
+    "fuel level which must be: Visible vertical height 125 mm minimum; Inside diameter 6 mm minimum; Above the " ++
+    "top surface of the Fuel Tank"),
   ("T.3.1.3", "The Brake System must have two independent hydraulic circuits A leak or failure at any point " ++
     "in the Brake System must maintain effective brake power on minimum two wheels"),
   ("T.3.1.4", "Each hydraulic circuit must have its own fluid reserve using separate reservoirs or an OEM style " ++
