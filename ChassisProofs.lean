@@ -20,5 +20,6 @@ import ChassisProofs.Rules.NewChecks
 import ChassisProofs.Rules.Harness
 import ChassisProofs.Rules.Brakes
 import ChassisProofs.Rules.Fuel
+import ChassisProofs.Rules.Bodywork
 import ChassisProofs.Idealise
 import ChassisProofs.Verified

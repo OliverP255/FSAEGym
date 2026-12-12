@@ -1,6 +1,6 @@
 import Chassis.Parse
 import Chassis.Report
-import Chassis.Rules.Fuel
+import Chassis.Rules.Bodywork
 
 /-!
 # Car layout: `layout.json` → `Design`, and the rules checked on it
@@ -269,7 +269,8 @@ def layoutFrameChecks : List CheckEntry := layoutChecks ++ [
   T_1_8, T_2_8, T_5_2, IC_2_2_2, IC_9_4_2, V_3_1_1,
   T_2_5_4_a, T_2_5_5, T_2_6_2, T_2_6_3_a, T_2_7_2_a, T_2_4_1,
   T_3_1_9, T_3_1_3, T_3_1_4, T_2_6_1,
-  F_9_1_2, F_9_1_1_a, F_9_1_1_b, IC_5_4_1, IC_5_4_2_a, IC_5_4_2_b, IC_5_4_3
+  F_9_1_2, F_9_1_1_a, F_9_1_1_b, IC_5_4_1, IC_5_4_2_a, IC_5_4_2_b, IC_5_4_3,
+  V_1_1_a, V_1_1_b, F_8_6_1
 ]
 
 /-- Rules reported with their findings but decided by evidence, not geometry. -/
@@ -304,6 +305,8 @@ def layoutTexts : List (String × String) := [
     "the horizontal."),
   ("T.2.5.5", "With a Reclined Driving Position, the Lap Belt Side View Angle must be between 60° and 80° to " ++
     "the horizontal."),
+  ("F.8.6.1", "The only items permitted forward of the Anti Intrusion Plate in front view are the Impact " ++
+    "Attenuator, fastener heads, and light bodywork / nosecones"),
   ("F.9.1.1.a", "These components must be in the Primary Structure (F.1.10): Any part of the Fuel System that " ++
     "is below the Upper Side Impact Structure"),
   ("F.9.1.1.b", "Parts of the Fuel Tank other than the Fuel Filler Neck and Sight Tube above the Upper Side " ++

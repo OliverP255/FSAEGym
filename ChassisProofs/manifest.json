@@ -1949,12 +1949,12 @@
     "propext"
    ],
    "doc": "The checks `layout-check --frame` runs are exactly these proved ones, in order.",
-   "endLine": 168,
+   "endLine": 171,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 168,
+   "line": 171,
    "name": "Chassis.layout_frame_checks_verified",
-   "startLine": 167
+   "startLine": 170
   },
   {
    "axioms": [],
@@ -2081,12 +2081,12 @@
     "propext"
    ],
    "doc": "A pass under the input assumptions: the rule's statement holds for a design\nreached from the exported one by A-FRONT-PLANE, A-LEVEL-TUBE and A-LATERAL-PLANE, each step\nmoving points by at most 10⁻⁹ mm and changing nothing else (`idealise_close`).",
-   "endLine": 183,
+   "endLine": 186,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 180,
+   "line": 183,
    "name": "Chassis.VerifiedRule.sound_idealised",
-   "startLine": 177
+   "startLine": 180
   },
   {
    "axioms": [
@@ -2095,12 +2095,12 @@
     "propext"
    ],
    "doc": "A fail under the input assumptions: the rule's statement is false for that design.",
-   "endLine": 189,
+   "endLine": 192,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 186,
+   "line": 189,
    "name": "Chassis.VerifiedRule.refute_idealised",
-   "startLine": 185
+   "startLine": 188
   }
  ],
  "layoutChecks": [
@@ -3772,9 +3772,113 @@
     "startLine": 118
    },
    "via": null
+  },
+  {
+   "check": "Chassis.V_1_1_a",
+   "id": "V.1.1.a",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 24,
+    "file": "ChassisProofs/Rules/Bodywork.lean",
+    "kind": "def",
+    "line": 24,
+    "name": "Chassis.V_1_1_a.Spec",
+    "source": "def V_1_1_a.Spec (d : Design) : Prop := ∀ b ∈ d.boxes, ∀ w ∈ d.wheels, ¬ OverTyreP b w",
+    "startLine": 24
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 33,
+    "file": "ChassisProofs/Rules/Bodywork.lean",
+    "kind": "theorem",
+    "line": 26,
+    "name": "Chassis.V_1_1_a.decides",
+    "startLine": 26
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.V_1_1_b",
+   "id": "V.1.1.b",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 74,
+    "file": "ChassisProofs/Rules/Bodywork.lean",
+    "kind": "def",
+    "line": 74,
+    "name": "Chassis.V_1_1_b.Spec",
+    "source": "def V_1_1_b.Spec (d : Design) : Prop := ∀ b ∈ d.boxes, ∀ w ∈ d.wheels, ¬ (OutboardP b w ∧ SideDiscP b w)",
+    "startLine": 74
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 88,
+    "file": "ChassisProofs/Rules/Bodywork.lean",
+    "kind": "theorem",
+    "line": 76,
+    "name": "Chassis.V_1_1_b.decides",
+    "startLine": 76
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_8_6_1",
+   "id": "F.8.6.1",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "Nothing but the attenuator or bodywork (and the plate itself) reaches forward of the plate's front face.",
+    "endLine": 99,
+    "file": "ChassisProofs/Rules/Bodywork.lean",
+    "kind": "def",
+    "line": 93,
+    "name": "Chassis.F_8_6_1.Spec",
+    "source": "/-- Nothing but the attenuator or bodywork (and the plate itself) reaches forward of the plate's front face. -/\ndef F_8_6_1.Spec (d : Design) : Prop :=\n  match d.part? .antiIntrusionPlate with\n  | some pl =>\n    (∀ p ∈ d.parts.filter (fun p => p.role != .impactAttenuator && p.role != .bodywork &&\n        p.role != .antiIntrusionPlate), ¬ AheadP pl.max.x p.min p.max) ∧\n    (∀ q ∈ d.points, ¬ AheadP pl.max.x q.at_ q.at_)\n  | none => True",
+    "startLine": 92
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 112,
+    "file": "ChassisProofs/Rules/Bodywork.lean",
+    "kind": "theorem",
+    "line": 101,
+    "name": "Chassis.F_8_6_1.decides",
+    "startLine": 101
+   },
+   "via": null
   }
  ],
  "lean": "4.35.0",
  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
- "sourceDigest": "77bdb9d2ae1d092c32d195e138b5ef8c856945c8af535fadc68444fdca30700d"
+ "sourceDigest": "043683178de7ca06cab9f71d99b4e65e603f7ad4d2c8ca9deecbe04d6e14b86a"
 }
