@@ -27,5 +27,6 @@ import ChassisProofs.Rules.CockpitTemplates
 import ChassisProofs.Rules.Steering
 import ChassisProofs.Rules.Intake
 import ChassisProofs.Rules.Ground
+import ChassisProofs.Rules.Triangulation
 import ChassisProofs.Idealise
 import ChassisProofs.Verified

@@ -1,6 +1,7 @@
 import Chassis.Rules.Sizes
 import Chassis.Rules.Geometry
 import Chassis.Rules.Structure
+import Chassis.Rules.Triangulation
 import Chassis.Rules.Template
 import Chassis.RuleText
 
@@ -29,6 +30,8 @@ def allChecks : List CheckEntry := [
   -- D. structure
   F_5_6_1, F_5_8_2, F_5_7_3, F_5_9_2, F_5_9_6, F_6_3_2, F_6_3_3, F_6_3_6, F_6_4_3, F_6_4_4_a, F_6_4_5,
   F_6_4_6_a, F_6_4_6_a_incl, F_6_2_3_count, F_6_5_1_b, F_6_6_2_a, F_6_6_2_b, F_5_10_1_a,
+  -- triangulation (F.1.17)
+  F_6_4_6_b, F_6_2_3_d, F_6_6_2, F_5_6_2, F_5_6_3, F_5_9_3,
   -- E. driver template
   F_5_6_5, F_5_6_4_a, F_5_6_4_b, F_5_6_4_c
 ]
@@ -103,21 +106,17 @@ def rows : List Row := [
   -- not yet formalised (next stages)
   ⟨"F.5.2.3*", .notYetFormalised, "support tubes for bent tubes need the triangulation model"⟩,
   ⟨"F.5.2.4", .notYetFormalised, "multiple tubes in place of a bend"⟩,
-  ⟨"F.5.6.2", .notYetFormalised, "triangulation"⟩,
-  ⟨"F.5.6.3*", .notYetFormalised, "triangulation of hoop bends"⟩,
+  ⟨"F.5.6.3.a", .information, "the option checked under F.5.6.3"⟩,
+  ⟨"F.5.6.3.b", .notApplicable, "Attachment points (F.7.8) join a monocoque to the frame; the design format describes tube frames"⟩,
   ⟨"F.5.6.4", .needsEvidence, "the team's own drivers are checked at inspection (IN.9.1); a, b and c check the 95th percentile template"⟩,
   ⟨"F.5.6.6", .needsEvidence, "the template's position (seat rearmost, pedals forward, hip centre at least 915 mm from the pedals, shoulders on the seat back, head within 25 mm of the head restraint) is taken from the design; the seat, pedals and head restraint are not in the model"⟩,
   ⟨"F.5.7.8", .notYetFormalised, "concave sections across the hoop top"⟩,
-  ⟨"F.5.9.3*", .notYetFormalised, "brace direction against hoop lean"⟩,
   ⟨"F.5.10.2", .notYetFormalised, "head restraint mounting is not in the design format"⟩,
   ⟨"F.6.2.3.a", .notYetFormalised, "needs a definition of the upper support member"⟩,
   ⟨"F.6.2.3.b", .notYetFormalised, "triangulated bracing to the Main Hoop"⟩,
   ⟨"F.6.2.3.c", .notYetFormalised, "needs a definition of the lower support member"⟩,
-  ⟨"F.6.2.3.d", .notYetFormalised, "triangulation"⟩,
   ⟨"F.6.3.5", .notYetFormalised, "extra braces for a rearward-leaning Front Hoop"⟩,
-  ⟨"F.6.4.6.b", .notYetFormalised, "triangulation"⟩,
-  ⟨"F.6.5.2*", .notYetFormalised, "bent shoulder harness bars"⟩,
-  ⟨"F.6.6.2", .notYetFormalised, "triangulation of the brace supports (sub-rules a and b are checked)"⟩
+  ⟨"F.6.5.2*", .notYetFormalised, "bent shoulder harness bars"⟩
 ]
 
 def rowFor (id : String) : Option Row := rows.find? (·.matches id)

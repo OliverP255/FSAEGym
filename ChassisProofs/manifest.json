@@ -112,12 +112,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 41,
+    "endLine": 42,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 39,
+    "line": 40,
     "name": "Chassis.roleSizeRule",
-    "startLine": 39
+    "startLine": 40
    }
   },
   {
@@ -197,12 +197,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 41,
+    "endLine": 42,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 39,
+    "line": 40,
     "name": "Chassis.roleSizeRule",
-    "startLine": 39
+    "startLine": 40
    }
   },
   {
@@ -282,12 +282,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 41,
+    "endLine": 42,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 39,
+    "line": 40,
     "name": "Chassis.roleSizeRule",
-    "startLine": 39
+    "startLine": 40
    }
   },
   {
@@ -331,12 +331,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 41,
+    "endLine": 42,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 39,
+    "line": 40,
     "name": "Chassis.roleSizeRule",
-    "startLine": 39
+    "startLine": 40
    }
   },
   {
@@ -380,12 +380,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 41,
+    "endLine": 42,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 39,
+    "line": 40,
     "name": "Chassis.roleSizeRule",
-    "startLine": 39
+    "startLine": 40
    }
   },
   {
@@ -429,12 +429,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 41,
+    "endLine": 42,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 39,
+    "line": 40,
     "name": "Chassis.roleSizeRule",
-    "startLine": 39
+    "startLine": 40
    }
   },
   {
@@ -514,12 +514,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 41,
+    "endLine": 42,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 39,
+    "line": 40,
     "name": "Chassis.roleSizeRule",
-    "startLine": 39
+    "startLine": 40
    }
   },
   {
@@ -1767,6 +1767,222 @@
    "via": null
   },
   {
+   "check": "Chassis.F_6_4_6_b",
+   "id": "F.6.4.6.b",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 47,
+    "file": "ChassisProofs/Rules/Triangulation.lean",
+    "kind": "def",
+    "line": 47,
+    "name": "Chassis.F_6_4_6_b.Spec",
+    "source": "def F_6_4_6_b.Spec (d : Design) : Prop := BaysP (siBay d) d",
+    "startLine": 47
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 192,
+    "file": "ChassisProofs/Rules/Triangulation.lean",
+    "kind": "theorem",
+    "line": 192,
+    "name": "Chassis.F_6_4_6_b.decides",
+    "startLine": 192
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_6_2_3_d",
+   "id": "F.6.2.3.d",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 48,
+    "file": "ChassisProofs/Rules/Triangulation.lean",
+    "kind": "def",
+    "line": 48,
+    "name": "Chassis.F_6_2_3_d.Spec",
+    "source": "def F_6_2_3_d.Spec (d : Design) : Prop := BaysP (supportBay d .frontBulkheadSupport) d",
+    "startLine": 48
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 193,
+    "file": "ChassisProofs/Rules/Triangulation.lean",
+    "kind": "theorem",
+    "line": 193,
+    "name": "Chassis.F_6_2_3_d.decides",
+    "startLine": 193
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_6_6_2",
+   "id": "F.6.6.2",
+   "reading": "triangulation",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 49,
+    "file": "ChassisProofs/Rules/Triangulation.lean",
+    "kind": "def",
+    "line": 49,
+    "name": "Chassis.F_6_6_2.Spec",
+    "source": "def F_6_6_2.Spec (d : Design) : Prop := BaysP (supportBay d .mainHoopBraceSupport) d",
+    "startLine": 49
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 194,
+    "file": "ChassisProofs/Rules/Triangulation.lean",
+    "kind": "theorem",
+    "line": 194,
+    "name": "Chassis.F_6_6_2.decides",
+    "startLine": 194
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_5_6_2",
+   "id": "F.5.6.2",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 50,
+    "file": "ChassisProofs/Rules/Triangulation.lean",
+    "kind": "def",
+    "line": 50,
+    "name": "Chassis.F_5_6_2.Spec",
+    "source": "def F_5_6_2.Spec (d : Design) : Prop := F_6_4_6_b.Spec d ∧ F_6_2_3_d.Spec d ∧ F_6_6_2.Spec d",
+    "startLine": 50
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 204,
+    "file": "ChassisProofs/Rules/Triangulation.lean",
+    "kind": "theorem",
+    "line": 196,
+    "name": "Chassis.F_5_6_2.decides",
+    "startLine": 196
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_5_6_3",
+   "id": "F.5.6.3",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 74,
+    "file": "ChassisProofs/Rules/Triangulation.lean",
+    "kind": "def",
+    "line": 73,
+    "name": "Chassis.F_5_6_3.Spec",
+    "source": "def F_5_6_3.Spec (d : Design) : Prop :=\n  HoopBendsP d .mainHoop .mainHoopBrace ∧ HoopBendsP d .frontHoop .frontHoopBrace",
+    "startLine": 73
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 369,
+    "file": "ChassisProofs/Rules/Triangulation.lean",
+    "kind": "theorem",
+    "line": 362,
+    "name": "Chassis.F_5_6_3.decides",
+    "startLine": 362
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_5_9_3",
+   "id": "F.5.9.3",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "On each side, each Main Hoop Brace's lower end is on the side of the hoop line the lean says.",
+    "endLine": 79,
+    "file": "ChassisProofs/Rules/Triangulation.lean",
+    "kind": "def",
+    "line": 77,
+    "name": "Chassis.F_5_9_3.Spec",
+    "source": "/-- On each side, each Main Hoop Brace's lower end is on the side of the hoop line the lean says. -/\ndef F_5_9_3.Spec (d : Design) : Prop :=\n  ∀ sd ∈ Side.all, ∃ bt, mhLine d sd = some bt ∧ ∀ m ∈ membersOn d .mainHoopBrace sd, ∃ p, braceLow d m = some p ∧\n    (0 < leanOf bt → 0 < fwdOf bt p) ∧ (leanOf bt < 0 → fwdOf bt p < 0)",
+    "startLine": 76
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 395,
+    "file": "ChassisProofs/Rules/Triangulation.lean",
+    "kind": "theorem",
+    "line": 391,
+    "name": "Chassis.F_5_9_3.decides",
+    "startLine": 391
+   },
+   "via": null
+  },
+  {
    "check": "Chassis.F_5_6_5",
    "id": "F.5.6.5",
    "reading": "",
@@ -1921,12 +2137,12 @@
     "propext"
    ],
    "doc": "The checks with proofs are exactly the checks the command runs, in order.",
-   "endLine": 103,
+   "endLine": 111,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 103,
+   "line": 111,
    "name": "Chassis.all_checks_verified",
-   "startLine": 102
+   "startLine": 110
   },
   {
    "axioms": [
@@ -1935,12 +2151,12 @@
     "propext"
    ],
    "doc": "The layout checks with proofs are exactly the checks `layout-check` runs, in order.",
-   "endLine": 127,
+   "endLine": 135,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 127,
+   "line": 135,
    "name": "Chassis.layout_checks_verified",
-   "startLine": 126
+   "startLine": 134
   },
   {
    "axioms": [
@@ -1949,32 +2165,32 @@
     "propext"
    ],
    "doc": "The checks `layout-check --frame` runs are exactly these proved ones, in order.",
-   "endLine": 196,
+   "endLine": 204,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 196,
+   "line": 204,
    "name": "Chassis.layout_frame_checks_verified",
-   "startLine": 195
+   "startLine": 203
   },
   {
    "axioms": [],
    "doc": "",
-   "endLine": 34,
+   "endLine": 35,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 33,
+   "line": 34,
    "name": "Chassis.VerifiedRule.sound",
-   "startLine": 33
+   "startLine": 34
   },
   {
    "axioms": [],
    "doc": "",
-   "endLine": 37,
+   "endLine": 38,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 36,
+   "line": 37,
    "name": "Chassis.VerifiedRule.refute",
-   "startLine": 36
+   "startLine": 37
   },
   {
    "axioms": [
@@ -2081,12 +2297,12 @@
     "propext"
    ],
    "doc": "A pass under the input assumptions: the rule's statement holds for a design\nreached from the exported one by A-FRONT-PLANE, A-LEVEL-TUBE and A-LATERAL-PLANE, each step\nmoving points by at most 10⁻⁹ mm and changing nothing else (`idealise_close`).",
-   "endLine": 211,
+   "endLine": 219,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 208,
+   "line": 216,
    "name": "Chassis.VerifiedRule.sound_idealised",
-   "startLine": 205
+   "startLine": 213
   },
   {
    "axioms": [
@@ -2095,12 +2311,12 @@
     "propext"
    ],
    "doc": "A fail under the input assumptions: the rule's statement is false for that design.",
-   "endLine": 217,
+   "endLine": 225,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 214,
+   "line": 222,
    "name": "Chassis.VerifiedRule.refute_idealised",
-   "startLine": 213
+   "startLine": 221
   }
  ],
  "layoutChecks": [
@@ -4611,5 +4827,5 @@
  ],
  "lean": "4.35.0",
  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
- "sourceDigest": "1bc42dbced7e0f95d1ff1eb08175a9c58bbc9cfcf026869ee9fe37837ddc4103"
+ "sourceDigest": "9d0dd34854a0878bbb8120bc883159ac8ba8397b8524b7f5254f819512f393b3"
 }

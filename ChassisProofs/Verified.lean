@@ -9,6 +9,7 @@ import ChassisProofs.Rules.CockpitTemplates
 import ChassisProofs.Rules.Steering
 import ChassisProofs.Rules.Intake
 import ChassisProofs.Rules.Ground
+import ChassisProofs.Rules.Triangulation
 import ChassisProofs.Idealise
 
 /-!
@@ -92,6 +93,13 @@ def verified : List VerifiedRule := [
   ⟨F_6_6_2_a, F_6_6_2_a.Spec, F_6_6_2_a.decides⟩,
   ⟨F_6_6_2_b, F_6_6_2_b.Spec, F_6_6_2_b.decides⟩,
   ⟨F_5_10_1_a, F_5_10_1_a.Spec, F_5_10_1_a.decides⟩,
+  -- triangulation (F.1.17)
+  ⟨F_6_4_6_b, F_6_4_6_b.Spec, F_6_4_6_b.decides⟩,
+  ⟨F_6_2_3_d, F_6_2_3_d.Spec, F_6_2_3_d.decides⟩,
+  ⟨F_6_6_2, F_6_6_2.Spec, F_6_6_2.decides⟩,
+  ⟨F_5_6_2, F_5_6_2.Spec, F_5_6_2.decides⟩,
+  ⟨F_5_6_3, F_5_6_3.Spec, F_5_6_3.decides⟩,
+  ⟨F_5_9_3, F_5_9_3.Spec, F_5_9_3.decides⟩,
   -- E. driver template
   ⟨F_5_6_5, F_5_6_5.Spec, F_5_6_5.decides⟩,
   ⟨F_5_6_4_a, F_5_6_4_a.Spec, F_5_6_4_a.decides⟩,

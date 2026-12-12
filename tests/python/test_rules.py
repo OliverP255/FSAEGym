@@ -75,9 +75,12 @@ def test_reference_frame_passes(base):
     assert margin_disagreements(base) == []
     s = statuses(base)
     assert [k for k, v in s.items() if v == "fail"] == []
-    assert [k for k, v in s.items() if v in ("undetermined", "depends_on_interpretation")] == []
+    # the side impact bay is two quadrilaterals and the Front Hoop bends are below its braces with no
+    # node on them (test_triangulation.py closes both)
+    assert sorted(k for k, v in s.items() if v in ("undetermined", "depends_on_interpretation")) == [
+        "F.5.6.2", "F.5.6.3", "F.6.4.6.b"]
     assert s["V.1.4.2"] == "warning"           # 87.3 mm: within the 90 mm limit, above the advised 75 mm
-    assert base["summary"]["pass"] == 46
+    assert base["summary"]["pass"] == 49
     assert all(s[k] == "pass" for k in TEMPLATE_RULES)
     assert s["F.5.6.4"] == s["F.5.6.6"] == "needs_evidence"
 
@@ -95,7 +98,8 @@ def test_reference_frame_main_hoop_base_rounding(base):
     (h,) = a["hoops"]
     assert h["role"] == "mainHoop" and h["x"] == 0 and h["points"] == 2 and 0 < h["maxMovedMm"] < 1e-12
     tagged = {r["id"]: r["asExportedStatus"] for r in base["rules"] if r["assumptions"]}
-    assert tagged == {"F.5.6.4.a": "undetermined", "F.5.6.4.b": "undetermined"}
+    # read strictly, base nodes 2.8e-13 mm behind the top lean the hoop forward, against its rearward braces
+    assert tagged == {"F.5.6.4.a": "undetermined", "F.5.6.4.b": "undetermined", "F.5.9.3": "fail"}
     assert all(r["assumptions"] in ([], ["A-FRONT-PLANE", "A-LEVEL-TUBE"]) for r in base["rules"])
 
 
@@ -149,7 +153,8 @@ MUTANTS = [
     # A leaning Main Hoop is not in a front-view plane, where the helmet line
     # rules are formalised: they become undetermined (never a false verdict).
     ("Main Hoop leaning forward 11 degrees", dict(MH_LEAN_X=1050 * tan(11)),
-     {"F.5.8.3.a": "fail", "F.5.6.4.a": "undetermined", "F.5.6.4.b": "undetermined"}),
+     # its braces run rearward, against the lean
+     {"F.5.8.3.a": "fail", "F.5.6.4.a": "undetermined", "F.5.6.4.b": "undetermined", "F.5.9.3": "fail"}),
     ("Main Hoop leaning rearward 11 degrees", dict(MH_LEAN_X=-1050 * tan(11)),
      {"F.5.8.3.a": "fail", "F.5.8.3.b": "fail", "F.5.6.4.a": "undetermined", "F.5.6.4.b": "undetermined"}),
     ("bend radius 2.9 x OD", dict(MH_FILLET=2.9 * 25.4), {"F.5.2.1": "fail"}),
@@ -316,7 +321,8 @@ def test_leaning_hoop_strict_is_undetermined(checker):
     so their side-view tangents cannot be proved within 10 degrees:
     undetermined, never a false pass."""
     code, obj, _ = checker(refframe.build(**LEAN_99), "--strict")
-    assert code == 0 and obj["mode"] == "strict"
+    # exit 1: the hoop leans forward and its braces run rearward (F.5.9.3)
+    assert code == 1 and obj["mode"] == "strict" and rule(obj, "F.5.9.3")["status"] == "fail"
     r = rule(obj, "F.5.8.3.a")
     assert r["status"] == "undetermined" and r["assumptions"] == []
     v = [f["verdict"] for rr in r["readings"] for f in rr["findings"]]
@@ -333,7 +339,7 @@ def test_leaning_hoop_passes_under_lateral_plane(checker):
     exactly as in strict mode, untagged."""
     _, strict, _ = checker(refframe.build(**LEAN_99), "--strict")
     code, obj, _ = checker(refframe.build(**LEAN_99))
-    assert code == 0 and obj["mode"] == "default"
+    assert code == 1 and obj["mode"] == "default" and rule(obj, "F.5.9.3")["status"] == "fail"
     r = rule(obj, "F.5.8.3.a")
     assert r["status"] == "pass"
     assert r["assumptions"] == ["A-LEVEL-TUBE", "A-LATERAL-PLANE"] and r["asExportedStatus"] == "undetermined"
@@ -459,7 +465,7 @@ def test_front_plane_text_report(checker):
         out = subprocess.run([CHECK, path], capture_output=True, text=True, timeout=120).stdout
     finally:
         os.unlink(path)
-    assert "Assumptions A-FRONT-PLANE, A-LEVEL-TUBE applied: 2 rule(s) change verdict" in out
+    assert "Assumptions A-FRONT-PLANE, A-LEVEL-TUBE applied: 3 rule(s) change verdict" in out
     assert "  A-FRONT-PLANE: mainHoop 2 point(s) moved onto x = 0.000 (at most 2.8e-13 mm)" in out
     assert "PASS F.5.6.4.a [under A-FRONT-PLANE, A-LEVEL-TUBE; as exported: undetermined]" in out
 

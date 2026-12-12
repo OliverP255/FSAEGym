@@ -32,6 +32,7 @@ DEFAULTS = dict(
     SECTION={},               # member id -> (od, wall) override
     MATERIAL={},              # member id -> material override
     DROP=(),                  # member ids to leave out
+    EXTRA=(),                 # extra members: (id, role, size, [points])
     # F.5.6.5 driver template: hip centre (x, z), seat back and neck angles from vertical (deg); None for no template
     TEMPLATE=dict(hip=(487.5, 200.0), back=40.0, neck=15.0),
 )
@@ -91,6 +92,8 @@ def members(p: Dict) -> List[dict]:
         M(name, "frontBulkhead", "B", pts)
     side("R", -1)
     side("L", +1)
+    for mid, role, size, pts in p["EXTRA"]:
+        M(mid, role, size, pts)
     return [m for m in out if m["id"] not in p["DROP"]]
 
 
