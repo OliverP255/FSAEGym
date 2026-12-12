@@ -1,6 +1,6 @@
 import Chassis.Parse
 import Chassis.Report
-import Chassis.Rules.LapPosition
+import Chassis.Rules.CockpitTemplates
 
 /-!
 # Car layout: `layout.json` → `Design`, and the rules checked on it
@@ -48,7 +48,7 @@ def partRoles : List (String × PartRole) :=
    ("fuelSystem", .fuelSystem), ("firewall", .firewall), ("chainGuard", .chainGuard),
    ("headRestraint", .headRestraint), ("engine", .engine), ("coolant", .coolant),
    ("brakeMasterCylinder", .brakeMasterCylinder), ("brakeReservoir", .brakeReservoir), ("bodywork", .bodywork), ("jackingPoint", .jackingPoint),
-   ("other", .other)]
+   ("steeringColumn", .steeringColumn), ("other", .other)]
 def circuits : List (String × BrakeCircuit) := [("front", .front), ("rear", .rear)]
 def fuelComponents : List (String × FuelComponent) :=
   [("tank", .tank), ("fillerNeck", .fillerNeck), ("sightTube", .sightTube), ("other", .other)]
@@ -60,7 +60,8 @@ def kinds : List (String × AttenuatorKind) :=
 def pointRoles : List (String × PointRole) :=
   [("brakeLight", .brakeLight), ("primaryMasterSwitch", .primaryMasterSwitch), ("control", .control),
    ("lapBeltAnchor", .lapBeltAnchor), ("shoulderBeltAnchor", .shoulderBeltAnchor),
-   ("antiSubmarineBeltAnchor", .antiSubmarineBeltAnchor), ("groin", .groin), ("exhaustOutlet", .exhaustOutlet), ("other", .other)]
+   ("antiSubmarineBeltAnchor", .antiSubmarineBeltAnchor), ("groin", .groin), ("exhaustOutlet", .exhaustOutlet),
+   ("steeringWheel", .steeringWheel), ("other", .other)]
 
 def optEnum (path : String) (kvs : List (String × Json)) (k what : String) (pairs : List (String × α)) :
     M (Option α) := do
@@ -272,7 +273,7 @@ def layoutFrameChecks : List CheckEntry := layoutChecks ++ [
   F_9_1_2, F_9_1_1_a, F_9_1_1_b, IC_5_4_1, IC_5_4_2_a, IC_5_4_2_b, IC_5_4_3,
   V_1_1_a, V_1_1_b, F_8_6_1,
   VE_2_1_2_d, VE_2_1_2_e, VE_2_1_2_f, VE_2_1_2_g, VE_2_1_2_h, VE_2_1_2_i, IC_7_2_2_a, IC_7_2_2_b,
-  T_2_5_4_b
+  T_2_5_4_b, T_1_1, T_1_2
 ]
 
 /-- Rules reported with their findings but decided by evidence, not geometry. -/
@@ -281,8 +282,6 @@ def evidenceOnly : List String := ["T.9.3.1.b", "IC.9.4.2"]
 /-- Rules that wait for parts of the car the layout does not have yet. -/
 def layoutRows : List Row := [
   ⟨"F.5.6.4", .notYetFormalised, "helmet clear of the hoop lines: waits for the roll hoops"⟩,
-  ⟨"T.1.1", .notYetFormalised, "cockpit templates: waits for the hoops and side structure"⟩,
-  ⟨"T.1.2", .notYetFormalised, "cockpit templates: waits for the hoops and side structure"⟩,
   ⟨"T.1.5.1", .notYetFormalised, "seat height: waits for the side impact structure"⟩,
   ⟨"F.8.5.6.a", .notYetFormalised, "attenuator height: waits for the lower side impact structure"⟩,
   ⟨"F.8.6.3.b", .notYetFormalised, "pedal clearance to the bulkhead structure: waits for the front bulkhead"⟩,
@@ -306,6 +305,15 @@ def layoutTexts : List (String × String) := [
     "the horizontal."),
   ("T.2.5.5", "With a Reclined Driving Position, the Lap Belt Side View Angle must be between 60° and 80° to " ++
     "the horizontal."),
+  ("T.1.1", "The template shown below must pass through the cockpit opening. The template will be held " ++
+    "horizontally, parallel to the ground, and inserted vertically from a height above any Primary Structure or " ++
+    "bodywork that is between the Front Hoop and the Main Hoop until it meets the two of: Has passed 25 mm below " ++
+    "the lowest point of the top of the Side Impact Structure; Is less than or equal to 320 mm above the lowest " ++
+    "point in the cockpit"),
+  ("T.1.2", "The cockpit must have a free internal cross section. The template shown below must pass through the " ++
+    "cockpit. The template will be held vertically and inserted into the cockpit opening rearward of the rearmost " ++
+    "portion of the steering column, then passed horizontally through the cockpit to a point 100 mm rearwards of " ++
+    "the face of the rearmost pedal when in the inoperative position"),
   ("T.2.5.4.b", "With an Upright Driving Position: The centerline of the Lap Belt at the seat bottom should be " ++
     "between 0 – 75 mm forward of the seat back to seat bottom junction."),
   ("VE.2.1.2.d", "The Jacking Point must be: Oriented laterally and perpendicular to the centerline of the vehicle"),

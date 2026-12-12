@@ -26,3 +26,4 @@ import Chassis.Rules.Fuel
 import Chassis.Rules.Bodywork
 import Chassis.Rules.Jacking
 import Chassis.Rules.LapPosition
+import Chassis.Rules.CockpitTemplates

@@ -23,5 +23,6 @@ import ChassisProofs.Rules.Fuel
 import ChassisProofs.Rules.Bodywork
 import ChassisProofs.Rules.Jacking
 import ChassisProofs.Rules.LapPosition
+import ChassisProofs.Rules.CockpitTemplates
 import ChassisProofs.Idealise
 import ChassisProofs.Verified

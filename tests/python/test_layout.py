@@ -239,7 +239,7 @@ def test_rejected(run, layout, change, message):
 
 def test_text_report(ref_path):
     out = subprocess.run([CHECK, ref_path], capture_output=True, text=True, timeout=120).stdout
-    assert out.startswith("24 rules in the car layout: 11 pass, 13 not yet formalised")
+    assert out.startswith("22 rules in the car layout: 11 pass, 11 not yet formalised")
     assert "PASS T.3.4.2.c" in out and "PASS F.8.5.7.a [under A-PLATE-ON-BULKHEAD" in out
     full = subprocess.run([CHECK, ref_path, "--all"], capture_output=True, text=True, timeout=120).stdout
     assert "NOT YET FORMALISED F.8.6.3.b (pedal clearance to the bulkhead structure" in full

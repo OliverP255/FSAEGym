@@ -182,6 +182,8 @@ inductive PartRole where
   | bodywork
   /-- The rear Jacking Point (VE.2.1): the envelope of its frame tube, used to find that tube. -/
   | jackingPoint
+  /-- The steering column (T.1.1.4.a: may be removed for the T.1.1 template). -/
+  | steeringColumn
   | other
   deriving DecidableEq, Repr, Inhabited
 
@@ -239,6 +241,8 @@ inductive PointRole where
   | groin
   /-- An Exhaust Outlet (IC.7.2.2). -/
   | exhaustOutlet
+  /-- A point on the steering wheel (T.1.1.4.a, T.1.2.3.b: the wheel may be removed). -/
+  | steeringWheel
   | other
   deriving DecidableEq, Repr, Inhabited
 
