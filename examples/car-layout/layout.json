@@ -428,8 +428,8 @@
     20,
     520
    ],
-   "role": "other",
-   "note": "ESTIMATE envelope of the column and u-joints, wheel centre to pinion; in the T.1.2 centre band"
+   "role": "steeringColumn",
+   "note": "ESTIMATE envelope of the column and u-joints, wheel centre to pinion; in the T.1.2 centre band; excluded from T.1.1 by T.1.1.4.a"
   },
   "firewall seat back": {
    "min": [
@@ -647,12 +647,12 @@
   },
   "cockpit main switch": {
    "at": [
-    790,
-    160,
-    520
+    800,
+    235,
+    480
    ],
    "role": "control",
-   "note": "beside the steering wheel (layout choice)"
+   "note": "cockpit shutdown control on the dash, left of the wheel rim and outboard of the T.1.1 and T.1.2 templates (layout choice)"
   },
   "brake light": {
    "at": [
@@ -669,7 +669,7 @@
     0.0,
     520
    ],
-   "role": "other",
+   "role": "steeringWheel",
    "note": "layout choice"
   },
   "lap belt anchor L": {
