@@ -4,7 +4,7 @@ import ChassisProofs.Rules.Structure
 import ChassisProofs.Rules.Template
 import ChassisProofs.Rules.Envelope
 import ChassisProofs.Rules.Seat
-import ChassisProofs.Rules.Bodywork
+import ChassisProofs.Rules.Jacking
 import ChassisProofs.Idealise
 
 /-!
@@ -162,7 +162,15 @@ def layoutFrameExtra : List VerifiedRule := [
   ⟨IC_5_4_3, IC_5_4_3.Spec, IC_5_4_3.decides⟩,
   ⟨V_1_1_a, V_1_1_a.Spec, V_1_1_a.decides⟩,
   ⟨V_1_1_b, V_1_1_b.Spec, V_1_1_b.decides⟩,
-  ⟨F_8_6_1, F_8_6_1.Spec, F_8_6_1.decides⟩
+  ⟨F_8_6_1, F_8_6_1.Spec, F_8_6_1.decides⟩,
+  ⟨VE_2_1_2_d, VE_2_1_2_d.Spec, VE_2_1_2_d.decides⟩,
+  ⟨VE_2_1_2_e, VE_2_1_2_e.Spec, VE_2_1_2_e.decides⟩,
+  ⟨VE_2_1_2_f, VE_2_1_2_f.Spec, VE_2_1_2_f.decides⟩,
+  ⟨VE_2_1_2_g, VE_2_1_2_g.Spec, VE_2_1_2_g.decides⟩,
+  ⟨VE_2_1_2_h, VE_2_1_2_h.Spec, VE_2_1_2_h.decides⟩,
+  ⟨VE_2_1_2_i, VE_2_1_2_i.Spec, VE_2_1_2_i.decides⟩,
+  ⟨IC_7_2_2_a, IC_7_2_2_a.Spec, IC_7_2_2_a.decides⟩,
+  ⟨IC_7_2_2_b, IC_7_2_2_b.Spec, IC_7_2_2_b.decides⟩
 ]
 
 def layoutFrameVerified : List VerifiedRule := layoutVerified ++ layoutFrameExtra

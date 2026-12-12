@@ -180,6 +180,8 @@ inductive PartRole where
   | brakeMasterCylinder | brakeReservoir
   /-- Bodywork, nose cone or side pod (F.8.6.1, T.7). -/
   | bodywork
+  /-- The rear Jacking Point (VE.2.1): the envelope of its frame tube, used to find that tube. -/
+  | jackingPoint
   | other
   deriving DecidableEq, Repr, Inhabited
 
@@ -235,6 +237,8 @@ inductive PointRole where
   | lapBeltAnchor | shoulderBeltAnchor | antiSubmarineBeltAnchor
   /-- Where the anti-submarine belts leave the driver (T.2.7.2). -/
   | groin
+  /-- An Exhaust Outlet (IC.7.2.2). -/
+  | exhaustOutlet
   | other
   deriving DecidableEq, Repr, Inhabited
 

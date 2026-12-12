@@ -1949,12 +1949,12 @@
     "propext"
    ],
    "doc": "The checks `layout-check --frame` runs are exactly these proved ones, in order.",
-   "endLine": 171,
+   "endLine": 179,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 171,
+   "line": 179,
    "name": "Chassis.layout_frame_checks_verified",
-   "startLine": 170
+   "startLine": 178
   },
   {
    "axioms": [],
@@ -2081,12 +2081,12 @@
     "propext"
    ],
    "doc": "A pass under the input assumptions: the rule's statement holds for a design\nreached from the exported one by A-FRONT-PLANE, A-LEVEL-TUBE and A-LATERAL-PLANE, each step\nmoving points by at most 10⁻⁹ mm and changing nothing else (`idealise_close`).",
-   "endLine": 186,
+   "endLine": 194,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 183,
+   "line": 191,
    "name": "Chassis.VerifiedRule.sound_idealised",
-   "startLine": 180
+   "startLine": 188
   },
   {
    "axioms": [
@@ -2095,12 +2095,12 @@
     "propext"
    ],
    "doc": "A fail under the input assumptions: the rule's statement is false for that design.",
-   "endLine": 192,
+   "endLine": 200,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 189,
+   "line": 197,
    "name": "Chassis.VerifiedRule.refute_idealised",
-   "startLine": 188
+   "startLine": 196
   }
  ],
  "layoutChecks": [
@@ -3876,9 +3876,296 @@
     "startLine": 101
    },
    "via": null
+  },
+  {
+   "check": "Chassis.VE_2_1_2_d",
+   "id": "VE.2.1.2.d",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 35,
+    "file": "ChassisProofs/Rules/Jacking.lean",
+    "kind": "def",
+    "line": 33,
+    "name": "Chassis.VE_2_1_2_d.Spec",
+    "source": "def VE_2_1_2_d.Spec (d : Design) : Prop :=\n  ∀ t, jack? d = some t → ∃ i j, t.m.segments = [.line i j] ∧ (d.pos i).x = (d.pos j).x ∧\n    (d.pos i).z = (d.pos j).z ∧ (d.pos i).y ≠ (d.pos j).y",
+    "startLine": 33
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 45,
+    "file": "ChassisProofs/Rules/Jacking.lean",
+    "kind": "theorem",
+    "line": 37,
+    "name": "Chassis.VE_2_1_2_d.decides",
+    "startLine": 37
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.VE_2_1_2_e",
+   "id": "VE.2.1.2.e",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 50,
+    "file": "ChassisProofs/Rules/Jacking.lean",
+    "kind": "def",
+    "line": 47,
+    "name": "Chassis.VE_2_1_2_e.Spec",
+    "source": "def VE_2_1_2_e.Spec (d : Design) : Prop :=\n  match jack? d with\n  | some t => 25 ≤ t.m.profile.od ∧ t.m.profile.od ≤ 30 ∧ t.m.profile.shape = .round\n  | none => True",
+    "startLine": 47
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 59,
+    "file": "ChassisProofs/Rules/Jacking.lean",
+    "kind": "theorem",
+    "line": 52,
+    "name": "Chassis.VE_2_1_2_e.decides",
+    "startLine": 52
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.VE_2_1_2_f",
+   "id": "VE.2.1.2.f",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 192,
+    "file": "ChassisProofs/Rules/Jacking.lean",
+    "kind": "def",
+    "line": 189,
+    "name": "Chassis.VE_2_1_2_f.Spec",
+    "source": "def VE_2_1_2_f.Spec (d : Design) : Prop :=\n  match jack? d with\n  | some t => ∃ y1 : ℚ, t.ya ≤ y1 ∧ y1 + 280 ≤ t.yb ∧ RegionClear d t (underRegion t y1)\n  | none => True",
+    "startLine": 189
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 207,
+    "file": "ChassisProofs/Rules/Jacking.lean",
+    "kind": "theorem",
+    "line": 194,
+    "name": "Chassis.VE_2_1_2_f.decides",
+    "startLine": 194
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.VE_2_1_2_g",
+   "id": "VE.2.1.2.g",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 212,
+    "file": "ChassisProofs/Rules/Jacking.lean",
+    "kind": "def",
+    "line": 209,
+    "name": "Chassis.VE_2_1_2_g.Spec",
+    "source": "def VE_2_1_2_g.Spec (d : Design) : Prop :=\n  match jack? d with\n  | some t => ∃ y1 : ℚ, t.ya ≤ y1 ∧ y1 + 300 ≤ t.yb ∧ RegionClear d t (behindRegion t y1)\n  | none => True",
+    "startLine": 209
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 227,
+    "file": "ChassisProofs/Rules/Jacking.lean",
+    "kind": "theorem",
+    "line": 214,
+    "name": "Chassis.VE_2_1_2_g.decides",
+    "startLine": 214
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.VE_2_1_2_h",
+   "id": "VE.2.1.2.h",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 64,
+    "file": "ChassisProofs/Rules/Jacking.lean",
+    "kind": "def",
+    "line": 61,
+    "name": "Chassis.VE_2_1_2_h.Spec",
+    "source": "def VE_2_1_2_h.Spec (d : Design) : Prop :=\n  match jack? d with\n  | some t => 75 ≤ t.z - t.r\n  | none => True",
+    "startLine": 61
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 73,
+    "file": "ChassisProofs/Rules/Jacking.lean",
+    "kind": "theorem",
+    "line": 66,
+    "name": "Chassis.VE_2_1_2_h.decides",
+    "startLine": 66
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.VE_2_1_2_i",
+   "id": "VE.2.1.2.i",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 337,
+    "file": "ChassisProofs/Rules/Jacking.lean",
+    "kind": "def",
+    "line": 333,
+    "name": "Chassis.VE_2_1_2_i.Spec",
+    "source": "def VE_2_1_2_i.Spec (d : Design) : Prop :=\n  match jack? d, pivotX? d, rearDroop? d with\n  | some t, some px, some ws => (liftOf t px).ok →\n      ∀ wd ∈ ws, (wd.1.radius : ℝ) < (liftOf t px).height (wd.1.center.x - px : ℚ) wd.2\n  | _, _, _ => True",
+    "startLine": 333
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 354,
+    "file": "ChassisProofs/Rules/Jacking.lean",
+    "kind": "theorem",
+    "line": 339,
+    "name": "Chassis.VE_2_1_2_i.decides",
+    "startLine": 339
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.IC_7_2_2_a",
+   "id": "IC.7.2.2.a",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 358,
+    "file": "ChassisProofs/Rules/Jacking.lean",
+    "kind": "def",
+    "line": 358,
+    "name": "Chassis.IC_7_2_2_a.Spec",
+    "source": "def IC_7_2_2_a.Spec (d : Design) : Prop := ∀ o ∈ outlets d, ∀ x ∈ rearXs d, x - 450 ≤ o.at_.x",
+    "startLine": 358
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 366,
+    "file": "ChassisProofs/Rules/Jacking.lean",
+    "kind": "theorem",
+    "line": 360,
+    "name": "Chassis.IC_7_2_2_a.decides",
+    "startLine": 360
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.IC_7_2_2_b",
+   "id": "IC.7.2.2.b",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 368,
+    "file": "ChassisProofs/Rules/Jacking.lean",
+    "kind": "def",
+    "line": 368,
+    "name": "Chassis.IC_7_2_2_b.Spec",
+    "source": "def IC_7_2_2_b.Spec (d : Design) : Prop := ∀ o ∈ outlets d, o.at_.z ≤ 600",
+    "startLine": 368
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 376,
+    "file": "ChassisProofs/Rules/Jacking.lean",
+    "kind": "theorem",
+    "line": 370,
+    "name": "Chassis.IC_7_2_2_b.decides",
+    "startLine": 370
+   },
+   "via": null
   }
  ],
  "lean": "4.35.0",
  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
- "sourceDigest": "a478b4a7fda6d9419a1160e40871903fa0f3f1b76e5f9c3f8170cb743d94a0d0"
+ "sourceDigest": "db69f3600a96c7ec3098c859423be0756f8888d3d7565133d2ca11c6849453d0"
 }

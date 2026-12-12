@@ -1,6 +1,6 @@
 import Chassis.Parse
 import Chassis.Report
-import Chassis.Rules.Bodywork
+import Chassis.Rules.Jacking
 
 /-!
 # Car layout: `layout.json` → `Design`, and the rules checked on it
@@ -47,7 +47,7 @@ def partRoles : List (String × PartRole) :=
    ("seat", .seat), ("lowVoltageBattery", .lowVoltageBattery), ("control", .control), ("airIntake", .airIntake),
    ("fuelSystem", .fuelSystem), ("firewall", .firewall), ("chainGuard", .chainGuard),
    ("headRestraint", .headRestraint), ("engine", .engine), ("coolant", .coolant),
-   ("brakeMasterCylinder", .brakeMasterCylinder), ("brakeReservoir", .brakeReservoir), ("bodywork", .bodywork),
+   ("brakeMasterCylinder", .brakeMasterCylinder), ("brakeReservoir", .brakeReservoir), ("bodywork", .bodywork), ("jackingPoint", .jackingPoint),
    ("other", .other)]
 def circuits : List (String × BrakeCircuit) := [("front", .front), ("rear", .rear)]
 def fuelComponents : List (String × FuelComponent) :=
@@ -60,7 +60,7 @@ def kinds : List (String × AttenuatorKind) :=
 def pointRoles : List (String × PointRole) :=
   [("brakeLight", .brakeLight), ("primaryMasterSwitch", .primaryMasterSwitch), ("control", .control),
    ("lapBeltAnchor", .lapBeltAnchor), ("shoulderBeltAnchor", .shoulderBeltAnchor),
-   ("antiSubmarineBeltAnchor", .antiSubmarineBeltAnchor), ("groin", .groin), ("other", .other)]
+   ("antiSubmarineBeltAnchor", .antiSubmarineBeltAnchor), ("groin", .groin), ("exhaustOutlet", .exhaustOutlet), ("other", .other)]
 
 def optEnum (path : String) (kvs : List (String × Json)) (k what : String) (pairs : List (String × α)) :
     M (Option α) := do
@@ -270,7 +270,8 @@ def layoutFrameChecks : List CheckEntry := layoutChecks ++ [
   T_2_5_4_a, T_2_5_5, T_2_6_2, T_2_6_3_a, T_2_7_2_a, T_2_4_1,
   T_3_1_9, T_3_1_3, T_3_1_4, T_2_6_1,
   F_9_1_2, F_9_1_1_a, F_9_1_1_b, IC_5_4_1, IC_5_4_2_a, IC_5_4_2_b, IC_5_4_3,
-  V_1_1_a, V_1_1_b, F_8_6_1
+  V_1_1_a, V_1_1_b, F_8_6_1,
+  VE_2_1_2_d, VE_2_1_2_e, VE_2_1_2_f, VE_2_1_2_g, VE_2_1_2_h, VE_2_1_2_i, IC_7_2_2_a, IC_7_2_2_b
 ]
 
 /-- Rules reported with their findings but decided by evidence, not geometry. -/
@@ -305,6 +306,18 @@ def layoutTexts : List (String × String) := [
     "the horizontal."),
   ("T.2.5.5", "With a Reclined Driving Position, the Lap Belt Side View Angle must be between 60° and 80° to " ++
     "the horizontal."),
+  ("VE.2.1.2.d", "The Jacking Point must be: Oriented laterally and perpendicular to the centerline of the vehicle"),
+  ("VE.2.1.2.e", "The Jacking Point must be: Made from round, 25 - 30 mm OD aluminum or steel tube"),
+  ("VE.2.1.2.f", "The Jacking Point must be: Exposed around the lower 180° of its circumference over a minimum " ++
+    "length of 280 mm"),
+  ("VE.2.1.2.g", "The Jacking Point must be: Access from the rear of the tube must be unobstructed for 300 mm or " ++
+    "more of its length"),
+  ("VE.2.1.2.h", "The Jacking Point must be: The height of the tube must give 75 mm minimum clearance from the " ++
+    "bottom of the tube to the ground"),
+  ("VE.2.1.2.i", "The Jacking Point must be: When the vehicle is raised to where the bottom of the tube is 200 mm " ++
+    "above ground, the wheels do not touch the ground when they are in full rebound"),
+  ("IC.7.2.2.a", "The Exhaust Outlet(s) must be: No more than 45 cm aft of the centerline of the rear axle"),
+  ("IC.7.2.2.b", "The Exhaust Outlet(s) must be: No more than 60 cm above the ground."),
   ("F.8.6.1", "The only items permitted forward of the Anti Intrusion Plate in front view are the Impact " ++
     "Attenuator, fastener heads, and light bodywork / nosecones"),
   ("F.9.1.1.a", "These components must be in the Primary Structure (F.1.10): Any part of the Fuel System that " ++

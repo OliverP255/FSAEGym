@@ -24,3 +24,4 @@ import Chassis.Rules.Harness
 import Chassis.Rules.Brakes
 import Chassis.Rules.Fuel
 import Chassis.Rules.Bodywork
+import Chassis.Rules.Jacking
