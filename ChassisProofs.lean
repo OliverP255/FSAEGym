@@ -26,5 +26,6 @@ import ChassisProofs.Rules.LapPosition
 import ChassisProofs.Rules.CockpitTemplates
 import ChassisProofs.Rules.Steering
 import ChassisProofs.Rules.Intake
+import ChassisProofs.Rules.Ground
 import ChassisProofs.Idealise
 import ChassisProofs.Verified

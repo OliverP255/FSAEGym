@@ -116,7 +116,8 @@ def test_layout_and_frame_pass(base):
                "T.2.5.4.b",                                                      # no brake parts
                "T.1.1",                        # the reference frame's side tubes are narrower than the template
                "V.3.2.4.a",                    # no steering axis data
-               "IC.2.4.2", "IC.2.4.3", "IC.3.1.1"}   # no declared intake components
+               "IC.2.4.2", "IC.2.4.3", "IC.3.1.1",   # no declared intake components
+               "V.1.4.1"}                      # no wheel travel
     assert [k for k, v in s.items() if v in ("fail", "undetermined", "depends_on_interpretation")
             and k not in no_data] == []
     assert all(s[k] in ("undetermined", "pass") for k in no_data)
@@ -425,3 +426,33 @@ def test_intake_declarations(run, layout, frame, lay_args, rid, status):
     code, obj, err = run(lay, with_diagonal(frame))
     assert obj is not None, err
     assert statuses(obj)[rid] == status, rule(obj, rid)
+
+
+def travel_suspension(bump=25, droop=25):
+    corners = {k: {"wheelZStatic": 228.6, "wheelZFullBump": 228.6 + bump, "wheelZFullDroop": 228.6 - droop}
+               for k in ("FL", "FR", "RL", "RR")}
+    return {"format": "fsae-suspension", "formatVersion": 1, "corners": corners}
+
+
+def test_ground_clearance_over_the_travel(run, layout, frame):
+    code, obj, err = run_with_suspension(run, layout, frame, travel_suspension())
+    assert obj is not None, err
+    r = rule(obj, "V.1.4.1")
+    assert r["status"] == "pass", r
+    assert rule(obj, "V.1.4.2.a")["status"] == "needs_evidence"
+
+
+def test_ground_clearance_with_too_much_bump(run, layout, frame):
+    code, obj, err = run_with_suspension(run, layout, frame, travel_suspension(bump=200))
+    assert rule(obj, "V.1.4.1")["status"] == "undetermined"
+
+
+def test_ground_clearance_counts_pitch(run, layout, frame):
+    # 7 mm up at the front overhang: clear of 5 mm heave, but pitching front bump 5 + rear droop 5 drops it
+    # 7.4 mm there (5 + 10 * 390 / 1630); with no droop the drop is 6.2 mm
+    lay = copy.deepcopy(layout)
+    lay["boxes"]["splitter"] = {"min": [1700, -100, 7], "max": [1720, 100, 12], "role": "other"}
+    code, obj, err = run_with_suspension(run, lay, frame, travel_suspension(bump=5, droop=5))
+    assert rule(obj, "V.1.4.1")["status"] == "undetermined"
+    code, obj, err = run_with_suspension(run, lay, frame, travel_suspension(bump=5, droop=0))
+    assert rule(obj, "V.1.4.1")["status"] == "pass"

@@ -1,6 +1,6 @@
 import Chassis.Parse
 import Chassis.Report
-import Chassis.Rules.Intake
+import Chassis.Rules.Ground
 
 /-!
 # Car layout: `layout.json` → `Design`, and the rules checked on it
@@ -293,7 +293,7 @@ def layoutFrameChecks : List CheckEntry := layoutChecks ++ [
   V_1_1_a, V_1_1_b, F_8_6_1,
   VE_2_1_2_d, VE_2_1_2_e, VE_2_1_2_f, VE_2_1_2_g, VE_2_1_2_h, VE_2_1_2_i, IC_7_2_2_a, IC_7_2_2_b,
   T_2_5_4_b, T_1_1, T_1_2, V_3_2_4_a, V_3_2_5,
-  IC_2_4_1, IC_2_4_2, IC_2_4_3, IC_3_1_1
+  IC_2_4_1, IC_2_4_2, IC_2_4_3, IC_3_1_1, V_1_4_1, V_1_4_2, V_1_4_2_should, V_1_4_2_a
 ]
 
 /-- Rules reported with their findings but decided by evidence, not geometry (a reading that
@@ -302,6 +302,7 @@ def evidenceNotes : List (String × String) := [
   ("T.9.3.1.b", "distance reported; no limit in the rule"),
   ("IC.9.4.2", "distance reported; no limit in the rule"),
   ("V.3.2.5", "declared free play reported; the rule is measured on the car"),
+  ("V.1.4.2.a", "an opening for measuring the ride height needs evidence"),
   ("IC.2.4.1", "one restrictor drawn; that all airflow passes through it, and that it is circular, needs evidence")]
 
 def evidenceOnly : List String := evidenceNotes.map (·.1)
@@ -317,7 +318,7 @@ def layoutRows : List Row := [
   ⟨"T.9.2.1", .notYetFormalised, "battery below the shoulder belt mount: waits for the harness mounts"⟩,
   ⟨"T.9.3.1.b", .notYetFormalised, "master switch near the Main Hoop: waits for the Main Hoop"⟩,
   ⟨"IC.1.2", .notYetFormalised, "intake location: waits for the hoops that bound the allowed space"⟩,
-  ⟨"V.1.4", .notYetFormalised, "ground clearance: waits for the suspension"⟩,
+  ⟨"V.1.4", .notYetFormalised, "ground clearance: needs the frame (--frame)"⟩,
   ⟨"V.3.2", .notYetFormalised, "steering rules other than V.3.2.4.a and V.3.2.5: not formalised yet"⟩
 ]
 
@@ -344,6 +345,8 @@ def layoutTexts : List (String × String) := [
   ("V.3.2.4.a", "The steering system must have positive steering stops that prevent the steering linkages from " ++
     "locking up (the inversion of a four bar linkage at one of the pivots). The stops: Must prevent the wheels and " ++
     "tires from contacting suspension, bodywork, or Chassis during the track events"),
+  ("V.1.4.2.a", "There must be an opening for measuring the ride height at that point without removing " ++
+    "aerodynamic devices"),
   ("IC.2.4.1", "All airflow to the engine(s) must pass through a single circular restrictor in the intake system."),
   ("IC.2.4.2", "The only permitted sequence of components is: For naturally aspirated engines, the sequence must " ++
     "be: throttle body, restrictor, and engine. For turbocharged or supercharged engines, the sequence must be: " ++

@@ -112,12 +112,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 40,
+    "endLine": 41,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 38,
+    "line": 39,
     "name": "Chassis.roleSizeRule",
-    "startLine": 38
+    "startLine": 39
    }
   },
   {
@@ -197,12 +197,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 40,
+    "endLine": 41,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 38,
+    "line": 39,
     "name": "Chassis.roleSizeRule",
-    "startLine": 38
+    "startLine": 39
    }
   },
   {
@@ -282,12 +282,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 40,
+    "endLine": 41,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 38,
+    "line": 39,
     "name": "Chassis.roleSizeRule",
-    "startLine": 38
+    "startLine": 39
    }
   },
   {
@@ -331,12 +331,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 40,
+    "endLine": 41,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 38,
+    "line": 39,
     "name": "Chassis.roleSizeRule",
-    "startLine": 38
+    "startLine": 39
    }
   },
   {
@@ -380,12 +380,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 40,
+    "endLine": 41,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 38,
+    "line": 39,
     "name": "Chassis.roleSizeRule",
-    "startLine": 38
+    "startLine": 39
    }
   },
   {
@@ -429,12 +429,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 40,
+    "endLine": 41,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 38,
+    "line": 39,
     "name": "Chassis.roleSizeRule",
-    "startLine": 38
+    "startLine": 39
    }
   },
   {
@@ -514,12 +514,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 40,
+    "endLine": 41,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 38,
+    "line": 39,
     "name": "Chassis.roleSizeRule",
-    "startLine": 38
+    "startLine": 39
    }
   },
   {
@@ -1921,12 +1921,12 @@
     "propext"
    ],
    "doc": "The checks with proofs are exactly the checks the command runs, in order.",
-   "endLine": 102,
+   "endLine": 103,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 102,
+   "line": 103,
    "name": "Chassis.all_checks_verified",
-   "startLine": 101
+   "startLine": 102
   },
   {
    "axioms": [
@@ -1935,12 +1935,12 @@
     "propext"
    ],
    "doc": "The layout checks with proofs are exactly the checks `layout-check` runs, in order.",
-   "endLine": 126,
+   "endLine": 127,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 126,
+   "line": 127,
    "name": "Chassis.layout_checks_verified",
-   "startLine": 125
+   "startLine": 126
   },
   {
    "axioms": [
@@ -1949,32 +1949,32 @@
     "propext"
    ],
    "doc": "The checks `layout-check --frame` runs are exactly these proved ones, in order.",
-   "endLine": 191,
+   "endLine": 196,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 191,
+   "line": 196,
    "name": "Chassis.layout_frame_checks_verified",
-   "startLine": 190
+   "startLine": 195
   },
   {
    "axioms": [],
    "doc": "",
-   "endLine": 33,
+   "endLine": 34,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 32,
+   "line": 33,
    "name": "Chassis.VerifiedRule.sound",
-   "startLine": 32
+   "startLine": 33
   },
   {
    "axioms": [],
    "doc": "",
-   "endLine": 36,
+   "endLine": 37,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 35,
+   "line": 36,
    "name": "Chassis.VerifiedRule.refute",
-   "startLine": 35
+   "startLine": 36
   },
   {
    "axioms": [
@@ -2081,12 +2081,12 @@
     "propext"
    ],
    "doc": "A pass under the input assumptions: the rule's statement holds for a design\nreached from the exported one by A-FRONT-PLANE, A-LEVEL-TUBE and A-LATERAL-PLANE, each step\nmoving points by at most 10⁻⁹ mm and changing nothing else (`idealise_close`).",
-   "endLine": 206,
+   "endLine": 211,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 203,
+   "line": 208,
    "name": "Chassis.VerifiedRule.sound_idealised",
-   "startLine": 200
+   "startLine": 205
   },
   {
    "axioms": [
@@ -2095,12 +2095,12 @@
     "propext"
    ],
    "doc": "A fail under the input assumptions: the rule's statement is false for that design.",
-   "endLine": 212,
+   "endLine": 217,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 209,
+   "line": 214,
    "name": "Chassis.VerifiedRule.refute_idealised",
-   "startLine": 208
+   "startLine": 213
   }
  ],
  "layoutChecks": [
@@ -4469,9 +4469,147 @@
     "startLine": 93
    },
    "via": null
+  },
+  {
+   "check": "Chassis.V_1_4_1",
+   "id": "V.1.4.1",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "V.1.4.1: for every rigid body drop that keeps each wheel centre between full droop and full bump,\nno frame tube, drawn part or drawn point reaches the ground under the tyres.",
+    "endLine": 19,
+    "file": "ChassisProofs/Rules/Ground.lean",
+    "kind": "def",
+    "line": 16,
+    "name": "Chassis.V_1_4_1.Spec",
+    "source": "/-- V.1.4.1: for every rigid body drop that keeps each wheel centre between full droop and full bump,\nno frame tube, drawn part or drawn point reaches the ground under the tyres. -/\ndef V_1_4_1.Spec (d : Design) : Prop :=\n  match ground? d, travelCorners? d with\n  | some g, some cs => ∀ a b c : ℝ, Feasible cs a b c → Clear d (fun _ => true) (Grounded g a b c)\n  | _, _ => False",
+    "startLine": 14
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 166,
+    "file": "ChassisProofs/Rules/Ground.lean",
+    "kind": "theorem",
+    "line": 153,
+    "name": "Chassis.V_1_4_1.decides",
+    "startLine": 153
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.V_1_4_2",
+   "id": "V.1.4.2",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 717,
+    "file": "ChassisProofs/Rules/Geometry.lean",
+    "kind": "def",
+    "line": 717,
+    "name": "Chassis.V_1_4_2.Spec",
+    "source": "def V_1_4_2.Spec (d : Design) : Prop := GroundP d 90",
+    "startLine": 717
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 718,
+    "file": "ChassisProofs/Rules/Geometry.lean",
+    "kind": "theorem",
+    "line": 718,
+    "name": "Chassis.V_1_4_2.decides",
+    "startLine": 718
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.V_1_4_2_should",
+   "id": "V.1.4.2",
+   "reading": "should: 75 mm",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 720,
+    "file": "ChassisProofs/Rules/Geometry.lean",
+    "kind": "def",
+    "line": 720,
+    "name": "Chassis.V_1_4_2_should.Spec",
+    "source": "def V_1_4_2_should.Spec (d : Design) : Prop := GroundP d 75",
+    "startLine": 720
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 722,
+    "file": "ChassisProofs/Rules/Geometry.lean",
+    "kind": "theorem",
+    "line": 721,
+    "name": "Chassis.V_1_4_2_should.decides",
+    "startLine": 721
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.V_1_4_2_a",
+   "id": "V.1.4.2.a",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 168,
+    "file": "ChassisProofs/Rules/Ground.lean",
+    "kind": "def",
+    "line": 168,
+    "name": "Chassis.V_1_4_2_a.Spec",
+    "source": "def V_1_4_2_a.Spec (_ : Design) : Prop := True",
+    "startLine": 168
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 170,
+    "file": "ChassisProofs/Rules/Ground.lean",
+    "kind": "theorem",
+    "line": 170,
+    "name": "Chassis.V_1_4_2_a.decides",
+    "startLine": 170
+   },
+   "via": null
   }
  ],
  "lean": "4.35.0",
  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
- "sourceDigest": "f173826546df025b433b43879d265bf77905e29eabd0f371f9252476cc4c5b6c"
+ "sourceDigest": "4bc0d6c5beef6c32241e2a35cad4291d28d31b781f38c37023bf32477ccbbfc6"
 }
