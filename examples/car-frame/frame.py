@@ -80,7 +80,7 @@ def members(p=P):
     M("FH_BASE", "structural", "C", [(p["X_FH"], -p["FH_W"], zb), (p["X_FH"], p["FH_W"], zb)])
     rw = p["MH_W"] - 50
     M("REAR_X", "structural", "C", [(p["X_REAR"], -rw, p["Z_REAR"]), (p["X_REAR"], rw, p["Z_REAR"])])
-    M("REAR_XL", "structural", "C", [(p["X_REAR"], -rw, p["Z_REAR_LOW"]), (p["X_REAR"], rw, p["Z_REAR_LOW"])])
+    M("REAR_XL", "structural", "B", [(p["X_REAR"], -rw, p["Z_REAR_LOW"]), (p["X_REAR"], rw, p["Z_REAR_LOW"])])
     xf, w, ft = p["X_FB"], p["FB_W"], p["Z_FB_TOP"]
     M("FB_B", "frontBulkhead", "B", [(xf, -w, zb), (xf, w, zb)])
     M("FB_T", "frontBulkhead", "B", [(xf, -w, ft), (xf, w, ft)])
