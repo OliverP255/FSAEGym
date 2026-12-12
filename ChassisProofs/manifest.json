@@ -3570,13 +3570,13 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 29,
+    "endLine": 88,
     "file": "ChassisProofs/Rules/Fuel.lean",
     "kind": "def",
-    "line": 26,
+    "line": 85,
     "name": "Chassis.F_9_1_1_a.Spec",
-    "source": "def F_9_1_1_a.Spec (d : Design) : Prop :=\n  match bay? d, usiTop? d with\n  | some b, some top => ∀ p ∈ fuelParts d, BayP b top p\n  | _, _ => True",
-    "startLine": 26
+    "source": "def F_9_1_1_a.Spec (d : Design) : Prop :=\n  match sis? d with\n  | some s => ∀ p ∈ fuelParts d, BayP s p\n  | none => True",
+    "startLine": 85
    },
    "specArgs": "",
    "theorem": {
@@ -3586,12 +3586,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 46,
+    "endLine": 103,
     "file": "ChassisProofs/Rules/Fuel.lean",
     "kind": "theorem",
-    "line": 31,
+    "line": 90,
     "name": "Chassis.F_9_1_1_a.decides",
-    "startLine": 31
+    "startLine": 90
    },
    "via": null
   },
@@ -3606,13 +3606,13 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 51,
+    "endLine": 108,
     "file": "ChassisProofs/Rules/Fuel.lean",
     "kind": "def",
-    "line": 48,
+    "line": 105,
     "name": "Chassis.F_9_1_1_b.Spec",
-    "source": "def F_9_1_1_b.Spec (d : Design) : Prop :=\n  match usiTop? d with\n  | some top => ∀ p ∈ fuelOf d .tank, p.max.z ≤ top\n  | none => True",
-    "startLine": 48
+    "source": "def F_9_1_1_b.Spec (d : Design) : Prop :=\n  match sis? d with\n  | some s => ∀ p ∈ fuelOf d .tank, p.max.z ≤ s.topMin\n  | none => True",
+    "startLine": 105
    },
    "specArgs": "",
    "theorem": {
@@ -3622,12 +3622,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 64,
+    "endLine": 121,
     "file": "ChassisProofs/Rules/Fuel.lean",
     "kind": "theorem",
-    "line": 53,
+    "line": 110,
     "name": "Chassis.F_9_1_1_b.decides",
-    "startLine": 53
+    "startLine": 110
    },
    "via": null
   },
@@ -3641,13 +3641,13 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 69,
+    "endLine": 126,
     "file": "ChassisProofs/Rules/Fuel.lean",
     "kind": "def",
-    "line": 66,
+    "line": 123,
     "name": "Chassis.IC_5_4_1.Spec",
     "source": "def IC_5_4_1.Spec (d : Design) : Prop :=\n  ∀ p ∈ fuelOf d .fillerNeck, match p.innerDiameterMm with\n    | some id => 35 ≤ id\n    | none => True",
-    "startLine": 66
+    "startLine": 123
    },
    "specArgs": "",
    "theorem": {
@@ -3657,12 +3657,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 81,
+    "endLine": 138,
     "file": "ChassisProofs/Rules/Fuel.lean",
     "kind": "theorem",
-    "line": 71,
+    "line": 128,
     "name": "Chassis.IC_5_4_1.decides",
-    "startLine": 71
+    "startLine": 128
    },
    "via": null
   },
@@ -3677,13 +3677,13 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 86,
+    "endLine": 143,
     "file": "ChassisProofs/Rules/Fuel.lean",
     "kind": "def",
-    "line": 83,
+    "line": 140,
     "name": "Chassis.IC_5_4_2_a.Spec",
     "source": "def IC_5_4_2_a.Spec (d : Design) : Prop :=\n  match capNeck? d, tankTop? d with\n  | some n, some t => 125 ≤ n.max.z - t\n  | _, _ => True",
-    "startLine": 83
+    "startLine": 140
    },
    "specArgs": "",
    "theorem": {
@@ -3693,12 +3693,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 97,
+    "endLine": 154,
     "file": "ChassisProofs/Rules/Fuel.lean",
     "kind": "theorem",
-    "line": 88,
+    "line": 145,
     "name": "Chassis.IC_5_4_2_a.decides",
-    "startLine": 88
+    "startLine": 145
    },
    "via": null
   },
@@ -3712,13 +3712,13 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 102,
+    "endLine": 159,
     "file": "ChassisProofs/Rules/Fuel.lean",
     "kind": "def",
-    "line": 99,
+    "line": 156,
     "name": "Chassis.IC_5_4_2_b.Spec",
     "source": "def IC_5_4_2_b.Spec (d : Design) : Prop :=\n  match capNeck? d with\n  | some n => neckAxis n ≤ 30\n  | none => True",
-    "startLine": 99
+    "startLine": 156
    },
    "specArgs": "",
    "theorem": {
@@ -3728,12 +3728,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 111,
+    "endLine": 168,
     "file": "ChassisProofs/Rules/Fuel.lean",
     "kind": "theorem",
-    "line": 104,
+    "line": 161,
     "name": "Chassis.IC_5_4_2_b.decides",
-    "startLine": 104
+    "startLine": 161
    },
    "via": null
   },
@@ -3748,13 +3748,13 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 116,
+    "endLine": 173,
     "file": "ChassisProofs/Rules/Fuel.lean",
     "kind": "def",
-    "line": 113,
+    "line": 170,
     "name": "Chassis.IC_5_4_3.Spec",
     "source": "def IC_5_4_3.Spec (d : Design) : Prop :=\n  match tankTop? d with\n  | some t => sightTubes d ≠ [] → ∃ p ∈ sightTubes d, 125 ≤ p.max.z - p.min.z ∧ t ≤ p.min.z\n  | none => True",
-    "startLine": 113
+    "startLine": 170
    },
    "specArgs": "",
    "theorem": {
@@ -3764,12 +3764,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 132,
+    "endLine": 189,
     "file": "ChassisProofs/Rules/Fuel.lean",
     "kind": "theorem",
-    "line": 118,
+    "line": 175,
     "name": "Chassis.IC_5_4_3.decides",
-    "startLine": 118
+    "startLine": 175
    },
    "via": null
   },
@@ -3880,5 +3880,5 @@
  ],
  "lean": "4.35.0",
  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
- "sourceDigest": "043683178de7ca06cab9f71d99b4e65e603f7ad4d2c8ca9deecbe04d6e14b86a"
+ "sourceDigest": "a478b4a7fda6d9419a1160e40871903fa0f3f1b76e5f9c3f8170cb743d94a0d0"
 }

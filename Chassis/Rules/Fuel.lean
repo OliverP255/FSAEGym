@@ -7,14 +7,13 @@ Readings (recommended, stated in the report):
 
 * F.9.1.2: every fuelSystem part is no lower than the lowest point of the
   structural tubes' surface (as T.3.1.9).
-* F.9.1.1.a: the portion of every fuelSystem part below the top of the upper side
-  impact tubes lies inside the side impact bay: between the left and right side
-  impact centrelines in y, from the lower tubes' bottom to the upper tubes' top
-  in z, over the x range that all four tubes cover. That box lies inside the
-  hull of the four tubes. Needs straight side impact tubes running along x;
-  only passes are claimed.
-* F.9.1.1.b: vacuous when no tank part reaches above the upper side impact
-  tubes; otherwise undetermined.
+* F.9.1.1.a: the portion of every fuelSystem part below the highest point of the
+  upper side impact tubes lies inside the side impact bay: at every x of the
+  part, between the left and right side impact centrelines in y, from the lower
+  tubes' bottom to the upper tubes' top in z (interpolated along each straight
+  tube), within the x range that all four tubes cover. Only passes are claimed.
+* F.9.1.1.b: vacuous when no tank part reaches above the lowest point of the
+  upper side impact tubes' top; otherwise undetermined.
 * IC.5.4.1: every fillerNeck box has inner diameter ≥ 35.
 * IC.5.4.2.a/b: the fillerNeck box with the highest top (nearest the cap)
   reaches ≥ 125 above the tank top, and is ≤ 30° from vertical (absent: vertical).
@@ -47,85 +46,110 @@ def F_9_1_2 : CheckEntry where
 
 /-! ## F.9.1.1 side impact bay -/
 
-/-- A straight side impact tube running along x: (x range, y, z, radius). -/
-structure AxisTube where
-  xlo : Rat
-  xhi : Rat
-  y : Rat
-  z : Rat
+/-- A straight side impact tube, not perpendicular to x: endpoints and radius. -/
+structure SideTube where
+  a : Vec3
+  b : Vec3
   r : Rat
 
-def axisTube? (d : Design) (m : Member) : Option AxisTube :=
+def SideTube.xlo (t : SideTube) : Rat := min t.a.x t.b.x
+def SideTube.xhi (t : SideTube) : Rat := max t.a.x t.b.x
+/-- Centreline y and z at `x` (linear interpolation along the tube). -/
+def SideTube.yAt (t : SideTube) (x : Rat) : Rat := t.a.y + (t.b.y - t.a.y) / (t.b.x - t.a.x) * (x - t.a.x)
+def SideTube.zAt (t : SideTube) (x : Rat) : Rat := t.a.z + (t.b.z - t.a.z) / (t.b.x - t.a.x) * (x - t.a.x)
+
+def sideTube? (d : Design) (m : Member) : Option SideTube :=
   match m.segments with
   | [.line i j] =>
     let a := d.pos i
     let b := d.pos j
-    if a.y = b.y ∧ a.z = b.z ∧ 0 ≤ m.r then some ⟨min a.x b.x, max a.x b.x, a.y, a.z, m.r⟩ else none
+    if a.x ≠ b.x ∧ 0 ≤ m.r then some ⟨a, b, m.r⟩ else none
   | _ => none
 
-/-- The bay box: (x, y, z) ranges, from one left and one right tube of each kind. -/
-structure Bay where
-  xlo : Rat
-  xhi : Rat
-  ylo : Rat
-  yhi : Rat
-  zlo : Rat
-  zhi : Rat
-
-def sideTubes (d : Design) (r : Role) : Option (AxisTube × AxisTube) :=
-  match (d.withRole r).filterMap (axisTube? d) with
-  | [p, q] => if p.y < 0 ∧ 0 < q.y then some (q, p) else if q.y < 0 ∧ 0 < p.y then some (p, q) else none
+/-- Left (both ends y > 0) and right (both ends y < 0) tube of a role. -/
+def sideTubes (d : Design) (r : Role) : Option (SideTube × SideTube) :=
+  let isL (t : SideTube) := decide (0 < t.a.y ∧ 0 < t.b.y)
+  let isR (t : SideTube) := decide (t.a.y < 0 ∧ t.b.y < 0)
+  match (d.withRole r).filterMap (sideTube? d) with
+  | [p, q] => if isL p && isR q then some (p, q) else if isL q && isR p then some (q, p) else none
   | _ => none
 
-def bay? (d : Design) : Option Bay := do
+/-- The four side impact tubes: left lower, right lower, left upper, right upper. -/
+structure SIS where
+  ll : SideTube
+  lr : SideTube
+  ul : SideTube
+  ur : SideTube
+
+def sis? (d : Design) : Option SIS := do
   let (ll, lr) ← sideTubes d .sideImpactLower
   let (ul, ur) ← sideTubes d .sideImpactUpper
-  some { xlo := max (max ll.xlo lr.xlo) (max ul.xlo ur.xlo), xhi := min (min ll.xhi lr.xhi) (min ul.xhi ur.xhi),
-         ylo := max lr.y ur.y, yhi := min ll.y ul.y,
-         zlo := max ll.z lr.z - min ll.r lr.r, zhi := min ul.z ur.z + min ul.r ur.r }
+  some ⟨ll, lr, ul, ur⟩
 
-/-- Top of the upper side impact tubes (the higher one). -/
-def usiTop? (d : Design) : Option Rat := do
-  let (ul, ur) ← sideTubes d .sideImpactUpper
-  some (max (ul.z + ul.r) (ur.z + ur.r))
+/-- x range all four tubes cover. -/
+def SIS.xlo (s : SIS) : Rat := max (max s.ll.xlo s.lr.xlo) (max s.ul.xlo s.ur.xlo)
+def SIS.xhi (s : SIS) : Rat := min (min s.ll.xhi s.lr.xhi) (min s.ul.xhi s.ur.xhi)
+/-- The bay's cross-section at `x`: y between the right and left centrelines, z from the
+lower tubes' bottom to the upper tubes' top. -/
+def SIS.ylo (s : SIS) (x : Rat) : Rat := max (s.lr.yAt x) (s.ur.yAt x)
+def SIS.yhi (s : SIS) (x : Rat) : Rat := min (s.ll.yAt x) (s.ul.yAt x)
+def SIS.zlo (s : SIS) (x : Rat) : Rat := max (s.ll.zAt x - s.ll.r) (s.lr.zAt x - s.lr.r)
+def SIS.zhi (s : SIS) (x : Rat) : Rat := min (s.ul.zAt x + s.ul.r) (s.ur.zAt x + s.ur.r)
 
-/-- The portion of `p` below height `top` lies inside the bay. -/
-def inBay (b : Bay) (top : Rat) (p : Part) : Bool :=
-  decide (top ≤ p.min.z) ||
-  decide (b.xlo ≤ p.min.x ∧ p.max.x ≤ b.xhi ∧ b.ylo ≤ p.min.y ∧ p.max.y ≤ b.yhi ∧ b.zlo ≤ p.min.z ∧
-          min p.max.z top ≤ b.zhi)
+/-- Highest and lowest points of the upper tubes' top surface. -/
+def SIS.topMax (s : SIS) : Rat := max (max s.ul.a.z s.ul.b.z + s.ul.r) (max s.ur.a.z s.ur.b.z + s.ur.r)
+def SIS.topMin (s : SIS) : Rat := min (min s.ul.a.z s.ul.b.z + s.ul.r) (min s.ur.a.z s.ur.b.z + s.ur.r)
+
+/-- The slice of `p` at `x`, cut off at height `h`, lies in the bay's cross-section at `x`. -/
+def SIS.sliceIn (s : SIS) (p : Part) (h x : Rat) : Prop :=
+  s.ylo x ≤ p.min.y ∧ p.max.y ≤ s.yhi x ∧ s.zlo x ≤ p.min.z ∧ h ≤ s.zhi x
+
+instance (s : SIS) (p : Part) (h x : Rat) : Decidable (s.sliceIn p h x) := by
+  unfold SIS.sliceIn; infer_instance
+
+/-- The portion of `p` below the upper tubes' highest point lies in the bay. The bay's
+bounds are linear in x (max/min of lines), so the two end slices decide it. -/
+def inBay (s : SIS) (p : Part) : Bool :=
+  decide (s.topMax ≤ p.min.z) ||
+  decide (p.min.x ≤ p.max.x ∧ s.xlo ≤ p.min.x ∧ p.max.x ≤ s.xhi ∧
+    s.sliceIn p (min p.max.z s.topMax) p.min.x ∧ s.sliceIn p (min p.max.z s.topMax) p.max.x)
 
 def F_9_1_1_a : CheckEntry where
   id := "F.9.1.1.a"
   statement := "the portion of every fuel system part below the top of the upper side impact tubes lies inside " ++
-    "the side impact bay (between the left and right side impact centrelines, from the lower tubes' bottom to " ++
-    "the upper tubes' top, over the x range all four cover; inside the tubes' hull); only passes are claimed"
-  decide d := match bay? d, usiTop? d with
-    | some b, some top => if (fuelParts d).isEmpty then .unknown
-      else (Tri.ofBool ((fuelParts d).all (inBay b top))).onlyYes
-    | _, _ => .unknown
-  explain d := match bay? d, usiTop? d with
-    | some b, some top =>
+    "the side impact bay: at every x of the part, between the left and right side impact centrelines, from " ++
+    "the lower tubes' bottom to the upper tubes' top, within the x range all four tubes cover; " ++
+    "only passes are claimed"
+  decide d := match sis? d with
+    | some s => if (fuelParts d).isEmpty then .unknown
+      else (Tri.ofBool ((fuelParts d).all (inBay s))).onlyYes
+    | none => .unknown
+  explain d := match sis? d with
+    | some s =>
       (fuelParts d).map fun p =>
-        { subject := p.name, verdict := if inBay b top p then .yes else .unknown,
-          detail := if decide (top ≤ p.min.z) then s!"entirely above the upper side impact tubes' top ({fmt3 top})"
-            else if inBay b top p then "inside the side impact bay"
-            else s!"not inside the bay x {fmt3 b.xlo}..{fmt3 b.xhi}, y {fmt3 b.ylo}..{fmt3 b.yhi}, " ++
-              s!"z {fmt3 b.zlo}..{fmt3 b.zhi} (other Primary Structure regions need evidence)" }
-    | _, _ => [{ subject := "side impact bay", verdict := .unknown,
-                 detail := "needs one straight left and right lower and upper side impact tube along x" }]
+        { subject := p.name, verdict := if inBay s p then .yes else .unknown,
+          detail := if decide (s.topMax ≤ p.min.z) then
+              s!"entirely above the upper side impact tubes' top ({fmt3 s.topMax})"
+            else if inBay s p then "inside the side impact bay"
+            else s!"not inside the bay (x {fmt3 s.xlo}..{fmt3 s.xhi}; at x {fmt3 p.min.x}: " ++
+              s!"y {fmt3 (s.ylo p.min.x)}..{fmt3 (s.yhi p.min.x)}, z {fmt3 (s.zlo p.min.x)}..{fmt3 (s.zhi p.min.x)}; " ++
+              s!"at x {fmt3 p.max.x}: y {fmt3 (s.ylo p.max.x)}..{fmt3 (s.yhi p.max.x)}, " ++
+              s!"z {fmt3 (s.zlo p.max.x)}..{fmt3 (s.zhi p.max.x)}); other Primary Structure regions need evidence" }
+    | none => [{ subject := "side impact bay", verdict := .unknown,
+                 detail := "needs exactly one straight left and one right lower and upper side impact tube, " ++
+                   "not perpendicular to x" }]
 
 def F_9_1_1_b : CheckEntry where
   id := "F.9.1.1.b"
-  statement := "no fuel tank part reaches above the top of the upper side impact tubes (then (b) is vacuous); " ++
-    "otherwise undetermined"
-  decide d := match usiTop? d with
-    | some top => if (fuelOf d .tank).all (fun p => decide (p.max.z ≤ top)) then .yes else .unknown
+  statement := "no fuel tank part reaches above the lowest point of the upper side impact tubes' top " ++
+    "(then (b) is vacuous); otherwise undetermined"
+  decide d := match sis? d with
+    | some s => if (fuelOf d .tank).all (fun p => decide (p.max.z ≤ s.topMin)) then .yes else .unknown
     | none => .unknown
-  explain d := match usiTop? d with
-    | some top => (fuelOf d .tank).map fun p =>
-        { subject := p.name, verdict := if decide (p.max.z ≤ top) then .yes else .unknown,
-          detail := s!"top z = {fmt3 p.max.z}, upper side impact tubes' top z = {fmt3 top}" }
+  explain d := match sis? d with
+    | some s => (fuelOf d .tank).map fun p =>
+        { subject := p.name, verdict := if decide (p.max.z ≤ s.topMin) then .yes else .unknown,
+          detail := s!"top z = {fmt3 p.max.z}, upper side impact tubes' lowest top z = {fmt3 s.topMin}" }
     | none => [{ subject := "fuel tank", verdict := .unknown, detail := "no straight upper side impact tubes" }]
 
 /-! ## IC.5.4 filler neck and sight tube -/
