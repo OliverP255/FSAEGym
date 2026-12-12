@@ -2870,13 +2870,13 @@
      "Quot.sound",
      "propext"
     ],
-    "doc": "(a): for every seat, the lowest structural tubes under it are nowhere above its bottom\nwhere they are under it.",
-    "endLine": 29,
+    "doc": "(a): for every seat, the lowest structural tube under it is nowhere above its bottom where it\nis under it: every tube that is lowest is, or (when tubes tie for the lowest point) one that is\nlowest is.",
+    "endLine": 31,
     "file": "ChassisProofs/Rules/Seat.lean",
     "kind": "def",
-    "line": 27,
+    "line": 28,
     "name": "Chassis.T_1_5_1.Spec",
-    "source": "/-- (a): for every seat, the lowest structural tubes under it are nowhere above its bottom\nwhere they are under it. -/\ndef T_1_5_1.Spec (d : Design) : Prop :=\n  ∀ seat ∈ partsWith d .seat, ∀ m ∈ underSeat d seat, LowestIn d seat (underSeat d seat) m →\n    ∀ s ∈ m.segments, SeatSegP d seat m s",
+    "source": "/-- (a): for every seat, the lowest structural tube under it is nowhere above its bottom where it\nis under it: every tube that is lowest is, or (when tubes tie for the lowest point) one that is\nlowest is. -/\ndef T_1_5_1.Spec (d : Design) : Prop :=\n  ∀ seat ∈ partsWith d .seat,\n    (∀ m ∈ underSeat d seat, LowestIn d seat (underSeat d seat) m → ∀ s ∈ m.segments, SeatSegP d seat m s) ∨\n    (∃ m ∈ underSeat d seat, LowestIn d seat (underSeat d seat) m ∧ ∀ s ∈ m.segments, SeatSegP d seat m s)",
     "startLine": 25
    },
    "specArgs": "",
@@ -2887,12 +2887,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 281,
+    "endLine": 307,
     "file": "ChassisProofs/Rules/Seat.lean",
     "kind": "theorem",
-    "line": 277,
+    "line": 303,
     "name": "Chassis.T_1_5_1.decides",
-    "startLine": 277
+    "startLine": 303
    },
    "via": null
   },
@@ -4611,5 +4611,5 @@
  ],
  "lean": "4.35.0",
  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
- "sourceDigest": "f0a211f7d3d6361393f749132602f4a711241a3e15ea6c39651f21c4dab47745"
+ "sourceDigest": "1bc42dbced7e0f95d1ff1eb08175a9c58bbc9cfcf026869ee9fe37837ddc4103"
 }

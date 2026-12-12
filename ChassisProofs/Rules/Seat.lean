@@ -22,11 +22,13 @@ def UnderSet (d : Design) (seat : Part) (m : Member) : Set RV :=
 def LowestIn (d : Design) (seat : Part) (ms : List Member) (m : Member) : Prop :=
   ∀ m' ∈ ms, ∀ q' ∈ UnderSet d seat m', ∃ q ∈ UnderSet d seat m, q.z ≤ q'.z
 
-/-- (a): for every seat, the lowest structural tubes under it are nowhere above its bottom
-where they are under it. -/
+/-- (a): for every seat, the lowest structural tube under it is nowhere above its bottom where it
+is under it: every tube that is lowest is, or (when tubes tie for the lowest point) one that is
+lowest is. -/
 def T_1_5_1.Spec (d : Design) : Prop :=
-  ∀ seat ∈ partsWith d .seat, ∀ m ∈ underSeat d seat, LowestIn d seat (underSeat d seat) m →
-    ∀ s ∈ m.segments, SeatSegP d seat m s
+  ∀ seat ∈ partsWith d .seat,
+    (∀ m ∈ underSeat d seat, LowestIn d seat (underSeat d seat) m → ∀ s ∈ m.segments, SeatSegP d seat m s) ∨
+    (∃ m ∈ underSeat d seat, LowestIn d seat (underSeat d seat) m ∧ ∀ s ∈ m.segments, SeatSegP d seat m s)
 
 /-! ## Lists -/
 
@@ -267,12 +269,36 @@ theorem seatMember_yes (d : Design) (seat : Part) (m : Member) (h : seatMemberTr
       · simp at hcmp
   · exact seatSeg_yes d seat m s (Tri.all_yes h s hs)
 
+theorem shownLowest_spec (d : Design) (seat : Part) {ms : List Member} {m : Member}
+    (h : shownLowest d seat ms m = true) : LowestIn d seat ms m := by
+  unfold shownLowest at h
+  split at h
+  · simp at h
+  · rename_i hv hhi
+    intro m' hm' q' hq'
+    obtain ⟨q, hq, hqz⟩ := underHi_witness d seat m hhi
+    have hm'' := List.all_eq_true.mp h m' hm'
+    split at hm''
+    · rename_i lo hlo
+      simp only [decide_eq_true_eq] at hm''
+      have := underLo_le d seat m' hlo q' hq'
+      have hle : (hv : ℝ) ≤ lo := by exact_mod_cast hm''
+      exact ⟨q, hq, by rw [hqz]; linarith⟩
+    · simp at hm''
+
 theorem seatTri_yes (d : Design) (seat : Part) (h : seatTri d seat = .yes) :
-    ∀ m ∈ underSeat d seat, LowestIn d seat (underSeat d seat) m → ∀ s ∈ m.segments, SeatSegP d seat m s := by
+    (∀ m ∈ underSeat d seat, LowestIn d seat (underSeat d seat) m → ∀ s ∈ m.segments, SeatSegP d seat m s) ∨
+    (∃ m ∈ underSeat d seat, LowestIn d seat (underSeat d seat) m ∧ ∀ s ∈ m.segments, SeatSegP d seat m s) := by
   unfold seatTri at h
   split at h
   · simp at h
-  · intro m hm; exact seatMember_yes d seat m (Tri.all_yes h m hm)
+  · split at h
+    · rename_i hany
+      obtain ⟨m, hm, hp⟩ := List.any_eq_true.mp hany
+      simp only [lowestPasses, Bool.and_eq_true, beq_iff_eq] at hp
+      exact Or.inr ⟨m, hm, shownLowest_spec d seat hp.1,
+        fun s hs => seatSeg_yes d seat m s (Tri.all_yes hp.2 s hs)⟩
+    · exact Or.inl fun m hm => seatMember_yes d seat m (Tri.all_yes h m hm)
 
 theorem T_1_5_1.decides (d : Design) : Decides (T_1_5_1.decide d) (T_1_5_1.Spec d) := by
   show Decides (if (partsWith d .seat).isEmpty then .unknown else (seatATri d).softenNo true) _

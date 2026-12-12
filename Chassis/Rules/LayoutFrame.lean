@@ -386,8 +386,24 @@ def seatSegTri (d : Design) (seat : Part) (m : Member) : Segment → Tri
 def seatMemberTri (d : Design) (seat : Part) (m : Member) : Tri :=
   if !mayBeLowest d seat (underSeat d seat) m then .yes else Tri.all m.segments (seatSegTri d seat m)
 
+/-- `m` is shown lowest under the seat: a point of it there is at or below every point of every
+tube in `ms` there. -/
+def shownLowest (d : Design) (seat : Part) (ms : List Member) (m : Member) : Bool :=
+  match underHi d seat m with
+  | none => false
+  | some h => ms.all fun m' => match underLo d seat m' with
+    | some lo => decide (h ≤ lo)
+    | none => false
+
+/-- A tube shown lowest whose upper surface is nowhere above the seat bottom (when tubes tie for
+the lowest point, e.g. a diagonal meeting the lowest rail at its node, one of them suffices). -/
+def lowestPasses (d : Design) (seat : Part) (m : Member) : Bool :=
+  shownLowest d seat (underSeat d seat) m && Tri.all m.segments (seatSegTri d seat m) == .yes
+
 def seatTri (d : Design) (seat : Part) : Tri :=
-  if (underSeat d seat).isEmpty then .unknown else Tri.all (underSeat d seat) (seatMemberTri d seat)
+  if (underSeat d seat).isEmpty then .unknown
+  else if (underSeat d seat).any (lowestPasses d seat) then .yes
+  else Tri.all (underSeat d seat) (seatMemberTri d seat)
 
 /-- Reading a; reading b (a side impact size tube under the seat) is not formalised,
 so a failure of a is undetermined. -/
@@ -397,8 +413,8 @@ def T_1_5_1 : CheckEntry where
   id := "T.1.5.1"
   statement := "(a) in side view, the seat's lowest point is no lower than the upper surface of the lowest " ++
     "structural tube under the seat, wherever that tube lies under it (level straight tubes; others " ++
-    "undetermined); (b), a side impact size tube under the seat, is not formalised, so a seat failing (a) is " ++
-    "undetermined"
+    "undetermined); when tubes tie for the lowest point, one of them suffices; (b), a side impact size tube under " ++
+    "the seat, is not formalised, so a seat failing (a) is undetermined"
   decide d := if (partsWith d .seat).isEmpty then .unknown else (seatATri d).softenNo true
   explain d :=
     if (partsWith d .seat).isEmpty then [{ subject := "seat", verdict := .unknown, detail := "no part is tagged seat" }]
@@ -406,7 +422,11 @@ def T_1_5_1 : CheckEntry where
       let ms := underSeat d seat
       if ms.isEmpty then
         [{ subject := seat.name, verdict := .unknown, detail := "no structural tube lies under the seat in side view" }]
-      else (ms.filter (mayBeLowest d seat ms)).map fun m =>
+      else
+      let shown : List Member := match ms.find? (lowestPasses d seat) with
+        | some m => [m]
+        | none => ms.filter (mayBeLowest d seat ms)
+      shown.map fun m =>
         let tops := m.segments.filterMap fun s => match s with
           | .line i j => if xOverlapR seat (d.pos i) (d.pos j) m.r
                          then some (max (d.pos i).z (d.pos j).z + m.r) else none
