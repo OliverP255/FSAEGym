@@ -622,7 +622,7 @@
     255,
     122.7
    ],
-   "role": "other",
+   "role": "jackingPoint",
    "note": "frame member REAR_XL (25.4 x 1.651 steel, Size B for the jack load), painted orange (VE.2.1.2.c); lateral, 510 long, bottom 97.3 above the ground; envelope of the tube"
   }
  },
@@ -741,7 +741,7 @@
     -360,
     360
    ],
-   "role": "other",
+   "role": "exhaustOutlet",
    "note": "rear of the right silencer, pointing rearwards away from the driver (IC.7.2.1); 25 mm behind the rear axle (IC.7.2.2.a max 450), 360 above the ground (b, max 600)"
   }
  },
