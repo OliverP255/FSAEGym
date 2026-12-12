@@ -90,9 +90,21 @@ def boxDrop (cs : List TravelCorner) (lo hi : Vec3) : Option Rat := do
   let e ← bestDrop cs hi.x hi.y
   pure (max (max a b) (max c e))
 
-/-- The obstacle's lowest point after the largest drop, above the ground. -/
+/-- The box of a ball: centre ± s on every axis. -/
+def ballLo (p : Vec3) (s : Rat) : Vec3 := ⟨p.x - s, p.y - s, p.z - s⟩
+def ballHi (p : Vec3) (s : Rat) : Vec3 := ⟨p.x + s, p.y + s, p.z + s⟩
+
+/-- A lower bound on the obstacle's height above the ground after the largest drop. A tube is the
+hull of its two end balls and height minus drop is affine, so the lowest is in an end ball, each
+bounded through its box; a box is bounded by its bottom and the largest drop over its plan. -/
 def obsClearance (cs : List TravelCorner) (g : Rat) (o : Obs) : Option Rat :=
-  (boxDrop cs o.bounds.1 o.bounds.2).map fun u => o.bounds.1.z - u - g
+  match o with
+  | .ball _ a b r =>
+    let s := max r (-r)
+    match boxDrop cs (ballLo a s) (ballHi a s), boxDrop cs (ballLo b s) (ballHi b s) with
+    | some ua, some ub => some (min (a.z - s - ua) (b.z - s - ub) - g)
+    | _, _ => none
+  | .box _ lo hi => (boxDrop cs lo hi).map fun u => lo.z - u - g
 
 def obsAbove (cs : List TravelCorner) (g : Rat) (o : Obs) : Bool :=
   match obsClearance cs g o with

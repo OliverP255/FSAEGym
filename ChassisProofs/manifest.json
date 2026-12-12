@@ -4497,12 +4497,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 166,
+    "endLine": 222,
     "file": "ChassisProofs/Rules/Ground.lean",
     "kind": "theorem",
-    "line": 153,
+    "line": 209,
     "name": "Chassis.V_1_4_1.decides",
-    "startLine": 153
+    "startLine": 209
    },
    "via": null
   },
@@ -4585,13 +4585,13 @@
    "spec": {
     "axioms": [],
     "doc": "",
-    "endLine": 168,
+    "endLine": 224,
     "file": "ChassisProofs/Rules/Ground.lean",
     "kind": "def",
-    "line": 168,
+    "line": 224,
     "name": "Chassis.V_1_4_2_a.Spec",
     "source": "def V_1_4_2_a.Spec (_ : Design) : Prop := True",
-    "startLine": 168
+    "startLine": 224
    },
    "specArgs": "",
    "theorem": {
@@ -4599,17 +4599,17 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 170,
+    "endLine": 226,
     "file": "ChassisProofs/Rules/Ground.lean",
     "kind": "theorem",
-    "line": 170,
+    "line": 226,
     "name": "Chassis.V_1_4_2_a.decides",
-    "startLine": 170
+    "startLine": 226
    },
    "via": null
   }
  ],
  "lean": "4.35.0",
  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
- "sourceDigest": "9c535c4ac86277e9f2040d824d1ed0d06821a000f078b81c848ed524a28a456e"
+ "sourceDigest": "f0a211f7d3d6361393f749132602f4a711241a3e15ea6c39651f21c4dab47745"
 }

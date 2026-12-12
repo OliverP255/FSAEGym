@@ -134,21 +134,77 @@ theorem boxDrop_spec {cs : List TravelCorner} {lo hi : Vec3} {U : ℚ} (h : boxD
   · nlinarith [mul_le_mul_of_nonpos_left hx1 hb, mul_le_mul_of_nonneg_left hy2 hc]
   · nlinarith [mul_le_mul_of_nonpos_left hx1 hb, mul_le_mul_of_nonpos_left hy1 hc]
 
+/-- A point of an end ball (each offset within s): its height minus its drop is at least
+p.z − s − U. -/
+theorem endBall_le {cs : List TravelCorner} {p : Vec3} {s U : ℚ}
+    (h : boxDrop cs (ballLo p s) (ballHi p s) = some U) {a b c : ℝ} (hf : Feasible cs a b c) {e : RV}
+    (hx1 : -(s : ℝ) ≤ e.x) (hx2 : e.x ≤ s) (hy1 : -(s : ℝ) ≤ e.y) (hy2 : e.y ≤ s) (hz1 : -(s : ℝ) ≤ e.z) :
+    (p.z : ℝ) - s - U ≤ (p.toR + e).z - (a + b * (p.toR + e).x + c * (p.toR + e).y) := by
+  have hd := boxDrop_spec h hf (sx := p.x + e.x) (sy := p.y + e.y)
+    (by simp only [ballLo]; push_cast; linarith) (by simp only [ballHi]; push_cast; linarith)
+    (by simp only [ballLo]; push_cast; linarith) (by simp only [ballHi]; push_cast; linarith)
+  simp only [RV.add_x, RV.add_y, RV.add_z, Vec3.toR_x, Vec3.toR_y, Vec3.toR_z]
+  linarith
+
 theorem obsAbove_spec {cs : List TravelCorner} {g : ℚ} {o : Obs} (h : obsAbove cs g o = true) {a b c : ℝ}
     (hf : Feasible cs a b c) {q : RV} (hq : ObsMem o q) : q ∉ Grounded g a b c := by
-  simp only [obsAbove, obsClearance] at h
-  split at h
-  · rename_i cl hcl
-    simp only [Option.map_eq_some_iff] at hcl
-    obtain ⟨U, hU, rfl⟩ := hcl
-    simp only [decide_eq_true_eq] at h
-    obtain ⟨b1, b2, b3, b4, b5, _⟩ := obs_bounds hq
-    have hd := boxDrop_spec hU hf b1 b2 b3 b4
-    have h' : ((0 : ℚ) : ℝ) < ((o.bounds.1.z - U - g : ℚ) : ℝ) := by exact_mod_cast h
-    push_cast at h'
-    simp only [Grounded, Set.mem_ofPred_eq, not_le]
-    linarith
-  · exact nomatch h
+  simp only [Grounded, Set.mem_ofPred_eq, not_le]
+  cases o with
+  | box name lo hi =>
+    simp only [obsAbove, obsClearance] at h
+    split at h
+    · rename_i cl hcl
+      simp only [Option.map_eq_some_iff] at hcl
+      obtain ⟨U, hU, rfl⟩ := hcl
+      simp only [decide_eq_true_eq] at h
+      obtain ⟨b1, b2, b3, b4, b5, _⟩ := obs_bounds (o := .box name lo hi) hq
+      have hd := boxDrop_spec hU hf b1 b2 b3 b4
+      have h' : ((0 : ℚ) : ℝ) < ((lo.z - U - g : ℚ) : ℝ) := by exact_mod_cast h
+      push_cast at h'
+      simp only [Obs.bounds] at b5
+      linarith
+    · exact nomatch h
+  | ball name p1 p2 r =>
+    simp only [obsAbove, obsClearance] at h
+    split at h
+    · rename_i cl hcl
+      split at hcl
+      · rename_i ua ub ha hb
+        simp only [Option.some.injEq] at hcl
+        subst hcl
+        simp only [decide_eq_true_eq] at h
+        set s := max r (-r)
+        have hs : ((s : ℚ) : ℝ) = max (r : ℝ) (-r) := by simp only [s]; push_cast; rfl
+        obtain ⟨cp, ⟨t, h0, h1, rfl⟩, hn⟩ := hq
+        set e := q - (p1.toR + RV.smul t (p2.toR - p1.toR))
+        have hn' : e.x ^ 2 + e.y ^ 2 + e.z ^ 2 ≤ (r : ℝ) ^ 2 := by rw [← RV.normSq_eq]; exact hn
+        have ex2 : e.x ≤ s := by
+          rw [hs]; exact le_absQ (by nlinarith [sq_nonneg e.y, sq_nonneg e.z])
+        have ex1 : -(s : ℝ) ≤ e.x := by
+          rw [hs]; have := le_absQ (a := -e.x) (r := r) (by nlinarith [sq_nonneg e.y, sq_nonneg e.z]); linarith
+        have ey2 : e.y ≤ s := by
+          rw [hs]; exact le_absQ (by nlinarith [sq_nonneg e.x, sq_nonneg e.z])
+        have ey1 : -(s : ℝ) ≤ e.y := by
+          rw [hs]; have := le_absQ (a := -e.y) (r := r) (by nlinarith [sq_nonneg e.x, sq_nonneg e.z]); linarith
+        have ez1 : -(s : ℝ) ≤ e.z := by
+          rw [hs]; have := le_absQ (a := -e.z) (r := r) (by nlinarith [sq_nonneg e.x, sq_nonneg e.y]); linarith
+        have fa := endBall_le ha hf ex1 ex2 ey1 ey2 ez1
+        have fb := endBall_le hb hf ex1 ex2 ey1 ey2 ez1
+        set F := fun v : RV => v.z - (a + b * v.x + c * v.y)
+        have hq' : q.z - (a + b * q.x + c * q.y) =
+            F (p1.toR + e) + t * (F (p2.toR + e) - F (p1.toR + e)) := by
+          simp only [F, e, RV.add_x, RV.add_y, RV.add_z, RV.sub_x, RV.sub_y, RV.sub_z, RV.smul_x, RV.smul_y,
+            RV.smul_z]
+          ring
+        have hmin := seg_min (a := F (p1.toR + e)) (b := F (p2.toR + e)) h0 h1
+        have hm : min ((p1.z : ℝ) - s - ua) ((p2.z : ℝ) - s - ub) ≤ min (F (p1.toR + e)) (F (p2.toR + e)) :=
+          min_le_min fa fb
+        have h' : ((0 : ℚ) : ℝ) < ((min (p1.z - s - ua) (p2.z - s - ub) - g : ℚ) : ℝ) := by exact_mod_cast h
+        push_cast at h'
+        rw [hq']
+        linarith
+      · exact nomatch hcl
+    · exact nomatch h
 
 theorem V_1_4_1.decides (d : Design) : Decides (V_1_4_1.decide d) (V_1_4_1.Spec d) := by
   show Decides (match ground? d, travelCorners? d with
