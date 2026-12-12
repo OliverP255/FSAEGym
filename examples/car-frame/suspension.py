@@ -33,7 +33,9 @@ T5 = math.tan(math.radians(5.0))       # E-KPI and E-CASTER: the upper ball join
 AXLES = {
     "front": dict(x=LAY["wheels"]["FL"]["center"][0], half_track=LAY["wheels"]["FL"]["center"][1],
                   lower_bj=(0.0, 45.0, 100.0), upper_bj=(-193 * T5, 45.0 + 193 * T5, 293.0),
-                  lower=(("FBS_L_L", -150.0, 25.0), ("FBS_L_L", 150.0, 25.0)),
+                  # tabs bring both pivots to z 87.7 on the raked support (FBS_L rises 20 mm to the bulkhead);
+                  # the rear clevis stands outboard of the tube
+                  lower=(("FBS_L_L", -150.0, 25.0 - 20 * 110 / 737.3), ("FBS_L_L", 150.0, 25.0 - 20 * 410 / 737.3)),
                   upper=(("FSU_L", -150.0, 0.0), ("FSU_L", 70.0, 0.0)),        # FSU ends at x 1240.6
                   target=dict(rc=35.0, kpi=5.0, caster=5.0)),
     "rear": dict(x=LAY["wheels"]["RL"]["center"][0], half_track=LAY["wheels"]["RL"]["center"][1],

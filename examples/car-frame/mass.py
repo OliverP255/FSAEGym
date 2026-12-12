@@ -26,6 +26,13 @@ def box(name):
     return tuple((a + c) / 2 for a, c in zip(b["min"], b["max"]))
 
 
+def role_centre(role):
+    """Volume-weighted centre of every box with this role (the intake is drawn as several parts)."""
+    bs = [b for b in LAY["boxes"].values() if b["role"] == role]
+    vol = [math.prod(c - a for a, c in zip(b["min"], b["max"])) for b in bs]
+    return tuple(sum(v * (b["min"][k] + b["max"][k]) / 2 for v, b in zip(vol, bs)) / sum(vol) for k in range(3))
+
+
 def point(name):
     return tuple(LAY["points"][name]["at"])
 
@@ -44,7 +51,7 @@ WHERE = {
     "sprockets and chain": tuple((a + b) / 2 for a, b in zip(point("engine output sprocket"), box("differential TRE MK2"))),
     "fuel tank, lines, regulator": box("fuel tank"),
     "fuel pump": box("fuel pump"),
-    "intake with restrictor": box("intake and plenum, 20 mm restrictor"),
+    "intake with restrictor": role_centre("airIntake"),
     "exhaust and muffler": box("exhaust silencer (right)"),
     "cooling system": box("radiator (left side pod)"),
     "ECU": box("ECU"),

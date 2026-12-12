@@ -47,7 +47,8 @@ P = dict(
     FHB_Y=100.0,       # Front Hoop Brace half width at the hoop top
     X_FB=1637.3,       # Front Bulkhead centreline: front face 1650 = the Anti Intrusion Plate's rear face
     FB_W=165.0,        # bulkhead half width: outside profile y +-177.7 (= plate); supports clear the pedal box
-    Z_FB_TOP=430.0,    # bulkhead top: outside profile z 50..442.7 (= plate)
+    Z_FB_TOP=430.0,    # bulkhead top: outside profile z 70..442.7 (= plate)
+    Z_FB_BOT=82.7,     # bulkhead bottom: 20 mm nose rake over Z_BASE, bottom 70 (V.1.4.1: dive clearance 490 mm ahead of the front axle)
     Z_SHB=720.0,       # Shoulder Harness Bar: belts from the shoulder circle top run about 1.6 deg down to its top (T.2.6.1: +10..-20)
     MH_FILLET=100.0, FH_FILLET=80.0,
     STEER_R=135.0,     # ESTIMATE rim outer radius
@@ -81,12 +82,12 @@ def members(p=P):
     rw = p["MH_W"] - 50
     M("REAR_X", "structural", "C", [(p["X_REAR"], -rw, p["Z_REAR"]), (p["X_REAR"], rw, p["Z_REAR"])])
     M("REAR_XL", "structural", "B", [(p["X_REAR"], -rw, p["Z_REAR_LOW"]), (p["X_REAR"], rw, p["Z_REAR_LOW"])])
-    xf, w, ft = p["X_FB"], p["FB_W"], p["Z_FB_TOP"]
-    M("FB_B", "frontBulkhead", "B", [(xf, -w, zb), (xf, w, zb)])
+    xf, w, ft, fb = p["X_FB"], p["FB_W"], p["Z_FB_TOP"], p["Z_FB_BOT"]
+    M("FB_B", "frontBulkhead", "B", [(xf, -w, fb), (xf, w, fb)])
     M("FB_T", "frontBulkhead", "B", [(xf, -w, ft), (xf, w, ft)])
-    M("FB_R", "frontBulkhead", "B", [(xf, -w, zb), (xf, -w, ft)])
-    M("FB_L", "frontBulkhead", "B", [(xf, w, zb), (xf, w, ft)])
-    M("FB_D", "frontBulkheadDiagonal", "C", [(xf, -w, zb), (xf, w, ft)])     # F.8.4.3.a (Standard Honeycomb)
+    M("FB_R", "frontBulkhead", "B", [(xf, -w, fb), (xf, -w, ft)])
+    M("FB_L", "frontBulkhead", "B", [(xf, w, fb), (xf, w, ft)])
+    M("FB_D", "frontBulkheadDiagonal", "C", [(xf, -w, fb), (xf, w, ft)])     # F.8.4.3.a (Standard Honeycomb)
     for sfx, s in (("R", -1), ("L", 1)):
         def S(x, z, half=None):
             return (x, s * (hw(x) if half is None else half), z)
@@ -103,9 +104,9 @@ def members(p=P):
         fb_top = S(xf, ft, w)
         M(f"FHB_{sfx}", "frontHoopBrace", "B", [S(p["X_FH"], p["Z_FH_TOP"], p["FHB_Y"]), fb_top])
         M(f"FBS_U_{sfx}", "frontBulkheadSupport", "C", [fb_top, S(p["X_FH"], zu)])
-        M(f"FBS_L_{sfx}", "frontBulkheadSupport", "C", [S(xf, zb, w), S(p["X_FH"], zb)])
-        M(f"FBS_D_{sfx}", "frontBulkheadSupport", "C", [S(xf, zb, w), S(p["X_FH"], zu)])
-        t = (zu - p["Z_FSU"]) / (zu - zb)                                  # where FBS_D is at Z_FSU
+        M(f"FBS_L_{sfx}", "frontBulkheadSupport", "C", [S(xf, fb, w), S(p["X_FH"], zb)])
+        M(f"FBS_D_{sfx}", "frontBulkheadSupport", "C", [S(xf, fb, w), S(p["X_FH"], zu)])
+        t = (zu - p["Z_FSU"]) / (zu - fb)                                  # where FBS_D is at Z_FSU
         fsu_end = (p["X_FH"] + t * (xf - p["X_FH"]), s * (p["FH_W"] + t * (w - p["FH_W"])), p["Z_FSU"])
         M(f"FSU_{sfx}", "structural", "C", [S(p["X_FH"], p["Z_FSU"], p["FH_W"]), fsu_end])
     def at_x(mid, x):   # point of a straight member already listed, at fore-aft x

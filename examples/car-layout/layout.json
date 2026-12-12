@@ -161,7 +161,7 @@
    "min": [
     1650,
     -177.7,
-    50
+    70
    ],
    "max": [
     1652,
@@ -171,7 +171,7 @@
    "role": "antiIntrusionPlate",
    "material": "steel",
    "construction": "solid",
-   "note": "2.0 mm steel (F.8.2.1 min 1.5; 0.5 mm over the minimum for sheet tolerance, ESTIMATE) on the bulkhead front; profile = bulkhead outside y +-177.7, z 50..442.7 (examples/car-frame)"
+   "note": "2.0 mm steel (F.8.2.1 min 1.5; 0.5 mm over the minimum for sheet tolerance, ESTIMATE) on the bulkhead front; profile = bulkhead outside y +-177.7, z 70..442.7 (examples/car-frame; 20 mm nose rake for V.1.4.1)"
   },
   "standard impact attenuator": {
    "min": [
