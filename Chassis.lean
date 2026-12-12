@@ -25,3 +25,4 @@ import Chassis.Rules.Brakes
 import Chassis.Rules.Fuel
 import Chassis.Rules.Bodywork
 import Chassis.Rules.Jacking
+import Chassis.Rules.LapPosition

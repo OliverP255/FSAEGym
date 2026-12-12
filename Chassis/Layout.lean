@@ -1,6 +1,6 @@
 import Chassis.Parse
 import Chassis.Report
-import Chassis.Rules.Jacking
+import Chassis.Rules.LapPosition
 
 /-!
 # Car layout: `layout.json` → `Design`, and the rules checked on it
@@ -271,7 +271,8 @@ def layoutFrameChecks : List CheckEntry := layoutChecks ++ [
   T_3_1_9, T_3_1_3, T_3_1_4, T_2_6_1,
   F_9_1_2, F_9_1_1_a, F_9_1_1_b, IC_5_4_1, IC_5_4_2_a, IC_5_4_2_b, IC_5_4_3,
   V_1_1_a, V_1_1_b, F_8_6_1,
-  VE_2_1_2_d, VE_2_1_2_e, VE_2_1_2_f, VE_2_1_2_g, VE_2_1_2_h, VE_2_1_2_i, IC_7_2_2_a, IC_7_2_2_b
+  VE_2_1_2_d, VE_2_1_2_e, VE_2_1_2_f, VE_2_1_2_g, VE_2_1_2_h, VE_2_1_2_i, IC_7_2_2_a, IC_7_2_2_b,
+  T_2_5_4_b
 ]
 
 /-- Rules reported with their findings but decided by evidence, not geometry. -/
@@ -279,7 +280,6 @@ def evidenceOnly : List String := ["T.9.3.1.b", "IC.9.4.2"]
 
 /-- Rules that wait for parts of the car the layout does not have yet. -/
 def layoutRows : List Row := [
-  ⟨"T.2.5.4.b", .notYetFormalised, "lap belt centreline 0–75 mm forward of the seat back junction (should): queued"⟩,
   ⟨"F.5.6.4", .notYetFormalised, "helmet clear of the hoop lines: waits for the roll hoops"⟩,
   ⟨"T.1.1", .notYetFormalised, "cockpit templates: waits for the hoops and side structure"⟩,
   ⟨"T.1.2", .notYetFormalised, "cockpit templates: waits for the hoops and side structure"⟩,
@@ -306,6 +306,8 @@ def layoutTexts : List (String × String) := [
     "the horizontal."),
   ("T.2.5.5", "With a Reclined Driving Position, the Lap Belt Side View Angle must be between 60° and 80° to " ++
     "the horizontal."),
+  ("T.2.5.4.b", "With an Upright Driving Position: The centerline of the Lap Belt at the seat bottom should be " ++
+    "between 0 – 75 mm forward of the seat back to seat bottom junction."),
   ("VE.2.1.2.d", "The Jacking Point must be: Oriented laterally and perpendicular to the centerline of the vehicle"),
   ("VE.2.1.2.e", "The Jacking Point must be: Made from round, 25 - 30 mm OD aluminum or steel tube"),
   ("VE.2.1.2.f", "The Jacking Point must be: Exposed around the lower 180° of its circumference over a minimum " ++
