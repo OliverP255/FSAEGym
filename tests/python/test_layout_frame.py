@@ -115,7 +115,8 @@ def test_layout_and_frame_pass(base):
                "IC.7.2.2.a", "IC.7.2.2.b",   # no jacking point or exhaust outlet
                "T.2.5.4.b",                                                      # no brake parts
                "T.1.1",                        # the reference frame's side tubes are narrower than the template
-               "V.3.2.4.a"}                    # no steering axis data
+               "V.3.2.4.a",                    # no steering axis data
+               "IC.2.4.2", "IC.2.4.3", "IC.3.1.1"}   # no declared intake components
     assert [k for k, v in s.items() if v in ("fail", "undetermined", "depends_on_interpretation")
             and k not in no_data] == []
     assert all(s[k] in ("undetermined", "pass") for k in no_data)
@@ -382,3 +383,45 @@ def test_steering_needs_the_axis(run, layout, frame):
     del susp["corners"]["FL"]["kingpinUpper"]
     code, obj, err = run_with_suspension(run, layout, frame, susp)
     assert rule(obj, "V.3.2.4.a")["status"] == "undetermined"
+
+
+def with_intake(layout, restrictor=None, throttle_order=0, extra=None):
+    lay = copy.deepcopy(layout)
+    B = lay["boxes"]
+    B[INTAKE].update(intakeComponent="plenum", flowOrder=2)
+    B["throttle body"] = {"min": [-60, -30, 720], "max": [-20, 30, 780], "role": "airIntake",
+                          "intakeComponent": "throttleBody", "flowOrder": throttle_order}
+    B["restrictor"] = dict({"min": [-100, -20, 720], "max": [-60, 20, 780], "role": "airIntake",
+                            "intakeComponent": "restrictor", "flowOrder": 1, "innerDiameterMm": 20,
+                            "fuel": "gasoline"}, **(restrictor or {}))
+    B.update(extra or {})
+    return lay
+
+
+def test_intake_declared_naturally_aspirated(run, layout, frame):
+    code, obj, err = run(with_intake(layout), with_diagonal(frame))
+    assert obj is not None, err
+    s = statuses(obj)
+    assert [s[k] for k in ("IC.2.4.2", "IC.2.4.3", "IC.3.1.1")] == ["pass"] * 3
+    assert s["IC.2.4.1"] == "needs_evidence"
+
+
+@pytest.mark.parametrize("lay_args,rid,status", [
+    ({"throttle_order": 1.5}, "IC.2.4.2", "fail"),                          # throttle after the restrictor
+    ({"restrictor": {"innerDiameterMm": 20.01}}, "IC.2.4.3", "fail"),
+    ({"restrictor": {"innerDiameterMm": 19.5, "fuel": "e85"}}, "IC.2.4.3", "fail"),
+    ({"restrictor": {"innerDiameterMm": 19.5, "fuel": None}}, "IC.2.4.3", "undetermined"),
+    ({"restrictor": {"innerDiameterMm": 19, "fuel": None}}, "IC.2.4.3", "pass"),
+    ({"extra": {"second restrictor": {"min": [-140, -20, 720], "max": [-100, 20, 780], "role": "airIntake",
+                                      "intakeComponent": "restrictor", "flowOrder": 1.2}}}, "IC.2.4.1", "fail"),
+    ({"extra": {"turbo": {"min": [-140, -20, 720], "max": [-100, 20, 780], "role": "airIntake",
+                          "intakeComponent": "compressor", "flowOrder": 1.5}}}, "IC.2.4.2", "fail"),
+])
+def test_intake_declarations(run, layout, frame, lay_args, rid, status):
+    lay = with_intake(layout, **lay_args)
+    for b in lay["boxes"].values():
+        if b.get("fuel", "") is None:
+            del b["fuel"]
+    code, obj, err = run(lay, with_diagonal(frame))
+    assert obj is not None, err
+    assert statuses(obj)[rid] == status, rule(obj, rid)

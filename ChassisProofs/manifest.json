@@ -112,12 +112,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 39,
+    "endLine": 40,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 37,
+    "line": 38,
     "name": "Chassis.roleSizeRule",
-    "startLine": 37
+    "startLine": 38
    }
   },
   {
@@ -197,12 +197,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 39,
+    "endLine": 40,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 37,
+    "line": 38,
     "name": "Chassis.roleSizeRule",
-    "startLine": 37
+    "startLine": 38
    }
   },
   {
@@ -282,12 +282,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 39,
+    "endLine": 40,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 37,
+    "line": 38,
     "name": "Chassis.roleSizeRule",
-    "startLine": 37
+    "startLine": 38
    }
   },
   {
@@ -331,12 +331,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 39,
+    "endLine": 40,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 37,
+    "line": 38,
     "name": "Chassis.roleSizeRule",
-    "startLine": 37
+    "startLine": 38
    }
   },
   {
@@ -380,12 +380,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 39,
+    "endLine": 40,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 37,
+    "line": 38,
     "name": "Chassis.roleSizeRule",
-    "startLine": 37
+    "startLine": 38
    }
   },
   {
@@ -429,12 +429,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 39,
+    "endLine": 40,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 37,
+    "line": 38,
     "name": "Chassis.roleSizeRule",
-    "startLine": 37
+    "startLine": 38
    }
   },
   {
@@ -514,12 +514,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 39,
+    "endLine": 40,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 37,
+    "line": 38,
     "name": "Chassis.roleSizeRule",
-    "startLine": 37
+    "startLine": 38
    }
   },
   {
@@ -1921,12 +1921,12 @@
     "propext"
    ],
    "doc": "The checks with proofs are exactly the checks the command runs, in order.",
-   "endLine": 101,
+   "endLine": 102,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 101,
+   "line": 102,
    "name": "Chassis.all_checks_verified",
-   "startLine": 100
+   "startLine": 101
   },
   {
    "axioms": [
@@ -1935,12 +1935,12 @@
     "propext"
    ],
    "doc": "The layout checks with proofs are exactly the checks `layout-check` runs, in order.",
-   "endLine": 125,
+   "endLine": 126,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 125,
+   "line": 126,
    "name": "Chassis.layout_checks_verified",
-   "startLine": 124
+   "startLine": 125
   },
   {
    "axioms": [
@@ -1949,32 +1949,32 @@
     "propext"
    ],
    "doc": "The checks `layout-check --frame` runs are exactly these proved ones, in order.",
-   "endLine": 186,
+   "endLine": 191,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 186,
+   "line": 191,
    "name": "Chassis.layout_frame_checks_verified",
-   "startLine": 185
+   "startLine": 190
   },
   {
    "axioms": [],
    "doc": "",
-   "endLine": 32,
+   "endLine": 33,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 31,
+   "line": 32,
    "name": "Chassis.VerifiedRule.sound",
-   "startLine": 31
+   "startLine": 32
   },
   {
    "axioms": [],
    "doc": "",
-   "endLine": 35,
+   "endLine": 36,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 34,
+   "line": 35,
    "name": "Chassis.VerifiedRule.refute",
-   "startLine": 34
+   "startLine": 35
   },
   {
    "axioms": [
@@ -2081,12 +2081,12 @@
     "propext"
    ],
    "doc": "A pass under the input assumptions: the rule's statement holds for a design\nreached from the exported one by A-FRONT-PLANE, A-LEVEL-TUBE and A-LATERAL-PLANE, each step\nmoving points by at most 10⁻⁹ mm and changing nothing else (`idealise_close`).",
-   "endLine": 201,
+   "endLine": 206,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 198,
+   "line": 203,
    "name": "Chassis.VerifiedRule.sound_idealised",
-   "startLine": 195
+   "startLine": 200
   },
   {
    "axioms": [
@@ -2095,12 +2095,12 @@
     "propext"
    ],
    "doc": "A fail under the input assumptions: the rule's statement is false for that design.",
-   "endLine": 207,
+   "endLine": 212,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 204,
+   "line": 209,
    "name": "Chassis.VerifiedRule.refute_idealised",
-   "startLine": 203
+   "startLine": 208
   }
  ],
  "layoutChecks": [
@@ -4342,9 +4342,136 @@
     "startLine": 449
    },
    "via": null
+  },
+  {
+   "check": "Chassis.IC_2_4_1",
+   "id": "IC.2.4.1",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "Exactly one restrictor is declared.",
+    "endLine": 20,
+    "file": "ChassisProofs/Rules/Intake.lean",
+    "kind": "def",
+    "line": 20,
+    "name": "Chassis.IC_2_4_1.Spec",
+    "source": "/-- Exactly one restrictor is declared. -/\ndef IC_2_4_1.Spec (d : Design) : Prop := (intakeOf d .restrictor).length = 1",
+    "startLine": 19
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 28,
+    "file": "ChassisProofs/Rules/Intake.lean",
+    "kind": "theorem",
+    "line": 22,
+    "name": "Chassis.IC_2_4_1.decides",
+    "startLine": 22
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.IC_2_4_2",
+   "id": "IC.2.4.2",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "There is a restrictor and a throttle body or carburetor, and by the declared flow order: with no\ncompressor, every throttle is upstream of every restrictor; with one, every restrictor is upstream\nof every compressor and every compressor of every throttle.",
+    "endLine": 39,
+    "file": "ChassisProofs/Rules/Intake.lean",
+    "kind": "def",
+    "line": 35,
+    "name": "Chassis.IC_2_4_2.Spec",
+    "source": "/-- There is a restrictor and a throttle body or carburetor, and by the declared flow order: with no\ncompressor, every throttle is upstream of every restrictor; with one, every restrictor is upstream\nof every compressor and every compressor of every throttle. -/\ndef IC_2_4_2.Spec (d : Design) : Prop :=\n  intakeOf d .restrictor ≠ [] ∧ throttles d ≠ [] ∧\n  (boosted d = true → (∀ r ∈ intakeOf d .restrictor, ∀ c ∈ intakeOf d .compressor, Upstream r c) ∧\n    (∀ c ∈ intakeOf d .compressor, ∀ t ∈ throttles d, Upstream c t)) ∧\n  (boosted d = false → ∀ t ∈ throttles d, ∀ r ∈ intakeOf d .restrictor, Upstream t r)",
+    "startLine": 32
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 58,
+    "file": "ChassisProofs/Rules/Intake.lean",
+    "kind": "theorem",
+    "line": 49,
+    "name": "Chassis.IC_2_4_2.decides",
+    "startLine": 49
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.IC_2_4_3",
+   "id": "IC.2.4.3",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "Every declared restrictor has a diameter at most the limit for its declared fuel (19.0 mm when\nno fuel is declared), and there is one.",
+    "endLine": 66,
+    "file": "ChassisProofs/Rules/Intake.lean",
+    "kind": "def",
+    "line": 64,
+    "name": "Chassis.IC_2_4_3.Spec",
+    "source": "/-- Every declared restrictor has a diameter at most the limit for its declared fuel (19.0 mm when\nno fuel is declared), and there is one. -/\ndef IC_2_4_3.Spec (d : Design) : Prop :=\n  intakeOf d .restrictor ≠ [] ∧\n  ∀ r ∈ intakeOf d .restrictor, ∃ dia, r.innerDiameterMm = some dia ∧ dia ≤ restrictorLimit r.fuel",
+    "startLine": 62
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 85,
+    "file": "ChassisProofs/Rules/Intake.lean",
+    "kind": "theorem",
+    "line": 79,
+    "name": "Chassis.IC_2_4_3.decides",
+    "startLine": 79
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.IC_3_1_1",
+   "id": "IC.3.1.1",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "A throttle body or carburetor is declared, and with a compressor no carburetor is.",
+    "endLine": 91,
+    "file": "ChassisProofs/Rules/Intake.lean",
+    "kind": "def",
+    "line": 90,
+    "name": "Chassis.IC_3_1_1.Spec",
+    "source": "/-- A throttle body or carburetor is declared, and with a compressor no carburetor is. -/\ndef IC_3_1_1.Spec (d : Design) : Prop :=\n  throttles d ≠ [] ∧ (boosted d = true → intakeOf d .carburetor = [])",
+    "startLine": 89
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 99,
+    "file": "ChassisProofs/Rules/Intake.lean",
+    "kind": "theorem",
+    "line": 93,
+    "name": "Chassis.IC_3_1_1.decides",
+    "startLine": 93
+   },
+   "via": null
   }
  ],
  "lean": "4.35.0",
  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
- "sourceDigest": "7d61a78002eb53ba9d8bf3ddadd0ebe77669d8fd468ee86bf65ad6e5894fb29d"
+ "sourceDigest": "f173826546df025b433b43879d265bf77905e29eabd0f371f9252476cc4c5b6c"
 }

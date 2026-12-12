@@ -38,8 +38,8 @@ BOX_ROLES = ("antiIntrusionPlate", "impactAttenuator", "pedalBox", "nonCrushable
 POINT_ROLES = ("brakeLight", "primaryMasterSwitch", "control", "lapBeltAnchor", "shoulderBeltAnchor",
                "antiSubmarineBeltAnchor", "groin", "exhaustOutlet", "steeringWheel", "other")
 BOX_OPTIONAL = ("material", "construction", "kind", "covers", "note", "circuit", "fuelComponent",
-                "innerDiameterMm", "axisFromVerticalDeg", "clear")
-NUMERIC_FIELDS = ("innerDiameterMm", "axisFromVerticalDeg")
+                "innerDiameterMm", "axisFromVerticalDeg", "clear", "intakeComponent", "flowOrder", "fuel")
+NUMERIC_FIELDS = ("innerDiameterMm", "axisFromVerticalDeg", "flowOrder")
 BOOL_FIELDS = ("clear",)
 
 

@@ -1,6 +1,6 @@
 import Chassis.Parse
 import Chassis.Report
-import Chassis.Rules.Steering
+import Chassis.Rules.Intake
 
 /-!
 # Car layout: `layout.json` → `Design`, and the rules checked on it
@@ -51,6 +51,11 @@ def partRoles : List (String × PartRole) :=
    ("steeringColumn", .steeringColumn), ("steeringRack", .steeringRack),
    ("other", .other)]
 def circuits : List (String × BrakeCircuit) := [("front", .front), ("rear", .rear)]
+def intakeComponents : List (String × IntakeComponent) :=
+  [("airFilter", .airFilter), ("throttleBody", .throttleBody), ("carburetor", .carburetor),
+   ("restrictor", .restrictor), ("compressor", .compressor), ("intercooler", .intercooler), ("plenum", .plenum),
+   ("runner", .runner), ("other", .other)]
+def fuelTypes : List (String × FuelType) := [("gasoline", .gasoline), ("e85", .e85)]
 def fuelComponents : List (String × FuelComponent) :=
   [("tank", .tank), ("fillerNeck", .fillerNeck), ("sightTube", .sightTube), ("other", .other)]
 def materials : List (String × PartMaterial) :=
@@ -74,7 +79,7 @@ def parsePart (path name : String) (j : Json) : M Part := do
   let kvs ← fields path j
   expectKeys path kvs ["min", "max", "role"]
     ["material", "construction", "kind", "covers", "note", "circuit", "fuelComponent", "innerDiameterMm",
-     "axisFromVerticalDeg", "clear"]
+     "axisFromVerticalDeg", "clear", "intakeComponent", "flowOrder", "fuel"]
   let clear ← match ← get? path kvs "clear" with
     | none => pure false
     | some (.bool b) => pure b
@@ -100,7 +105,10 @@ def parsePart (path name : String) (j : Json) : M Part := do
            circuit := ← optEnum path kvs "circuit" "brake circuit" circuits,
            fuelComponent := ← optEnum path kvs "fuelComponent" "fuel component" fuelComponents,
            innerDiameterMm := ← optRat "innerDiameterMm",
-           axisFromVerticalDeg := ← optRat "axisFromVerticalDeg", clear }
+           axisFromVerticalDeg := ← optRat "axisFromVerticalDeg", clear,
+           intakeComponent := ← optEnum path kvs "intakeComponent" "intake component" intakeComponents,
+           flowOrder := ← optRat "flowOrder",
+           fuel := ← optEnum path kvs "fuel" "fuel" fuelTypes }
 
 def parsePointEntry (path name : String) (j : Json) : M NamedPoint := do
   let kvs ← fields path j
@@ -284,11 +292,19 @@ def layoutFrameChecks : List CheckEntry := layoutChecks ++ [
   F_9_1_2, F_9_1_1_a, F_9_1_1_b, IC_5_4_1, IC_5_4_2_a, IC_5_4_2_b, IC_5_4_3,
   V_1_1_a, V_1_1_b, F_8_6_1,
   VE_2_1_2_d, VE_2_1_2_e, VE_2_1_2_f, VE_2_1_2_g, VE_2_1_2_h, VE_2_1_2_i, IC_7_2_2_a, IC_7_2_2_b,
-  T_2_5_4_b, T_1_1, T_1_2, V_3_2_4_a, V_3_2_5
+  T_2_5_4_b, T_1_1, T_1_2, V_3_2_4_a, V_3_2_5,
+  IC_2_4_1, IC_2_4_2, IC_2_4_3, IC_3_1_1
 ]
 
-/-- Rules reported with their findings but decided by evidence, not geometry. -/
-def evidenceOnly : List String := ["T.9.3.1.b", "IC.9.4.2", "V.3.2.5"]
+/-- Rules reported with their findings but decided by evidence, not geometry (a reading that
+fails still fails the rule). -/
+def evidenceNotes : List (String × String) := [
+  ("T.9.3.1.b", "distance reported; no limit in the rule"),
+  ("IC.9.4.2", "distance reported; no limit in the rule"),
+  ("V.3.2.5", "declared free play reported; the rule is measured on the car"),
+  ("IC.2.4.1", "one restrictor drawn; that all airflow passes through it, and that it is circular, needs evidence")]
+
+def evidenceOnly : List String := evidenceNotes.map (·.1)
 
 /-- Rules that wait for parts of the car the layout does not have yet. -/
 def layoutRows : List Row := [
@@ -328,6 +344,14 @@ def layoutTexts : List (String × String) := [
   ("V.3.2.4.a", "The steering system must have positive steering stops that prevent the steering linkages from " ++
     "locking up (the inversion of a four bar linkage at one of the pivots). The stops: Must prevent the wheels and " ++
     "tires from contacting suspension, bodywork, or Chassis during the track events"),
+  ("IC.2.4.1", "All airflow to the engine(s) must pass through a single circular restrictor in the intake system."),
+  ("IC.2.4.2", "The only permitted sequence of components is: For naturally aspirated engines, the sequence must " ++
+    "be: throttle body, restrictor, and engine. For turbocharged or supercharged engines, the sequence must be: " ++
+    "restrictor, compressor, throttle body, engine."),
+  ("IC.2.4.3", "The maximum restrictor diameters at any time during the competition are: Gasoline fueled vehicles " ++
+    "20.0 mm; E85 fueled vehicles 19.0 mm"),
+  ("IC.3.1.1", "The vehicle must have a carburetor or throttle body. The carburetor or throttle body may be of any " ++
+    "size or design. Boosted applications must not use carburetors."),
   ("V.3.2.5", "Steering system free play must be less than seven degrees (7°) total measured at the steering wheel"),
   ("T.2.5.4.b", "With an Upright Driving Position: The centerline of the Lap Belt at the seat bottom should be " ++
     "between 0 – 75 mm forward of the seat back to seat bottom junction."),
@@ -415,8 +439,8 @@ def evaluateLayoutRule (checks : List CheckEntry) (d : Design) (id : String) : R
   let checks := checks.filter (·.id == id)
   if !checks.isEmpty then
     let rs := checks.map fun c => { entry := c, verdict := c.decide d, findings := c.explain d }
-    if evidenceOnly.contains id then
-      { id, text := layoutText id, status := .needsEvidence, note := "distance reported; no limit in the rule",
+    if evidenceOnly.contains id && !rs.any (·.verdict == .no) then
+      { id, text := layoutText id, status := .needsEvidence, note := (evidenceNotes.lookup id).getD "",
         readings := rs }
     else { id, text := layoutText id, status := combine rs, note := "", readings := rs }
   else

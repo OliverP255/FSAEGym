@@ -210,6 +210,15 @@ inductive FuelComponent where
   | tank | fillerNeck | sightTube | other
   deriving DecidableEq, Repr, Inhabited
 
+/-- What part of the air intake system this is (IC.2.4, IC.3.1). -/
+inductive IntakeComponent where
+  | airFilter | throttleBody | carburetor | restrictor | compressor | intercooler | plenum | runner | other
+  deriving DecidableEq, Repr, Inhabited
+
+inductive FuelType where
+  | gasoline | e85
+  deriving DecidableEq, Repr, Inhabited
+
 structure Part where
   name : String
   role : PartRole
@@ -231,6 +240,12 @@ structure Part where
   axisFromVerticalDeg : Option Rat := none
   /-- A clear filler neck that also serves as the sight tube (IC.5.4.4). -/
   clear : Bool := false
+  /-- What part of the air intake system this is. -/
+  intakeComponent : Option IntakeComponent := none
+  /-- Position along the intake airflow: larger is further downstream (nearer the engine). -/
+  flowOrder : Option Rat := none
+  /-- The fuel the restrictor is sized for (IC.2.4.3). -/
+  fuel : Option FuelType := none
   deriving DecidableEq, Repr, Inhabited
 
 inductive PointRole where
