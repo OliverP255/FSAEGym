@@ -32,12 +32,12 @@ shipping and sales tax allowance,medium,Freight and tax allowance (medium),1,150
 spares and contingency,medium,Spares and contingency (medium),1,2000.0,2000.0,
 spring,low,Spring included with damper (coil or air),4,0.0,0.0,
 sprockets and chain,low,520 chain and sprocket set (low),1,90.0,90.0,2.5
-steering rack,low,Go-kart rack and pinion,1,129.95,129.95,1.5
+steering rack,medium,Go Karts R Us rack and pinion,1,238.85,238.85,1.5
 "steering wheel, column, u-joints, quick release",low,Steering column package (low),1,60.0,60.0,2.0
 tooling and jig materials,low,Chassis jig and tooling consumables (low),1,200.0,200.0,
-tubes,medium,4130 1 in x 0.049 in (R1X049-41) (18.0 m),1,258.12,258.12,10.3
-tubes,medium,4130 1 in x 0.065 in (R1X065-41) (16.1 m),1,279.98,279.98,11.9
-tubes,medium,4130 1 in x 0.095 in (R1X095-41) (6.8 m),1,104.86,104.86,7.2
+tubes,low,1020 DOM 1 in x 0.049 in (18.9 m),1,204.69,204.69,10.8
+tubes,low,1020 DOM 1 in x 0.065 in (16.1 m),1,221.38,221.38,11.9
+tubes,low,4130 1 in x 0.095 in (R1X095-41) (6.8 m),1,104.86,104.86,7.2
 tyre,medium,Hoosier FSAE 16.0x7.5-10 R20 (43075R20),4,320.0,1280.0,14.4
 upright,low,Fabricated steel upright (materials),4,60.0,240.0,8.0
 wet tyre,medium,No wet tyre set (run dry tyres only),4,0.0,0.0,

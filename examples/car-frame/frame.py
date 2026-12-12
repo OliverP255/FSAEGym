@@ -46,7 +46,8 @@ P = dict(
     X_RDX=-520.0,      # rear damper cross tube on the brace upper supports: the rear rocker plane, above the differential
     X_FH=900.0,        # Front Hoop: 94 mm ahead of the steering wheel rim front (F.5.7.5, 250 max)
     Z_FH_TOP=700.0,    # Front Hoop top centreline: top 712.7, above the wheel rim top 646.9 (F.5.7.4)
-    FHB_Y=100.0,       # Front Hoop Brace half width at the hoop top
+    FHB_BEND=(0.0, 1.0),    # Front Hoop Brace end on the hoop's top bend, (cos, sin) from the bend centre: its upper end node, 12.7 below the top surface (F.6.3.4, 50 max)
+    X_FHG=960.0,       # bend strut lower end on the bulkhead upper support, 23 mm behind the front damper envelope: closes a side view triangle at the bend (F.5.6.3.a)
     X_FB=1637.3,       # Front Bulkhead centreline: front face 1650 = the Anti Intrusion Plate's rear face
     FB_W=165.0,        # bulkhead half width: outside profile y +-177.7 (= plate); supports clear the pedal box
     Z_FB_TOP=430.0,    # bulkhead top: outside profile z 70..442.7 (= plate)
@@ -109,8 +110,14 @@ def members(p=P):
         M(f"RL_{sfx}", "structural", "C", [S(0, zb), rear_low])           # rear lower rail
         M(f"RV_{sfx}", "structural", "C", [rear_low, rear])                # rear upright
         fb_top = S(xf, ft, w)
-        M(f"FHB_{sfx}", "frontHoopBrace", "B", [S(p["X_FH"], p["Z_FH_TOP"], p["FHB_Y"]), fb_top])
-        M(f"FBS_U_{sfx}", "frontBulkheadSupport", "C", [fb_top, S(p["X_FH"], zu)])
+        c, sn = p["FHB_BEND"]
+        r = p["FH_FILLET"]
+        bend = S(p["X_FH"], p["Z_FH_TOP"] - r + r * sn, p["FH_W"] - r + r * c)    # on the Front Hoop's top bend
+        M(f"FHB_{sfx}", "frontHoopBrace", "B", [bend, fb_top])
+        fh_u = S(p["X_FH"], zu)
+        M(f"FBS_U_{sfx}", "frontBulkheadSupport", "C", [fb_top, fh_u])
+        tg = (p["X_FHG"] - fh_u[0]) / (fb_top[0] - fh_u[0])
+        M(f"FHG_{sfx}", "structural", "C", [bend, tuple(fh_u[k] + tg * (fb_top[k] - fh_u[k]) for k in range(3))])  # F.5.6.3.a
         M(f"FBS_L_{sfx}", "frontBulkheadSupport", "C", [S(xf, fb, w), S(p["X_FH"], zb)])
         M(f"FBS_D_{sfx}", "frontBulkheadSupport", "C", [S(xf, fb, w), S(p["X_FH"], zu)])
         t = (zu - p["Z_FSU"]) / (zu - fb)                                  # where FBS_D is at Z_FSU
