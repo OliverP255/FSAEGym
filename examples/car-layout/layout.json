@@ -57,20 +57,6 @@
    "role": "engine",
    "note": "engines.csv size 430 x 430 x 550 (estimate there); position: layout choice, 40 mm behind the main hoop, sump z 90 ESTIMATE"
   },
-  "intake and plenum, 20 mm restrictor": {
-   "min": [
-    -340,
-    -150,
-    640
-   ],
-   "max": [
-    -60,
-    150,
-    760
-   ],
-   "role": "airIntake",
-   "note": "ESTIMATE size; kept low and forward for the tyre surface envelope (IC.1.2)"
-  },
   "fuel tank": {
    "min": [
     20,
@@ -624,6 +610,88 @@
    ],
    "role": "jackingPoint",
    "note": "frame member REAR_XL (25.4 x 1.651 steel, Size B for the jack load), painted orange (VE.2.1.2.c); lateral, 510 long, bottom 97.3 above the ground; envelope of the tube"
+  },
+  "air filter": {
+   "min": [
+    -110,
+    -60,
+    700
+   ],
+   "max": [
+    -40,
+    60,
+    820
+   ],
+   "role": "airIntake",
+   "note": "ESTIMATE size; CBR600RR intake over the cam cover, cone filter behind the Main Hoop, inside the Tire Surface Envelope (IC.1.2)",
+   "intakeComponent": "airFilter",
+   "flowOrder": 1
+  },
+  "throttle body": {
+   "min": [
+    -160,
+    -35,
+    725
+   ],
+   "max": [
+    -110,
+    35,
+    795
+   ],
+   "role": "airIntake",
+   "note": "ESTIMATE size; CBR600RR intake over the cam cover, single throttle upstream of the restrictor (IC.2.4.2)",
+   "intakeComponent": "throttleBody",
+   "flowOrder": 2
+  },
+  "restrictor": {
+   "min": [
+    -290,
+    -35,
+    725
+   ],
+   "max": [
+    -160,
+    35,
+    795
+   ],
+   "role": "airIntake",
+   "note": "ESTIMATE size; CBR600RR intake over the cam cover, converging-diverging venturi, 20.0 mm throat, gasoline (IC.2.4.3)",
+   "innerDiameterMm": 20,
+   "intakeComponent": "restrictor",
+   "flowOrder": 3,
+   "fuel": "gasoline"
+  },
+  "plenum": {
+   "min": [
+    -340,
+    -150,
+    680
+   ],
+   "max": [
+    -80,
+    150,
+    720
+   ],
+   "role": "airIntake",
+   "note": "ESTIMATE size; CBR600RR intake over the cam cover, about 3 L, fed by the restrictor diffuser",
+   "intakeComponent": "plenum",
+   "flowOrder": 4
+  },
+  "runners": {
+   "min": [
+    -300,
+    -150,
+    640
+   ],
+   "max": [
+    -120,
+    150,
+    680
+   ],
+   "role": "airIntake",
+   "note": "ESTIMATE size; CBR600RR intake over the cam cover, four runners from the plenum to the head ports",
+   "intakeComponent": "runner",
+   "flowOrder": 5
   }
  },
  "points": {
