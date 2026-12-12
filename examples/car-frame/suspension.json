@@ -14,7 +14,29 @@
     543.748866
    ],
    "maxSteerLeftDeg": 28,
-   "maxSteerRightDeg": 24.404235
+   "maxSteerRightDeg": 24.404235,
+   "kingpinLower": [
+    1160,
+    535,
+    100
+   ],
+   "kingpinUpper": [
+    1143.114688,
+    518.114688,
+    293
+   ],
+   "tieRodInner": [
+    1060,
+    200,
+    180
+   ],
+   "tieRodOuter": [
+    1090,
+    513.960674,
+    243
+   ],
+   "steeringStops": "rack",
+   "steeringFreePlayDeg": 3
   },
   "FR": {
    "wheelZStatic": 205.5,
@@ -27,7 +49,29 @@
     -543.748866
    ],
    "maxSteerLeftDeg": 24.404235,
-   "maxSteerRightDeg": 28
+   "maxSteerRightDeg": 28,
+   "kingpinLower": [
+    1160,
+    -535,
+    100
+   ],
+   "kingpinUpper": [
+    1143.114688,
+    -518.114688,
+    293
+   ],
+   "tieRodInner": [
+    1060,
+    -200,
+    180
+   ],
+   "tieRodOuter": [
+    1090,
+    -513.960674,
+    243
+   ],
+   "steeringStops": "rack",
+   "steeringFreePlayDeg": 3
   },
   "RL": {
    "wheelZStatic": 205.5,

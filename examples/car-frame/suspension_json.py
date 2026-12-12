@@ -4,7 +4,8 @@
 
 Per corner: wheel-centre heights at static, full bump and full droop (E-TRAVEL 28 mm each way, the
 travel the dampers are sized for in suspension.py), the damper's eye-to-eye range, and for the front
-wheels the kingpin's ground point and the largest steer each way (steering.py). Trusted from this
+wheels the kingpin's ground point, both ball joints, the tie rod ends, the largest steer each way,
+the stop location and the design free play (steering.py). Trusted from this
 model, not proved (the report says so).
 """
 import json
@@ -25,6 +26,8 @@ def num(v):
 
 CHAIN_PITCH = 15.875             # 520 chain, 5/8 in pitch
 CHAIN_WIDTH = 17.0               # ESTIMATE overall width of a 520 chain
+STEERING_STOPS = "rack"         # stop collars on the rack bar, set at the full-lock rack travel (steering.py)
+FREE_PLAY_DEG = 3.0              # ESTIMATE design free play at the wheel: rack backlash + two u-joints (V.3.2.5 limit 7)
 TEETH = {"drive": 14, "driven": 40}   # ESTIMATE sprockets (gear ratio not in inputs/)
 
 
@@ -57,6 +60,11 @@ def corners():
             c["kingpinGround"] = [num(kp[0]), num(s * kp[1])]
             c["maxSteerLeftDeg"] = num(inner if pos == "FL" else outer)
             c["maxSteerRightDeg"] = num(outer if pos == "FL" else inner)
+            m = lambda q: [num(q[0]), num(s * q[1]), num(q[2])]
+            c["kingpinLower"], c["kingpinUpper"] = m(lb), m(ub)
+            c["tieRodInner"], c["tieRodOuter"] = m(St.R_IN), m(St.arm_point())
+            c["steeringStops"] = STEERING_STOPS
+            c["steeringFreePlayDeg"] = num(FREE_PLAY_DEG)
         out[pos] = c
     return out
 
