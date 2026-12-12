@@ -31,7 +31,7 @@ def allChecks : List CheckEntry := [
   F_5_6_1, F_5_8_2, F_5_7_3, F_5_9_2, F_5_9_6, F_6_3_2, F_6_3_3, F_6_3_6, F_6_4_3, F_6_4_4_a, F_6_4_5,
   F_6_4_6_a, F_6_4_6_a_incl, F_6_2_3_count, F_6_5_1_b, F_6_6_2_a, F_6_6_2_b, F_5_10_1_a,
   -- triangulation (F.1.17)
-  F_6_4_6_b, F_6_2_3_d, F_6_6_2, F_5_6_2, F_5_6_3, F_5_9_3,
+  F_6_4_6_b, F_6_2_3_d, F_6_6_2, F_5_6_2, F_5_6_3, F_5_9_3, F_5_7_8,
   -- E. driver template
   F_5_6_5, F_5_6_4_a, F_5_6_4_b, F_5_6_4_c
 ]
@@ -110,7 +110,6 @@ def rows : List Row := [
   ⟨"F.5.6.3.b", .notApplicable, "Attachment points (F.7.8) join a monocoque to the frame; the design format describes tube frames"⟩,
   ⟨"F.5.6.4", .needsEvidence, "the team's own drivers are checked at inspection (IN.9.1); a, b and c check the 95th percentile template"⟩,
   ⟨"F.5.6.6", .needsEvidence, "the template's position (seat rearmost, pedals forward, hip centre at least 915 mm from the pedals, shoulders on the seat back, head within 25 mm of the head restraint) is taken from the design; the seat, pedals and head restraint are not in the model"⟩,
-  ⟨"F.5.7.8", .notYetFormalised, "concave sections across the hoop top"⟩,
   ⟨"F.5.10.2", .notYetFormalised, "head restraint mounting is not in the design format"⟩,
   ⟨"F.6.2.3.a", .notYetFormalised, "needs a definition of the upper support member"⟩,
   ⟨"F.6.2.3.b", .notYetFormalised, "triangulated bracing to the Main Hoop"⟩,

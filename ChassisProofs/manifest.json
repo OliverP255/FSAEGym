@@ -1344,21 +1344,21 @@
   {
    "check": "Chassis.F_6_3_3",
    "id": "F.6.3.3",
-   "reading": "bulkhead branch only",
+   "reading": "",
    "spec": {
     "axioms": [
      "Classical.choice",
      "Quot.sound",
      "propext"
     ],
-    "doc": "",
-    "endLine": 177,
-    "file": "ChassisProofs/Rules/Structure.lean",
+    "doc": "Every Front Hoop Brace reaches the Front Bulkhead (a) or ends forward at a triangulated node (b).",
+    "endLine": 408,
+    "file": "ChassisProofs/Rules/Triangulation.lean",
     "kind": "def",
-    "line": 176,
+    "line": 406,
     "name": "Chassis.F_6_3_3.Spec",
-    "source": "def F_6_3_3.Spec (d : Design) : Prop :=\n  ∀ b ∈ d.withRole .frontHoopBrace, ∃ e ∈ b.ends d, OnRole d e.toR .frontBulkhead",
-    "startLine": 176
+    "source": "/-- Every Front Hoop Brace reaches the Front Bulkhead (a) or ends forward at a triangulated node (b). -/\ndef F_6_3_3.Spec (d : Design) : Prop :=\n  ∀ b ∈ d.withRole .frontHoopBrace,\n    (∃ e ∈ b.ends d, OnRole d e.toR .frontBulkhead) ∨ ∃ e, braceFwd d b = some e ∧ TriNodeP d e",
+    "startLine": 405
    },
    "specArgs": "",
    "theorem": {
@@ -1368,12 +1368,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 179,
-    "file": "ChassisProofs/Rules/Structure.lean",
+    "endLine": 443,
+    "file": "ChassisProofs/Rules/Triangulation.lean",
     "kind": "theorem",
-    "line": 178,
+    "line": 442,
     "name": "Chassis.F_6_3_3.decides",
-    "startLine": 178
+    "startLine": 442
    },
    "via": null
   },
@@ -1983,6 +1983,42 @@
    "via": null
   },
   {
+   "check": "Chassis.F_5_7_8",
+   "id": "F.5.7.8",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "The Front Hoop exists, and each of its members, read in front view with one turning sign and one\nside, has the conditions of `SegConvex` on every segment and `JoinConvex` at every node.",
+    "endLine": 451,
+    "file": "ChassisProofs/Rules/Triangulation.lean",
+    "kind": "def",
+    "line": 449,
+    "name": "Chassis.F_5_7_8.Spec",
+    "source": "/-- The Front Hoop exists, and each of its members, read in front view with one turning sign and one\nside, has the conditions of `SegConvex` on every segment and `JoinConvex` at every node. -/\ndef F_5_7_8.Spec (d : Design) : Prop :=\n  d.withRole .frontHoop ≠ [] ∧ ∀ m ∈ d.withRole .frontHoop, ∃ σs ∈ signs, m.segments ≠ [] ∧\n    (∀ s ∈ m.segments, SegConvex d σs.1 σs.2 s) ∧ ∀ p ∈ m.segments.zip m.segments.tail, JoinConvex d σs.1 p",
+    "startLine": 447
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 468,
+    "file": "ChassisProofs/Rules/Triangulation.lean",
+    "kind": "theorem",
+    "line": 461,
+    "name": "Chassis.F_5_7_8.decides",
+    "startLine": 461
+   },
+   "via": null
+  },
+  {
    "check": "Chassis.F_5_6_5",
    "id": "F.5.6.5",
    "reading": "",
@@ -2137,12 +2173,12 @@
     "propext"
    ],
    "doc": "The checks with proofs are exactly the checks the command runs, in order.",
-   "endLine": 111,
+   "endLine": 112,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 111,
+   "line": 112,
    "name": "Chassis.all_checks_verified",
-   "startLine": 110
+   "startLine": 111
   },
   {
    "axioms": [
@@ -2151,12 +2187,12 @@
     "propext"
    ],
    "doc": "The layout checks with proofs are exactly the checks `layout-check` runs, in order.",
-   "endLine": 135,
+   "endLine": 136,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 135,
+   "line": 136,
    "name": "Chassis.layout_checks_verified",
-   "startLine": 134
+   "startLine": 135
   },
   {
    "axioms": [
@@ -2165,12 +2201,12 @@
     "propext"
    ],
    "doc": "The checks `layout-check --frame` runs are exactly these proved ones, in order.",
-   "endLine": 204,
+   "endLine": 205,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 204,
+   "line": 205,
    "name": "Chassis.layout_frame_checks_verified",
-   "startLine": 203
+   "startLine": 204
   },
   {
    "axioms": [],
@@ -2297,12 +2333,12 @@
     "propext"
    ],
    "doc": "A pass under the input assumptions: the rule's statement holds for a design\nreached from the exported one by A-FRONT-PLANE, A-LEVEL-TUBE and A-LATERAL-PLANE, each step\nmoving points by at most 10⁻⁹ mm and changing nothing else (`idealise_close`).",
-   "endLine": 219,
+   "endLine": 220,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 216,
+   "line": 217,
    "name": "Chassis.VerifiedRule.sound_idealised",
-   "startLine": 213
+   "startLine": 214
   },
   {
    "axioms": [
@@ -2311,12 +2347,12 @@
     "propext"
    ],
    "doc": "A fail under the input assumptions: the rule's statement is false for that design.",
-   "endLine": 225,
+   "endLine": 226,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 222,
+   "line": 223,
    "name": "Chassis.VerifiedRule.refute_idealised",
-   "startLine": 221
+   "startLine": 222
   }
  ],
  "layoutChecks": [
@@ -4827,5 +4863,5 @@
  ],
  "lean": "4.35.0",
  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
- "sourceDigest": "9d0dd34854a0878bbb8120bc883159ac8ba8397b8524b7f5254f819512f393b3"
+ "sourceDigest": "c62a8c32bd754037b48b83be4bdd9c6ecca3749746f652536f04ad1b4293c6a7"
 }

@@ -1,5 +1,5 @@
 """Triangulation (F.1.17) on the reference frame and its variants: F.6.4.6.b,
-F.6.2.3.d, F.6.6.2, F.5.6.2, F.5.6.3 and F.5.9.3.
+F.6.2.3.d, F.6.6.2, F.5.6.2, F.5.6.3, F.5.9.3, F.6.3.3 (b) and F.5.7.8.
 
 The reference frame's side impact bay is two quadrilaterals (one diagonal from
 near the Main Hoop base to near the Front Hoop top), and its Front Hoop bends are
@@ -97,3 +97,50 @@ def test_brace_direction_against_lean(checker, lean, expected):  # noqa: F811
     """The braces run rearward to x = -650: allowed for a vertical or rearward-leaning hoop only."""
     _, obj, _ = checker(refframe.build(MH_LEAN_X=lean))
     assert statuses(obj)["F.5.9.3"] == expected
+
+
+def braces_to(x, y, z, ties):
+    """Front Hoop Braces from the hoop top to a node X = (x, ±y, z) short of the bulkhead, plus structural
+    ties from X to: "n" the Front Hoop at the upper side tube, "t" the bulkhead top, "b" the bulkhead bottom."""
+    d = refframe.DEFAULTS
+    out = []
+    for sfx, sg in (("R", -1), ("L", 1)):
+        X = (x, sg * y, z)
+        out.append((f"FHB2_{sfx}", "frontHoopBrace", "B", [(d["X_FH"], sg * d["FHB_Y"], d["Z_FH_TOP"]), X]))
+        ends = {"n": (d["X_FH"], sg * d["FH_W"], d["Z_USIM"]), "t": (d["X_FB"], sg * d["FB_W"], d["Z_FB_TOP"]),
+                "b": (d["X_FB"], sg * d["FB_W"], d["Z_BASE"])}
+        for k in ties:
+            out.append((f"X{k}_{sfx}", "structural", "C", [X, ends[k]]))
+    return dict(DROP=("FHB_R", "FHB_L"), EXTRA=tuple(out))
+
+
+def fhb_findings(obj):
+    return {f["subject"]: (f["verdict"], f["detail"]) for rr in rule(obj, "F.6.3.3")["readings"] for f in rr["findings"]}
+
+
+def test_brace_to_a_triangulated_node(checker):  # noqa: F811
+    """X is held by member triangles in two planes: X, the hoop node and the bulkhead top; X, the bulkhead top
+    and bottom."""
+    _, obj, _ = checker(refframe.build(**braces_to(1250.0, 160.0, 420.0, "ntb")))
+    assert statuses(obj)["F.6.3.3"] == "pass"
+    assert {k: v[0] for k, v in fhb_findings(obj).items()} == {"FHB2_R": "yes", "FHB2_L": "yes"}
+    assert all(v[1].startswith("(b)") for v in fhb_findings(obj).values())
+
+
+@pytest.mark.parametrize("ties", ["", "nt"])
+def test_brace_to_a_loose_or_planar_node(checker, ties):  # noqa: F811
+    """No ties: X is loose. Ties to the hoop node and bulkhead top only: one triangle, one plane."""
+    _, obj, _ = checker(refframe.build(**braces_to(1250.0, 160.0, 420.0, ties)))
+    assert statuses(obj)["F.6.3.3"] == "undetermined"
+
+
+def test_front_hoop_top_convex(ref):
+    s, _ = ref
+    assert s["F.5.7.8"] == "pass"
+
+
+def test_front_hoop_top_dip(checker):  # noqa: F811
+    """A 20 mm dip in the middle of the top turns the centreline the other way: not shown convex. A
+    should rule only claims passes, so it is undetermined."""
+    _, obj, _ = checker(refframe.build(FH_DIP=20.0))
+    assert statuses(obj)["F.5.7.8"] == "undetermined"

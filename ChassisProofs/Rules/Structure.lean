@@ -173,10 +173,10 @@ def F_6_3_6.Spec (d : Design) : Prop := ∀ m ∈ d.withRole .frontHoopBrace, m.
 theorem F_6_3_6.decides (d : Design) : Decides (F_6_3_6.decide d) (F_6_3_6.Spec d) :=
   Decides.all fun m _ => Decides.ofBool (by simp)
 
-def F_6_3_3.Spec (d : Design) : Prop :=
-  ∀ b ∈ d.withRole .frontHoopBrace, ∃ e ∈ b.ends d, OnRole d e.toR .frontBulkhead
-theorem F_6_3_3.decides (d : Design) : Decides (F_6_3_3.decide d) (F_6_3_3.Spec d) :=
-  Decides.all fun b _ => Decides.onlyYes (Decides.any fun e _ => decides_onRole d e .frontBulkhead)
+/-- Reading (a) of F.6.3.3, used with (b) in `ChassisProofs/Rules/Triangulation.lean`. -/
+theorem bulkheadEnd_decides (d : Design) (b : Member) :
+    Decides (bulkheadEndTri d b) (∃ e ∈ b.ends d, OnRole d e.toR .frontBulkhead) :=
+  Decides.onlyYes (Decides.any fun e _ => decides_onRole d e .frontBulkhead)
 
 /-! ## Side impact structure -/
 

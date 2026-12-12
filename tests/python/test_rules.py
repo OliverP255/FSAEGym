@@ -80,7 +80,7 @@ def test_reference_frame_passes(base):
     assert sorted(k for k, v in s.items() if v in ("undetermined", "depends_on_interpretation")) == [
         "F.5.6.2", "F.5.6.3", "F.6.4.6.b"]
     assert s["V.1.4.2"] == "warning"           # 87.3 mm: within the 90 mm limit, above the advised 75 mm
-    assert base["summary"]["pass"] == 49
+    assert base["summary"]["pass"] == 50
     assert all(s[k] == "pass" for k in TEMPLATE_RULES)
     assert s["F.5.6.4"] == s["F.5.6.6"] == "needs_evidence"
 

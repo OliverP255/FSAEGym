@@ -100,6 +100,7 @@ def verified : List VerifiedRule := [
   ⟨F_5_6_2, F_5_6_2.Spec, F_5_6_2.decides⟩,
   ⟨F_5_6_3, F_5_6_3.Spec, F_5_6_3.decides⟩,
   ⟨F_5_9_3, F_5_9_3.Spec, F_5_9_3.decides⟩,
+  ⟨F_5_7_8, F_5_7_8.Spec, F_5_7_8.decides⟩,
   -- E. driver template
   ⟨F_5_6_5, F_5_6_5.Spec, F_5_6_5.decides⟩,
   ⟨F_5_6_4_a, F_5_6_4_a.Spec, F_5_6_4_a.decides⟩,

@@ -66,7 +66,10 @@ def combine (rs : List ReadingResult) : RuleStatus :=
   let should := rs.filter (·.entry.modality == .should)
   let vs := must.map (·.verdict)
   let base :=
-    if vs.isEmpty then RuleStatus.pass
+    if vs.isEmpty then
+      -- only should readings: pass only when every one passes
+      (if should.all (·.verdict == .yes) then RuleStatus.pass
+       else if should.any (·.verdict == .no) then .warning else .undetermined)
     else if vs.all (· == .yes) then .pass
     else if vs.all (· == .no) then .fail
     else if vs.any (· == .yes) && vs.any (· == .no) then .interpretation

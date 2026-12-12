@@ -394,4 +394,77 @@ theorem F_5_9_3.decides (d : Design) : Decides (F_5_9_3.decide d) (F_5_9_3.Spec 
   · exact Decides.ofBool (leanAll_iff d)
   · exact Decides.unknown _
 
+/-! ## F.6.3.3 -/
+
+/-- A frame node within `onTol` of `e` is a corner of two thick member triangles not in one plane. -/
+def TriNodeP (d : Design) (e : Vec3) : Prop :=
+  ∃ n ∈ frameNodes d, (n - e).normSq ≤ onTol * onTol ∧ ∃ p q r s : Vec3,
+    Joined d n p ∧ Joined d n q ∧ Joined d p q ∧ Thick3 n p q ∧
+    Joined d n r ∧ Joined d n s ∧ Joined d r s ∧ Thick3 n r s ∧ (OffPlane n p q r ∨ OffPlane n p q s)
+
+/-- Every Front Hoop Brace reaches the Front Bulkhead (a) or ends forward at a triangulated node (b). -/
+def F_6_3_3.Spec (d : Design) : Prop :=
+  ∀ b ∈ d.withRole .frontHoopBrace,
+    (∃ e ∈ b.ends d, OnRole d e.toR .frontBulkhead) ∨ ∃ e, braceFwd d b = some e ∧ TriNodeP d e
+
+theorem nbrs_spec {d : Design} {n p : Vec3} (h : p ∈ nbrs d n) : Joined d n p :=
+  joined_spec (List.mem_filter.mp h).2
+
+theorem trisAt_spec {d : Design} {n : Vec3} {t : Vec3 × Vec3} (h : t ∈ trisAt d n) :
+    Joined d n t.1 ∧ Joined d n t.2 ∧ Joined d t.1 t.2 ∧ Thick3 n t.1 t.2 := by
+  simp only [trisAt, List.mem_flatMap, List.mem_map, List.mem_filter, Bool.and_eq_true, decide_eq_true_eq] at h
+  obtain ⟨p, hp, q, ⟨hq, hpq, hth⟩, rfl⟩ := h
+  exact ⟨nbrs_spec hp, nbrs_spec hq, joined_spec hpq, hth⟩
+
+theorem triNodeAt_spec {d : Design} {e : Vec3} (h : triNodeAt d e = true) : TriNodeP d e := by
+  simp only [triNodeAt, List.any_eq_true, Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] at h
+  obtain ⟨n, hn, hd, t, ht, u, hu, ho⟩ := h
+  obtain ⟨a1, a2, a3, a4⟩ := trisAt_spec ht
+  obtain ⟨b1, b2, b3, b4⟩ := trisAt_spec hu
+  exact ⟨n, hn, hd, t.1, t.2, u.1, u.2, a1, a2, a3, a4, b1, b2, b3, b4, ho⟩
+
+theorem fhbTri_decides (d : Design) (b : Member) : Decides (fhbTri d b)
+    ((∃ e ∈ b.ends d, OnRole d e.toR .frontBulkhead) ∨ ∃ e, braceFwd d b = some e ∧ TriNodeP d e) := by
+  unfold fhbTri
+  split
+  · rename_i h
+    refine ⟨fun _ => ?_, fun h => nomatch h⟩
+    simp only [Bool.or_eq_true, beq_iff_eq] at h
+    rcases h with h | h
+    · exact Or.inl ((bulkheadEnd_decides d b).yes h)
+    · right
+      unfold fwdTriNode at h
+      split at h
+      · rename_i e he; exact ⟨e, he, triNodeAt_spec h⟩
+      · exact nomatch h
+  · exact Decides.unknown _
+
+theorem F_6_3_3.decides (d : Design) : Decides (F_6_3_3.decide d) (F_6_3_3.Spec d) :=
+  Decides.all fun b _ => fhbTri_decides d b
+
+/-! ## F.5.7.8 -/
+
+/-- The Front Hoop exists, and each of its members, read in front view with one turning sign and one
+side, has the conditions of `SegConvex` on every segment and `JoinConvex` at every node. -/
+def F_5_7_8.Spec (d : Design) : Prop :=
+  d.withRole .frontHoop ≠ [] ∧ ∀ m ∈ d.withRole .frontHoop, ∃ σs ∈ signs, m.segments ≠ [] ∧
+    (∀ s ∈ m.segments, SegConvex d σs.1 σs.2 s) ∧ ∀ p ∈ m.segments.zip m.segments.tail, JoinConvex d σs.1 p
+
+theorem hoopConvex_spec {d : Design} {m : Member} (h : hoopConvex d m = true) : ∃ σs ∈ signs, m.segments ≠ [] ∧
+    (∀ s ∈ m.segments, SegConvex d σs.1 σs.2 s) ∧ ∀ p ∈ m.segments.zip m.segments.tail, JoinConvex d σs.1 p := by
+  simp only [hoopConvex, List.any_eq_true] at h
+  obtain ⟨σs, hm, hc⟩ := h
+  simp only [hoopConvexWith, Bool.and_eq_true, Bool.not_eq_true', List.isEmpty_eq_false_iff, List.all_eq_true,
+    decide_eq_true_eq] at hc
+  exact ⟨σs, hm, hc.1.1, hc.1.2, hc.2⟩
+
+theorem F_5_7_8.decides (d : Design) : Decides (F_5_7_8.decide d) (F_5_7_8.Spec d) := by
+  show Decides (if !(d.withRole .frontHoop).isEmpty && (d.withRole .frontHoop).all (hoopConvex d) then .yes
+    else .unknown) _
+  split
+  · rename_i h
+    simp only [Bool.and_eq_true, Bool.not_eq_true', List.isEmpty_eq_false_iff, List.all_eq_true] at h
+    exact ⟨fun _ => ⟨h.1, fun m hm => hoopConvex_spec (h.2 m hm)⟩, fun h => nomatch h⟩
+  · exact Decides.unknown _
+
 end Chassis

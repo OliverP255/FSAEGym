@@ -100,17 +100,6 @@ brace that does not reach the bulkhead is undetermined, never a failure. -/
 def bulkheadEndTri (d : Design) (b : Member) : Tri :=
   (Tri.any (b.ends d) fun e => onRoleTri d e .frontBulkhead).onlyYes
 
-def F_6_3_3 : CheckEntry where
-  id := "F.6.3.3"
-  reading := "bulkhead branch only"
-  statement := "every Front Hoop Brace has an end on the Front Bulkhead (the other allowed case, a triangulated " ++
-    "node, is not formalised yet and reports undetermined)"
-  decide d := Tri.all (d.withRole .frontHoopBrace) (bulkheadEndTri d)
-  explain d := (d.withRole .frontHoopBrace).map fun b =>
-    { subject := b.id, verdict := bulkheadEndTri d b,
-      detail := if bulkheadEndTri d b == .yes then "reaches the Front Bulkhead"
-        else "does not reach the Front Bulkhead; whether it ends at a triangulated node is not checked yet" }
-
 /-! ## Side impact structure: F.6.4.3, F.6.4.4.a, F.6.4.5, F.6.4.6.a -/
 
 def sisRoles : List Role := [.sideImpactUpper, .sideImpactLower, .sideImpactDiagonal]

@@ -33,6 +33,7 @@ DEFAULTS = dict(
     MATERIAL={},              # member id -> material override
     DROP=(),                  # member ids to leave out
     EXTRA=(),                 # extra members: (id, role, size, [points])
+    FH_DIP=0.0,               # depth of a dip in the middle of the Front Hoop top (mm)
     # F.5.6.5 driver template: hip centre (x, z), seat back and neck angles from vertical (deg); None for no template
     TEMPLATE=dict(hip=(487.5, 200.0), back=40.0, neck=15.0),
 )
@@ -77,7 +78,8 @@ def members(p: Dict) -> List[dict]:
     zb, zt = p["Z_BASE"], p["Z_MH_TOP"]
     M("MH", "mainHoop", "A", [(mhx(zb), -p["MH_W"], zb), (mhx(zt), -p["MH_W"], zt), (mhx(zt), p["MH_W"], zt),
                               (mhx(zb), p["MH_W"], zb)], p["MH_FILLET"])
-    M("FH", "frontHoop", "A", [(p["X_FH"], -p["FH_W"], zb), (p["X_FH"], -p["FH_W"], p["Z_FH_TOP"]),
+    dip = [(p["X_FH"], 0.0, p["Z_FH_TOP"] - p["FH_DIP"])] if p["FH_DIP"] else []
+    M("FH", "frontHoop", "A", [(p["X_FH"], -p["FH_W"], zb), (p["X_FH"], -p["FH_W"], p["Z_FH_TOP"]), *dip,
                                (p["X_FH"], p["FH_W"], p["Z_FH_TOP"]), (p["X_FH"], p["FH_W"], zb)], p["FH_FILLET"])
     M("SHB", "shoulderHarnessBar", "A", [(mhx(p["Z_SHB"]), -p["MH_W"], p["Z_SHB"]),
                                          (mhx(p["Z_SHB"]), p["MH_W"], p["Z_SHB"])])

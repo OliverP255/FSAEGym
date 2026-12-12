@@ -411,4 +411,139 @@ def F_5_9_3 : CheckEntry where
               s!"{showS p} is " ++ (if 0 < fwdOf bt p then "forward of" else if fwdOf bt p < 0 then "rearward of"
                 else "on") ++ " the hoop line" }
 
+/-! ## F.6.3.3 Front Hoop Braces to the bulkhead or a triangulated node
+
+A *triangulated structural node* is read as a frame node that is a corner of two
+triangles of joined points, each thicker than `onTol` in 3D, that are not in one
+plane: some corner of the second lies more than `onTol` off the first's plane.
+The node is then held by triangles in two planes. The brace must reach it with
+its forward end (larger x; Front Hoop Braces extend forward, F.6.3.2). -/
+
+/-- Each height of the triangle a b c (3D) exceeds `onTol`. -/
+def Thick3 (a b c : Vec3) : Prop :=
+  let A := (Vec3.cross (b - a) (c - a)).normSq
+  onTol * onTol * (b - a).normSq < A ∧ onTol * onTol * (c - b).normSq < A ∧ onTol * onTol * (a - c).normSq < A
+
+instance (a b c : Vec3) : Decidable (Thick3 a b c) := by unfold Thick3; infer_instance
+
+/-- `r` lies more than `onTol` off the plane of the triangle n p q. -/
+def OffPlane (n p q r : Vec3) : Prop :=
+  let N := Vec3.cross (p - n) (q - n)
+  onTol * onTol * N.normSq < Vec3.dot N (r - n) * Vec3.dot N (r - n)
+
+instance (n p q r : Vec3) : Decidable (OffPlane n p q r) := by unfold OffPlane; infer_instance
+
+/-- Frame nodes joined to `n`. -/
+def nbrs (d : Design) (n : Vec3) : List Vec3 := (frameNodes d).filter (joined d n)
+
+/-- Thick triangles of joined frame nodes with a corner at `n`. -/
+def trisAt (d : Design) (n : Vec3) : List (Vec3 × Vec3) :=
+  (nbrs d n).flatMap fun p => ((nbrs d n).filter fun q => joined d p q && decide (Thick3 n p q)).map (p, ·)
+
+/-- Some frame node within `onTol` of `e` is a corner of two member triangles not in one plane. -/
+def triNodeAt (d : Design) (e : Vec3) : Bool :=
+  (frameNodes d).any fun n => decide ((n - e).normSq ≤ onTol * onTol) &&
+    let ts := trisAt d n
+    ts.any fun t => ts.any fun u => decide (OffPlane n t.1 t.2 u.1) || decide (OffPlane n t.1 t.2 u.2)
+
+/-- The brace's forward end (larger x). -/
+def braceFwd (d : Design) (b : Member) : Option Vec3 :=
+  match b.ends d with
+  | [p, q] => some (if p.x ≤ q.x then q else p)
+  | _ => none
+
+def fwdTriNode (d : Design) (b : Member) : Bool :=
+  match braceFwd d b with
+  | some e => triNodeAt d e
+  | none => false
+
+def fhbTri (d : Design) (b : Member) : Tri :=
+  if bulkheadEndTri d b == .yes || fwdTriNode d b then .yes else .unknown
+
+def F_6_3_3 : CheckEntry where
+  id := "F.6.3.3"
+  statement := "every Front Hoop Brace (a) has an end on the Front Bulkhead, or (b) has its forward end (larger x) " ++
+    "within onTol of a triangulated structural node: a frame node that is a corner of two triangles of straight " ++
+    "structural member pieces, each thicker than onTol, not in one plane (a corner of one more than onTol off the " ++
+    "other's plane)"
+  decide d := Tri.all (d.withRole .frontHoopBrace) (fhbTri d)
+  explain d := (d.withRole .frontHoopBrace).map fun b =>
+    { subject := b.id, verdict := fhbTri d b,
+      detail := if bulkheadEndTri d b == .yes then "(a) reaches the Front Bulkhead"
+        else if fwdTriNode d b then "(b) its forward end is a node held by member triangles in two planes"
+        else "does not reach the Front Bulkhead, and its forward end is not shown to be a node held by member " ++
+          "triangles in two planes" }
+
+/-! ## F.5.7.8 no concave sections across the Front Hoop top (should)
+
+Read in front view (y, z), on the whole Front Hoop centreline in segment order
+(stronger than "across the top"). With a turning sign σ and a side s, both ±1:
+the segments chain; every arc lies in a front-view plane (its axis along x),
+turns as σ says and is less than a half turn; at every node the tangent turns as
+σ says or not at all; and every tangent (at each segment's ends) is nonzero in
+front view with s·y ≥ 0. Under A-TURN-TOL, a wrong-way turn or wrong-sign y of
+under 1e-9 rad counts as none. The tangent angle then rises monotonically within a
+half turn, so the front-view centreline is convex. Only passes are claimed. -/
+
+def fvCross (u v : Vec3) : Rat := u.y * v.z - u.z * v.y
+def fvDot (u v : Vec3) : Rat := u.y * v.y + u.z * v.z
+
+/-- A-TURN-TOL: a turn the wrong way, or a tangent's y of the wrong sign, of less than 1e-9 rad counts as
+none (exported arcs pass through rounded via points, so their end tangents miss the straight pieces
+by ~1e-13 rad). -/
+def turnTol : Rat := 1 / 1000000000
+
+/-- `a` is at least `−turnTol · len` (`len² = l2`): nonnegative up to A-TURN-TOL. -/
+def NonnegTol (a l2 : Rat) : Prop := 0 ≤ a ∨ a * a ≤ turnTol * turnTol * l2
+
+instance (a l2 : Rat) : Decidable (NonnegTol a l2) := by unfold NonnegTol; infer_instance
+
+def tIn (d : Design) (s : Segment) : Vec3 := s.tangentAt d (s.a d)
+def tOut (d : Design) (s : Segment) : Vec3 := s.tangentAt d (s.b d)
+
+/-- The segment's own conditions. -/
+def SegConvex (d : Design) (σ sg : Rat) (s : Segment) : Prop :=
+  (NonnegTol (sg * (tIn d s).y) (fvDot (tIn d s) (tIn d s)) ∧ fvDot (tIn d s) (tIn d s) ≠ 0) ∧
+  (NonnegTol (sg * (tOut d s).y) (fvDot (tOut d s) (tOut d s)) ∧ fvDot (tOut d s) (tOut d s) ≠ 0) ∧
+  match s with
+  | .line _ _ => True
+  | .arc _ _ _ => (s.axisN d).y = 0 ∧ (s.axisN d).z = 0 ∧ 0 < σ * (s.axisN d).x ∧ 0 < Vec3.dot (tIn d s) (s.b d - s.a d)
+
+instance (d : Design) (σ sg : Rat) (s : Segment) : Decidable (SegConvex d σ sg s) := by
+  unfold SegConvex; cases s <;> infer_instance
+
+/-- The turn from one segment into the next. -/
+def JoinConvex (d : Design) (σ : Rat) (p : Segment × Segment) : Prop :=
+  p.1.stop = p.2.start ∧
+    (0 < σ * fvCross (tOut d p.1) (tIn d p.2) ∨
+      (NonnegTol (σ * fvCross (tOut d p.1) (tIn d p.2))
+        (fvDot (tOut d p.1) (tOut d p.1) * fvDot (tIn d p.2) (tIn d p.2)) ∧ 0 < fvDot (tOut d p.1) (tIn d p.2)))
+
+instance (d : Design) (σ : Rat) (p : Segment × Segment) : Decidable (JoinConvex d σ p) := by
+  unfold JoinConvex; infer_instance
+
+def hoopConvexWith (d : Design) (m : Member) (σ sg : Rat) : Bool :=
+  !m.segments.isEmpty && m.segments.all (fun s => decide (SegConvex d σ sg s)) &&
+    (m.segments.zip m.segments.tail).all fun p => decide (JoinConvex d σ p)
+
+def signs : List (Rat × Rat) := [(1, 1), (1, -1), (-1, 1), (-1, -1)]
+
+def hoopConvex (d : Design) (m : Member) : Bool := signs.any fun (σ, sg) => hoopConvexWith d m σ sg
+
+def F_5_7_8 : CheckEntry where
+  id := "F.5.7.8"
+  modality := .should
+  statement := "in front view (y, z) the Front Hoop centreline turns one way only and within a half turn: its " ++
+    "segments chain; each arc lies in a front-view plane, turns that way and is under a half turn; at each node " ++
+    "the tangent turns that way or not at all; every tangent is nonzero in front view with y of one sign; so " ++
+    "the whole hoop (and with it the top) has no concave section; A-TURN-TOL: a wrong-way turn or wrong-sign " ++
+    "tangent y under 1e-9 rad counts as none (exported arcs pass through rounded via points)"
+  decide d := if !(d.withRole .frontHoop).isEmpty && (d.withRole .frontHoop).all (hoopConvex d) then .yes else .unknown
+  explain d := if (d.withRole .frontHoop).isEmpty then
+      [({ subject := "Front Hoop", verdict := .unknown, detail := "no member is tagged frontHoop" } : Finding)]
+    else (d.withRole .frontHoop).map fun m =>
+      { subject := m.id, verdict := if hoopConvex d m then .yes else .unknown,
+        detail := if hoopConvex d m then "the front view centreline turns one way only, within a half turn: convex"
+          else "the front view centreline is not shown to turn one way only within a half turn" }
+
 end Chassis
