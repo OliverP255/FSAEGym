@@ -1,6 +1,6 @@
 import Chassis.Parse
 import Chassis.Report
-import Chassis.Rules.CockpitTemplates
+import Chassis.Rules.Steering
 
 /-!
 # Car layout: `layout.json` → `Design`, and the rules checked on it
@@ -48,7 +48,8 @@ def partRoles : List (String × PartRole) :=
    ("fuelSystem", .fuelSystem), ("firewall", .firewall), ("chainGuard", .chainGuard),
    ("headRestraint", .headRestraint), ("engine", .engine), ("coolant", .coolant),
    ("brakeMasterCylinder", .brakeMasterCylinder), ("brakeReservoir", .brakeReservoir), ("bodywork", .bodywork), ("jackingPoint", .jackingPoint),
-   ("steeringColumn", .steeringColumn), ("other", .other)]
+   ("steeringColumn", .steeringColumn), ("steeringRack", .steeringRack),
+   ("other", .other)]
 def circuits : List (String × BrakeCircuit) := [("front", .front), ("rear", .rear)]
 def fuelComponents : List (String × FuelComponent) :=
   [("tank", .tank), ("fillerNeck", .fillerNeck), ("sightTube", .sightTube), ("other", .other)]
@@ -218,9 +219,19 @@ def parseWheelTravel (path : String) (corners : Json) : M (List WheelTravel) := 
   let mut result : List WheelTravel := []
   for ⟨k, v⟩ in kvs do
     let coKvs ← fields s!"{path}.{k}" v
-    let bump ← field s!"{path}.{k}" coKvs "wheelZFullBump" (asRat ·)
-    let droop ← field s!"{path}.{k}" coKvs "wheelZFullDroop" (asRat ·)
-    result := result ++ [{ id := k, bump, droop }]
+    let p := s!"{path}.{k}"
+    let bump ← field p coKvs "wheelZFullBump" (asRat ·)
+    let droop ← field p coKvs "wheelZFullDroop" (asRat ·)
+    let opt {α : Type} (key : String) (f : String → Json → M α) : M (Option α) :=
+      match coKvs.lookup key with
+      | some v => some <$> f s!"{p}.{key}" v
+      | none => pure none
+    let kingpinLower ← opt "kingpinLower" parseVec
+    let kingpinUpper ← opt "kingpinUpper" parseVec
+    let maxLeftDeg ← opt "maxSteerLeftDeg" asRat
+    let maxRightDeg ← opt "maxSteerRightDeg" asRat
+    let freePlayDeg ← opt "steeringFreePlayDeg" asRat
+    result := result ++ [{ id := k, bump, droop, kingpinLower, kingpinUpper, maxLeftDeg, maxRightDeg, freePlayDeg }]
   return result
 
 def parseSuspensionJson (j : Json) : Except String (Option ChainData × List WheelTravel) := do
@@ -273,11 +284,11 @@ def layoutFrameChecks : List CheckEntry := layoutChecks ++ [
   F_9_1_2, F_9_1_1_a, F_9_1_1_b, IC_5_4_1, IC_5_4_2_a, IC_5_4_2_b, IC_5_4_3,
   V_1_1_a, V_1_1_b, F_8_6_1,
   VE_2_1_2_d, VE_2_1_2_e, VE_2_1_2_f, VE_2_1_2_g, VE_2_1_2_h, VE_2_1_2_i, IC_7_2_2_a, IC_7_2_2_b,
-  T_2_5_4_b, T_1_1, T_1_2
+  T_2_5_4_b, T_1_1, T_1_2, V_3_2_4_a, V_3_2_5
 ]
 
 /-- Rules reported with their findings but decided by evidence, not geometry. -/
-def evidenceOnly : List String := ["T.9.3.1.b", "IC.9.4.2"]
+def evidenceOnly : List String := ["T.9.3.1.b", "IC.9.4.2", "V.3.2.5"]
 
 /-- Rules that wait for parts of the car the layout does not have yet. -/
 def layoutRows : List Row := [
@@ -291,7 +302,7 @@ def layoutRows : List Row := [
   ⟨"T.9.3.1.b", .notYetFormalised, "master switch near the Main Hoop: waits for the Main Hoop"⟩,
   ⟨"IC.1.2", .notYetFormalised, "intake location: waits for the hoops that bound the allowed space"⟩,
   ⟨"V.1.4", .notYetFormalised, "ground clearance: waits for the suspension"⟩,
-  ⟨"V.3.2", .notYetFormalised, "steering: waits for the suspension"⟩
+  ⟨"V.3.2", .notYetFormalised, "steering rules other than V.3.2.4.a and V.3.2.5: not formalised yet"⟩
 ]
 
 /-- Rule text for ids outside the F and V.1 extract (2027 rules, verbatim). -/
@@ -314,6 +325,10 @@ def layoutTexts : List (String × String) := [
     "cockpit. The template will be held vertically and inserted into the cockpit opening rearward of the rearmost " ++
     "portion of the steering column, then passed horizontally through the cockpit to a point 100 mm rearwards of " ++
     "the face of the rearmost pedal when in the inoperative position"),
+  ("V.3.2.4.a", "The steering system must have positive steering stops that prevent the steering linkages from " ++
+    "locking up (the inversion of a four bar linkage at one of the pivots). The stops: Must prevent the wheels and " ++
+    "tires from contacting suspension, bodywork, or Chassis during the track events"),
+  ("V.3.2.5", "Steering system free play must be less than seven degrees (7°) total measured at the steering wheel"),
   ("T.2.5.4.b", "With an Upright Driving Position: The centerline of the Lap Belt at the seat bottom should be " ++
     "between 0 – 75 mm forward of the seat back to seat bottom junction."),
   ("VE.2.1.2.d", "The Jacking Point must be: Oriented laterally and perpendicular to the centerline of the vehicle"),

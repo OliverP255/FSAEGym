@@ -112,12 +112,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 38,
+    "endLine": 39,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 36,
+    "line": 37,
     "name": "Chassis.roleSizeRule",
-    "startLine": 36
+    "startLine": 37
    }
   },
   {
@@ -197,12 +197,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 38,
+    "endLine": 39,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 36,
+    "line": 37,
     "name": "Chassis.roleSizeRule",
-    "startLine": 36
+    "startLine": 37
    }
   },
   {
@@ -282,12 +282,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 38,
+    "endLine": 39,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 36,
+    "line": 37,
     "name": "Chassis.roleSizeRule",
-    "startLine": 36
+    "startLine": 37
    }
   },
   {
@@ -331,12 +331,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 38,
+    "endLine": 39,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 36,
+    "line": 37,
     "name": "Chassis.roleSizeRule",
-    "startLine": 36
+    "startLine": 37
    }
   },
   {
@@ -380,12 +380,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 38,
+    "endLine": 39,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 36,
+    "line": 37,
     "name": "Chassis.roleSizeRule",
-    "startLine": 36
+    "startLine": 37
    }
   },
   {
@@ -429,12 +429,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 38,
+    "endLine": 39,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 36,
+    "line": 37,
     "name": "Chassis.roleSizeRule",
-    "startLine": 36
+    "startLine": 37
    }
   },
   {
@@ -514,12 +514,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 38,
+    "endLine": 39,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 36,
+    "line": 37,
     "name": "Chassis.roleSizeRule",
-    "startLine": 36
+    "startLine": 37
    }
   },
   {
@@ -1921,12 +1921,12 @@
     "propext"
    ],
    "doc": "The checks with proofs are exactly the checks the command runs, in order.",
-   "endLine": 100,
+   "endLine": 101,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 100,
+   "line": 101,
    "name": "Chassis.all_checks_verified",
-   "startLine": 99
+   "startLine": 100
   },
   {
    "axioms": [
@@ -1935,12 +1935,12 @@
     "propext"
    ],
    "doc": "The layout checks with proofs are exactly the checks `layout-check` runs, in order.",
-   "endLine": 124,
+   "endLine": 125,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 124,
+   "line": 125,
    "name": "Chassis.layout_checks_verified",
-   "startLine": 123
+   "startLine": 124
   },
   {
    "axioms": [
@@ -1949,32 +1949,32 @@
     "propext"
    ],
    "doc": "The checks `layout-check --frame` runs are exactly these proved ones, in order.",
-   "endLine": 183,
+   "endLine": 186,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 183,
+   "line": 186,
    "name": "Chassis.layout_frame_checks_verified",
-   "startLine": 182
+   "startLine": 185
   },
   {
    "axioms": [],
    "doc": "",
-   "endLine": 31,
+   "endLine": 32,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 30,
+   "line": 31,
    "name": "Chassis.VerifiedRule.sound",
-   "startLine": 30
+   "startLine": 31
   },
   {
    "axioms": [],
    "doc": "",
-   "endLine": 34,
+   "endLine": 35,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 33,
+   "line": 34,
    "name": "Chassis.VerifiedRule.refute",
-   "startLine": 33
+   "startLine": 34
   },
   {
    "axioms": [
@@ -2081,12 +2081,12 @@
     "propext"
    ],
    "doc": "A pass under the input assumptions: the rule's statement holds for a design\nreached from the exported one by A-FRONT-PLANE, A-LEVEL-TUBE and A-LATERAL-PLANE, each step\nmoving points by at most 10⁻⁹ mm and changing nothing else (`idealise_close`).",
-   "endLine": 198,
+   "endLine": 201,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 195,
+   "line": 198,
    "name": "Chassis.VerifiedRule.sound_idealised",
-   "startLine": 192
+   "startLine": 195
   },
   {
    "axioms": [
@@ -2095,12 +2095,12 @@
     "propext"
    ],
    "doc": "A fail under the input assumptions: the rule's statement is false for that design.",
-   "endLine": 204,
+   "endLine": 207,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 201,
+   "line": 204,
    "name": "Chassis.VerifiedRule.refute_idealised",
-   "startLine": 200
+   "startLine": 203
   }
  ],
  "layoutChecks": [
@@ -4211,13 +4211,13 @@
      "propext"
     ],
     "doc": "Some fore-aft position x0 and depth zf (at least 25 below the lowest point of the upper\nside impact tubes' top, at most 320 above the chassis's lowest point) such that the\ntemplate at every height from zf up meets no frame tube, no drawn part except the seat and\nsteering column, and no drawn point except on the steering wheel.",
-    "endLine": 488,
+    "endLine": 492,
     "file": "ChassisProofs/Rules/CockpitTemplates.lean",
     "kind": "def",
-    "line": 485,
+    "line": 489,
     "name": "Chassis.T_1_1.Spec",
     "source": "/-- Some fore-aft position x0 and depth zf (at least 25 below the lowest point of the upper\nside impact tubes' top, at most 320 above the chassis's lowest point) such that the\ntemplate at every height from zf up meets no frame tube, no drawn part except the seat and\nsteering column, and no drawn point except on the steering wheel. -/\ndef T_1_1.Spec (d : Design) : Prop :=\n  ∃ x0 zf : ℚ, (zf : ℝ) ≤ topEdgeMinR d (d.withRole .sideImpactUpper) - 25 ∧\n    (zf : ℝ) ≤ bottomR d (structural d) + 320 ∧\n    ∀ h : ℝ, 0 ≤ h → Clear d t11Keep (Hull (t11PolyR x0 (zf + h)))",
-    "startLine": 481
+    "startLine": 485
    },
    "specArgs": "",
    "theorem": {
@@ -4227,12 +4227,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 543,
+    "endLine": 547,
     "file": "ChassisProofs/Rules/CockpitTemplates.lean",
     "kind": "theorem",
-    "line": 527,
+    "line": 531,
     "name": "Chassis.T_1_1.decides",
-    "startLine": 527
+    "startLine": 531
    },
    "via": null
   },
@@ -4247,13 +4247,13 @@
      "propext"
     ],
     "doc": "A path of positions (front face x, centre z): the first at or behind the steering wheel\ncentre and every drawn steering column; both halves clear there at every height above (so\nthe template can be lowered in); every straight move between consecutive positions clear;\nthe last at or ahead of 100 behind the pedal box's rear face. Nothing may block except the\nsteering wheel's points.",
-    "endLine": 592,
+    "endLine": 596,
     "file": "ChassisProofs/Rules/CockpitTemplates.lean",
     "kind": "def",
-    "line": 584,
+    "line": 588,
     "name": "Chassis.T_1_2.Spec",
     "source": "/-- A path of positions (front face x, centre z): the first at or behind the steering wheel\ncentre and every drawn steering column; both halves clear there at every height above (so\nthe template can be lowered in); every straight move between consecutive positions clear;\nthe last at or ahead of 100 behind the pedal box's rear face. Nothing may block except the\nsteering wheel's points. -/\ndef T_1_2.Spec (d : Design) : Prop :=\n  match d.steeringWheel, d.part? .pedalBox with\n  | some sw, some pb => ∃ (p0 : ℚ × ℚ) (rest : List (ℚ × ℚ)),\n      p0.1 ≤ sw.center.x ∧ (∀ c ∈ partsWith d .steeringColumn, p0.1 ≤ c.min.x) ∧\n      pb.min.x - 100 ≤ ((p0 :: rest).getLast (List.cons_ne_nil _ _)).1 ∧\n      (∀ s ∈ ([1, -1] : List ℚ), ∀ h : ℝ, 0 ≤ h →\n        Clear d (fun _ => true) (Hull (t12SlabR s p0.1 (p0.2 + h)))) ∧\n      T12Steps d (p0 :: rest)\n  | _, _ => False",
-    "startLine": 579
+    "startLine": 583
    },
    "specArgs": "",
    "theorem": {
@@ -4263,17 +4263,88 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 712,
+    "endLine": 716,
     "file": "ChassisProofs/Rules/CockpitTemplates.lean",
     "kind": "theorem",
-    "line": 693,
+    "line": 697,
     "name": "Chassis.T_1_2.decides",
-    "startLine": 693
+    "startLine": 697
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.V_3_2_4_a",
+   "id": "V.3.2.4.a",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "V.3.2.4.a: there are front wheels, and for each the steering data is present and the swept\ntyre meets no frame tube, drawn part or drawn point.",
+    "endLine": 44,
+    "file": "ChassisProofs/Rules/Steering.lean",
+    "kind": "def",
+    "line": 42,
+    "name": "Chassis.V_3_2_4_a.Spec",
+    "source": "/-- V.3.2.4.a: there are front wheels, and for each the steering data is present and the swept\ntyre meets no frame tube, drawn part or drawn point. -/\ndef V_3_2_4_a.Spec (d : Design) : Prop :=\n  d.wheels.filter isFront ≠ [] ∧\n  ∀ w ∈ d.wheels.filter isFront, ∃ sc, steerCorner? d w = some sc ∧ Clear d (fun _ => true) (SteerSwept sc)",
+    "startLine": 40
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 443,
+    "file": "ChassisProofs/Rules/Steering.lean",
+    "kind": "theorem",
+    "line": 426,
+    "name": "Chassis.V_3_2_4_a.decides",
+    "startLine": 426
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.V_3_2_5",
+   "id": "V.3.2.5",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 447,
+    "file": "ChassisProofs/Rules/Steering.lean",
+    "kind": "def",
+    "line": 447,
+    "name": "Chassis.V_3_2_5.Spec",
+    "source": "def V_3_2_5.Spec (d : Design) : Prop := freePlays d ≠ [] ∧ ∀ f ∈ freePlays d, f < 7",
+    "startLine": 447
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 458,
+    "file": "ChassisProofs/Rules/Steering.lean",
+    "kind": "theorem",
+    "line": 449,
+    "name": "Chassis.V_3_2_5.decides",
+    "startLine": 449
    },
    "via": null
   }
  ],
  "lean": "4.35.0",
  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
- "sourceDigest": "0fe2f763ef65df218c52f4aa06e4bc860e38c2e025c83d9fb47cf6a30fab4b5c"
+ "sourceDigest": "7d61a78002eb53ba9d8bf3ddadd0ebe77669d8fd468ee86bf65ad6e5894fb29d"
 }

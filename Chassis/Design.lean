@@ -184,6 +184,8 @@ inductive PartRole where
   | jackingPoint
   /-- The steering column (T.1.1.4.a: may be removed for the T.1.1 template). -/
   | steeringColumn
+  /-- The steering rack (V.3.2.6). -/
+  | steeringRack
   | other
   deriving DecidableEq, Repr, Inhabited
 
@@ -268,6 +270,14 @@ structure WheelTravel where
   id : String
   bump : Rat
   droop : Rat
+  /-- Steering axis: lower and upper ball joint centres at static ride height (front corners). -/
+  kingpinLower : Option Vec3 := none
+  kingpinUpper : Option Vec3 := none
+  /-- Steering stop angles (degrees) about the steering axis; left turns the wheel's front toward +y. -/
+  maxLeftDeg : Option Rat := none
+  maxRightDeg : Option Rat := none
+  /-- Declared steering free play at the steering wheel (degrees, V.3.2.5). -/
+  freePlayDeg : Option Rat := none
   deriving DecidableEq, Repr, Inhabited
 
 structure Design where

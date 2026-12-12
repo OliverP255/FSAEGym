@@ -114,7 +114,8 @@ def test_layout_and_frame_pass(base):
                "VE.2.1.2.d", "VE.2.1.2.e", "VE.2.1.2.f", "VE.2.1.2.g", "VE.2.1.2.h", "VE.2.1.2.i",
                "IC.7.2.2.a", "IC.7.2.2.b",   # no jacking point or exhaust outlet
                "T.2.5.4.b",                                                      # no brake parts
-               "T.1.1"}                        # the reference frame's side tubes are narrower than the template
+               "T.1.1",                        # the reference frame's side tubes are narrower than the template
+               "V.3.2.4.a"}                    # no steering axis data
     assert [k for k, v in s.items() if v in ("fail", "undetermined", "depends_on_interpretation")
             and k not in no_data] == []
     assert all(s[k] in ("undetermined", "pass") for k in no_data)
@@ -332,3 +333,52 @@ def test_usage_and_rejection(layout, frame):
         assert p.returncode == 3 and "frame rejected" in p.stderr
     finally:
         os.unlink(path)
+
+
+def steering_suspension(left=25, right=25):
+    corner = {"wheelZStatic": 228.6, "wheelZFullBump": 253.6, "wheelZFullDroop": 203.6,
+              "maxSteerLeftDeg": left, "maxSteerRightDeg": right}
+    fl = dict(corner, kingpinLower=[1330, 560, 110], kingpinUpper=[1322, 545, 330])
+    fr = dict(corner, kingpinLower=[1330, -560, 110], kingpinUpper=[1322, -545, 330],
+              maxSteerLeftDeg=right, maxSteerRightDeg=left)
+    return {"format": "fsae-suspension", "formatVersion": 1, "corners": {"FL": fl, "FR": fr}}
+
+
+def run_with_suspension(run, layout, frame, susp):
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+        json.dump(susp, f)
+    try:
+        return run(layout, with_diagonal(frame), "--suspension", f.name)
+    finally:
+        os.unlink(f.name)
+
+
+# A box 50 mm inboard of the FL tyre's inner face, near its front: the tyre reaches it only when
+# turned right by more than about 15 degrees.
+PROBE = {"min": [1480, 440, 200], "max": [1500, 460, 260], "role": "other"}
+
+
+def test_steered_tyre_clear(run, layout, frame):
+    code, obj, err = run_with_suspension(run, layout, frame, steering_suspension())
+    assert obj is not None, err
+    r = rule(obj, "V.3.2.4.a")
+    assert r["status"] == "pass", r
+
+
+def test_steered_tyre_meets_a_part_only_when_turned(run, layout, frame):
+    lay = copy.deepcopy(layout)
+    lay["boxes"]["probe"] = PROBE
+    code, obj, err = run_with_suspension(run, lay, frame, steering_suspension())
+    assert obj is not None, err
+    r = rule(obj, "V.3.2.4.a")
+    assert r["status"] == "undetermined"
+    assert "probe" in json.dumps(r)
+    code, obj, err = run_with_suspension(run, lay, frame, steering_suspension(left=5, right=5))
+    assert rule(obj, "V.3.2.4.a")["status"] == "pass"
+
+
+def test_steering_needs_the_axis(run, layout, frame):
+    susp = steering_suspension()
+    del susp["corners"]["FL"]["kingpinUpper"]
+    code, obj, err = run_with_suspension(run, layout, frame, susp)
+    assert rule(obj, "V.3.2.4.a")["status"] == "undetermined"

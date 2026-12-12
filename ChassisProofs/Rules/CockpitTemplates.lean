@@ -415,9 +415,9 @@ theorem segObs_spec (d : Design) (m : Member) (s : Segment) {p q : RV} (hp : p �
   | line i j => exact roundBall_mem m.id _ _ m.r hp hn
   | arc i v j => exact inBox_round (inPieceBox d m _ hp hn)
 
-theorem clear_of {d : Design} {keep : Part → Bool} {R : CRegion} {S : Set RV}
-    (h : regionClear R (memberObs d ++ partObs keep d) = true) (hS : Supports R S) : Clear d keep S := by
-  have H := regionClear_spec h hS
+/-- `Clear` from the obstacle list: every obstacle point lies outside `S`. -/
+theorem clear_of_obs {d : Design} {keep : Part → Bool} {S : Set RV}
+    (H : ∀ o ∈ memberObs d ++ partObs keep d, ∀ q, ObsMem o q → q ∉ S) : Clear d keep S := by
   refine ⟨fun m hm q hq => ?_, fun p hp hk q hq => ?_, fun n hn hr => ?_⟩
   · obtain ⟨s, hs, c, hc, hcn⟩ := hq
     refine H (segObs d m s) ?_ q (segObs_spec d m s hc hcn)
@@ -429,6 +429,10 @@ theorem clear_of {d : Design} {keep : Part → Bool} {R : CRegion} {S : Set RV}
   · refine H (.box n.name (floorV n.at_) (ceilV n.at_)) ?_ _ (inBox_round (by simp [InBoxV]))
     simp only [partObs, List.mem_append, List.mem_map, List.mem_filter]
     exact Or.inr (Or.inr ⟨n, ⟨hn, by simpa using hr⟩, rfl⟩)
+
+theorem clear_of {d : Design} {keep : Part → Bool} {R : CRegion} {S : Set RV}
+    (h : regionClear R (memberObs d ++ partObs keep d) = true) (hS : Supports R S) : Clear d keep S :=
+  clear_of_obs (regionClear_spec h hS)
 
 /-! ## Region shapes -/
 

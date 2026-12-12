@@ -6,6 +6,7 @@ import ChassisProofs.Rules.Envelope
 import ChassisProofs.Rules.Seat
 import ChassisProofs.Rules.LapPosition
 import ChassisProofs.Rules.CockpitTemplates
+import ChassisProofs.Rules.Steering
 import ChassisProofs.Idealise
 
 /-!
@@ -174,7 +175,9 @@ def layoutFrameExtra : List VerifiedRule := [
   ⟨IC_7_2_2_b, IC_7_2_2_b.Spec, IC_7_2_2_b.decides⟩,
   ⟨T_2_5_4_b, T_2_5_4_b.Spec, T_2_5_4_b.decides⟩,
   ⟨T_1_1, T_1_1.Spec, T_1_1.decides⟩,
-  ⟨T_1_2, T_1_2.Spec, T_1_2.decides⟩
+  ⟨T_1_2, T_1_2.Spec, T_1_2.decides⟩,
+  ⟨V_3_2_4_a, V_3_2_4_a.Spec, V_3_2_4_a.decides⟩,
+  ⟨V_3_2_5, V_3_2_5.Spec, V_3_2_5.decides⟩
 ]
 
 def layoutFrameVerified : List VerifiedRule := layoutVerified ++ layoutFrameExtra
