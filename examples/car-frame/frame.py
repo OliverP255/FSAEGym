@@ -40,6 +40,8 @@ P = dict(
     Z_REAR=330.0,      # rear brace node: the rear upper wishbone pick-ups sit on MHBS_U, above the half shafts
     Z_REAR_LOW=110.0,  # rear lower rail end: carries the rear lower wishbone pick-ups, under the differential
     Z_FSU=220.0,       # front upper wishbone rail: Front Hoop leg to the bulkhead support diagonal (roll centre, E-RCF)
+    X_SID_LO=300.0,    # side impact diagonal, lower end on the lower side impact member
+    X_SID_UP=600.0,    # side impact diagonal, upper end on the upper side impact member
     X_ASB=560.0,       # anti-submarine belt cross tube under the seat: belts straight down from the groin (T.2.7.2.a)
     X_RDX=-520.0,      # rear damper cross tube on the brace upper supports: the rear rocker plane, above the differential
     X_FH=900.0,        # Front Hoop: 94 mm ahead of the steering wheel rim front (F.5.7.5, 250 max)
@@ -93,7 +95,12 @@ def members(p=P):
             return (x, s * (hw(x) if half is None else half), z)
         M(f"SIL_{sfx}", "sideImpactLower", "B", [S(0, zb), S(p["X_FH"], zb)])
         M(f"SIU_{sfx}", "sideImpactUpper", "B", [S(0, zu), S(p["X_FH"], zu)])
-        M(f"SID_{sfx}", "sideImpactDiagonal", "B", [S(50, zb), S(p["X_FH"] - 50, zu)])
+        # side impact bay as a W truss: the diagonal lies wholly between the hoops (F.6.4.6.a), and the two
+        # outer members complete the triangles to the hoop nodes (F.6.4.6.b, F.1.17)
+        xa, xb = p["X_SID_LO"], p["X_SID_UP"]
+        M(f"SID_{sfx}", "sideImpactDiagonal", "B", [S(xa, zb), S(xb, zu)])
+        M(f"SIW_M_{sfx}", "structural", "B", [S(0, zu), S(xa, zb)])
+        M(f"SIW_F_{sfx}", "structural", "B", [S(xb, zu), S(p["X_FH"], zb)])
         rear = (p["X_REAR"], s * rw, p["Z_REAR"])
         M(f"MHB_{sfx}", "mainHoopBrace", "B", [(0, s * p["MH_W"], p["MHB_Z"]), rear])
         M(f"MHBS_L_{sfx}", "mainHoopBraceSupport", "C", [rear, S(0, zb)])
@@ -109,6 +116,7 @@ def members(p=P):
         t = (zu - p["Z_FSU"]) / (zu - fb)                                  # where FBS_D is at Z_FSU
         fsu_end = (p["X_FH"] + t * (xf - p["X_FH"]), s * (p["FH_W"] + t * (w - p["FH_W"])), p["Z_FSU"])
         M(f"FSU_{sfx}", "structural", "C", [S(p["X_FH"], p["Z_FSU"], p["FH_W"]), fsu_end])
+        M(f"FSD_{sfx}", "structural", "C", [S(p["X_FH"], zb, p["FH_W"]), fsu_end])    # triangulates FBS_L / FH / FSU / FBS_D (F.1.17)
     def at_x(mid, x):   # point of a straight member already listed, at fore-aft x
         a, b = next(m[3] for m in out if m[0] == mid)
         t = (x - a[0]) / (b[0] - a[0])
