@@ -72,7 +72,7 @@ def test_manifest_covers_exactly_the_checks_run(manifest, reference):
                                                                     "depends_on_interpretation")
                  for rr in r["readings"]}
     in_manifest = [(c["id"], c["reading"]) for c in manifest["checks"]]
-    assert len(in_manifest) == len(set(in_manifest)) == 58
+    assert len(in_manifest) == len(set(in_manifest)) == 64
     assert set(in_manifest) == in_report
 
 
@@ -98,7 +98,7 @@ def test_manifest_entries_point_at_real_proofs(manifest):
 def test_reference_frame_passes(reference):
     r = reference
     assert r.ok and r.exported and r.exit_code == 0
-    assert r.report["summary"]["pass"] == 50 and r.failures() == []
+    assert r.report["summary"]["pass"] == 56 and r.failures() == []
     assert r.warnings == [], r.warnings
     assert r.provenance["manifestDigest"] == P.source_digest(ROOT)
     for path in (r.design_path, r.report_path, r.audit_path):
@@ -107,7 +107,7 @@ def test_reference_frame_passes(reference):
         assert P.sha256_text(f.read()) == r.design_sha256
     text = r.text()
     # the reference frame's side impact bay is two quadrilaterals and its Front Hoop bends have no node
-    assert text.startswith("FSAE rule check: no rule fails. Formalised rules: 3 undetermined, 1 warning (should), 50 pass")
+    assert text.startswith("FSAE rule check: no rule fails. Formalised rules: 3 undetermined, 1 warning (should), 56 pass")
     assert "WARNING (SHOULD) V.1.4.2" in text and "[margin -12.3 mm, limit ≤ 75 mm]" in text
     # export rounding at the Main Hoop base (2.8e-13 mm): the helmet line rules pass under A-FRONT-PLANE
     assert "A-FRONT-PLANE applied" in text and "hoops: mainHoop 2 points onto x = 0 (at most 2.84e-13 mm)" in text

@@ -112,12 +112,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 42,
+    "endLine": 43,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 40,
+    "line": 41,
     "name": "Chassis.roleSizeRule",
-    "startLine": 40
+    "startLine": 41
    }
   },
   {
@@ -197,12 +197,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 42,
+    "endLine": 43,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 40,
+    "line": 41,
     "name": "Chassis.roleSizeRule",
-    "startLine": 40
+    "startLine": 41
    }
   },
   {
@@ -282,12 +282,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 42,
+    "endLine": 43,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 40,
+    "line": 41,
     "name": "Chassis.roleSizeRule",
-    "startLine": 40
+    "startLine": 41
    }
   },
   {
@@ -331,12 +331,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 42,
+    "endLine": 43,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 40,
+    "line": 41,
     "name": "Chassis.roleSizeRule",
-    "startLine": 40
+    "startLine": 41
    }
   },
   {
@@ -380,12 +380,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 42,
+    "endLine": 43,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 40,
+    "line": 41,
     "name": "Chassis.roleSizeRule",
-    "startLine": 40
+    "startLine": 41
    }
   },
   {
@@ -429,12 +429,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 42,
+    "endLine": 43,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 40,
+    "line": 41,
     "name": "Chassis.roleSizeRule",
-    "startLine": 40
+    "startLine": 41
    }
   },
   {
@@ -514,12 +514,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 42,
+    "endLine": 43,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 40,
+    "line": 41,
     "name": "Chassis.roleSizeRule",
-    "startLine": 40
+    "startLine": 41
    }
   },
   {
@@ -2019,6 +2019,222 @@
    "via": null
   },
   {
+   "check": "Chassis.F_6_2_3_a",
+   "id": "F.6.2.3.a",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "On each side the upper support's top is within 50 mm of the bulkhead top at its front end, and at\nmost 50 mm below the upper side impact top at its rear end.",
+    "endLine": 61,
+    "file": "ChassisProofs/Rules/Supports.lean",
+    "kind": "def",
+    "line": 59,
+    "name": "Chassis.F_6_2_3_a.Spec",
+    "source": "/-- On each side the upper support's top is within 50 mm of the bulkhead top at its front end, and at\nmost 50 mm below the upper side impact top at its rear end. -/\ndef F_6_2_3_a.Spec (d : Design) : Prop :=\n  ∀ sd ∈ Side.all, SupportP d upperFBS (fun m rf =>\n    (((-50 : ℚ) : ℝ) ≤ fbGapR d m rf ∧ fbGapR d m rf ≤ ((50 : ℚ) : ℝ)) ∧ siuGapR d sd m rf ≤ ((50 : ℚ) : ℝ)) sd",
+    "startLine": 57
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 66,
+    "file": "ChassisProofs/Rules/Supports.lean",
+    "kind": "theorem",
+    "line": 63,
+    "name": "Chassis.F_6_2_3_a.decides",
+    "startLine": 63
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_6_2_3_b",
+   "id": "F.6.2.3.b",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "On each side the upper support's top at its rear end is at most 100 mm above the upper side impact\ntop.",
+    "endLine": 71,
+    "file": "ChassisProofs/Rules/Supports.lean",
+    "kind": "def",
+    "line": 70,
+    "name": "Chassis.F_6_2_3_b.Spec",
+    "source": "/-- On each side the upper support's top at its rear end is at most 100 mm above the upper side impact\ntop. -/\ndef F_6_2_3_b.Spec (d : Design) : Prop :=\n  ∀ sd ∈ Side.all, SupportP d upperFBS (fun m rf => ((-100 : ℚ) : ℝ) ≤ siuGapR d sd m rf) sd",
+    "startLine": 68
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 75,
+    "file": "ChassisProofs/Rules/Supports.lean",
+    "kind": "theorem",
+    "line": 73,
+    "name": "Chassis.F_6_2_3_b.decides",
+    "startLine": 73
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_6_2_3_c",
+   "id": "F.6.2.3.c",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 87,
+    "file": "ChassisProofs/Rules/Supports.lean",
+    "kind": "def",
+    "line": 87,
+    "name": "Chassis.F_6_2_3_c.Spec",
+    "source": "def F_6_2_3_c.Spec (d : Design) : Prop := ∀ sd ∈ Side.all, CSideP d sd",
+    "startLine": 87
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 105,
+    "file": "ChassisProofs/Rules/Supports.lean",
+    "kind": "theorem",
+    "line": 104,
+    "name": "Chassis.F_6_2_3_c.decides",
+    "startLine": 104
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_6_3_5",
+   "id": "F.6.3.5",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "Every part of the Front Hoop above an upper side impact attachment is inclined less than 10° from\nvertical in side view (so none leans rearward by more than 10°).",
+    "endLine": 112,
+    "file": "ChassisProofs/Rules/Supports.lean",
+    "kind": "def",
+    "line": 111,
+    "name": "Chassis.F_6_3_5.Spec",
+    "source": "/-- Every part of the Front Hoop above an upper side impact attachment is inclined less than 10° from\nvertical in side view (so none leans rearward by more than 10°). -/\ndef F_6_3_5.Spec (d : Design) : Prop :=\n  ∀ h ∈ d.withRole .frontHoop, HoopAttachP d .sideImpactUpper (AboveP d (Real.pi / 18)) h",
+    "startLine": 109
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 116,
+    "file": "ChassisProofs/Rules/Supports.lean",
+    "kind": "theorem",
+    "line": 114,
+    "name": "Chassis.F_6_3_5.decides",
+    "startLine": 114
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_6_5_2",
+   "id": "F.6.5.2",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "There is a Shoulder Harness Mounting Bar and every one is straight.",
+    "endLine": 143,
+    "file": "ChassisProofs/Rules/Supports.lean",
+    "kind": "def",
+    "line": 142,
+    "name": "Chassis.F_6_5_2.Spec",
+    "source": "/-- There is a Shoulder Harness Mounting Bar and every one is straight. -/\ndef F_6_5_2.Spec (d : Design) : Prop :=\n  d.withRole .shoulderHarnessBar ≠ [] ∧ ∀ m ∈ d.withRole .shoulderHarnessBar, StraightP d m",
+    "startLine": 141
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 152,
+    "file": "ChassisProofs/Rules/Supports.lean",
+    "kind": "theorem",
+    "line": 145,
+    "name": "Chassis.F_6_5_2.decides",
+    "startLine": 145
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.F_5_2_3",
+   "id": "F.5.2.3",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "Every structural member other than the Roll Hoops is straight.",
+    "endLine": 156,
+    "file": "ChassisProofs/Rules/Supports.lean",
+    "kind": "def",
+    "line": 155,
+    "name": "Chassis.F_5_2_3.Spec",
+    "source": "/-- Every structural member other than the Roll Hoops is straight. -/\ndef F_5_2_3.Spec (d : Design) : Prop :=\n  ∀ m ∈ d.members, m.isStructural = true → notHoop m = true → StraightP d m",
+    "startLine": 154
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 166,
+    "file": "ChassisProofs/Rules/Supports.lean",
+    "kind": "theorem",
+    "line": 158,
+    "name": "Chassis.F_5_2_3.decides",
+    "startLine": 158
+   },
+   "via": null
+  },
+  {
    "check": "Chassis.F_5_6_5",
    "id": "F.5.6.5",
    "reading": "",
@@ -2173,12 +2389,12 @@
     "propext"
    ],
    "doc": "The checks with proofs are exactly the checks the command runs, in order.",
-   "endLine": 112,
+   "endLine": 120,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 112,
+   "line": 120,
    "name": "Chassis.all_checks_verified",
-   "startLine": 111
+   "startLine": 119
   },
   {
    "axioms": [
@@ -2187,12 +2403,12 @@
     "propext"
    ],
    "doc": "The layout checks with proofs are exactly the checks `layout-check` runs, in order.",
-   "endLine": 136,
+   "endLine": 144,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 136,
+   "line": 144,
    "name": "Chassis.layout_checks_verified",
-   "startLine": 135
+   "startLine": 143
   },
   {
    "axioms": [
@@ -2201,32 +2417,32 @@
     "propext"
    ],
    "doc": "The checks `layout-check --frame` runs are exactly these proved ones, in order.",
-   "endLine": 205,
+   "endLine": 213,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 205,
+   "line": 213,
    "name": "Chassis.layout_frame_checks_verified",
-   "startLine": 204
+   "startLine": 212
   },
   {
    "axioms": [],
    "doc": "",
-   "endLine": 35,
+   "endLine": 36,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 34,
+   "line": 35,
    "name": "Chassis.VerifiedRule.sound",
-   "startLine": 34
+   "startLine": 35
   },
   {
    "axioms": [],
    "doc": "",
-   "endLine": 38,
+   "endLine": 39,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 37,
+   "line": 38,
    "name": "Chassis.VerifiedRule.refute",
-   "startLine": 37
+   "startLine": 38
   },
   {
    "axioms": [
@@ -2333,12 +2549,12 @@
     "propext"
    ],
    "doc": "A pass under the input assumptions: the rule's statement holds for a design\nreached from the exported one by A-FRONT-PLANE, A-LEVEL-TUBE and A-LATERAL-PLANE, each step\nmoving points by at most 10⁻⁹ mm and changing nothing else (`idealise_close`).",
-   "endLine": 220,
+   "endLine": 228,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 217,
+   "line": 225,
    "name": "Chassis.VerifiedRule.sound_idealised",
-   "startLine": 214
+   "startLine": 222
   },
   {
    "axioms": [
@@ -2347,12 +2563,12 @@
     "propext"
    ],
    "doc": "A fail under the input assumptions: the rule's statement is false for that design.",
-   "endLine": 226,
+   "endLine": 234,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 223,
+   "line": 231,
    "name": "Chassis.VerifiedRule.refute_idealised",
-   "startLine": 222
+   "startLine": 230
   }
  ],
  "layoutChecks": [
@@ -4863,5 +5079,5 @@
  ],
  "lean": "4.35.0",
  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
- "sourceDigest": "c62a8c32bd754037b48b83be4bdd9c6ecca3749746f652536f04ad1b4293c6a7"
+ "sourceDigest": "38e7eeac723b444862b85393062aba8fe08a7c5a7c633ac75b5af61ae00266c3"
 }
