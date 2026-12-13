@@ -1,0 +1,53 @@
+{
+  "format": "fsae-lv-circuit",
+  "formatVersion": 1,
+  "note": "12 V low voltage system and Shutdown Circuit (IC.9). Parts list: 'wiring, battery, switches, sensors' (low), 'fire extinguishers and kill switches' (low), ECU EMU Black (medium), Walbro fuel pump. Part numbers, ratings and wire sizes are ESTIMATE. Nets are named; a contact joins its two nets when closed. Grounds are not drawn: every load returns to chassis ground.",
+  "sources": [
+    {"id": "BAT", "kind": "battery", "positive": "BAT+", "note": "12 V lead acid motorcycle battery (ESTIMATE YTZ7S); layout box 'battery'"},
+    {"id": "RR", "kind": "alternator", "positive": "RR_OUT", "note": "CBR600RR permanent magnet stator and regulator rectifier (engine part)"}
+  ],
+  "switches": [
+    {"id": "PMS", "kind": "primaryMasterSwitch", "actuation": "direct", "normally": "closed",
+     "contacts": [["BAT+", "MAIN"], ["RR_OUT", "MAIN"]],
+     "note": "two pole rotary master switch (ESTIMATE): pole 1 carries all battery current, pole 2 the regulator rectifier output; layout point 'primary master switch'"},
+    {"id": "CMS", "kind": "cockpitMainSwitch", "actuation": "direct", "normally": "closed", "type": "pushPull", "diameterMm": 40,
+     "contacts": [["SD_FUSED", "SD1"]],
+     "note": "push-pull emergency stop, 40 mm red mushroom head (ESTIMATE; IC.9.4.1 min 24); layout point 'cockpit main switch'"},
+    {"id": "BOTS", "kind": "brakeOverTravelSwitch", "actuation": "direct", "normally": "closed", "type": "pushPull", "latching": true, "driverResettable": false,
+     "contacts": [["SD1", "SD2"]],
+     "note": "mechanical SPST push-pull switch behind the brake pedal, latches open (T.3.3.2); reset from outside the cockpit only (T.3.3.4); analog (T.3.3.5)"},
+    {"id": "INERTIA", "kind": "inertiaSwitch", "actuation": "direct", "normally": "closed", "latching": true,
+     "contacts": [["SD2", "SD3"]],
+     "note": "Ford-type resettable automotive crash sensor (ESTIMATE), longitudinal trigger 8..11 g (T.9.4.3.a), bolted to a frame tab, removable to test (T.9.4.2)"},
+    {"id": "START", "kind": "pushButton", "actuation": "direct", "normally": "open",
+     "contacts": [["MAIN_FUSED", "START_SOL"]],
+     "note": "dash start button to the starter solenoid coil"}
+  ],
+  "fuses": [
+    {"id": "F_SD", "ratingA": 5, "from": "MAIN", "to": "SD_FUSED"},
+    {"id": "F_MAIN", "ratingA": 30, "from": "MAIN", "to": "MAIN_FUSED"},
+    {"id": "F_RUN", "ratingA": 20, "from": "RUN", "to": "RUN_FUSED"},
+    {"id": "F_FP", "ratingA": 15, "from": "RUN_FUSED", "to": "FP_FEED"}
+  ],
+  "relays": [
+    {"id": "K_RUN", "kind": "relay", "coil": "SD3", "contacts": [["MAIN_FUSED", "RUN"]],
+     "note": "40 A automotive relay; the Shutdown Circuit is its coil supply (IC.9.4.3: the Cockpit Main Switch may act through a relay)"},
+    {"id": "K_FP", "kind": "relay", "coil": "FP_TRIGGER", "contacts": [["FP_FEED", "FP+"]],
+     "note": "fuel pump relay; coil switched by the ECU's pump output"},
+    {"id": "K_START", "kind": "solenoid", "coil": "START_SOL", "contacts": [["MAIN", "STARTER+"]],
+     "note": "starter solenoid; starter current is battery current through PMS pole 1"}
+  ],
+  "controllers": [
+    {"id": "ECU", "kind": "engineControlUnit", "supply": "RUN_FUSED", "outputs": ["FP_TRIGGER", "INJ", "IGN"],
+     "note": "ECUMaster EMU Black (parts list); drives the injectors, coils and fuel pump relay; powered only while the Shutdown Circuit is closed"}
+  ],
+  "loads": [
+    {"id": "FUEL_PUMP", "kind": "fuelPump", "supply": "FP+"},
+    {"id": "IGNITION", "kind": "ignition", "supply": "RUN_FUSED", "switchedBy": "IGN", "note": "four coil-on-plug coils, fed from RUN, fired by the ECU"},
+    {"id": "INJECTORS", "kind": "injectors", "supply": "RUN_FUSED", "switchedBy": "INJ"},
+    {"id": "STARTER", "kind": "starter", "supply": "STARTER+"},
+    {"id": "BRAKE_LIGHT", "kind": "brakeLight", "supply": "MAIN_FUSED", "note": "via the brake pressure switch (not drawn)"},
+    {"id": "DASH", "kind": "other", "supply": "MAIN_FUSED"},
+    {"id": "FAN", "kind": "other", "supply": "RUN_FUSED", "note": "radiator fan"}
+  ]
+}

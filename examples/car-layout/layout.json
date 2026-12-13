@@ -993,6 +993,24 @@
    ],
    "role": "exhaustOutlet",
    "note": "rear of the right silencer, pointing rearwards away from the driver (IC.7.2.1); 25 mm behind the rear axle (IC.7.2.2.a max 450), 360 above the ground (b, max 600)"
+  },
+  "brake over travel switch": {
+   "at": [
+    1440,
+    40,
+    300
+   ],
+   "role": "brakeOverTravelSwitch",
+   "note": "ESTIMATE position; mechanical push-pull switch ahead of the brake pedal, operated by pedal travel past its usual range (T.3.3.1); reset from outside the cockpit (T.3.3.4); examples/electrical/circuit.json BOTS"
+  },
+  "inertia switch": {
+   "at": [
+    40,
+    220,
+    300
+   ],
+   "role": "inertiaSwitch",
+   "note": "ESTIMATE position; resettable crash sensor bolted to a bracket on the Main Hoop, behind the seat back firewall, removable to test (T.9.4.2); examples/electrical/circuit.json INERTIA"
   }
  },
  "driver95": {
