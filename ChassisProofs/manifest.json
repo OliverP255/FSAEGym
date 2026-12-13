@@ -112,12 +112,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 43,
+    "endLine": 44,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 41,
+    "line": 42,
     "name": "Chassis.roleSizeRule",
-    "startLine": 41
+    "startLine": 42
    }
   },
   {
@@ -197,12 +197,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 43,
+    "endLine": 44,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 41,
+    "line": 42,
     "name": "Chassis.roleSizeRule",
-    "startLine": 41
+    "startLine": 42
    }
   },
   {
@@ -282,12 +282,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 43,
+    "endLine": 44,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 41,
+    "line": 42,
     "name": "Chassis.roleSizeRule",
-    "startLine": 41
+    "startLine": 42
    }
   },
   {
@@ -331,12 +331,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 43,
+    "endLine": 44,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 41,
+    "line": 42,
     "name": "Chassis.roleSizeRule",
-    "startLine": 41
+    "startLine": 42
    }
   },
   {
@@ -380,12 +380,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 43,
+    "endLine": 44,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 41,
+    "line": 42,
     "name": "Chassis.roleSizeRule",
-    "startLine": 41
+    "startLine": 42
    }
   },
   {
@@ -429,12 +429,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 43,
+    "endLine": 44,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 41,
+    "line": 42,
     "name": "Chassis.roleSizeRule",
-    "startLine": 41
+    "startLine": 42
    }
   },
   {
@@ -514,12 +514,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 43,
+    "endLine": 44,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 41,
+    "line": 42,
     "name": "Chassis.roleSizeRule",
-    "startLine": 41
+    "startLine": 42
    }
   },
   {
@@ -2389,12 +2389,12 @@
     "propext"
    ],
    "doc": "The checks with proofs are exactly the checks the command runs, in order.",
-   "endLine": 120,
+   "endLine": 121,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 120,
+   "line": 121,
    "name": "Chassis.all_checks_verified",
-   "startLine": 119
+   "startLine": 120
   },
   {
    "axioms": [
@@ -2403,12 +2403,12 @@
     "propext"
    ],
    "doc": "The layout checks with proofs are exactly the checks `layout-check` runs, in order.",
-   "endLine": 144,
+   "endLine": 145,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 144,
+   "line": 145,
    "name": "Chassis.layout_checks_verified",
-   "startLine": 143
+   "startLine": 144
   },
   {
    "axioms": [
@@ -2417,32 +2417,32 @@
     "propext"
    ],
    "doc": "The checks `layout-check --frame` runs are exactly these proved ones, in order.",
-   "endLine": 213,
+   "endLine": 225,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 213,
+   "line": 225,
    "name": "Chassis.layout_frame_checks_verified",
-   "startLine": 212
+   "startLine": 224
   },
   {
    "axioms": [],
    "doc": "",
-   "endLine": 36,
+   "endLine": 37,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 35,
+   "line": 36,
    "name": "Chassis.VerifiedRule.sound",
-   "startLine": 35
+   "startLine": 36
   },
   {
    "axioms": [],
    "doc": "",
-   "endLine": 39,
+   "endLine": 40,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 38,
+   "line": 39,
    "name": "Chassis.VerifiedRule.refute",
-   "startLine": 38
+   "startLine": 39
   },
   {
    "axioms": [
@@ -2549,12 +2549,12 @@
     "propext"
    ],
    "doc": "A pass under the input assumptions: the rule's statement holds for a design\nreached from the exported one by A-FRONT-PLANE, A-LEVEL-TUBE and A-LATERAL-PLANE, each step\nmoving points by at most 10⁻⁹ mm and changing nothing else (`idealise_close`).",
-   "endLine": 228,
+   "endLine": 240,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 225,
+   "line": 237,
    "name": "Chassis.VerifiedRule.sound_idealised",
-   "startLine": 222
+   "startLine": 234
   },
   {
    "axioms": [
@@ -2563,12 +2563,12 @@
     "propext"
    ],
    "doc": "A fail under the input assumptions: the rule's statement is false for that design.",
-   "endLine": 234,
+   "endLine": 246,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 231,
+   "line": 243,
    "name": "Chassis.VerifiedRule.refute_idealised",
-   "startLine": 230
+   "startLine": 242
   }
  ],
  "layoutChecks": [
@@ -5075,9 +5075,368 @@
     "startLine": 226
    },
    "via": null
+  },
+  {
+   "check": "Chassis.T_7_1_2",
+   "id": "T.7.1.2",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 322,
+    "file": "ChassisProofs/Rules/Aero.lean",
+    "kind": "def",
+    "line": 322,
+    "name": "Chassis.T_7_1_2.Spec",
+    "source": "def T_7_1_2.Spec (_ : Design) : Prop := True",
+    "startLine": 322
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 325,
+    "file": "ChassisProofs/Rules/Aero.lean",
+    "kind": "theorem",
+    "line": 325,
+    "name": "Chassis.T_7_1_2.decides",
+    "startLine": 325
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_7_1_3",
+   "id": "T.7.1.3",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 323,
+    "file": "ChassisProofs/Rules/Aero.lean",
+    "kind": "def",
+    "line": 323,
+    "name": "Chassis.T_7_1_3.Spec",
+    "source": "def T_7_1_3.Spec (_ : Design) : Prop := True",
+    "startLine": 323
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 326,
+    "file": "ChassisProofs/Rules/Aero.lean",
+    "kind": "theorem",
+    "line": 326,
+    "name": "Chassis.T_7_1_3.decides",
+    "startLine": 326
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_7_1_4",
+   "id": "T.7.1.4",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 310,
+    "file": "ChassisProofs/Rules/Aero.lean",
+    "kind": "def",
+    "line": 310,
+    "name": "Chassis.T_7_1_4.Spec",
+    "source": "def T_7_1_4.Spec (d : Design) : Prop := aeroParts d = []",
+    "startLine": 310
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 319,
+    "file": "ChassisProofs/Rules/Aero.lean",
+    "kind": "theorem",
+    "line": 319,
+    "name": "Chassis.T_7_1_4.decides",
+    "startLine": 319
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_7_1_5",
+   "id": "T.7.1.5",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 311,
+    "file": "ChassisProofs/Rules/Aero.lean",
+    "kind": "def",
+    "line": 311,
+    "name": "Chassis.T_7_1_5.Spec",
+    "source": "def T_7_1_5.Spec (d : Design) : Prop := aeroParts d = []",
+    "startLine": 311
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 320,
+    "file": "ChassisProofs/Rules/Aero.lean",
+    "kind": "theorem",
+    "line": 320,
+    "name": "Chassis.T_7_1_5.decides",
+    "startLine": 320
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_7_2_3",
+   "id": "T.7.2.3",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 324,
+    "file": "ChassisProofs/Rules/Aero.lean",
+    "kind": "def",
+    "line": 324,
+    "name": "Chassis.T_7_2_3.Spec",
+    "source": "def T_7_2_3.Spec (_ : Design) : Prop := True",
+    "startLine": 324
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 327,
+    "file": "ChassisProofs/Rules/Aero.lean",
+    "kind": "theorem",
+    "line": 327,
+    "name": "Chassis.T_7_2_3.decides",
+    "startLine": 327
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_7_2_4",
+   "id": "T.7.2.4",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 292,
+    "file": "ChassisProofs/Rules/Aero.lean",
+    "kind": "def",
+    "line": 291,
+    "name": "Chassis.T_7_2_4.Spec",
+    "source": "def T_7_2_4.Spec (d : Design) : Prop :=\n  bodyParts d ≠ [] ∧ ∀ p ∈ edgeParts d, ∃ r, p.forwardEdgeRadiusMm = some r ∧ 38 ≤ r",
+    "startLine": 291
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 306,
+    "file": "ChassisProofs/Rules/Aero.lean",
+    "kind": "theorem",
+    "line": 300,
+    "name": "Chassis.T_7_2_4.decides",
+    "startLine": 300
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_7_4",
+   "id": "T.7.4",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 278,
+    "file": "ChassisProofs/Rules/Aero.lean",
+    "kind": "def",
+    "line": 277,
+    "name": "Chassis.T_7_4.Spec",
+    "source": "def T_7_4.Spec (d : Design) : Prop :=\n  d.wheels ≠ [] ∧ ∀ p ∈ bodyParts d ++ aeroParts d, V11BoxP d p ∧ GroundBoxP d p",
+    "startLine": 277
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 287,
+    "file": "ChassisProofs/Rules/Aero.lean",
+    "kind": "theorem",
+    "line": 280,
+    "name": "Chassis.T_7_4.decides",
+    "startLine": 280
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_7_5",
+   "id": "T.7.5",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 129,
+    "file": "ChassisProofs/Rules/Aero.lean",
+    "kind": "def",
+    "line": 129,
+    "name": "Chassis.T_7_5.Spec",
+    "source": "def T_7_5.Spec (d : Design) : Prop := ∀ p ∈ aeroParts d, WithGeoP d fun G _ => LengthP G p",
+    "startLine": 129
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 132,
+    "file": "ChassisProofs/Rules/Aero.lean",
+    "kind": "theorem",
+    "line": 131,
+    "name": "Chassis.T_7_5.decides",
+    "startLine": 131
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_7_6",
+   "id": "T.7.6",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 229,
+    "file": "ChassisProofs/Rules/Aero.lean",
+    "kind": "def",
+    "line": 229,
+    "name": "Chassis.T_7_6.Spec",
+    "source": "def T_7_6.Spec (d : Design) : Prop := ∀ p ∈ aeroParts d, WithGeoP d fun G h => WidthP G h p",
+    "startLine": 229
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 235,
+    "file": "ChassisProofs/Rules/Aero.lean",
+    "kind": "theorem",
+    "line": 231,
+    "name": "Chassis.T_7_6.decides",
+    "startLine": 231
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_7_7_1",
+   "id": "T.7.7.1",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 238,
+    "file": "ChassisProofs/Rules/Aero.lean",
+    "kind": "def",
+    "line": 237,
+    "name": "Chassis.T_7_7_1.Spec",
+    "source": "def T_7_7_1.Spec (d : Design) : Prop :=\n  ∀ p ∈ aeroParts d, WithGeoP d fun G h => ∀ l ∈ aeroLimits G h, HeightP p G.g l.2 l.1",
+    "startLine": 237
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 241,
+    "file": "ChassisProofs/Rules/Aero.lean",
+    "kind": "theorem",
+    "line": 240,
+    "name": "Chassis.T_7_7_1.decides",
+    "startLine": 240
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_7_7_2",
+   "id": "T.7.7.2",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 244,
+    "file": "ChassisProofs/Rules/Aero.lean",
+    "kind": "def",
+    "line": 243,
+    "name": "Chassis.T_7_7_2.Spec",
+    "source": "def T_7_7_2.Spec (d : Design) : Prop :=\n  ∀ p ∈ bodyParts d, WithGeoP d fun G h => ∀ l ∈ bodyLimits G h, HeightP p G.g l.2 l.1",
+    "startLine": 243
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 247,
+    "file": "ChassisProofs/Rules/Aero.lean",
+    "kind": "theorem",
+    "line": 246,
+    "name": "Chassis.T_7_7_2.decides",
+    "startLine": 246
+   },
+   "via": null
   }
  ],
  "lean": "4.35.0",
  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
- "sourceDigest": "38e7eeac723b444862b85393062aba8fe08a7c5a7c633ac75b5af61ae00266c3"
+ "sourceDigest": "74d7e33844de1fc939faabba2a558a133e383898a077fb60c703e4fb589b7e0a"
 }

@@ -456,3 +456,91 @@ def test_ground_clearance_counts_pitch(run, layout, frame):
     assert rule(obj, "V.1.4.1")["status"] == "undetermined"
     code, obj, err = run_with_suspension(run, lay, frame, travel_suspension(bump=5, droop=0))
     assert rule(obj, "V.1.4.1")["status"] == "pass"
+
+
+# ---------------------------------------------------------------- T.7 bodywork and aerodynamic devices
+# Reference wheels: front axle x 1330, rear -300; tyre radius 228.6, width 177.8, centres |y| 600 (front),
+# 575 (rear): front outer faces |y| 688.9, inner 511.1; rear outer 663.9, inner 486.1. Ground z 0.
+# The head restraint padding's rear face (the Head Restraint Plane) is at x -50.
+
+NOSE = {"min": [1520, -130, 95], "max": [1700, 130, 245], "role": "bodywork", "forwardEdgeRadiusMm": 40}
+HEAD = {"min": [-50, -100, 900], "max": [0, 100, 1100], "role": "headRestraint"}
+
+
+def with_body(layout, **boxes):
+    lay = copy.deepcopy(layout)
+    lay["boxes"]["head restraint"] = HEAD
+    lay["boxes"]["nose"] = dict(NOSE)
+    for k, v in boxes.items():
+        if v is None:
+            lay["boxes"].pop(k, None)
+        else:
+            lay["boxes"][k] = v
+    return lay
+
+
+def t7(run, layout, frame, **boxes):
+    code, obj, err = run_with_suspension(run, with_body(layout, **boxes), frame, travel_suspension())
+    assert obj is not None, err
+    return statuses(obj), obj
+
+
+def test_bodywork_nose(run, layout, frame):
+    s, _ = t7(run, layout, frame)
+    assert {k: s[k] for k in ("T.7.4", "T.7.7.2", "T.7.5", "T.7.6", "T.7.7.1", "T.7.1.4", "T.7.1.5")} == {
+        k: "pass" for k in ("T.7.4", "T.7.7.2", "T.7.5", "T.7.6", "T.7.7.1", "T.7.1.4", "T.7.1.5")}
+    assert all(s[k] == "needs_evidence" for k in ("T.7.2.4", "T.7.2.3", "T.7.1.2", "T.7.1.3"))
+
+
+@pytest.mark.parametrize("radius, status", [(37.9, "fail"), (None, "needs_evidence"), (38, "needs_evidence")])
+def test_nose_edge_radius(run, layout, frame, radius, status):
+    nose = dict(NOSE)
+    if radius is None:
+        nose.pop("forwardEdgeRadiusMm")
+    else:
+        nose["forwardEdgeRadiusMm"] = radius
+    s, _ = t7(run, layout, frame, nose=nose)
+    assert s["T.7.2.4"] == status
+
+
+def test_panel_behind_the_nose_is_shielded(run, layout, frame):
+    """A panel wholly behind the nose and inside its front-view rectangle needs no declared radius."""
+    s, obj = t7(run, layout, frame, panel={"min": [1400, -100, 120], "max": [1500, 100, 200], "role": "bodywork"})
+    assert s["T.7.2.4"] == "needs_evidence"
+    found = {f["subject"]: f["verdict"] for rr in rule(obj, "T.7.2.4")["readings"] for f in rr["findings"]}
+    assert found["panel"] == "yes"
+
+
+@pytest.mark.parametrize("top, status", [(500, "pass"), (520, "fail")])
+def test_side_pod_outside_the_400_mm_planes(run, layout, frame, top, status):
+    """Between the axles but reaching |y| 450 and ahead of the Head Restraint Plane: outside the Rear
+    Aerodynamic Zone, so at most 500 mm (T.7.7.2 read with T.7.7.1)."""
+    s, _ = t7(run, layout, frame, pod={"min": [-200, 320, 140], "max": [0, 450, top], "role": "bodywork"})
+    assert s["T.7.7.2"] == status
+
+
+def test_tall_bodywork_inside_the_zone(run, layout, frame):
+    s, _ = t7(run, layout, frame, cover={"min": [0, -300, 400], "max": [900, 300, 900], "role": "bodywork"})
+    assert s["T.7.7.2"] == "pass"
+
+
+def test_bodywork_over_a_tyre(run, layout, frame):
+    s, _ = t7(run, layout, frame, fender={"min": [1300, 550, 300], "max": [1360, 650, 320], "role": "bodywork"})
+    assert s["T.7.4"] == "fail"
+
+
+@pytest.mark.parametrize("box, rid, status", [
+    ({"min": [1600, -400, 30], "max": [2258, 400, 80]}, "T.7.5", "pass"),     # 700.0 mm ahead of 1558.6
+    ({"min": [1600, -400, 30], "max": [2259, 400, 80]}, "T.7.5", "fail"),
+    ({"min": [1600, -700, 30], "max": [1800, 400, 80]}, "T.7.6", "fail"),     # past the FR outer face
+    ({"min": [1600, -500, 30], "max": [1800, 500, 260]}, "T.7.7.1", "pass"),  # ahead but inboard of 511.1: 500 applies
+    ({"min": [1600, -600, 30], "max": [1800, 600, 260]}, "T.7.7.1", "fail"),  # outboard of the inner faces, 260 > 250
+    ({"min": [1600, -600, 30], "max": [1800, 600, 250]}, "T.7.7.1", "pass"),
+    ({"min": [-700, -400, 900], "max": [-550, 400, 1200]}, "T.7.7.1", "pass"),  # rear wing in the zone
+    ({"min": [-700, -400, 900], "max": [-550, 400, 1201]}, "T.7.7.1", "fail"),
+    ({"min": [-700, -500, 900], "max": [-550, 400, 1100]}, "T.7.6", "fail"),    # outboard of the RR inner face
+])
+def test_aero_device(run, layout, frame, box, rid, status):
+    s, _ = t7(run, layout, frame, wing=dict(box, role="aeroDevice"))
+    assert s[rid] == status
+    assert s["T.7.1.4"] == s["T.7.1.5"] == "undetermined"

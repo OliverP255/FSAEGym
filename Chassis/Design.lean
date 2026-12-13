@@ -180,6 +180,8 @@ inductive PartRole where
   | brakeMasterCylinder | brakeReservoir
   /-- Bodywork, nose cone or side pod (F.8.6.1, T.7). -/
   | bodywork
+  /-- An Aerodynamic Device (T.7.1.1, T.7.2.2): wing, undertray, splitter, endplate, vane. -/
+  | aeroDevice
   /-- The rear Jacking Point (VE.2.1): the envelope of its frame tube, used to find that tube. -/
   | jackingPoint
   /-- The steering column (T.1.1.4.a: may be removed for the T.1.1 template). -/
@@ -246,6 +248,8 @@ structure Part where
   flowOrder : Option Rat := none
   /-- The fuel the restrictor is sized for (IC.2.4.3). -/
   fuel : Option FuelType := none
+  /-- Bodywork: the smallest radius of its forward facing edges (T.7.2.4), mm. -/
+  forwardEdgeRadiusMm : Option Rat := none
   deriving DecidableEq, Repr, Inhabited
 
 inductive PointRole where

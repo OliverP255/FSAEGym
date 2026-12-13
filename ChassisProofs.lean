@@ -29,5 +29,6 @@ import ChassisProofs.Rules.Intake
 import ChassisProofs.Rules.Ground
 import ChassisProofs.Rules.Triangulation
 import ChassisProofs.Rules.Supports
+import ChassisProofs.Rules.Aero
 import ChassisProofs.Idealise
 import ChassisProofs.Verified

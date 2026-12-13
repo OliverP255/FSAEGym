@@ -1,6 +1,7 @@
 import Chassis.Parse
 import Chassis.Report
 import Chassis.Rules.Ground
+import Chassis.Rules.Aero
 
 /-!
 # Car layout: `layout.json` → `Design`, and the rules checked on it
@@ -47,7 +48,7 @@ def partRoles : List (String × PartRole) :=
    ("seat", .seat), ("lowVoltageBattery", .lowVoltageBattery), ("control", .control), ("airIntake", .airIntake),
    ("fuelSystem", .fuelSystem), ("firewall", .firewall), ("chainGuard", .chainGuard),
    ("headRestraint", .headRestraint), ("engine", .engine), ("coolant", .coolant),
-   ("brakeMasterCylinder", .brakeMasterCylinder), ("brakeReservoir", .brakeReservoir), ("bodywork", .bodywork), ("jackingPoint", .jackingPoint),
+   ("brakeMasterCylinder", .brakeMasterCylinder), ("brakeReservoir", .brakeReservoir), ("bodywork", .bodywork), ("aeroDevice", .aeroDevice), ("jackingPoint", .jackingPoint),
    ("steeringColumn", .steeringColumn), ("steeringRack", .steeringRack),
    ("other", .other)]
 def circuits : List (String × BrakeCircuit) := [("front", .front), ("rear", .rear)]
@@ -79,7 +80,7 @@ def parsePart (path name : String) (j : Json) : M Part := do
   let kvs ← fields path j
   expectKeys path kvs ["min", "max", "role"]
     ["material", "construction", "kind", "covers", "note", "circuit", "fuelComponent", "innerDiameterMm",
-     "axisFromVerticalDeg", "clear", "intakeComponent", "flowOrder", "fuel"]
+     "axisFromVerticalDeg", "clear", "intakeComponent", "flowOrder", "fuel", "forwardEdgeRadiusMm"]
   let clear ← match ← get? path kvs "clear" with
     | none => pure false
     | some (.bool b) => pure b
@@ -108,7 +109,8 @@ def parsePart (path name : String) (j : Json) : M Part := do
            axisFromVerticalDeg := ← optRat "axisFromVerticalDeg", clear,
            intakeComponent := ← optEnum path kvs "intakeComponent" "intake component" intakeComponents,
            flowOrder := ← optRat "flowOrder",
-           fuel := ← optEnum path kvs "fuel" "fuel" fuelTypes }
+           fuel := ← optEnum path kvs "fuel" "fuel" fuelTypes,
+           forwardEdgeRadiusMm := ← optRat "forwardEdgeRadiusMm" }
 
 def parsePointEntry (path name : String) (j : Json) : M NamedPoint := do
   let kvs ← fields path j
@@ -293,7 +295,8 @@ def layoutFrameChecks : List CheckEntry := layoutChecks ++ [
   V_1_1_a, V_1_1_b, F_8_6_1,
   VE_2_1_2_d, VE_2_1_2_e, VE_2_1_2_f, VE_2_1_2_g, VE_2_1_2_h, VE_2_1_2_i, IC_7_2_2_a, IC_7_2_2_b,
   T_2_5_4_b, T_1_1, T_1_2, V_3_2_4_a, V_3_2_5,
-  IC_2_4_1, IC_2_4_2, IC_2_4_3, IC_3_1_1, V_1_4_1, V_1_4_2, V_1_4_2_should, V_1_4_2_a
+  IC_2_4_1, IC_2_4_2, IC_2_4_3, IC_3_1_1, V_1_4_1, V_1_4_2, V_1_4_2_should, V_1_4_2_a,
+  T_7_1_2, T_7_1_3, T_7_1_4, T_7_1_5, T_7_2_3, T_7_2_4, T_7_4, T_7_5, T_7_6, T_7_7_1, T_7_7_2
 ]
 
 /-- Rules reported with their findings but decided by evidence, not geometry (a reading that
@@ -303,7 +306,11 @@ def evidenceNotes : List (String × String) := [
   ("IC.9.4.2", "distance reported; no limit in the rule"),
   ("V.3.2.5", "declared free play reported; the rule is measured on the car"),
   ("V.1.4.2.a", "an opening for measuring the ride height needs evidence"),
-  ("IC.2.4.1", "one restrictor drawn; that all airflow passes through it, and that it is circular, needs evidence")]
+  ("IC.2.4.1", "one restrictor drawn; that all airflow passes through it, and that it is circular, needs evidence"),
+  ("T.7.2.4", "declared radii checked; that they extend 45° along the top, sides and bottom, and are built, needs evidence"),
+  ("T.7.1.2", "no powered device moves air from under the vehicle: needs evidence"),
+  ("T.7.1.3", "Aerodynamic Device mounting rigidity: needs evidence"),
+  ("T.7.2.3", "openings into the cockpit cannot be drawn as boxes: needs evidence")]
 
 def evidenceOnly : List String := evidenceNotes.map (·.1)
 
@@ -424,7 +431,18 @@ def layoutTexts : List (String × String) := [
   ("IC.2.2", "Any portion of the air intake system that is less than 350 mm above the ground must be " ++
     "shielded from side or rear impacts by structure built per F.6.4"),
   ("IC.9.4.2", "The Cockpit Main Switch must be adjacent to the Steering Wheel"),
-  ("V.3.1.1", "The vehicle must have usable minimum wheel travel of 50 mm, front and rear, with a driver seated")
+  ("V.3.1.1", "The vehicle must have usable minimum wheel travel of 50 mm, front and rear, with a driver seated"),
+  ("T.7.1.2", "No power device may be used to move or remove air from under the vehicle. Power ground effects are strictly prohibited"),
+  ("T.7.1.3", "All Aerodynamic Devices must meet: a. The mounting system provides sufficient rigidity in the static condition b. The Aerodynamic Devices do not oscillate or move excessively when the vehicle is moving. Refer to IN.6.2"),
+  ("T.7.1.4", "All forward facing edges that could contact a pedestrian (wings, end plates, and undertrays) must have a minimum radius of 5 mm for all horizontal edges and 3 mm for vertical edges This may be the radius of the edges themselves, or additional permanently attached pieces designed to meet this requirement"),
+  ("T.7.1.5", "Other edges that a person may touch must not be sharp"),
+  ("T.7.2.3", "Bodywork must not contain openings into the cockpit from the front of the vehicle back to the Main Hoop or Firewall. The cockpit opening and minimal openings around the front suspension components are permitted."),
+  ("T.7.2.4", "All forward facing edges on the Bodywork that could contact people, including the nose, must have forward facing radii minimum 38 mm. This minimum radius must extend 45° or more relative to the forward direction, along the top, sides and bottom of all affected edges."),
+  ("T.7.4", "Any part of any Aerodynamic Device or Bodywork must meet V.1.1 and V.1.4.1"),
+  ("T.7.5", "In plan view, any part of any Aerodynamic Device must be: a. No more than 700 mm forward of the fronts of the front tires b. No more than 250 mm rearward of the rear of the rear tires"),
+  ("T.7.6", "In plan view, any part of any Aerodynamic Device must be: (T.7.6.1) when forward of the centerline of the front wheel axles: inboard of two vertical planes parallel to the centerline of the chassis touching the outside of the front tires at the height of the hubs; (T.7.6.2) when between the centerlines of the front and rear wheel axles: inboard of a line drawn connecting the outer surfaces of the front and rear tires at the height of the wheel centers; (T.7.6.3) when rearward of the centerline of the rear wheel axles: in the Rear Aerodynamic Zone"),
+  ("T.7.7.1", "Any part of any Aerodynamic Device that is located: a. In the Rear Aerodynamic Zone must be no higher than 1200 mm above the ground b. Outside of the Rear Aerodynamic Zone must be no higher than 500 mm above the ground c. Forward of the centerline of the front wheel axles and outboard of two vertical planes parallel to the centerline of the chassis touching the inner surface of the front tires at the height of the hubs must be no higher than 250 mm above the ground"),
+  ("T.7.7.2", "Bodywork height is not restricted when the Bodywork is located: • Between the transverse vertical planes positioned at the front and rear axle centerlines • Between two vertical fore and aft planes 400 mm outboard from the centerline on each side of the vehicle")
 ]
 
 def layoutText (id : String) : String :=
