@@ -581,7 +581,8 @@
     245
    ],
    "role": "bodywork",
-   "note": "bodywork (parts list nose); envelope round the attenuator; forward radii 38 mm min over 45 deg (T.7.2.4) are evidence; light bodywork ahead of the plate (F.8.6.1)"
+   "note": "bodywork (parts list nose); envelope round the attenuator; forward edge radius 40 mm ESTIMATE (T.7.2.4: 38 min over 45 deg, evidence); light bodywork ahead of the plate (F.8.6.1)",
+   "forwardEdgeRadiusMm": 40
   },
   "side pod (left)": {
    "min": [
@@ -590,12 +591,13 @@
     140
    ],
    "max": [
-    0.0,
+    -16,
     450,
     520
    ],
    "role": "bodywork",
-   "note": "bodywork (parts list side panels) round the radiator; outer face y 450, inboard of the rear tyre keep-out zone (V.1.1.c)"
+   "note": "bodywork (parts list side panels) round the radiator; outer face y 450, inboard of the rear tyre keep-out zone (V.1.1.c); front face x -16 = the head restraint padding rear face, so the pod is wholly in the Rear Aerodynamic Zone (T.7.7.2 via T.7.7.1.a, top 520 under 1200); forward edge radius 40 mm ESTIMATE (T.7.2.4)",
+   "forwardEdgeRadiusMm": 40
   },
   "jacking point": {
    "min": [
@@ -692,6 +694,186 @@
    "note": "ESTIMATE size; CBR600RR intake over the cam cover, four runners from the plenum to the head ports",
    "intakeComponent": "runner",
    "flowOrder": 5
+  },
+  "cockpit side panel L": {
+   "min": [
+    0.0,
+    320,
+    75
+   ],
+   "max": [
+    900,
+    322,
+    368
+   ],
+   "role": "bodywork",
+   "note": "ESTIMATE size; forward edge radius 40 mm ESTIMATE (T.7.2.4: 38 min); tapered panel outboard of the side impact tubes, drawn as its outer envelope; cockpit opening above z 368",
+   "forwardEdgeRadiusMm": 40
+  },
+  "front body side L (aft of front axle)": {
+   "min": [
+    900,
+    320,
+    75
+   ],
+   "max": [
+    1160,
+    322,
+    715
+   ],
+   "role": "bodywork",
+   "note": "ESTIMATE size; forward edge radius 40 mm ESTIMATE (T.7.2.4: 38 min); footwell side, Front Hoop to the front axle plane; openings for the wishbones, tie rod and pushrod only (T.7.2.3)",
+   "forwardEdgeRadiusMm": 40
+  },
+  "front body side L (ahead of front axle)": {
+   "min": [
+    1160,
+    320,
+    75
+   ],
+   "max": [
+    1650,
+    322,
+    500
+   ],
+   "role": "bodywork",
+   "note": "ESTIMATE size; forward edge radius 40 mm ESTIMATE (T.7.2.4: 38 min); footwell side ahead of the front axle plane, top at 500 (T.7.7.1.b via T.7.7.2); wishbone openings only",
+   "forwardEdgeRadiusMm": 40
+  },
+  "front body face L": {
+   "min": [
+    1648,
+    177.7,
+    75
+   ],
+   "max": [
+    1650,
+    320,
+    498
+   ],
+   "role": "bodywork",
+   "note": "ESTIMATE size; forward edge radius 40 mm ESTIMATE (T.7.2.4: 38 min); front closing panel beside the Anti Intrusion Plate",
+   "forwardEdgeRadiusMm": 40
+  },
+  "cockpit side panel R": {
+   "min": [
+    0.0,
+    -322,
+    75
+   ],
+   "max": [
+    900,
+    -320,
+    368
+   ],
+   "role": "bodywork",
+   "note": "ESTIMATE size; forward edge radius 40 mm ESTIMATE (T.7.2.4: 38 min); tapered panel outboard of the side impact tubes, drawn as its outer envelope; cockpit opening above z 368",
+   "forwardEdgeRadiusMm": 40
+  },
+  "front body side R (aft of front axle)": {
+   "min": [
+    900,
+    -322,
+    75
+   ],
+   "max": [
+    1160,
+    -320,
+    715
+   ],
+   "role": "bodywork",
+   "note": "ESTIMATE size; forward edge radius 40 mm ESTIMATE (T.7.2.4: 38 min); footwell side, Front Hoop to the front axle plane; openings for the wishbones, tie rod and pushrod only (T.7.2.3)",
+   "forwardEdgeRadiusMm": 40
+  },
+  "front body side R (ahead of front axle)": {
+   "min": [
+    1160,
+    -322,
+    75
+   ],
+   "max": [
+    1650,
+    -320,
+    500
+   ],
+   "role": "bodywork",
+   "note": "ESTIMATE size; forward edge radius 40 mm ESTIMATE (T.7.2.4: 38 min); footwell side ahead of the front axle plane, top at 500 (T.7.7.1.b via T.7.7.2); wishbone openings only",
+   "forwardEdgeRadiusMm": 40
+  },
+  "front body face R": {
+   "min": [
+    1648,
+    -320,
+    75
+   ],
+   "max": [
+    1650,
+    -177.7,
+    498
+   ],
+   "role": "bodywork",
+   "note": "ESTIMATE size; forward edge radius 40 mm ESTIMATE (T.7.2.4: 38 min); front closing panel beside the Anti Intrusion Plate",
+   "forwardEdgeRadiusMm": 40
+  },
+  "front body top (aft of front axle)": {
+   "min": [
+    900,
+    -320,
+    713
+   ],
+   "max": [
+    1160,
+    320,
+    715
+   ],
+   "role": "bodywork",
+   "note": "ESTIMATE size; forward edge radius 40 mm ESTIMATE (T.7.2.4: 38 min); cover over the footwell, Front Hoop top to the front axle plane",
+   "forwardEdgeRadiusMm": 40
+  },
+  "front body step": {
+   "min": [
+    1158,
+    -320,
+    498
+   ],
+   "max": [
+    1160,
+    320,
+    713
+   ],
+   "role": "bodywork",
+   "note": "ESTIMATE size; forward edge radius 40 mm ESTIMATE (T.7.2.4: 38 min); step down at the front axle plane; the Front Hoop Braces pass through it, sealed",
+   "forwardEdgeRadiusMm": 40
+  },
+  "front body top (ahead of front axle)": {
+   "min": [
+    1160,
+    -320,
+    498
+   ],
+   "max": [
+    1650,
+    320,
+    500
+   ],
+   "role": "bodywork",
+   "note": "ESTIMATE size; forward edge radius 40 mm ESTIMATE (T.7.2.4: 38 min); cover ahead of the front axle plane, top at 500 (T.7.7.1.b via T.7.7.2); the Front Hoop Braces exit through it, sealed",
+   "forwardEdgeRadiusMm": 40
+  },
+  "front body face top": {
+   "min": [
+    1648,
+    -177.7,
+    442.7
+   ],
+   "max": [
+    1650,
+    177.7,
+    498
+   ],
+   "role": "bodywork",
+   "note": "ESTIMATE size; forward edge radius 40 mm ESTIMATE (T.7.2.4: 38 min); front closing panel above the Anti Intrusion Plate",
+   "forwardEdgeRadiusMm": 40
   }
  },
  "points": {
