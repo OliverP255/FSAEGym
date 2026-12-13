@@ -15,6 +15,9 @@ template are used; the frame's own are ignored.
 
 `--suspension SUSP` adds chain and wheel-travel data from `suspension.json`.
 
+`--circuit CIRCUIT` adds the low voltage circuit (`fsae-lv-circuit`) for the
+Shutdown Circuit rules (IC.9, T.3.3, T.9.4).
+
 `--strict` applies no input assumption: A-PLATE-ON-BULKHEAD (F.8.5.7.a is then
 undetermined without a bulkhead) and, with a frame, A-FRONT-PLANE and
 A-LATERAL-PLANE.
@@ -25,7 +28,8 @@ error, 3 the layout was rejected by the parser.
 
 open Chassis
 
-def usage : String := "usage: layout-check FILE [--frame DESIGN] [--suspension SUSP] [--json] [--all] [--strict]"
+def usage : String :=
+  "usage: layout-check FILE [--frame DESIGN] [--suspension SUSP] [--circuit CIRCUIT] [--json] [--all] [--strict]"
 
 /-- Split `--KEY PATH` out of the arguments. -/
 def takeOpt (key : String) : List String → Option String × List String
@@ -35,10 +39,11 @@ def takeOpt (key : String) : List String → Option String × List String
   | other => (none, other)
 
 def main (args0 : List String) : IO UInt32 := do
-  if args0.getLast? == some "--frame" || args0.getLast? == some "--suspension" then
+  if args0.getLast? == some "--frame" || args0.getLast? == some "--suspension" || args0.getLast? == some "--circuit" then
     do IO.eprintln usage; return 2
   let (framePath, args1) := takeOpt "--frame" args0
-  let (suspPath, args) := takeOpt "--suspension" args1
+  let (suspPath, args2) := takeOpt "--suspension" args1
+  let (circPath, args) := takeOpt "--circuit" args2
   let json := args.contains "--json"
   let all := args.contains "--all"
   let strict := args.contains "--strict"
@@ -66,6 +71,16 @@ def main (args0 : List String) : IO UInt32 := do
           return 3
         | .ok (chain, travel) =>
           pure { lay with chain, wheelTravel := travel }
+    let lay ← match circPath with
+      | none => pure lay
+      | some cp => do
+        let ctext ← try IO.FS.readFile cp catch e => do
+          IO.eprintln s!"error: cannot read {cp}: {e}"; return 2
+        match Layout.parseCircuitText ctext with
+        | .error errs =>
+          for e in errs do IO.eprintln s!"error: {cp}: {e}"
+          return 3
+        | .ok c => pure { lay with circuit := some c }
     let d ← match framePath with
       | none => pure (some lay)
       | some fp => do

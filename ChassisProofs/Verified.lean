@@ -12,6 +12,7 @@ import ChassisProofs.Rules.Ground
 import ChassisProofs.Rules.Triangulation
 import ChassisProofs.Rules.Supports
 import ChassisProofs.Rules.Aero
+import ChassisProofs.Rules.Shutdown
 import ChassisProofs.Idealise
 
 /-!
@@ -216,7 +217,27 @@ def layoutFrameExtra : List VerifiedRule := [
   ⟨T_7_5, T_7_5.Spec, T_7_5.decides⟩,
   ⟨T_7_6, T_7_6.Spec, T_7_6.decides⟩,
   ⟨T_7_7_1, T_7_7_1.Spec, T_7_7_1.decides⟩,
-  ⟨T_7_7_2, T_7_7_2.Spec, T_7_7_2.decides⟩
+  ⟨T_7_7_2, T_7_7_2.Spec, T_7_7_2.decides⟩,
+  ⟨IC_9_1_1, IC_9_1_1.Spec, IC_9_1_1.decides⟩,
+  ⟨IC_9_1_2, IC_9_1_2.Spec, IC_9_1_2.decides⟩,
+  ⟨IC_9_1_3, IC_9_1_3.Spec, IC_9_1_3.decides⟩,
+  ⟨IC_9_2_1, IC_9_2_1.Spec, IC_9_2_1.decides⟩,
+  ⟨IC_9_2_2_a, IC_9_2_2_a.Spec, IC_9_2_2_a.decides⟩,
+  ⟨IC_9_2_2_b, IC_9_2_2_b.Spec, IC_9_2_2_b.decides⟩,
+  ⟨IC_9_3_2_a, IC_9_3_2_a.Spec, IC_9_3_2_a.decides⟩,
+  ⟨IC_9_3_2_b, IC_9_3_2_b.Spec, IC_9_3_2_b.decides⟩,
+  ⟨IC_9_4_1_a, IC_9_4_1_a.Spec, IC_9_4_1_a.decides⟩,
+  ⟨IC_9_4_1_b, IC_9_4_1_b.Spec, IC_9_4_1_b.decides⟩,
+  ⟨T_3_3_2_a, T_3_3_2_a.Spec, T_3_3_2_a.decides⟩,
+  ⟨T_3_3_2_b, T_3_3_2_b.Spec, T_3_3_2_b.decides⟩,
+  ⟨T_3_3_3, T_3_3_3.Spec, T_3_3_3.decides⟩,
+  ⟨T_3_3_4, T_3_3_4.Spec, T_3_3_4.decides⟩,
+  ⟨T_3_3_5, T_3_3_5.Spec, T_3_3_5.decides⟩,
+  ⟨T_9_4_1, T_9_4_1.Spec, T_9_4_1.decides⟩,
+  ⟨T_9_4_2, T_9_4_2.Spec, T_9_4_2.decides⟩,
+  ⟨T_9_4_3_a, T_9_4_3_a.Spec, T_9_4_3_a.decides⟩,
+  ⟨T_9_4_3_b, T_9_4_3_b.Spec, T_9_4_3_b.decides⟩,
+  ⟨T_9_4_3_c, T_9_4_3_c.Spec, T_9_4_3_c.decides⟩
 ]
 
 def layoutFrameVerified : List VerifiedRule := layoutVerified ++ layoutFrameExtra

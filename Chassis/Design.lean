@@ -264,6 +264,8 @@ inductive PointRole where
   | exhaustOutlet
   /-- A point on the steering wheel (T.1.1.4.a, T.1.2.3.b: the wheel may be removed). -/
   | steeringWheel
+  /-- Where the Brake Over Travel Switch and the Inertia Switch are mounted (T.3.3, T.9.4). -/
+  | brakeOverTravelSwitch | inertiaSwitch
   | other
   deriving DecidableEq, Repr, Inhabited
 
@@ -299,6 +301,85 @@ structure WheelTravel where
   freePlayDeg : Option Rat := none
   deriving DecidableEq, Repr, Inhabited
 
+/-! ## Low voltage circuit (`fsae-lv-circuit`)
+
+Nets are named. Grounds are not drawn: every load returns to chassis ground. -/
+
+inductive SourceKind where
+  | battery | alternator
+  deriving DecidableEq, Repr, Inhabited
+
+structure CSource where
+  id : String
+  kind : SourceKind
+  positive : String
+  deriving DecidableEq, Repr, Inhabited
+
+inductive SwitchKind where
+  | primaryMasterSwitch | cockpitMainSwitch | brakeOverTravelSwitch | inertiaSwitch | bspd | pushButton | other
+  deriving DecidableEq, Repr, Inhabited
+
+inductive SwitchType where
+  | pushPull | pushRotate | flip | rotary | other
+  deriving DecidableEq, Repr, Inhabited
+
+structure CSwitch where
+  id : String
+  kind : SwitchKind
+  /-- Actuation "direct": the switch's own contacts carry the circuit (not a relay or logic). -/
+  direct : Bool
+  normallyClosed : Bool
+  contacts : List (String × String)
+  type : Option SwitchType := none
+  diameterMm : Option Rat := none
+  latching : Option Bool := none
+  driverResettable : Option Bool := none
+  deriving DecidableEq, Repr, Inhabited
+
+structure CFuse where
+  id : String
+  ratingA : Rat
+  a : String
+  b : String
+  deriving DecidableEq, Repr, Inhabited
+
+inductive RelayKind where
+  | relay | solenoid
+  deriving DecidableEq, Repr, Inhabited
+
+structure CRelay where
+  id : String
+  kind : RelayKind
+  coil : String
+  contacts : List (String × String)
+  deriving DecidableEq, Repr, Inhabited
+
+structure CController where
+  id : String
+  supply : String
+  outputs : List String
+  deriving DecidableEq, Repr, Inhabited
+
+inductive LoadKind where
+  | fuelPump | ignition | injectors | starter | brakeLight | electronicThrottle | other
+  deriving DecidableEq, Repr, Inhabited
+
+structure CLoad where
+  id : String
+  kind : LoadKind
+  supply : String
+  switchedBy : Option String := none
+  deriving DecidableEq, Repr, Inhabited
+
+structure Circuit where
+  sources : List CSource
+  switches : List CSwitch
+  fuses : List CFuse
+  relays : List CRelay
+  controllers : List CController
+  loads : List CLoad
+  deriving DecidableEq, Repr, Inhabited
+
 structure Design where
   source : Source
   vehicle : Vehicle
@@ -314,6 +395,8 @@ structure Design where
   points : List NamedPoint := []
   chain : Option ChainData := none
   wheelTravel : List WheelTravel := []
+  /-- The low voltage circuit (`--circuit`). -/
+  circuit : Option Circuit := none
   deriving DecidableEq, Repr, Inhabited
 
 namespace Design

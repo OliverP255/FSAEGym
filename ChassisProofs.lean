@@ -30,5 +30,6 @@ import ChassisProofs.Rules.Ground
 import ChassisProofs.Rules.Triangulation
 import ChassisProofs.Rules.Supports
 import ChassisProofs.Rules.Aero
+import ChassisProofs.Rules.Shutdown
 import ChassisProofs.Idealise
 import ChassisProofs.Verified

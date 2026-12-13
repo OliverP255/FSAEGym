@@ -36,7 +36,8 @@ BOX_ROLES = ("antiIntrusionPlate", "impactAttenuator", "pedalBox", "nonCrushable
              "engine", "coolant", "brakeMasterCylinder", "brakeReservoir", "bodywork", "aeroDevice", "jackingPoint",
              "steeringColumn", "steeringRack", "other")
 POINT_ROLES = ("brakeLight", "primaryMasterSwitch", "control", "lapBeltAnchor", "shoulderBeltAnchor",
-               "antiSubmarineBeltAnchor", "groin", "exhaustOutlet", "steeringWheel", "other")
+               "antiSubmarineBeltAnchor", "groin", "exhaustOutlet", "steeringWheel", "brakeOverTravelSwitch",
+               "inertiaSwitch", "other")
 BOX_OPTIONAL = ("material", "construction", "kind", "covers", "note", "circuit", "fuelComponent",
                 "innerDiameterMm", "axisFromVerticalDeg", "clear", "intakeComponent", "flowOrder", "fuel",
                 "forwardEdgeRadiusMm")

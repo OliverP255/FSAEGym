@@ -112,12 +112,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 44,
+    "endLine": 45,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 42,
+    "line": 43,
     "name": "Chassis.roleSizeRule",
-    "startLine": 42
+    "startLine": 43
    }
   },
   {
@@ -197,12 +197,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 44,
+    "endLine": 45,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 42,
+    "line": 43,
     "name": "Chassis.roleSizeRule",
-    "startLine": 42
+    "startLine": 43
    }
   },
   {
@@ -282,12 +282,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 44,
+    "endLine": 45,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 42,
+    "line": 43,
     "name": "Chassis.roleSizeRule",
-    "startLine": 42
+    "startLine": 43
    }
   },
   {
@@ -331,12 +331,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 44,
+    "endLine": 45,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 42,
+    "line": 43,
     "name": "Chassis.roleSizeRule",
-    "startLine": 42
+    "startLine": 43
    }
   },
   {
@@ -380,12 +380,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 44,
+    "endLine": 45,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 42,
+    "line": 43,
     "name": "Chassis.roleSizeRule",
-    "startLine": 42
+    "startLine": 43
    }
   },
   {
@@ -429,12 +429,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 44,
+    "endLine": 45,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 42,
+    "line": 43,
     "name": "Chassis.roleSizeRule",
-    "startLine": 42
+    "startLine": 43
    }
   },
   {
@@ -514,12 +514,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 44,
+    "endLine": 45,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 42,
+    "line": 43,
     "name": "Chassis.roleSizeRule",
-    "startLine": 42
+    "startLine": 43
    }
   },
   {
@@ -2389,12 +2389,12 @@
     "propext"
    ],
    "doc": "The checks with proofs are exactly the checks the command runs, in order.",
-   "endLine": 121,
+   "endLine": 122,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 121,
+   "line": 122,
    "name": "Chassis.all_checks_verified",
-   "startLine": 120
+   "startLine": 121
   },
   {
    "axioms": [
@@ -2403,12 +2403,12 @@
     "propext"
    ],
    "doc": "The layout checks with proofs are exactly the checks `layout-check` runs, in order.",
-   "endLine": 145,
+   "endLine": 146,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 145,
+   "line": 146,
    "name": "Chassis.layout_checks_verified",
-   "startLine": 144
+   "startLine": 145
   },
   {
    "axioms": [
@@ -2417,32 +2417,32 @@
     "propext"
    ],
    "doc": "The checks `layout-check --frame` runs are exactly these proved ones, in order.",
-   "endLine": 225,
+   "endLine": 246,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 225,
+   "line": 246,
    "name": "Chassis.layout_frame_checks_verified",
-   "startLine": 224
+   "startLine": 245
   },
   {
    "axioms": [],
    "doc": "",
-   "endLine": 37,
+   "endLine": 38,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 36,
+   "line": 37,
    "name": "Chassis.VerifiedRule.sound",
-   "startLine": 36
+   "startLine": 37
   },
   {
    "axioms": [],
    "doc": "",
-   "endLine": 40,
+   "endLine": 41,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 39,
+   "line": 40,
    "name": "Chassis.VerifiedRule.refute",
-   "startLine": 39
+   "startLine": 40
   },
   {
    "axioms": [
@@ -2549,12 +2549,12 @@
     "propext"
    ],
    "doc": "A pass under the input assumptions: the rule's statement holds for a design\nreached from the exported one by A-FRONT-PLANE, A-LEVEL-TUBE and A-LATERAL-PLANE, each step\nmoving points by at most 10⁻⁹ mm and changing nothing else (`idealise_close`).",
-   "endLine": 240,
+   "endLine": 261,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 237,
+   "line": 258,
    "name": "Chassis.VerifiedRule.sound_idealised",
-   "startLine": 234
+   "startLine": 255
   },
   {
    "axioms": [
@@ -2563,12 +2563,12 @@
     "propext"
    ],
    "doc": "A fail under the input assumptions: the rule's statement is false for that design.",
-   "endLine": 246,
+   "endLine": 267,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 243,
+   "line": 264,
    "name": "Chassis.VerifiedRule.refute_idealised",
-   "startLine": 242
+   "startLine": 263
   }
  ],
  "layoutChecks": [
@@ -5434,9 +5434,638 @@
     "startLine": 246
    },
    "via": null
+  },
+  {
+   "check": "Chassis.IC_9_1_1",
+   "id": "IC.9.1.1",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 239,
+    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "kind": "def",
+    "line": 239,
+    "name": "Chassis.IC_9_1_1.Spec",
+    "source": "def IC_9_1_1.Spec (d : Design) : Prop := WithCircuitP d ComponentsP",
+    "startLine": 239
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 253,
+    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "kind": "theorem",
+    "line": 241,
+    "name": "Chassis.IC_9_1_1.decides",
+    "startLine": 241
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.IC_9_1_2",
+   "id": "IC.9.1.2",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 404,
+    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "kind": "def",
+    "line": 404,
+    "name": "Chassis.IC_9_1_2.Spec",
+    "source": "def IC_9_1_2.Spec (_ : Design) : Prop := True",
+    "startLine": 404
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 408,
+    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "kind": "theorem",
+    "line": 408,
+    "name": "Chassis.IC_9_1_2.decides",
+    "startLine": 408
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.IC_9_1_3",
+   "id": "IC.9.1.3",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 405,
+    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "kind": "def",
+    "line": 405,
+    "name": "Chassis.IC_9_1_3.Spec",
+    "source": "def IC_9_1_3.Spec (_ : Design) : Prop := True",
+    "startLine": 405
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 409,
+    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "kind": "theorem",
+    "line": 409,
+    "name": "Chassis.IC_9_1_3.decides",
+    "startLine": 409
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.IC_9_2_1",
+   "id": "IC.9.2.1",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 214,
+    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "kind": "def",
+    "line": 214,
+    "name": "Chassis.IC_9_2_1.Spec",
+    "source": "def IC_9_2_1.Spec (d : Design) : Prop := WithCircuitP d fun c => ShutP c (comps c) protectedKinds",
+    "startLine": 214
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 223,
+    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "kind": "theorem",
+    "line": 222,
+    "name": "Chassis.IC_9_2_1.decides",
+    "startLine": 222
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.IC_9_2_2_a",
+   "id": "IC.9.2.2.a",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 215,
+    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "kind": "def",
+    "line": 215,
+    "name": "Chassis.IC_9_2_2_a.Spec",
+    "source": "def IC_9_2_2_a.Spec (d : Design) : Prop := WithCircuitP d fun c => ShutP c (comps c) [.fuelPump, .ignition, .injectors]",
+    "startLine": 215
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 225,
+    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "kind": "theorem",
+    "line": 224,
+    "name": "Chassis.IC_9_2_2_a.decides",
+    "startLine": 224
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.IC_9_2_2_b",
+   "id": "IC.9.2.2.b",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 217,
+    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "kind": "def",
+    "line": 216,
+    "name": "Chassis.IC_9_2_2_b.Spec",
+    "source": "def IC_9_2_2_b.Spec (d : Design) : Prop :=\n  WithCircuitP d fun c => ShutP c (comps c) [.fuelPump, .ignition, .electronicThrottle]",
+    "startLine": 216
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 227,
+    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "kind": "theorem",
+    "line": 226,
+    "name": "Chassis.IC_9_2_2_b.decides",
+    "startLine": 226
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.IC_9_3_2_a",
+   "id": "IC.9.3.2.a",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 300,
+    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "kind": "def",
+    "line": 300,
+    "name": "Chassis.IC_9_3_2_a.Spec",
+    "source": "def IC_9_3_2_a.Spec (d : Design) : Prop := WithCircuitP d fun c => OneP c .primaryMasterSwitch (PmsCutP c)",
+    "startLine": 300
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 303,
+    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "kind": "theorem",
+    "line": 302,
+    "name": "Chassis.IC_9_3_2_a.decides",
+    "startLine": 302
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.IC_9_3_2_b",
+   "id": "IC.9.3.2.b",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 318,
+    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "kind": "def",
+    "line": 318,
+    "name": "Chassis.IC_9_3_2_b.Spec",
+    "source": "def IC_9_3_2_b.Spec (d : Design) : Prop := WithCircuitP d fun c => OneP c .primaryMasterSwitch (PmsDirectP c)",
+    "startLine": 318
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 321,
+    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "kind": "theorem",
+    "line": 320,
+    "name": "Chassis.IC_9_3_2_b.decides",
+    "startLine": 320
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.IC_9_4_1_a",
+   "id": "IC.9.4.1.a",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 345,
+    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "kind": "def",
+    "line": 344,
+    "name": "Chassis.IC_9_4_1_a.Spec",
+    "source": "def IC_9_4_1_a.Spec (d : Design) : Prop :=\n  WithCircuitP d fun c => OneP c .cockpitMainSwitch fun x => ∃ t, x.type = some t ∧ t ∈ [.pushPull, .pushRotate]",
+    "startLine": 344
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 357,
+    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "kind": "theorem",
+    "line": 356,
+    "name": "Chassis.IC_9_4_1_a.decides",
+    "startLine": 356
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.IC_9_4_1_b",
+   "id": "IC.9.4.1.b",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 347,
+    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "kind": "def",
+    "line": 346,
+    "name": "Chassis.IC_9_4_1_b.Spec",
+    "source": "def IC_9_4_1_b.Spec (d : Design) : Prop :=\n  WithCircuitP d fun c => OneP c .cockpitMainSwitch fun x => ∃ r, x.diameterMm = some r ∧ 24 ≤ r",
+    "startLine": 346
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 359,
+    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "kind": "theorem",
+    "line": 358,
+    "name": "Chassis.IC_9_4_1_b.decides",
+    "startLine": 358
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_3_3_2_a",
+   "id": "T.3.3.2.a",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 350,
+    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "kind": "def",
+    "line": 348,
+    "name": "Chassis.T_3_3_2_a.Spec",
+    "source": "def T_3_3_2_a.Spec (d : Design) : Prop :=\n  WithCircuitP d fun c => OneP c .brakeOverTravelSwitch fun x =>\n    x.contacts.length = 1 ∧ ∃ t, x.type = some t ∧ t ∈ [.pushPull, .pushRotate, .flip]",
+    "startLine": 348
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 362,
+    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "kind": "theorem",
+    "line": 360,
+    "name": "Chassis.T_3_3_2_a.decides",
+    "startLine": 360
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_3_3_2_b",
+   "id": "T.3.3.2.b",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 352,
+    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "kind": "def",
+    "line": 351,
+    "name": "Chassis.T_3_3_2_b.Spec",
+    "source": "def T_3_3_2_b.Spec (d : Design) : Prop :=\n  WithCircuitP d fun c => OneP c .brakeOverTravelSwitch fun x => x.latching = some true",
+    "startLine": 351
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 364,
+    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "kind": "theorem",
+    "line": 363,
+    "name": "Chassis.T_3_3_2_b.decides",
+    "startLine": 363
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_3_3_3",
+   "id": "T.3.3.3",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 219,
+    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "kind": "def",
+    "line": 218,
+    "name": "Chassis.T_3_3_3.Spec",
+    "source": "def T_3_3_3.Spec (d : Design) : Prop :=\n  WithCircuitP d fun c => ShutP c (switchesOf c .brakeOverTravelSwitch) protectedKinds",
+    "startLine": 218
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 229,
+    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "kind": "theorem",
+    "line": 228,
+    "name": "Chassis.T_3_3_3.decides",
+    "startLine": 228
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_3_3_4",
+   "id": "T.3.3.4",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 354,
+    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "kind": "def",
+    "line": 353,
+    "name": "Chassis.T_3_3_4.Spec",
+    "source": "def T_3_3_4.Spec (d : Design) : Prop :=\n  WithCircuitP d fun c => OneP c .brakeOverTravelSwitch fun x => x.driverResettable = some false",
+    "startLine": 353
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 366,
+    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "kind": "theorem",
+    "line": 365,
+    "name": "Chassis.T_3_3_4.decides",
+    "startLine": 365
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_3_3_5",
+   "id": "T.3.3.5",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 383,
+    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "kind": "def",
+    "line": 382,
+    "name": "Chassis.T_3_3_5.Spec",
+    "source": "def T_3_3_5.Spec (d : Design) : Prop :=\n  WithCircuitP d fun c => OneP c .brakeOverTravelSwitch fun x => ShutP c [x] protectedKinds ∧ BotsFedP c x",
+    "startLine": 382
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 387,
+    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "kind": "theorem",
+    "line": 385,
+    "name": "Chassis.T_3_3_5.decides",
+    "startLine": 385
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_9_4_1",
+   "id": "T.9.4.1",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 391,
+    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "kind": "def",
+    "line": 391,
+    "name": "Chassis.T_9_4_1.Spec",
+    "source": "def T_9_4_1.Spec (d : Design) : Prop := WithCircuitP d fun c => switchesOf c .inertiaSwitch ≠ []",
+    "startLine": 391
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 394,
+    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "kind": "theorem",
+    "line": 393,
+    "name": "Chassis.T_9_4_1.decides",
+    "startLine": 393
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_9_4_2",
+   "id": "T.9.4.2",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 406,
+    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "kind": "def",
+    "line": 406,
+    "name": "Chassis.T_9_4_2.Spec",
+    "source": "def T_9_4_2.Spec (_ : Design) : Prop := True",
+    "startLine": 406
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 410,
+    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "kind": "theorem",
+    "line": 410,
+    "name": "Chassis.T_9_4_2.decides",
+    "startLine": 410
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_9_4_3_a",
+   "id": "T.9.4.3.a",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 407,
+    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "kind": "def",
+    "line": 407,
+    "name": "Chassis.T_9_4_3_a.Spec",
+    "source": "def T_9_4_3_a.Spec (_ : Design) : Prop := True",
+    "startLine": 407
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 411,
+    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "kind": "theorem",
+    "line": 411,
+    "name": "Chassis.T_9_4_3_a.decides",
+    "startLine": 411
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_9_4_3_b",
+   "id": "T.9.4.3.b",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 220,
+    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "kind": "def",
+    "line": 220,
+    "name": "Chassis.T_9_4_3_b.Spec",
+    "source": "def T_9_4_3_b.Spec (d : Design) : Prop := WithCircuitP d fun c => ShutP c (switchesOf c .inertiaSwitch) protectedKinds",
+    "startLine": 220
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 231,
+    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "kind": "theorem",
+    "line": 230,
+    "name": "Chassis.T_9_4_3_b.decides",
+    "startLine": 230
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_9_4_3_c",
+   "id": "T.9.4.3.c",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 397,
+    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "kind": "def",
+    "line": 396,
+    "name": "Chassis.T_9_4_3_c.Spec",
+    "source": "def T_9_4_3_c.Spec (d : Design) : Prop :=\n  WithCircuitP d fun c => ∀ x ∈ switchesOf c .inertiaSwitch, x.latching = some true",
+    "startLine": 396
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 400,
+    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "kind": "theorem",
+    "line": 399,
+    "name": "Chassis.T_9_4_3_c.decides",
+    "startLine": 399
+   },
+   "via": null
   }
  ],
  "lean": "4.35.0",
  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
- "sourceDigest": "74d7e33844de1fc939faabba2a558a133e383898a077fb60c703e4fb589b7e0a"
+ "sourceDigest": "41e66dc10b8861df1d50f26804e1fdc5f9ed199e5d47a713a34ce00e7006a273"
 }

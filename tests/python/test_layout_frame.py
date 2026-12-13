@@ -117,7 +117,10 @@ def test_layout_and_frame_pass(base):
                "T.1.1",                        # the reference frame's side tubes are narrower than the template
                "V.3.2.4.a",                    # no steering axis data
                "IC.2.4.2", "IC.2.4.3", "IC.3.1.1",   # no declared intake components
-               "V.1.4.1"}                      # no wheel travel
+               "V.1.4.1",                      # no wheel travel
+               "IC.9.1.1", "IC.9.2.1", "IC.9.2.2.a", "IC.9.2.2.b", "IC.9.3.2.a", "IC.9.3.2.b",   # no circuit
+               "IC.9.4.1.a", "IC.9.4.1.b", "T.3.3.2.a", "T.3.3.2.b", "T.3.3.3", "T.3.3.4", "T.3.3.5",
+               "T.9.4.1", "T.9.4.3.b", "T.9.4.3.c"}
     assert [k for k, v in s.items() if v in ("fail", "undetermined", "depends_on_interpretation")
             and k not in no_data] == []
     assert all(s[k] in ("undetermined", "pass") for k in no_data)
@@ -544,3 +547,122 @@ def test_aero_device(run, layout, frame, box, rid, status):
     s, _ = t7(run, layout, frame, wing=dict(box, role="aeroDevice"))
     assert s[rid] == status
     assert s["T.7.1.4"] == s["T.7.1.5"] == "undetermined"
+
+
+# ---------------------------------------------------------------- Shutdown Circuit (IC.9, T.3.3, T.9.4)
+
+def circuit():
+    sw = lambda i, k, a, b, **kw: dict(id=i, kind=k, actuation="direct", normally="closed", contacts=[[a, b]], **kw)
+    return {
+        "format": "fsae-lv-circuit", "formatVersion": 1,
+        "sources": [{"id": "BAT", "kind": "battery", "positive": "BAT+"},
+                    {"id": "ALT", "kind": "alternator", "positive": "ALT+"}],
+        "switches": [
+            dict(id="PMS", kind="primaryMasterSwitch", actuation="direct", normally="closed",
+                 contacts=[["BAT+", "MAIN"], ["ALT+", "MAIN"]]),
+            sw("CMS", "cockpitMainSwitch", "SD0", "SD1", type="pushPull", diameterMm=40),
+            sw("BOTS", "brakeOverTravelSwitch", "SD1", "SD2", type="pushPull", latching=True, driverResettable=False),
+            sw("INERTIA", "inertiaSwitch", "SD2", "SD3", latching=True),
+            dict(id="START", kind="pushButton", actuation="direct", normally="open", contacts=[["MAINF", "SOL"]])],
+        "fuses": [{"id": "F1", "ratingA": 5, "from": "MAIN", "to": "SD0"},
+                  {"id": "F2", "ratingA": 30, "from": "MAIN", "to": "MAINF"},
+                  {"id": "F3", "ratingA": 20, "from": "RUN", "to": "RUNF"}],
+        "relays": [{"id": "K_RUN", "kind": "relay", "coil": "SD3", "contacts": [["MAINF", "RUN"]]},
+                   {"id": "K_FP", "kind": "relay", "coil": "FPT", "contacts": [["RUNF", "FP+"]]},
+                   {"id": "K_ST", "kind": "solenoid", "coil": "SOL", "contacts": [["MAIN", "ST+"]]}],
+        "controllers": [{"id": "ECU", "kind": "engineControlUnit", "supply": "RUNF", "outputs": ["FPT", "IGN", "INJ"]}],
+        "loads": [{"id": "FUEL_PUMP", "kind": "fuelPump", "supply": "FP+"},
+                  {"id": "COILS", "kind": "ignition", "supply": "RUNF", "switchedBy": "IGN"},
+                  {"id": "INJ", "kind": "injectors", "supply": "RUNF", "switchedBy": "INJ"},
+                  {"id": "STARTER", "kind": "starter", "supply": "ST+"},
+                  {"id": "DASH", "kind": "other", "supply": "MAINF"}]}
+
+
+CIRCUIT_RULES = ("IC.9.1.1", "IC.9.2.1", "IC.9.2.2.a", "IC.9.2.2.b", "IC.9.3.2.a", "IC.9.3.2.b", "IC.9.4.1.a",
+                 "IC.9.4.1.b", "T.3.3.2.a", "T.3.3.2.b", "T.3.3.3", "T.3.3.4", "T.3.3.5", "T.9.4.1", "T.9.4.3.b",
+                 "T.9.4.3.c")
+
+
+def run_circuit(run, layout, frame, circ):
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+        json.dump(circ, f)
+    try:
+        return run(layout, frame, "--circuit", f.name)
+    finally:
+        os.unlink(f.name)
+
+
+def circ_status(run, layout, frame, circ):
+    code, obj, err = run_circuit(run, layout, frame, circ)
+    assert obj is not None, err
+    return statuses(obj)
+
+
+def test_circuit_passes(run, layout, frame):
+    s = circ_status(run, layout, frame, circuit())
+    assert {k: s[k] for k in CIRCUIT_RULES} == {k: "pass" for k in CIRCUIT_RULES}
+    assert all(s[k] == "needs_evidence" for k in ("IC.9.1.2", "IC.9.1.3", "T.9.4.2", "T.9.4.3.a"))
+
+
+def mutate(f):
+    c = circuit()
+    f(c)
+    return c
+
+
+def sw(c, i):
+    return next(x for x in c["switches"] if x["id"] == i)
+
+
+def load(c, i):
+    return next(x for x in c["loads"] if x["id"] == i)
+
+
+@pytest.mark.parametrize("change, expect", [
+    # the fuel pump fed from the always-live bus: no shutdown component cuts it
+    (lambda c: load(c, "FUEL_PUMP").update(supply="MAINF"),
+     {"IC.9.2.1": "fail", "IC.9.2.2.a": "fail", "IC.9.2.2.b": "fail", "T.3.3.3": "fail", "T.3.3.5": "fail",
+      "T.9.4.3.b": "fail"}),
+    # a load straight on the battery: not all battery current passes the PMS
+    (lambda c: c["loads"].append({"id": "HORN", "kind": "other", "supply": "BAT+"}), {"IC.9.3.2.a": "fail"}),
+    # a fuse from the battery around the PMS: fuses conduct both ways, so it also feeds the run relay's coil
+    (lambda c: c["fuses"].append({"id": "F9", "ratingA": 5, "from": "BAT+", "to": "MAINF"}),
+     {"IC.9.3.2.a": "fail", "IC.9.2.1": "fail", "IC.9.2.2.a": "fail", "IC.9.2.2.b": "fail"}),
+    (lambda c: sw(c, "PMS").update(actuation="relay"), {"IC.9.3.2.b": "fail"}),
+    # the PMS behind a relay: its battery side is reached only through the relay
+    (lambda c: (sw(c, "PMS").update(contacts=[["BATR", "MAIN"], ["ALT+", "MAIN"]]),
+                c["relays"].append({"id": "K_M", "kind": "relay", "coil": "BAT+", "contacts": [["BAT+", "BATR"]]})),
+     {"IC.9.3.2.a": "fail", "IC.9.3.2.b": "fail"}),
+    (lambda c: sw(c, "CMS").update(diameterMm=23.9), {"IC.9.4.1.b": "fail"}),
+    (lambda c: sw(c, "CMS").update(type="flip"), {"IC.9.4.1.a": "fail"}),
+    (lambda c: sw(c, "BOTS").update(latching=False), {"T.3.3.2.b": "fail"}),
+    (lambda c: sw(c, "BOTS").update(driverResettable=True), {"T.3.3.4": "fail"}),
+    # a second, unfed BOTS pole: not single pole, and not fed without a controller
+    (lambda c: sw(c, "BOTS").update(contacts=[["SD1", "SD2"], ["X1", "X2"]]), {"T.3.3.2.a": "fail", "T.3.3.5": "fail"}),
+    # the BOTS fed from an ECU output: it is no longer fed without a controller
+    (lambda c: (sw(c, "BOTS").update(contacts=[["ECU_OUT", "SD2"]]), sw(c, "CMS").update(contacts=[["SD0", "SD1"]]),
+                c["controllers"].append({"id": "BCU", "kind": "engineControlUnit", "supply": "SD1",
+                                         "outputs": ["ECU_OUT"]})),
+     {"T.3.3.5": "fail"}),
+    (lambda c: sw(c, "INERTIA").update(latching=False), {"T.9.4.3.c": "fail"}),
+    (lambda c: c["switches"].remove(sw(c, "INERTIA")) or c["relays"][0].update(coil="SD2"), {"T.9.4.1": "warning"}),
+    # a second CMS in parallel: it bridges the first, and neither is "the" CMS for its declared properties
+    (lambda c: c["switches"].append(dict(sw(c, "CMS"), id="CMS2")),
+     {"IC.9.1.1": "fail", "IC.9.2.1": "fail", "IC.9.2.2.a": "fail", "IC.9.2.2.b": "fail",
+      "IC.9.4.1.a": "undetermined", "IC.9.4.1.b": "undetermined"}),
+    (lambda c: c["loads"].remove(load(c, "COILS")),
+     {"IC.9.2.1": "undetermined", "IC.9.2.2.a": "undetermined", "IC.9.2.2.b": "undetermined",
+      "T.3.3.3": "undetermined", "T.9.4.3.b": "undetermined", "T.3.3.5": "undetermined"}),
+])
+def test_circuit_mutants(run, layout, frame, change, expect):
+    s = circ_status(run, layout, frame, mutate(change))
+    want = {k: "pass" for k in CIRCUIT_RULES}
+    want.update(expect)
+    assert {k: s[k] for k in CIRCUIT_RULES} == want
+
+
+def test_circuit_rejected(run, layout, frame):
+    c = circuit()
+    c["switches"].append(dict(sw(c, "CMS")))    # a repeated id
+    code, obj, err = run_circuit(run, layout, frame, c)
+    assert code == 3 and "used more than once" in err
