@@ -64,12 +64,12 @@
     120
    ],
    "max": [
-    170,
+    145,
     150,
     342
    ],
    "role": "fuelSystem",
-   "note": "ESTIMATE about 10 L box between the seat back firewall and the Main Hoop, below the upper side impact tubes (F.9.1.1)",
+   "note": "ESTIMATE about 8 L box between the Main Hoop and the drain holes, below the upper side impact tubes (F.9.1.1); front face x 145 leaves the drain holes ahead of it (T.5.5.4.b); endurance needs about 5 L (ESTIMATE)",
    "fuelComponent": "tank"
   },
   "battery": {
@@ -874,6 +874,73 @@
    "role": "bodywork",
    "note": "ESTIMATE size; forward edge radius 40 mm ESTIMATE (T.7.2.4: 38 min); front closing panel above the Anti Intrusion Plate",
    "forwardEdgeRadiusMm": 40
+  },
+  "catch can coolant": {
+   "min": [
+    -150,
+    225,
+    380
+   ],
+   "max": [
+    -70,
+    285,
+    600
+   ],
+   "role": "catchCan",
+   "note": "ESTIMATE size; rectangular aluminium can, 1.5 mm walls, rigidly bracketed (T.5.6.2.c evidence); left of the engine behind the Main Hoop firewall, below shoulder level; inner 77 x 57 x 217 mm; coolant system 2.0 L ESTIMATE; 6 mm ID vent hose down to z 55 (T.5.6.5)",
+   "system": "coolant",
+   "capacityL": 0.95,
+   "systemFluidL": 2,
+   "ventHoseInnerDiameterMm": 6,
+   "ventHoseOutletZ": 55
+  },
+  "catch can engine oil": {
+   "min": [
+    -150,
+    -285,
+    380
+   ],
+   "max": [
+    -70,
+    -225,
+    600
+   ],
+   "role": "catchCan",
+   "note": "ESTIMATE size; rectangular aluminium can, 1.5 mm walls, rigidly bracketed (T.5.6.2.c evidence); crankcase breather; right of the engine behind the Main Hoop firewall; inner 77 x 57 x 217 mm; CBR600RR oil 3.4 L ESTIMATE",
+   "system": "engineOil",
+   "capacityL": 0.95,
+   "systemFluidL": 3.4
+  },
+  "catch can differential": {
+   "min": [
+    -535,
+    160,
+    100
+   ],
+   "max": [
+    -475,
+    220,
+    260
+   ],
+   "role": "catchCan",
+   "note": "ESTIMATE size; rectangular aluminium can, 1.5 mm walls, rigidly bracketed (T.5.6.2.c evidence); differential vent, beside the chain guard; inner 57 x 57 x 157 mm; differential oil 0.25 L ESTIMATE",
+   "system": "differential",
+   "capacityL": 0.51,
+   "systemFluidL": 0.25
+  },
+  "floor pan (fuel bay)": {
+   "min": [
+    13,
+    -280,
+    50
+   ],
+   "max": [
+    176,
+    280,
+    52
+   ],
+   "role": "other",
+   "note": "ESTIMATE 2 mm aluminium pan between the frame base tubes, underside at the frame bottom z 50, Main Hoop to the seat back firewall; carries the drain holes (T.5.5.4)"
   }
  },
  "points": {
@@ -1011,6 +1078,26 @@
    ],
    "role": "inertiaSwitch",
    "note": "ESTIMATE position; resettable crash sensor bolted to a bracket on the Main Hoop, behind the seat back firewall, removable to test (T.9.4.2); examples/electrical/circuit.json INERTIA"
+  },
+  "drain hole L": {
+   "at": [
+    162.5,
+    100,
+    50
+   ],
+   "role": "drainHole",
+   "note": "28 mm hole (T.5.5.4 min 25) in the floor pan at the frame bottom, between the fuel tank front (145) and the seat (180)",
+   "diameterMm": 28
+  },
+  "drain hole R": {
+   "at": [
+    162.5,
+    -100,
+    50
+   ],
+   "role": "drainHole",
+   "note": "28 mm hole (T.5.5.4 min 25) in the floor pan at the frame bottom, between the fuel tank front (145) and the seat (180)",
+   "diameterMm": 28
   }
  },
  "driver95": {

@@ -94,7 +94,7 @@ def driver_cg():
 
 
 DRIVER = (95.0, driver_cg())   # E-DRV-LM; CG ESTIMATE (segments)
-FUEL = (8.9, box("fuel tank"))   # ESTIMATE 12 L x 0.745 kg/L
+FUEL = (5.9, box("fuel tank"))   # ESTIMATE full tank: 7.9 L inside the 125 x 300 x 222 box x 0.745 kg/L
 ROCKER_KG, PUSHROD_KG = 0.3, 0.2  # ESTIMATE each: plate rocker; 16 mm steel tube pushrod with rod ends
 
 
