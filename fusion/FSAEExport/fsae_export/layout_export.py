@@ -33,15 +33,17 @@ Vec = Tuple[float, float, float]
 
 BOX_ROLES = ("antiIntrusionPlate", "impactAttenuator", "pedalBox", "nonCrushable", "seat", "lowVoltageBattery",
              "control", "airIntake", "fuelSystem", "firewall", "chainGuard", "headRestraint",
-             "engine", "coolant", "brakeMasterCylinder", "brakeReservoir", "bodywork", "aeroDevice", "jackingPoint",
+             "engine", "coolant", "brakeMasterCylinder", "brakeReservoir", "bodywork", "aeroDevice", "catchCan", "jackingPoint",
              "steeringColumn", "steeringRack", "other")
 POINT_ROLES = ("brakeLight", "primaryMasterSwitch", "control", "lapBeltAnchor", "shoulderBeltAnchor",
                "antiSubmarineBeltAnchor", "groin", "exhaustOutlet", "steeringWheel", "brakeOverTravelSwitch",
-               "inertiaSwitch", "other")
+               "inertiaSwitch", "drainHole", "other")
 BOX_OPTIONAL = ("material", "construction", "kind", "covers", "note", "circuit", "fuelComponent",
                 "innerDiameterMm", "axisFromVerticalDeg", "clear", "intakeComponent", "flowOrder", "fuel",
-                "forwardEdgeRadiusMm")
-NUMERIC_FIELDS = ("innerDiameterMm", "axisFromVerticalDeg", "flowOrder", "forwardEdgeRadiusMm")
+                "forwardEdgeRadiusMm", "system", "capacityL", "systemFluidL", "ventHoseInnerDiameterMm",
+                "ventHoseOutletZ")
+NUMERIC_FIELDS = ("innerDiameterMm", "axisFromVerticalDeg", "flowOrder", "forwardEdgeRadiusMm", "capacityL",
+                  "systemFluidL", "ventHoseInnerDiameterMm", "ventHoseOutletZ", "diameterMm")
 BOOL_FIELDS = ("clear",)
 
 
@@ -117,6 +119,8 @@ def layout_from_records(records: Iterable[BodyRecord]) -> dict:
             e = {"at": _centre(b), "role": role}
             if "note" in b.attrs:
                 e["note"] = b.attrs["note"]
+            if "diameterMm" in b.attrs:
+                e["diameterMm"] = _field("diameterMm", b.attrs["diameterMm"])
             if b.name in out["points"]:
                 problems.append(f"{where}: two points have this name")
             out["points"][b.name] = e

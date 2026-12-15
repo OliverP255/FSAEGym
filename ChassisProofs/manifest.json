@@ -112,12 +112,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 45,
+    "endLine": 46,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 43,
+    "line": 44,
     "name": "Chassis.roleSizeRule",
-    "startLine": 43
+    "startLine": 44
    }
   },
   {
@@ -197,12 +197,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 45,
+    "endLine": 46,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 43,
+    "line": 44,
     "name": "Chassis.roleSizeRule",
-    "startLine": 43
+    "startLine": 44
    }
   },
   {
@@ -282,12 +282,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 45,
+    "endLine": 46,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 43,
+    "line": 44,
     "name": "Chassis.roleSizeRule",
-    "startLine": 43
+    "startLine": 44
    }
   },
   {
@@ -331,12 +331,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 45,
+    "endLine": 46,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 43,
+    "line": 44,
     "name": "Chassis.roleSizeRule",
-    "startLine": 43
+    "startLine": 44
    }
   },
   {
@@ -380,12 +380,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 45,
+    "endLine": 46,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 43,
+    "line": 44,
     "name": "Chassis.roleSizeRule",
-    "startLine": 43
+    "startLine": 44
    }
   },
   {
@@ -429,12 +429,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 45,
+    "endLine": 46,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 43,
+    "line": 44,
     "name": "Chassis.roleSizeRule",
-    "startLine": 43
+    "startLine": 44
    }
   },
   {
@@ -514,12 +514,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 45,
+    "endLine": 46,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 43,
+    "line": 44,
     "name": "Chassis.roleSizeRule",
-    "startLine": 43
+    "startLine": 44
    }
   },
   {
@@ -2389,12 +2389,12 @@
     "propext"
    ],
    "doc": "The checks with proofs are exactly the checks the command runs, in order.",
-   "endLine": 122,
+   "endLine": 123,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 122,
+   "line": 123,
    "name": "Chassis.all_checks_verified",
-   "startLine": 121
+   "startLine": 122
   },
   {
    "axioms": [
@@ -2403,12 +2403,12 @@
     "propext"
    ],
    "doc": "The layout checks with proofs are exactly the checks `layout-check` runs, in order.",
-   "endLine": 146,
+   "endLine": 147,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 146,
+   "line": 147,
    "name": "Chassis.layout_checks_verified",
-   "startLine": 145
+   "startLine": 146
   },
   {
    "axioms": [
@@ -2417,32 +2417,32 @@
     "propext"
    ],
    "doc": "The checks `layout-check --frame` runs are exactly these proved ones, in order.",
-   "endLine": 246,
+   "endLine": 259,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 246,
+   "line": 259,
    "name": "Chassis.layout_frame_checks_verified",
-   "startLine": 245
+   "startLine": 258
   },
   {
    "axioms": [],
    "doc": "",
-   "endLine": 38,
+   "endLine": 39,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 37,
+   "line": 38,
    "name": "Chassis.VerifiedRule.sound",
-   "startLine": 37
+   "startLine": 38
   },
   {
    "axioms": [],
    "doc": "",
-   "endLine": 41,
+   "endLine": 42,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 40,
+   "line": 41,
    "name": "Chassis.VerifiedRule.refute",
-   "startLine": 40
+   "startLine": 41
   },
   {
    "axioms": [
@@ -2549,12 +2549,12 @@
     "propext"
    ],
    "doc": "A pass under the input assumptions: the rule's statement holds for a design\nreached from the exported one by A-FRONT-PLANE, A-LEVEL-TUBE and A-LATERAL-PLANE, each step\nmoving points by at most 10⁻⁹ mm and changing nothing else (`idealise_close`).",
-   "endLine": 261,
+   "endLine": 274,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 258,
+   "line": 271,
    "name": "Chassis.VerifiedRule.sound_idealised",
-   "startLine": 255
+   "startLine": 268
   },
   {
    "axioms": [
@@ -2563,12 +2563,12 @@
     "propext"
    ],
    "doc": "A fail under the input assumptions: the rule's statement is false for that design.",
-   "endLine": 267,
+   "endLine": 280,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 264,
+   "line": 277,
    "name": "Chassis.VerifiedRule.refute_idealised",
-   "startLine": 263
+   "startLine": 276
   }
  ],
  "layoutChecks": [
@@ -6063,9 +6063,383 @@
     "startLine": 399
    },
    "via": null
+  },
+  {
+   "check": "Chassis.T_5_5_1",
+   "id": "T.5.5.1",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 185,
+    "file": "ChassisProofs/Rules/Fluids.lean",
+    "kind": "def",
+    "line": 185,
+    "name": "Chassis.T_5_5_1.Spec",
+    "source": "def T_5_5_1.Spec (_ : Design) : Prop := True",
+    "startLine": 185
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 191,
+    "file": "ChassisProofs/Rules/Fluids.lean",
+    "kind": "theorem",
+    "line": 191,
+    "name": "Chassis.T_5_5_1.decides",
+    "startLine": 191
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_5_5_2",
+   "id": "T.5.5.2",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 186,
+    "file": "ChassisProofs/Rules/Fluids.lean",
+    "kind": "def",
+    "line": 186,
+    "name": "Chassis.T_5_5_2.Spec",
+    "source": "def T_5_5_2.Spec (_ : Design) : Prop := True",
+    "startLine": 186
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 192,
+    "file": "ChassisProofs/Rules/Fluids.lean",
+    "kind": "theorem",
+    "line": 192,
+    "name": "Chassis.T_5_5_2.decides",
+    "startLine": 192
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_5_5_3",
+   "id": "T.5.5.3",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 187,
+    "file": "ChassisProofs/Rules/Fluids.lean",
+    "kind": "def",
+    "line": 187,
+    "name": "Chassis.T_5_5_3.Spec",
+    "source": "def T_5_5_3.Spec (_ : Design) : Prop := True",
+    "startLine": 187
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 193,
+    "file": "ChassisProofs/Rules/Fluids.lean",
+    "kind": "theorem",
+    "line": 193,
+    "name": "Chassis.T_5_5_3.decides",
+    "startLine": 193
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_5_5_4",
+   "id": "T.5.5.4",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 36,
+    "file": "ChassisProofs/Rules/Fluids.lean",
+    "kind": "def",
+    "line": 34,
+    "name": "Chassis.T_5_5_4.Spec",
+    "source": "def T_5_5_4.Spec (d : Design) : Prop :=\n  (∃ p ∈ listPairs (drainHoles d), SetP p ∧ AtLowestP d p.1 ∧ AtLowestP d p.2) ∧\n    ∃ p ∈ listPairs (drainHoles d), SetP p ∧ BehindDriverP d p.1 ∧ BehindDriverP d p.2",
+    "startLine": 34
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 72,
+    "file": "ChassisProofs/Rules/Fluids.lean",
+    "kind": "theorem",
+    "line": 69,
+    "name": "Chassis.T_5_5_4.decides",
+    "startLine": 69
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_5_5_5",
+   "id": "T.5.5.5",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 188,
+    "file": "ChassisProofs/Rules/Fluids.lean",
+    "kind": "def",
+    "line": 188,
+    "name": "Chassis.T_5_5_5.Spec",
+    "source": "def T_5_5_5.Spec (_ : Design) : Prop := True",
+    "startLine": 188
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 194,
+    "file": "ChassisProofs/Rules/Fluids.lean",
+    "kind": "theorem",
+    "line": 194,
+    "name": "Chassis.T_5_5_5.decides",
+    "startLine": 194
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_5_6_1",
+   "id": "T.5.6.1",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 82,
+    "file": "ChassisProofs/Rules/Fluids.lean",
+    "kind": "def",
+    "line": 80,
+    "name": "Chassis.T_5_6_1.Spec",
+    "source": "def T_5_6_1.Spec (d : Design) : Prop :=\n  ((hasRole d .coolant = true → cansFor d [.coolant] ≠ []) ∧ (hasRole d .engine = true → cansFor d [.engineOil] ≠ [])) ∧\n    ∀ p ∈ listPairs (cans d), ¬ OverlapP p.1 p.2",
+    "startLine": 80
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 104,
+    "file": "ChassisProofs/Rules/Fluids.lean",
+    "kind": "theorem",
+    "line": 84,
+    "name": "Chassis.T_5_6_1.decides",
+    "startLine": 84
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_5_6_2_a",
+   "id": "T.5.6.2.a",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 189,
+    "file": "ChassisProofs/Rules/Fluids.lean",
+    "kind": "def",
+    "line": 189,
+    "name": "Chassis.T_5_6_2_a.Spec",
+    "source": "def T_5_6_2_a.Spec (_ : Design) : Prop := True",
+    "startLine": 189
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 195,
+    "file": "ChassisProofs/Rules/Fluids.lean",
+    "kind": "theorem",
+    "line": 195,
+    "name": "Chassis.T_5_6_2_a.decides",
+    "startLine": 195
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_5_6_2_b",
+   "id": "T.5.6.2.b",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 127,
+    "file": "ChassisProofs/Rules/Fluids.lean",
+    "kind": "def",
+    "line": 127,
+    "name": "Chassis.T_5_6_2_b.Spec",
+    "source": "def T_5_6_2_b.Spec (d : Design) : Prop := ∀ p ∈ cans d, PlaceP d p",
+    "startLine": 127
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 130,
+    "file": "ChassisProofs/Rules/Fluids.lean",
+    "kind": "theorem",
+    "line": 129,
+    "name": "Chassis.T_5_6_2_b.decides",
+    "startLine": 129
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_5_6_2_c",
+   "id": "T.5.6.2.c",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 190,
+    "file": "ChassisProofs/Rules/Fluids.lean",
+    "kind": "def",
+    "line": 190,
+    "name": "Chassis.T_5_6_2_c.Spec",
+    "source": "def T_5_6_2_c.Spec (_ : Design) : Prop := True",
+    "startLine": 190
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 196,
+    "file": "ChassisProofs/Rules/Fluids.lean",
+    "kind": "theorem",
+    "line": 196,
+    "name": "Chassis.T_5_6_2_c.decides",
+    "startLine": 196
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_5_6_3",
+   "id": "T.5.6.3",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 146,
+    "file": "ChassisProofs/Rules/Fluids.lean",
+    "kind": "def",
+    "line": 146,
+    "name": "Chassis.T_5_6_3.Spec",
+    "source": "def T_5_6_3.Spec (d : Design) : Prop := ∀ p ∈ cansFor d [.coolant, .engineOil], CapP (9 / 10) p",
+    "startLine": 146
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 150,
+    "file": "ChassisProofs/Rules/Fluids.lean",
+    "kind": "theorem",
+    "line": 149,
+    "name": "Chassis.T_5_6_3.decides",
+    "startLine": 149
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_5_6_4",
+   "id": "T.5.6.4",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 147,
+    "file": "ChassisProofs/Rules/Fluids.lean",
+    "kind": "def",
+    "line": 147,
+    "name": "Chassis.T_5_6_4.Spec",
+    "source": "def T_5_6_4.Spec (d : Design) : Prop := ∀ p ∈ cansFor d [.differential, .gearbox], CapP (1 / 2) p",
+    "startLine": 147
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 152,
+    "file": "ChassisProofs/Rules/Fluids.lean",
+    "kind": "theorem",
+    "line": 151,
+    "name": "Chassis.T_5_6_4.decides",
+    "startLine": 151
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_5_6_5",
+   "id": "T.5.6.5",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 178,
+    "file": "ChassisProofs/Rules/Fluids.lean",
+    "kind": "def",
+    "line": 178,
+    "name": "Chassis.T_5_6_5.Spec",
+    "source": "def T_5_6_5.Spec (d : Design) : Prop := ∀ p ∈ cansFor d [.coolant], VentP d p",
+    "startLine": 178
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 181,
+    "file": "ChassisProofs/Rules/Fluids.lean",
+    "kind": "theorem",
+    "line": 180,
+    "name": "Chassis.T_5_6_5.decides",
+    "startLine": 180
+   },
+   "via": null
   }
  ],
  "lean": "4.35.0",
  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
- "sourceDigest": "41e66dc10b8861df1d50f26804e1fdc5f9ed199e5d47a713a34ce00e7006a273"
+ "sourceDigest": "a74fcd74fe25d63967ce7525e2587a072aa742f9fefb97508c08611f25c31c7b"
 }

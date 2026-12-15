@@ -13,6 +13,7 @@ import ChassisProofs.Rules.Triangulation
 import ChassisProofs.Rules.Supports
 import ChassisProofs.Rules.Aero
 import ChassisProofs.Rules.Shutdown
+import ChassisProofs.Rules.Fluids
 import ChassisProofs.Idealise
 
 /-!
@@ -237,7 +238,19 @@ def layoutFrameExtra : List VerifiedRule := [
   ⟨T_9_4_2, T_9_4_2.Spec, T_9_4_2.decides⟩,
   ⟨T_9_4_3_a, T_9_4_3_a.Spec, T_9_4_3_a.decides⟩,
   ⟨T_9_4_3_b, T_9_4_3_b.Spec, T_9_4_3_b.decides⟩,
-  ⟨T_9_4_3_c, T_9_4_3_c.Spec, T_9_4_3_c.decides⟩
+  ⟨T_9_4_3_c, T_9_4_3_c.Spec, T_9_4_3_c.decides⟩,
+  ⟨T_5_5_1, T_5_5_1.Spec, T_5_5_1.decides⟩,
+  ⟨T_5_5_2, T_5_5_2.Spec, T_5_5_2.decides⟩,
+  ⟨T_5_5_3, T_5_5_3.Spec, T_5_5_3.decides⟩,
+  ⟨T_5_5_4, T_5_5_4.Spec, T_5_5_4.decides⟩,
+  ⟨T_5_5_5, T_5_5_5.Spec, T_5_5_5.decides⟩,
+  ⟨T_5_6_1, T_5_6_1.Spec, T_5_6_1.decides⟩,
+  ⟨T_5_6_2_a, T_5_6_2_a.Spec, T_5_6_2_a.decides⟩,
+  ⟨T_5_6_2_b, T_5_6_2_b.Spec, T_5_6_2_b.decides⟩,
+  ⟨T_5_6_2_c, T_5_6_2_c.Spec, T_5_6_2_c.decides⟩,
+  ⟨T_5_6_3, T_5_6_3.Spec, T_5_6_3.decides⟩,
+  ⟨T_5_6_4, T_5_6_4.Spec, T_5_6_4.decides⟩,
+  ⟨T_5_6_5, T_5_6_5.Spec, T_5_6_5.decides⟩
 ]
 
 def layoutFrameVerified : List VerifiedRule := layoutVerified ++ layoutFrameExtra

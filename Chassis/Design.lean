@@ -182,6 +182,8 @@ inductive PartRole where
   | bodywork
   /-- An Aerodynamic Device (T.7.1.1, T.7.2.2): wing, undertray, splitter, endplate, vane. -/
   | aeroDevice
+  /-- A catch can retaining fluid from a powertrain vent (T.5.6). -/
+  | catchCan
   /-- The rear Jacking Point (VE.2.1): the envelope of its frame tube, used to find that tube. -/
   | jackingPoint
   /-- The steering column (T.1.1.4.a: may be removed for the T.1.1 template). -/
@@ -210,6 +212,11 @@ inductive BrakeCircuit where
 
 inductive FuelComponent where
   | tank | fillerNeck | sightTube | other
+  deriving DecidableEq, Repr, Inhabited
+
+/-- The system a catch can serves (T.5.6). -/
+inductive CatchSystem where
+  | coolant | engineOil | differential | gearbox | other
   deriving DecidableEq, Repr, Inhabited
 
 /-- What part of the air intake system this is (IC.2.4, IC.3.1). -/
@@ -250,6 +257,13 @@ structure Part where
   fuel : Option FuelType := none
   /-- Bodywork: the smallest radius of its forward facing edges (T.7.2.4), mm. -/
   forwardEdgeRadiusMm : Option Rat := none
+  /-- Catch can: the system it serves, its capacity and that system's fluid (litres), and its vent hose
+  (T.5.6). -/
+  catchSystem : Option CatchSystem := none
+  capacityL : Option Rat := none
+  systemFluidL : Option Rat := none
+  ventHoseInnerDiameterMm : Option Rat := none
+  ventHoseOutletZ : Option Rat := none
   deriving DecidableEq, Repr, Inhabited
 
 inductive PointRole where
@@ -266,6 +280,8 @@ inductive PointRole where
   | steeringWheel
   /-- Where the Brake Over Travel Switch and the Inertia Switch are mounted (T.3.3, T.9.4). -/
   | brakeOverTravelSwitch | inertiaSwitch
+  /-- A drain hole (T.5.5.4): its centre at the exit, on the underside of the structure or pan. -/
+  | drainHole
   | other
   deriving DecidableEq, Repr, Inhabited
 
@@ -273,6 +289,8 @@ structure NamedPoint where
   name : String
   role : PointRole
   at_ : Vec3
+  /-- A drain hole's diameter (mm). -/
+  diameterMm : Option Rat := none
   deriving DecidableEq, Repr, Inhabited
 
 structure Sprocket where

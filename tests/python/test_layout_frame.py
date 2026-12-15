@@ -104,7 +104,7 @@ def base(run, layout, frame):
 def test_layout_and_frame_pass(base):
     code, obj = base
     s = statuses(obj)
-    assert obj["scope"] == "the car layout and frame" and code == 0
+    assert obj["scope"] == "the car layout and frame" and code == 1    # T.5.5.4, below
     assert {k: s[k] for k in FRAME_RULES} == {k: "pass" for k in FRAME_RULES}
     # the reference layout has no firewall, head restraint, chain or wheel-travel data: those wait for it
     no_data = {"T.1.8", "T.2.8", "T.5.2", "V.3.1.1",
@@ -121,8 +121,10 @@ def test_layout_and_frame_pass(base):
                "IC.9.1.1", "IC.9.2.1", "IC.9.2.2.a", "IC.9.2.2.b", "IC.9.3.2.a", "IC.9.3.2.b",   # no circuit
                "IC.9.4.1.a", "IC.9.4.1.b", "T.3.3.2.a", "T.3.3.2.b", "T.3.3.3", "T.3.3.4", "T.3.3.5",
                "T.9.4.1", "T.9.4.3.b", "T.9.4.3.c"}
+    # the reference layout has no drain holes, and its fuel tank reaches the seat: T.5.5.4 fails
+    assert s["T.5.5.4"] == "fail"
     assert [k for k, v in s.items() if v in ("fail", "undetermined", "depends_on_interpretation")
-            and k not in no_data] == []
+            and k not in no_data and k != "T.5.5.4"] == []
     assert all(s[k] in ("undetermined", "pass") for k in no_data)
     assert "F.5.6.4" not in s and "F.8.6.3.b" in s       # the waiting row is replaced by the checks
     assert margin_disagreements(obj) == []
@@ -666,3 +668,117 @@ def test_circuit_rejected(run, layout, frame):
     c["switches"].append(dict(sw(c, "CMS")))    # a repeated id
     code, obj, err = run_circuit(run, layout, frame, c)
     assert code == 3 and "used more than once" in err
+
+
+# ---------------------------------------------------------------- drain holes (T.5.5.4) and catch cans (T.5.6)
+# Reference frame: lowest tube surface z 87.3 (z 100 nodes, 25.4 mm tubes), nodes x -650..1500, |y| <= 260.
+# Reference layout: seat min.x 230, template shoulder z 575.4. The tank is shortened to x 40..150 here.
+
+def hole(x, y, z=87.3, d=25):
+    return {"at": [x, y, z], "role": "drainHole", "diameterMm": d}
+
+
+def can(system, lo, hi, cap, fluid, **kw):
+    return dict(min=lo, max=hi, role="catchCan", system=system, capacityL=cap, systemFluidL=fluid, **kw)
+
+
+def cans():
+    return {"coolant can": can("coolant", [-150, 225, 280], [-70, 285, 500], 0.95, 2.0,
+                               ventHoseInnerDiameterMm=6, ventHoseOutletZ=55),
+            "oil can": can("engineOil", [-150, -285, 280], [-70, -225, 500], 0.95, 3.4),
+            "diff can": can("differential", [-535, 160, 100], [-475, 220, 260], 0.51, 0.25)}
+
+
+def with_fluids(layout, holes=None, boxes=None, tank=([40, -170, 280], [150, 170, 520])):
+    lay = copy.deepcopy(layout)
+    B = lay["boxes"]
+    if tank is None:
+        B.pop("fuel tank")
+    else:
+        B["fuel tank"].update(min=list(tank[0]), max=list(tank[1]))
+    B["firewall"] = {"min": [-21, -290, 75], "max": [-20, 290, 850], "role": "firewall"}
+    B["engine"] = {"min": [-470, -215, 90], "max": [-180, 215, 270], "role": "engine"}
+    B["radiator"] = {"min": [-370, 300, 150], "max": [-200, 340, 270], "role": "coolant"}
+    B.update(cans())
+    for k, v in (boxes or {}).items():
+        if v is None:
+            B.pop(k, None)
+        else:
+            B[k] = v
+    holes = {"drain L": hole(190, 100), "drain R": hole(190, -100)} if holes is None else holes
+    lay["points"].update(holes)
+    return lay
+
+
+def fl(run, layout, frame, **kw):
+    code, obj, err = run(with_fluids(layout, **kw), frame)
+    assert obj is not None, err
+    return statuses(obj)
+
+
+FLUID_RULES = ("T.5.5.4", "T.5.6.1", "T.5.6.2.b", "T.5.6.3", "T.5.6.4", "T.5.6.5")
+
+
+def test_fluids_pass(run, layout, frame):
+    s = fl(run, layout, frame)
+    assert {k: s[k] for k in FLUID_RULES} == {"T.5.5.4": "pass", "T.5.6.1": "needs_evidence", "T.5.6.2.b": "pass",
+                                              "T.5.6.3": "pass", "T.5.6.4": "pass", "T.5.6.5": "pass"}
+
+
+@pytest.mark.parametrize("holes, status", [
+    ({"a": hole(190, 100, z=88.4), "b": hole(190, -100, z=88.4)}, "fail"),        # (b) only
+    ({"a": hole(190, 100, d=24.9), "b": hole(190, -100)}, "fail"),
+    ({"a": hole(190, 10), "b": hole(190, -10)}, "fail"),                          # circles overlap
+    ({"a": hole(600, 100), "b": hole(600, -100)}, "fail"),                        # (a) only: under the seat
+    ({"a": hole(600, 100), "b": hole(600, -100),                                  # (a) and (b) by two sets
+      "c": hole(190, 100, z=300), "d": hole(190, -100, z=300)}, "pass"),
+    ({"a": hole(162.5, 100), "b": hole(162.5, -100)}, "pass"),                    # touching the tank's front
+    ({"a": hole(162.4, 100), "b": hole(162.4, -100)}, "fail"),
+    ({"a": hole(217.5, 100), "b": hole(217.5, -100)}, "pass"),                    # touching the seat's rear
+    ({"a": hole(217.6, 100), "b": hole(217.6, -100)}, "fail"),
+    ({"a": hole(190, 300), "b": hole(190, -100)}, "fail"),                        # outside the frame's plan
+    ({"a": hole(190, 100)}, "fail"),                                              # one hole is not a set
+])
+def test_drain_holes(run, layout, frame, holes, status):
+    assert fl(run, layout, frame, holes=holes)["T.5.5.4"] == status
+
+
+def test_drain_holes_need_a_liquid_source_behind_the_driver(run, layout, frame):
+    s = fl(run, layout, frame, tank=None,
+           boxes={"engine": None, "radiator": None, "coolant can": None, "oil can": None, "diff can": None})
+    assert s["T.5.5.4"] == "undetermined"
+
+
+def edit(name, **kw):
+    c = cans()[name]
+    c.update(kw)
+    return {name: c}
+
+
+@pytest.mark.parametrize("boxes, expect", [
+    (edit("coolant can", capacityL=0.85), {"T.5.6.3": "fail"}),
+    (edit("oil can", systemFluidL=10), {"T.5.6.3": "fail"}),                      # needs 1.0
+    (edit("oil can", systemFluidL=9.5), {}),                                      # needs 0.95
+    (edit("diff can", capacityL=0.45), {"T.5.6.4": "fail"}),
+    (edit("diff can", capacityL=0.6), {"T.5.6.4": "fail"}),                       # more than its 0.576 L box
+    (edit("coolant can", max=[-70, 285, 575.4]), {"T.5.6.2.b": "fail"}),          # top above the shoulder
+    (edit("coolant can", max=[-70, 285, 575.3]), {}),
+    (edit("oil can", max=[-19, -225, 500]), {"T.5.6.2.b": "fail"}),               # ahead of the firewall's rear face
+    (edit("oil can", max=[-21, -225, 500]), {}),
+    (edit("coolant can", ventHoseInnerDiameterMm=2.9), {"T.5.6.5": "fail"}),
+    (edit("coolant can", ventHoseOutletZ=100.1), {"T.5.6.5": "fail"}),            # above the lowest node
+    (edit("coolant can", ventHoseOutletZ=100), {}),
+    ({"coolant can": None}, {"T.5.6.1": "fail", "T.5.6.5": "pass"}),
+    (edit("diff can", min=[-140, 230, 290], max=[-80, 280, 470]), {"T.5.6.1": "fail"}),   # overlaps the coolant can
+    (edit("coolant can", systemFluidL=None), {"T.5.6.3": "undetermined"}),
+])
+def test_catch_cans(run, layout, frame, boxes, expect):
+    for v in boxes.values():
+        if v is not None:
+            for k in [k for k, x in v.items() if x is None]:
+                v.pop(k)
+    s = fl(run, layout, frame, boxes=boxes)
+    want = {"T.5.5.4": "pass", "T.5.6.1": "needs_evidence", "T.5.6.2.b": "pass", "T.5.6.3": "pass",
+            "T.5.6.4": "pass", "T.5.6.5": "pass"}
+    want.update(expect)
+    assert {k: s[k] for k in FLUID_RULES} == want

@@ -3,6 +3,7 @@ import Chassis.Report
 import Chassis.Rules.Ground
 import Chassis.Rules.Aero
 import Chassis.Rules.Shutdown
+import Chassis.Rules.Fluids
 
 /-!
 # Car layout: `layout.json` → `Design`, and the rules checked on it
@@ -49,7 +50,7 @@ def partRoles : List (String × PartRole) :=
    ("seat", .seat), ("lowVoltageBattery", .lowVoltageBattery), ("control", .control), ("airIntake", .airIntake),
    ("fuelSystem", .fuelSystem), ("firewall", .firewall), ("chainGuard", .chainGuard),
    ("headRestraint", .headRestraint), ("engine", .engine), ("coolant", .coolant),
-   ("brakeMasterCylinder", .brakeMasterCylinder), ("brakeReservoir", .brakeReservoir), ("bodywork", .bodywork), ("aeroDevice", .aeroDevice), ("jackingPoint", .jackingPoint),
+   ("brakeMasterCylinder", .brakeMasterCylinder), ("brakeReservoir", .brakeReservoir), ("bodywork", .bodywork), ("aeroDevice", .aeroDevice), ("catchCan", .catchCan), ("jackingPoint", .jackingPoint),
    ("steeringColumn", .steeringColumn), ("steeringRack", .steeringRack),
    ("other", .other)]
 def circuits : List (String × BrakeCircuit) := [("front", .front), ("rear", .rear)]
@@ -70,7 +71,10 @@ def pointRoles : List (String × PointRole) :=
    ("lapBeltAnchor", .lapBeltAnchor), ("shoulderBeltAnchor", .shoulderBeltAnchor),
    ("antiSubmarineBeltAnchor", .antiSubmarineBeltAnchor), ("groin", .groin), ("exhaustOutlet", .exhaustOutlet),
    ("steeringWheel", .steeringWheel), ("brakeOverTravelSwitch", .brakeOverTravelSwitch),
-   ("inertiaSwitch", .inertiaSwitch), ("other", .other)]
+   ("inertiaSwitch", .inertiaSwitch), ("drainHole", .drainHole), ("other", .other)]
+def catchSystems : List (String × CatchSystem) :=
+  [("coolant", .coolant), ("engineOil", .engineOil), ("differential", .differential), ("gearbox", .gearbox),
+   ("other", .other)]
 
 def optEnum (path : String) (kvs : List (String × Json)) (k what : String) (pairs : List (String × α)) :
     M (Option α) := do
@@ -82,7 +86,8 @@ def parsePart (path name : String) (j : Json) : M Part := do
   let kvs ← fields path j
   expectKeys path kvs ["min", "max", "role"]
     ["material", "construction", "kind", "covers", "note", "circuit", "fuelComponent", "innerDiameterMm",
-     "axisFromVerticalDeg", "clear", "intakeComponent", "flowOrder", "fuel", "forwardEdgeRadiusMm"]
+     "axisFromVerticalDeg", "clear", "intakeComponent", "flowOrder", "fuel", "forwardEdgeRadiusMm",
+     "system", "capacityL", "systemFluidL", "ventHoseInnerDiameterMm", "ventHoseOutletZ"]
   let clear ← match ← get? path kvs "clear" with
     | none => pure false
     | some (.bool b) => pure b
@@ -112,14 +117,21 @@ def parsePart (path name : String) (j : Json) : M Part := do
            intakeComponent := ← optEnum path kvs "intakeComponent" "intake component" intakeComponents,
            flowOrder := ← optRat "flowOrder",
            fuel := ← optEnum path kvs "fuel" "fuel" fuelTypes,
-           forwardEdgeRadiusMm := ← optRat "forwardEdgeRadiusMm" }
+           forwardEdgeRadiusMm := ← optRat "forwardEdgeRadiusMm",
+           catchSystem := ← optEnum path kvs "system" "catch can system" catchSystems,
+           capacityL := ← optRat "capacityL", systemFluidL := ← optRat "systemFluidL",
+           ventHoseInnerDiameterMm := ← optRat "ventHoseInnerDiameterMm",
+           ventHoseOutletZ := ← optRat "ventHoseOutletZ" }
 
 def parsePointEntry (path name : String) (j : Json) : M NamedPoint := do
   let kvs ← fields path j
-  expectKeys path kvs ["at", "role"] ["note"]
+  expectKeys path kvs ["at", "role"] ["note", "diameterMm"]
   if let some n := kvs.lookup "note" then discard <| asString s!"{path}.note" n
   return { name, at_ := ← field path kvs "at" parseVec,
-           role := ← field path kvs "role" (asEnum · "role" (enumOf pointRoles) (pointRoles.map (·.1))) }
+           role := ← field path kvs "role" (asEnum · "role" (enumOf pointRoles) (pointRoles.map (·.1))),
+           diameterMm := ← (match kvs.lookup "diameterMm" with
+             | none => pure none
+             | some v => some <$> asRat s!"{path}.diameterMm" v) }
 
 def parseLayoutWheel (path : String) (pos : WheelPosition) (j : Json) : M Wheel := do
   let kvs ← fields path j
@@ -428,7 +440,8 @@ def layoutFrameChecks : List CheckEntry := layoutChecks ++ [
   IC_2_4_1, IC_2_4_2, IC_2_4_3, IC_3_1_1, V_1_4_1, V_1_4_2, V_1_4_2_should, V_1_4_2_a,
   T_7_1_2, T_7_1_3, T_7_1_4, T_7_1_5, T_7_2_3, T_7_2_4, T_7_4, T_7_5, T_7_6, T_7_7_1, T_7_7_2,
   IC_9_1_1, IC_9_1_2, IC_9_1_3, IC_9_2_1, IC_9_2_2_a, IC_9_2_2_b, IC_9_3_2_a, IC_9_3_2_b, IC_9_4_1_a, IC_9_4_1_b,
-  T_3_3_2_a, T_3_3_2_b, T_3_3_3, T_3_3_4, T_3_3_5, T_9_4_1, T_9_4_2, T_9_4_3_a, T_9_4_3_b, T_9_4_3_c
+  T_3_3_2_a, T_3_3_2_b, T_3_3_3, T_3_3_4, T_3_3_5, T_9_4_1, T_9_4_2, T_9_4_3_a, T_9_4_3_b, T_9_4_3_c,
+  T_5_5_1, T_5_5_2, T_5_5_3, T_5_5_4, T_5_5_5, T_5_6_1, T_5_6_2_a, T_5_6_2_b, T_5_6_2_c, T_5_6_3, T_5_6_4, T_5_6_5
 ]
 
 /-- Rules reported with their findings but decided by evidence, not geometry (a reading that
@@ -446,7 +459,11 @@ def evidenceNotes : List (String × String) := [
   ("IC.9.1.2", "demonstrated at Technical Inspection: needs evidence"),
   ("IC.9.1.3", "the electrical symbol near the switches: needs evidence"),
   ("T.9.4.2", "the Inertia Switch part and its mounting: needs evidence"),
-  ("T.9.4.3.a", "the Inertia Switch trigger level: needs evidence")]
+  ("T.9.4.3.a", "the Inertia Switch trigger level: needs evidence"),
+  ("T.5.6.1", "the required catch cans checked; that every powertrain vent has one needs evidence"),
+  ("T.5.5.1", "sealing: needs evidence"), ("T.5.5.2", "45° tilt: needs evidence"),
+  ("T.5.5.3", "leaks kept from the driver: needs evidence"), ("T.5.5.5", "absorbent material: needs evidence"),
+  ("T.5.6.2.a", "boiling water: needs evidence"), ("T.5.6.2.c", "retention: needs evidence")]
 
 def evidenceOnly : List String := evidenceNotes.map (·.1)
 
@@ -598,7 +615,19 @@ def layoutTexts : List (String × String) := [
   ("T.9.4.2", "The Inertia Switch must be: a. A resettable automotive crash sensor b. Mechanically and rigidly attached to the vehicle c. Removable to test functionality"),
   ("T.9.4.3.a", "Must trigger due to a longitudinal impact load which decelerates the vehicle at between 8 g and 11 g depending on the duration of the deceleration"),
   ("T.9.4.3.b", "Must Open the Shutdown Circuit IC.9.2.2 / EV.8.2.2 if triggered"),
-  ("T.9.4.3.c", "Must latch until manually reset")
+  ("T.9.4.3.c", "Must latch until manually reset"),
+  ("T.5.5.1", "Any cooling or lubrication system must be sealed to prevent leakage"),
+  ("T.5.5.2", "The vehicle must be capable of being tilted to a 45° angle without leaking fluid of any type."),
+  ("T.5.5.3", "Flammable liquid and vapors or other leaks must not collect or contact the driver"),
+  ("T.5.5.4", "Two holes of minimum diameter 25 mm each must be provided in the structure or belly pan at the locations: a. The lowest point of the chassis b. Rearward of the driver position, forward of a fuel tank or other liquid source c. If the lowest point of the chassis obeys T.5.5.4.b, then only one set of holes T.5.5.4.a is necessary"),
+  ("T.5.5.5", "Absorbent material and open collection devices (regardless of material) are prohibited in compartments containing engine, drivetrain, exhaust and fuel systems below the highest point on the exhaust system."),
+  ("T.5.6.1", "The vehicle must have separate containers (catch cans) to retain fluids from any vents from the powertrain systems"),
+  ("T.5.6.2.a", "Able to hold boiling water without deformation"),
+  ("T.5.6.2.b", "Located rearwards of the Firewall below the driver’s shoulder level"),
+  ("T.5.6.2.c", "Positively retained, using no tie wraps or tape"),
+  ("T.5.6.3", "Catch cans for the engine coolant system and engine lubrication system must have a minimum capacity of 10% of the fluid being contained or 0.9 liter, whichever is higher"),
+  ("T.5.6.4", "Catch cans for any vent on other systems containing liquid lubricant or coolant, including a differential, gearbox, or electric motor, must have a minimum capacity of 10% of the fluid being contained or 0.5 liter, whichever is higher"),
+  ("T.5.6.5", "Any catch can on the cooling system must vent through a hose with a minimum internal diameter of 3 mm down to the bottom levels of the Chassis.")
 ]
 
 def layoutText (id : String) : String :=
