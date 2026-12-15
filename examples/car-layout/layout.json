@@ -93,12 +93,12 @@
     150
    ],
    "max": [
-    -20,
+    -46,
     435,
     500
    ],
    "role": "coolant",
-   "note": "ESTIMATE; left side pod, behind the Main Hoop firewall, outboard of the frame"
+   "note": "ESTIMATE; left side pod, behind the Main Hoop firewall, outboard of the frame; core front at x -46, a 25 mm air gap to the radiator wing firewall rear face at x -21 (T.1.6.3.b)"
   },
   "differential TRE MK2": {
    "min": [
@@ -199,8 +199,9 @@
     -310,
     420
    ],
-   "role": "other",
-   "note": "ESTIMATE; right side, outboard of the rear frame"
+   "role": "exhaust",
+   "note": "ESTIMATE; right side, outboard of the rear frame",
+   "component": "silencer"
   },
   "ECU": {
    "min": [
@@ -953,8 +954,9 @@
     150,
     520
    ],
-   "role": "other",
-   "note": "ESTIMATE envelope; four 32 mm primaries from the head front, down the engine front to the collector; 25 mm air gap to the Main Hoop firewall, which is the 0.4 mm+ metal shield to the fuel bay (IC.7.1.1 via T.1.6.3)"
+   "role": "exhaust",
+   "note": "ESTIMATE envelope; four 32 mm primaries from the head front, down the engine front to the collector; 25 mm air gap to the Main Hoop firewall, which is the 0.4 mm+ metal shield to the fuel bay (IC.7.1.1 via T.1.6.3)",
+   "component": "header"
   },
   "exhaust collector and link pipe": {
    "min": [
@@ -967,8 +969,9 @@
     -215,
     310
    ],
-   "role": "other",
-   "note": "ESTIMATE envelope; 4-2-1 collector and 51 mm link pipe along the right of the engine, between the rear brace supports, into the silencer"
+   "role": "exhaust",
+   "note": "ESTIMATE envelope; 4-2-1 collector and 51 mm link pipe along the right of the engine, between the rear brace supports, into the silencer",
+   "component": "collector"
   }
  },
  "points": {
