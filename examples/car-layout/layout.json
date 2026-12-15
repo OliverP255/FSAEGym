@@ -25,7 +25,7 @@
   },
   "RL": {
    "center": [
-    -620,
+    -730,
     560,
     205.5
    ],
@@ -34,7 +34,7 @@
   },
   "RR": {
    "center": [
-    -620,
+    -730,
     -560,
     205.5
    ],
@@ -45,17 +45,17 @@
  "boxes": {
   "engine CBR600RR": {
    "min": [
-    -470,
+    -580,
     -215,
     90
    ],
    "max": [
-    -40,
+    -150,
     215,
     640
    ],
    "role": "engine",
-   "note": "engines.csv size 430 x 430 x 550 (estimate there); position: layout choice, 40 mm behind the main hoop, sump z 90 ESTIMATE"
+   "note": "engines.csv size 430 x 430 x 550 (estimate there); position: layout choice, 150 mm behind the Main Hoop to leave room for the forward-facing exhaust headers; sump z 90 ESTIMATE"
   },
   "fuel tank": {
    "min": [
@@ -102,12 +102,12 @@
   },
   "differential TRE MK2": {
    "min": [
-    -700,
+    -810,
     -90,
     125.5
    ],
    "max": [
-    -540,
+    -650,
     90,
     285.5
    ],
@@ -190,12 +190,12 @@
   },
   "exhaust silencer (right)": {
    "min": [
-    -640,
+    -750,
     -410,
     300
    ],
    "max": [
-    -300,
+    -410,
     -310,
     420
    ],
@@ -293,12 +293,12 @@
   },
   "damper RL": {
    "min": [
-    -545,
+    -655,
     33.5,
     423.650301
    ],
    "max": [
-    -495,
+    -605,
     255,
     473.650301
    ],
@@ -307,12 +307,12 @@
   },
   "rocker RL": {
    "min": [
-    -532,
+    -642,
     218,
     363
    ],
    "max": [
-    -508,
+    -618,
     281.645819,
     460.650301
    ],
@@ -321,12 +321,12 @@
   },
   "damper RR": {
    "min": [
-    -545,
+    -655,
     -255,
     423.650301
    ],
    "max": [
-    -495,
+    -605,
     -33.5,
     473.650301
    ],
@@ -335,12 +335,12 @@
   },
   "rocker RR": {
    "min": [
-    -532,
+    -642,
     -281.645819,
     363
    ],
    "max": [
-    -508,
+    -618,
     -218,
     460.650301
    ],
@@ -475,12 +475,12 @@
   },
   "chain guard": {
    "min": [
-    -730,
+    -840,
     95,
     95
    ],
    "max": [
-    -375,
+    -485,
     155,
     316
    ],
@@ -601,12 +601,12 @@
   },
   "jacking point": {
    "min": [
-    -772.7,
+    -882.7,
     -255,
     97.3
    ],
    "max": [
-    -747.3,
+    -857.3,
     255,
     122.7
    ],
@@ -615,12 +615,12 @@
   },
   "air filter": {
    "min": [
-    -110,
+    -220,
     -60,
     700
    ],
    "max": [
-    -40,
+    -150,
     60,
     820
    ],
@@ -631,12 +631,12 @@
   },
   "throttle body": {
    "min": [
-    -160,
+    -270,
     -35,
     725
    ],
    "max": [
-    -110,
+    -220,
     35,
     795
    ],
@@ -647,12 +647,12 @@
   },
   "restrictor": {
    "min": [
-    -290,
+    -400,
     -35,
     725
    ],
    "max": [
-    -160,
+    -270,
     35,
     795
    ],
@@ -665,12 +665,12 @@
   },
   "plenum": {
    "min": [
-    -340,
+    -450,
     -150,
     680
    ],
    "max": [
-    -80,
+    -190,
     150,
     720
    ],
@@ -681,12 +681,12 @@
   },
   "runners": {
    "min": [
-    -300,
+    -410,
     -150,
     640
    ],
    "max": [
-    -120,
+    -230,
     150,
     680
    ],
@@ -913,12 +913,12 @@
   },
   "catch can differential": {
    "min": [
-    -535,
+    -645,
     160,
     100
    ],
    "max": [
-    -475,
+    -585,
     220,
     260
    ],
@@ -941,12 +941,40 @@
    ],
    "role": "other",
    "note": "ESTIMATE 2 mm aluminium pan between the frame base tubes, underside at the frame bottom z 50, Main Hoop to the seat back firewall; carries the drain holes (T.5.5.4)"
+  },
+  "exhaust headers": {
+   "min": [
+    -150,
+    -150,
+    150
+   ],
+   "max": [
+    -46,
+    150,
+    520
+   ],
+   "role": "other",
+   "note": "ESTIMATE envelope; four 32 mm primaries from the head front, down the engine front to the collector; 25 mm air gap to the Main Hoop firewall, which is the 0.4 mm+ metal shield to the fuel bay (IC.7.1.1 via T.1.6.3)"
+  },
+  "exhaust collector and link pipe": {
+   "min": [
+    -430,
+    -310,
+    255
+   ],
+   "max": [
+    -150,
+    -215,
+    310
+   ],
+   "role": "other",
+   "note": "ESTIMATE envelope; 4-2-1 collector and 51 mm link pipe along the right of the engine, between the rear brace supports, into the silencer"
   }
  },
  "points": {
   "engine output sprocket": {
    "at": [
-    -420,
+    -530,
     125,
     230
    ],
@@ -1054,7 +1082,7 @@
   },
   "exhaust outlet": {
    "at": [
-    -645,
+    -755,
     -360,
     360
    ],
