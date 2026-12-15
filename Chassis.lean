@@ -35,3 +35,4 @@ import Chassis.Rules.Supports
 import Chassis.Rules.Aero
 import Chassis.Rules.Shutdown
 import Chassis.Rules.Fluids
+import Chassis.Rules.Exhaust

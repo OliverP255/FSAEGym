@@ -4,6 +4,7 @@ import Chassis.Rules.Ground
 import Chassis.Rules.Aero
 import Chassis.Rules.Shutdown
 import Chassis.Rules.Fluids
+import Chassis.Rules.Exhaust
 
 /-!
 # Car layout: `layout.json` → `Design`, and the rules checked on it
@@ -50,7 +51,7 @@ def partRoles : List (String × PartRole) :=
    ("seat", .seat), ("lowVoltageBattery", .lowVoltageBattery), ("control", .control), ("airIntake", .airIntake),
    ("fuelSystem", .fuelSystem), ("firewall", .firewall), ("chainGuard", .chainGuard),
    ("headRestraint", .headRestraint), ("engine", .engine), ("coolant", .coolant),
-   ("brakeMasterCylinder", .brakeMasterCylinder), ("brakeReservoir", .brakeReservoir), ("bodywork", .bodywork), ("aeroDevice", .aeroDevice), ("catchCan", .catchCan), ("jackingPoint", .jackingPoint),
+   ("brakeMasterCylinder", .brakeMasterCylinder), ("brakeReservoir", .brakeReservoir), ("bodywork", .bodywork), ("aeroDevice", .aeroDevice), ("catchCan", .catchCan), ("exhaust", .exhaust), ("jackingPoint", .jackingPoint),
    ("steeringColumn", .steeringColumn), ("steeringRack", .steeringRack),
    ("other", .other)]
 def circuits : List (String × BrakeCircuit) := [("front", .front), ("rear", .rear)]
@@ -72,6 +73,8 @@ def pointRoles : List (String × PointRole) :=
    ("antiSubmarineBeltAnchor", .antiSubmarineBeltAnchor), ("groin", .groin), ("exhaustOutlet", .exhaustOutlet),
    ("steeringWheel", .steeringWheel), ("brakeOverTravelSwitch", .brakeOverTravelSwitch),
    ("inertiaSwitch", .inertiaSwitch), ("drainHole", .drainHole), ("other", .other)]
+def exhaustComponents : List (String × ExhaustComponent) :=
+  [("header", .header), ("collector", .collector), ("silencer", .silencer), ("other", .other)]
 def catchSystems : List (String × CatchSystem) :=
   [("coolant", .coolant), ("engineOil", .engineOil), ("differential", .differential), ("gearbox", .gearbox),
    ("other", .other)]
@@ -87,7 +90,7 @@ def parsePart (path name : String) (j : Json) : M Part := do
   expectKeys path kvs ["min", "max", "role"]
     ["material", "construction", "kind", "covers", "note", "circuit", "fuelComponent", "innerDiameterMm",
      "axisFromVerticalDeg", "clear", "intakeComponent", "flowOrder", "fuel", "forwardEdgeRadiusMm",
-     "system", "capacityL", "systemFluidL", "ventHoseInnerDiameterMm", "ventHoseOutletZ"]
+     "system", "capacityL", "systemFluidL", "ventHoseInnerDiameterMm", "ventHoseOutletZ", "component"]
   let clear ← match ← get? path kvs "clear" with
     | none => pure false
     | some (.bool b) => pure b
@@ -121,7 +124,8 @@ def parsePart (path name : String) (j : Json) : M Part := do
            catchSystem := ← optEnum path kvs "system" "catch can system" catchSystems,
            capacityL := ← optRat "capacityL", systemFluidL := ← optRat "systemFluidL",
            ventHoseInnerDiameterMm := ← optRat "ventHoseInnerDiameterMm",
-           ventHoseOutletZ := ← optRat "ventHoseOutletZ" }
+           ventHoseOutletZ := ← optRat "ventHoseOutletZ",
+           exhaustComponent := ← optEnum path kvs "component" "exhaust component" exhaustComponents }
 
 def parsePointEntry (path name : String) (j : Json) : M NamedPoint := do
   let kvs ← fields path j
@@ -441,7 +445,8 @@ def layoutFrameChecks : List CheckEntry := layoutChecks ++ [
   T_7_1_2, T_7_1_3, T_7_1_4, T_7_1_5, T_7_2_3, T_7_2_4, T_7_4, T_7_5, T_7_6, T_7_7_1, T_7_7_2,
   IC_9_1_1, IC_9_1_2, IC_9_1_3, IC_9_2_1, IC_9_2_2_a, IC_9_2_2_b, IC_9_3_2_a, IC_9_3_2_b, IC_9_4_1_a, IC_9_4_1_b,
   T_3_3_2_a, T_3_3_2_b, T_3_3_3, T_3_3_4, T_3_3_5, T_9_4_1, T_9_4_2, T_9_4_3_a, T_9_4_3_b, T_9_4_3_c,
-  T_5_5_1, T_5_5_2, T_5_5_3, T_5_5_4, T_5_5_5, T_5_6_1, T_5_6_2_a, T_5_6_2_b, T_5_6_2_c, T_5_6_3, T_5_6_4, T_5_6_5
+  T_5_5_1, T_5_5_2, T_5_5_3, T_5_5_4, T_5_5_5, T_5_6_1, T_5_6_2_a, T_5_6_2_b, T_5_6_2_c, T_5_6_3, T_5_6_4, T_5_6_5,
+  IC_7_1_1, T_1_6_3, IC_7_2_3, T_1_6_1, IC_7_2_1, IC_7_2_4, IC_7_3_2, IC_7_4
 ]
 
 /-- Rules reported with their findings but decided by evidence, not geometry (a reading that
@@ -463,7 +468,12 @@ def evidenceNotes : List (String × String) := [
   ("T.5.6.1", "the required catch cans checked; that every powertrain vent has one needs evidence"),
   ("T.5.5.1", "sealing: needs evidence"), ("T.5.5.2", "45° tilt: needs evidence"),
   ("T.5.5.3", "leaks kept from the driver: needs evidence"), ("T.5.5.5", "absorbent material: needs evidence"),
-  ("T.5.6.2.a", "boiling water: needs evidence"), ("T.5.6.2.c", "retention: needs evidence")]
+  ("T.5.6.2.a", "boiling water: needs evidence"), ("T.5.6.2.c", "retention: needs evidence"),
+  ("IC.7.1.1", "air gaps checked; radiation shielding and thicknesses need evidence"),
+  ("T.1.6.3", "air gaps checked; radiation shielding, hoses and other surfaces need evidence"),
+  ("T.1.6.1", "surface temperatures: needs evidence"), ("IC.7.2.1", "fume routing: needs evidence"),
+  ("IC.7.2.4", "exhaust wrap: needs evidence"), ("IC.7.3.2", "tuning devices: needs evidence"),
+  ("IC.7.4", "exhaust connections: needs evidence")]
 
 def evidenceOnly : List String := evidenceNotes.map (·.1)
 
@@ -627,7 +637,15 @@ def layoutTexts : List (String × String) := [
   ("T.5.6.2.c", "Positively retained, using no tie wraps or tape"),
   ("T.5.6.3", "Catch cans for the engine coolant system and engine lubrication system must have a minimum capacity of 10% of the fluid being contained or 0.9 liter, whichever is higher"),
   ("T.5.6.4", "Catch cans for any vent on other systems containing liquid lubricant or coolant, including a differential, gearbox, or electric motor, must have a minimum capacity of 10% of the fluid being contained or 0.5 liter, whichever is higher"),
-  ("T.5.6.5", "Any catch can on the cooling system must vent through a hose with a minimum internal diameter of 3 mm down to the bottom levels of the Chassis.")
+  ("T.5.6.5", "Any catch can on the cooling system must vent through a hose with a minimum internal diameter of 3 mm down to the bottom levels of the Chassis."),
+  ("T.1.6.1", "When seated in the driving position, sufficient heat insulation must be provided to make sure that the driver will not contact any metal or other materials which may become heated to a surface temperature above 60°C"),
+  ("T.1.6.3", "The design must address all three types of heat transfer between the heat source (examples include but are not limited to: exhaust pipe, coolant hose/tube, Tractive System) and a place that the driver could contact (including seat or floor): a. Conduction Isolation by one of the two: - No direct contact between the heat source and the place the driver could contact - A heat resistant, conduction isolation material with a minimum thickness of 8 mm between the heat source and the panel b. Convection Isolation by a minimum air gap of 25 mm between the heat source and the panel c. Radiation Isolation by one of the two: - A solid metal heat shield with a minimum thickness of 0.4 mm - Reflective foil or tape when combined with conduction insulation"),
+  ("IC.7.1.1", "The exhaust system must be separated from any of these components by means given in T.1.6.3: a. Flammable materials, including the fuel and fuel system, the oil and oil system b. Thermally sensitive components, including brake lines, composite materials, and batteries"),
+  ("IC.7.2.1", "The exhaust must be routed to prevent the driver from fumes at any speed considering the draft of the vehicle"),
+  ("IC.7.2.3", "Any exhaust components (headers, mufflers, etc.) that protrude from the side of the body in front of the Main Hoop must be shielded to prevent contact by persons approaching the vehicle or a driver exiting the vehicle"),
+  ("IC.7.2.4", "Fibrous/absorbent material, (such as header wrap), must not be used on the outside of an exhaust manifold or exhaust system."),
+  ("IC.7.3.2", "Manually adjustable tuning devices must require tools to change"),
+  ("IC.7.4", "Crankcase breathers that pass through the oil catch tank(s) to exhaust systems, or vacuum devices that connect directly to the exhaust system, are prohibited.")
 ]
 
 def layoutText (id : String) : String :=

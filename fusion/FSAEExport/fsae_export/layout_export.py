@@ -33,7 +33,7 @@ Vec = Tuple[float, float, float]
 
 BOX_ROLES = ("antiIntrusionPlate", "impactAttenuator", "pedalBox", "nonCrushable", "seat", "lowVoltageBattery",
              "control", "airIntake", "fuelSystem", "firewall", "chainGuard", "headRestraint",
-             "engine", "coolant", "brakeMasterCylinder", "brakeReservoir", "bodywork", "aeroDevice", "catchCan", "jackingPoint",
+             "engine", "coolant", "brakeMasterCylinder", "brakeReservoir", "bodywork", "aeroDevice", "catchCan", "exhaust", "jackingPoint",
              "steeringColumn", "steeringRack", "other")
 POINT_ROLES = ("brakeLight", "primaryMasterSwitch", "control", "lapBeltAnchor", "shoulderBeltAnchor",
                "antiSubmarineBeltAnchor", "groin", "exhaustOutlet", "steeringWheel", "brakeOverTravelSwitch",
@@ -41,7 +41,7 @@ POINT_ROLES = ("brakeLight", "primaryMasterSwitch", "control", "lapBeltAnchor", 
 BOX_OPTIONAL = ("material", "construction", "kind", "covers", "note", "circuit", "fuelComponent",
                 "innerDiameterMm", "axisFromVerticalDeg", "clear", "intakeComponent", "flowOrder", "fuel",
                 "forwardEdgeRadiusMm", "system", "capacityL", "systemFluidL", "ventHoseInnerDiameterMm",
-                "ventHoseOutletZ")
+                "ventHoseOutletZ", "component")
 NUMERIC_FIELDS = ("innerDiameterMm", "axisFromVerticalDeg", "flowOrder", "forwardEdgeRadiusMm", "capacityL",
                   "systemFluidL", "ventHoseInnerDiameterMm", "ventHoseOutletZ", "diameterMm")
 BOOL_FIELDS = ("clear",)

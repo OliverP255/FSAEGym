@@ -184,6 +184,8 @@ inductive PartRole where
   | aeroDevice
   /-- A catch can retaining fluid from a powertrain vent (T.5.6). -/
   | catchCan
+  /-- Part of the exhaust system: header, collector or silencer (IC.7). -/
+  | exhaust
   /-- The rear Jacking Point (VE.2.1): the envelope of its frame tube, used to find that tube. -/
   | jackingPoint
   /-- The steering column (T.1.1.4.a: may be removed for the T.1.1 template). -/
@@ -212,6 +214,11 @@ inductive BrakeCircuit where
 
 inductive FuelComponent where
   | tank | fillerNeck | sightTube | other
+  deriving DecidableEq, Repr, Inhabited
+
+/-- Which part of the exhaust system a box is (IC.7). -/
+inductive ExhaustComponent where
+  | header | collector | silencer | other
   deriving DecidableEq, Repr, Inhabited
 
 /-- The system a catch can serves (T.5.6). -/
@@ -264,6 +271,8 @@ structure Part where
   systemFluidL : Option Rat := none
   ventHoseInnerDiameterMm : Option Rat := none
   ventHoseOutletZ : Option Rat := none
+  /-- Exhaust: which part of the system (IC.7). -/
+  exhaustComponent : Option ExhaustComponent := none
   deriving DecidableEq, Repr, Inhabited
 
 inductive PointRole where

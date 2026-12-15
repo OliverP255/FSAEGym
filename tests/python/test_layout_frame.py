@@ -120,7 +120,8 @@ def test_layout_and_frame_pass(base):
                "V.1.4.1",                      # no wheel travel
                "IC.9.1.1", "IC.9.2.1", "IC.9.2.2.a", "IC.9.2.2.b", "IC.9.3.2.a", "IC.9.3.2.b",   # no circuit
                "IC.9.4.1.a", "IC.9.4.1.b", "T.3.3.2.a", "T.3.3.2.b", "T.3.3.3", "T.3.3.4", "T.3.3.5",
-               "T.9.4.1", "T.9.4.3.b", "T.9.4.3.c"}
+               "T.9.4.1", "T.9.4.3.b", "T.9.4.3.c",
+               "IC.7.2.3"}                                                        # no exhaust
     # the reference layout has no drain holes, and its fuel tank reaches the seat: T.5.5.4 fails
     assert s["T.5.5.4"] == "fail"
     assert [k for k, v in s.items() if v in ("fail", "undetermined", "depends_on_interpretation")
@@ -782,3 +783,83 @@ def test_catch_cans(run, layout, frame, boxes, expect):
             "T.5.6.4": "pass", "T.5.6.5": "pass"}
     want.update(expect)
     assert {k: s[k] for k in FLUID_RULES} == want
+
+
+# ---------------------------------------------------------------- exhaust (IC.7) and thermal protection (T.1.6)
+# On the fluids layout: firewall x -21..-20, engine x -470..-180, radiator x -370..-200 (y 300..340),
+# oil catch can x -150..-70, y -285..-225, z 280..500; Main Hoop nodes at x 0.
+
+def exhaust(lo, hi, component):
+    return {"min": lo, "max": hi, "role": "exhaust", "component": component}
+
+
+def exhausts():
+    return {"headers": exhaust([-150, -150, 150], [-46, 150, 520], "header"),
+            "collector": exhaust([-430, -310, 150], [-150, -215, 200], "collector"),
+            "silencer": exhaust([-750, -410, 300], [-410, -310, 420], "silencer")}
+
+
+EXHAUST_RULES = ("IC.7.1.1", "T.1.6.3", "IC.7.2.3")
+
+
+def ex(run, layout, frame, extra=None, drop=()):
+    boxes = exhausts()
+    boxes.update(extra or {})
+    for k in drop:
+        boxes[k] = None
+    code, obj, err = run(with_fluids(layout, boxes=boxes), frame)
+    assert obj is not None, err
+    s = statuses(obj)
+    return {k: s[k] for k in EXHAUST_RULES}
+
+
+OK = {"IC.7.1.1": "needs_evidence", "T.1.6.3": "needs_evidence", "IC.7.2.3": "pass"}
+
+
+def test_exhaust_passes(run, layout, frame):
+    assert ex(run, layout, frame) == OK
+
+
+def pod(material=None):
+    b = {"min": [-760, -450, 300], "max": [-700, -415, 420], "role": "bodywork"}       # 5 mm from the silencer
+    if material:
+        b["material"] = material
+    return b
+
+
+@pytest.mark.parametrize("extra, expect", [
+    ({"headers": exhaust([-150, -150, 150], [-45, 150, 520], "header")}, {"T.1.6.3": "fail"}),   # 24 mm to the firewall
+    ({"headers": exhaust([-150, -150, 150], [10, 150, 520], "header")},                         # ahead of the hoop
+     {"T.1.6.3": "fail", "IC.7.2.3": "undetermined"}),
+    ({"radiator": {"min": [-370, 280, 150], "max": [-45, 340, 270], "role": "coolant"}}, {"T.1.6.3": "fail"}),
+    ({"battery 2": {"min": [-400, -400, 300], "max": [-380, -330, 400], "role": "lowVoltageBattery"}},
+     {"IC.7.1.1": "fail"}),                                                                      # 10 mm
+    ({"pump": {"min": [-300, -330, 200], "max": [-250, -312, 250], "role": "fuelSystem"}},       # 2 mm
+     {"IC.7.1.1": "fail"}),
+    ({"collector": exhaust([-430, -310, 255], [-150, -215, 310], "collector")},                  # meets the oil can
+     {"IC.7.1.1": "fail"}),
+    ({"collector": exhaust([-430, -310, 255], [-175.1, -215, 310], "collector")}, {}),           # 25.1 mm in x
+    ({"pod": pod()}, {"IC.7.1.1": "needs_evidence"}),     # undetermined: maybe composite (finding below)
+    ({"pod": pod("aluminum")}, {}),
+    ({"pod": pod("composite")}, {"IC.7.1.1": "fail"}),
+    # a coolant can is neither flammable nor thermally sensitive
+    ({"coolant can": can("coolant", [-440, -300, 230], [-420, -240, 440], 0.95, 2.0,
+                         ventHoseInnerDiameterMm=6, ventHoseOutletZ=55)}, {}),
+])
+def test_exhaust_variants(run, layout, frame, extra, expect):
+    want = dict(OK)
+    want.update(expect)
+    assert ex(run, layout, frame, extra) == want
+
+
+def test_no_exhaust(run, layout, frame):
+    got = ex(run, layout, frame, drop=("headers", "collector", "silencer"))
+    assert got == {"IC.7.1.1": "needs_evidence", "T.1.6.3": "needs_evidence", "IC.7.2.3": "undetermined"}
+
+
+def test_exhaust_near_undeclared_bodywork_is_not_shown(run, layout, frame):
+    boxes = exhausts()
+    boxes["pod"] = pod()
+    code, obj, err = run(with_fluids(layout, boxes=boxes), frame)
+    found = {f["subject"]: f["verdict"] for rr in rule(obj, "IC.7.1.1")["readings"] for f in rr["findings"]}
+    assert found == {"silencer to pod": "unknown"}

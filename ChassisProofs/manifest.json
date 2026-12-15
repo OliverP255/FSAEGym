@@ -112,12 +112,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 46,
+    "endLine": 47,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 44,
+    "line": 45,
     "name": "Chassis.roleSizeRule",
-    "startLine": 44
+    "startLine": 45
    }
   },
   {
@@ -197,12 +197,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 46,
+    "endLine": 47,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 44,
+    "line": 45,
     "name": "Chassis.roleSizeRule",
-    "startLine": 44
+    "startLine": 45
    }
   },
   {
@@ -282,12 +282,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 46,
+    "endLine": 47,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 44,
+    "line": 45,
     "name": "Chassis.roleSizeRule",
-    "startLine": 44
+    "startLine": 45
    }
   },
   {
@@ -331,12 +331,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 46,
+    "endLine": 47,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 44,
+    "line": 45,
     "name": "Chassis.roleSizeRule",
-    "startLine": 44
+    "startLine": 45
    }
   },
   {
@@ -380,12 +380,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 46,
+    "endLine": 47,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 44,
+    "line": 45,
     "name": "Chassis.roleSizeRule",
-    "startLine": 44
+    "startLine": 45
    }
   },
   {
@@ -429,12 +429,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 46,
+    "endLine": 47,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 44,
+    "line": 45,
     "name": "Chassis.roleSizeRule",
-    "startLine": 44
+    "startLine": 45
    }
   },
   {
@@ -514,12 +514,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 46,
+    "endLine": 47,
     "file": "ChassisProofs/Verified.lean",
     "kind": "def",
-    "line": 44,
+    "line": 45,
     "name": "Chassis.roleSizeRule",
-    "startLine": 44
+    "startLine": 45
    }
   },
   {
@@ -2389,12 +2389,12 @@
     "propext"
    ],
    "doc": "The checks with proofs are exactly the checks the command runs, in order.",
-   "endLine": 123,
+   "endLine": 124,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 123,
+   "line": 124,
    "name": "Chassis.all_checks_verified",
-   "startLine": 122
+   "startLine": 123
   },
   {
    "axioms": [
@@ -2403,12 +2403,12 @@
     "propext"
    ],
    "doc": "The layout checks with proofs are exactly the checks `layout-check` runs, in order.",
-   "endLine": 147,
+   "endLine": 148,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 147,
+   "line": 148,
    "name": "Chassis.layout_checks_verified",
-   "startLine": 146
+   "startLine": 147
   },
   {
    "axioms": [
@@ -2417,32 +2417,32 @@
     "propext"
    ],
    "doc": "The checks `layout-check --frame` runs are exactly these proved ones, in order.",
-   "endLine": 259,
+   "endLine": 268,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 259,
+   "line": 268,
    "name": "Chassis.layout_frame_checks_verified",
-   "startLine": 258
+   "startLine": 267
   },
   {
    "axioms": [],
    "doc": "",
-   "endLine": 39,
+   "endLine": 40,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 38,
+   "line": 39,
    "name": "Chassis.VerifiedRule.sound",
-   "startLine": 38
+   "startLine": 39
   },
   {
    "axioms": [],
    "doc": "",
-   "endLine": 42,
+   "endLine": 43,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 41,
+   "line": 42,
    "name": "Chassis.VerifiedRule.refute",
-   "startLine": 41
+   "startLine": 42
   },
   {
    "axioms": [
@@ -2549,12 +2549,12 @@
     "propext"
    ],
    "doc": "A pass under the input assumptions: the rule's statement holds for a design\nreached from the exported one by A-FRONT-PLANE, A-LEVEL-TUBE and A-LATERAL-PLANE, each step\nmoving points by at most 10⁻⁹ mm and changing nothing else (`idealise_close`).",
-   "endLine": 274,
+   "endLine": 283,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 271,
+   "line": 280,
    "name": "Chassis.VerifiedRule.sound_idealised",
-   "startLine": 268
+   "startLine": 277
   },
   {
    "axioms": [
@@ -2563,12 +2563,12 @@
     "propext"
    ],
    "doc": "A fail under the input assumptions: the rule's statement is false for that design.",
-   "endLine": 280,
+   "endLine": 289,
    "file": "ChassisProofs/Verified.lean",
    "kind": "theorem",
-   "line": 277,
+   "line": 286,
    "name": "Chassis.VerifiedRule.refute_idealised",
-   "startLine": 276
+   "startLine": 285
   }
  ],
  "layoutChecks": [
@@ -6437,9 +6437,256 @@
     "startLine": 180
    },
    "via": null
+  },
+  {
+   "check": "Chassis.IC_7_1_1",
+   "id": "IC.7.1.1",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 35,
+    "file": "ChassisProofs/Rules/Exhaust.lean",
+    "kind": "def",
+    "line": 35,
+    "name": "Chassis.IC_7_1_1.Spec",
+    "source": "def IC_7_1_1.Spec (d : Design) : Prop := exhausts d ≠ [] ∧ ∀ e ∈ exhausts d, ∀ p ∈ d.parts, SepP e p",
+    "startLine": 35
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 44,
+    "file": "ChassisProofs/Rules/Exhaust.lean",
+    "kind": "theorem",
+    "line": 37,
+    "name": "Chassis.IC_7_1_1.decides",
+    "startLine": 37
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_1_6_3",
+   "id": "T.1.6.3",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 49,
+    "file": "ChassisProofs/Rules/Exhaust.lean",
+    "kind": "def",
+    "line": 48,
+    "name": "Chassis.T_1_6_3.Spec",
+    "source": "def T_1_6_3.Spec (d : Design) : Prop :=\n  d.parts.filter contactPlace ≠ [] ∧ ∀ pr ∈ heatPairs d, 625 ≤ boxGap2 pr.1 pr.2",
+    "startLine": 48
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 58,
+    "file": "ChassisProofs/Rules/Exhaust.lean",
+    "kind": "theorem",
+    "line": 51,
+    "name": "Chassis.T_1_6_3.decides",
+    "startLine": 51
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.IC_7_2_3",
+   "id": "IC.7.2.3",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 63,
+    "file": "ChassisProofs/Rules/Exhaust.lean",
+    "kind": "def",
+    "line": 62,
+    "name": "Chassis.IC_7_2_3.Spec",
+    "source": "def IC_7_2_3.Spec (d : Design) : Prop :=\n  exhausts d ≠ [] ∧ mainHoopNodes d ≠ [] ∧ ∀ p ∈ exhausts d, ∀ n ∈ mainHoopNodes d, p.max.x ≤ n.x",
+    "startLine": 62
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 76,
+    "file": "ChassisProofs/Rules/Exhaust.lean",
+    "kind": "theorem",
+    "line": 65,
+    "name": "Chassis.IC_7_2_3.decides",
+    "startLine": 65
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.T_1_6_1",
+   "id": "T.1.6.1",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 80,
+    "file": "ChassisProofs/Rules/Exhaust.lean",
+    "kind": "def",
+    "line": 80,
+    "name": "Chassis.T_1_6_1.Spec",
+    "source": "def T_1_6_1.Spec (_ : Design) : Prop := True",
+    "startLine": 80
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 85,
+    "file": "ChassisProofs/Rules/Exhaust.lean",
+    "kind": "theorem",
+    "line": 85,
+    "name": "Chassis.T_1_6_1.decides",
+    "startLine": 85
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.IC_7_2_1",
+   "id": "IC.7.2.1",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 81,
+    "file": "ChassisProofs/Rules/Exhaust.lean",
+    "kind": "def",
+    "line": 81,
+    "name": "Chassis.IC_7_2_1.Spec",
+    "source": "def IC_7_2_1.Spec (_ : Design) : Prop := True",
+    "startLine": 81
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 86,
+    "file": "ChassisProofs/Rules/Exhaust.lean",
+    "kind": "theorem",
+    "line": 86,
+    "name": "Chassis.IC_7_2_1.decides",
+    "startLine": 86
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.IC_7_2_4",
+   "id": "IC.7.2.4",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 82,
+    "file": "ChassisProofs/Rules/Exhaust.lean",
+    "kind": "def",
+    "line": 82,
+    "name": "Chassis.IC_7_2_4.Spec",
+    "source": "def IC_7_2_4.Spec (_ : Design) : Prop := True",
+    "startLine": 82
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 87,
+    "file": "ChassisProofs/Rules/Exhaust.lean",
+    "kind": "theorem",
+    "line": 87,
+    "name": "Chassis.IC_7_2_4.decides",
+    "startLine": 87
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.IC_7_3_2",
+   "id": "IC.7.3.2",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 83,
+    "file": "ChassisProofs/Rules/Exhaust.lean",
+    "kind": "def",
+    "line": 83,
+    "name": "Chassis.IC_7_3_2.Spec",
+    "source": "def IC_7_3_2.Spec (_ : Design) : Prop := True",
+    "startLine": 83
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 88,
+    "file": "ChassisProofs/Rules/Exhaust.lean",
+    "kind": "theorem",
+    "line": 88,
+    "name": "Chassis.IC_7_3_2.decides",
+    "startLine": 88
+   },
+   "via": null
+  },
+  {
+   "check": "Chassis.IC_7_4",
+   "id": "IC.7.4",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 84,
+    "file": "ChassisProofs/Rules/Exhaust.lean",
+    "kind": "def",
+    "line": 84,
+    "name": "Chassis.IC_7_4.Spec",
+    "source": "def IC_7_4.Spec (_ : Design) : Prop := True",
+    "startLine": 84
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 89,
+    "file": "ChassisProofs/Rules/Exhaust.lean",
+    "kind": "theorem",
+    "line": 89,
+    "name": "Chassis.IC_7_4.decides",
+    "startLine": 89
+   },
+   "via": null
   }
  ],
  "lean": "4.35.0",
  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
- "sourceDigest": "a74fcd74fe25d63967ce7525e2587a072aa742f9fefb97508c08611f25c31c7b"
+ "sourceDigest": "34ffbb1da72730b7acaacc1f1d2294bbbd50a11a7f4eb29988c592aaeb07e9ab"
 }

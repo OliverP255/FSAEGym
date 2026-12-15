@@ -32,5 +32,6 @@ import ChassisProofs.Rules.Supports
 import ChassisProofs.Rules.Aero
 import ChassisProofs.Rules.Shutdown
 import ChassisProofs.Rules.Fluids
+import ChassisProofs.Rules.Exhaust
 import ChassisProofs.Idealise
 import ChassisProofs.Verified

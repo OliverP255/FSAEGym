@@ -14,6 +14,7 @@ import ChassisProofs.Rules.Supports
 import ChassisProofs.Rules.Aero
 import ChassisProofs.Rules.Shutdown
 import ChassisProofs.Rules.Fluids
+import ChassisProofs.Rules.Exhaust
 import ChassisProofs.Idealise
 
 /-!
@@ -250,7 +251,15 @@ def layoutFrameExtra : List VerifiedRule := [
   ⟨T_5_6_2_c, T_5_6_2_c.Spec, T_5_6_2_c.decides⟩,
   ⟨T_5_6_3, T_5_6_3.Spec, T_5_6_3.decides⟩,
   ⟨T_5_6_4, T_5_6_4.Spec, T_5_6_4.decides⟩,
-  ⟨T_5_6_5, T_5_6_5.Spec, T_5_6_5.decides⟩
+  ⟨T_5_6_5, T_5_6_5.Spec, T_5_6_5.decides⟩,
+  ⟨IC_7_1_1, IC_7_1_1.Spec, IC_7_1_1.decides⟩,
+  ⟨T_1_6_3, T_1_6_3.Spec, T_1_6_3.decides⟩,
+  ⟨IC_7_2_3, IC_7_2_3.Spec, IC_7_2_3.decides⟩,
+  ⟨T_1_6_1, T_1_6_1.Spec, T_1_6_1.decides⟩,
+  ⟨IC_7_2_1, IC_7_2_1.Spec, IC_7_2_1.decides⟩,
+  ⟨IC_7_2_4, IC_7_2_4.Spec, IC_7_2_4.decides⟩,
+  ⟨IC_7_3_2, IC_7_3_2.Spec, IC_7_3_2.decides⟩,
+  ⟨IC_7_4, IC_7_4.Spec, IC_7_4.decides⟩
 ]
 
 def layoutFrameVerified : List VerifiedRule := layoutVerified ++ layoutFrameExtra
