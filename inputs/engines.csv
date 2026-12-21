@@ -1,0 +1,4 @@
+item,tier,price_usd,displacement_cc,cylinders,engine_mass_kg,length_mm,width_mm,height_mm,restricted_power_kw,restricted_torque_nm,estimate_basis
+Honda CBR600F4i engine,low,1000,599,4,60,450,450,560,60,55,estimate
+"Honda CBR600RR engine, 2013-25 fit, 6k (per title)",medium,2299.99,599,4,58,430,430,550,62,55,mass: 57.9 kg from a 2024 review search summary; dimensions and restricted output: estimate
+"Honda CRF450R engine package with electronics, 2021-24",high,4700,449,1,30,390,300,480,40,45,estimate

@@ -1,0 +1,25 @@
+id,quantity,value,unit,basis
+E-DRV-L,large driver: use 95th percentile male template,F.5.6.5,,rule
+E-DRV-LM,large driver mass,95,kg,estimate
+E-DRV-S,small driver stature (5th percentile female),1520,mm,estimate
+E-DRV-SM,small driver mass,50,kg,estimate
+E-WB,wheelbase starting value,1580,mm,estimate (rule minimum is in rules V.1.2)
+E-TF,front track starting value,1160,mm,estimate
+E-TR,rear track starting value,1120,mm,estimate
+E-RH,static ride height under frame,50,mm,estimate
+E-TRAVEL,"wheel travel, bump and rebound each",28,mm,estimate
+E-CGH,centre of gravity height with driver,300,mm,estimate
+E-WDIST,rear weight fraction with driver,0.53,-,estimate
+E-MASS,target car mass without driver,230,kg,estimate
+E-RCF,front roll centre height,35,mm,estimate
+E-RCR,rear roll centre height,55,mm,estimate
+E-CAMBF,static camber front,-1.5,deg,estimate
+E-CAMBR,static camber rear,-1.0,deg,estimate
+E-KPI,kingpin inclination,5,deg,estimate
+E-CASTER,caster,5,deg,estimate
+E-STEER,max road wheel steer angle,28,deg,estimate
+E-TORS,frame torsional stiffness target,1500,Nm/deg,estimate
+E-MU,tyre peak friction coefficient (no test data),1.4,-,estimate
+E-AERO,aerodynamic package,none,,scope choice
+E-WASTE,tube waste factor on centreline length,1.3,-,estimate
+E-ENGLIM,"engine limits: four-stroke piston engine, 710 cc or less (IC.1.1.1); restrictor 20.0 mm gasoline, 19.0 mm E85 (IC.2.4.3)",,,rule: rules/FSAE_Rules_2027_V1.pdf

@@ -1,0 +1,8 @@
+material,property,value,unit,source
+"steel (any, non-welded)",Youngs modulus,200,GPa,rules F.3.4.2.a
+"steel (any, non-welded)",yield strength,305,MPa,rules F.3.4.2.a
+"steel (any, non-welded)",ultimate strength,365,MPa,rules F.3.4.2.a
+"steel (any, welded)",yield strength,180,MPa,rules F.3.4.2.b
+"steel (any, welded)",ultimate strength,300,MPa,rules F.3.4.2.b
+steel,density,7850,kg/m3,estimate
+steel,Poisson ratio,0.29,-,estimate
