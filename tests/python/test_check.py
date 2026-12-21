@@ -24,7 +24,7 @@ LEAN_99 = dict(MH_LEAN_X=1050 * math.tan(math.radians(9.9)))
 
 @pytest.fixture(scope="session", autouse=True)
 def built():
-    subprocess.run(["lake", "build", "chassis-check"], cwd=ROOT, check=True, capture_output=True)
+    subprocess.run(["lake", "build", "fsae-check"], cwd=ROOT, check=True, capture_output=True)
 
 
 @pytest.fixture(scope="session")
@@ -61,7 +61,7 @@ def test_manifest_matches_the_sources(manifest):
 
 def test_manifest_regenerates_identically():
     """The committed manifest is exactly what the generator produces from the
-    elaborated `Chassis.verified` list (not edited by hand)."""
+    elaborated `Fsae.verified` list (not edited by hand)."""
     p = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "gen_proof_manifest.py"), "--check"],
                        cwd=ROOT, capture_output=True, text=True, timeout=900)
     assert p.returncode == 0, p.stdout + p.stderr
@@ -88,8 +88,8 @@ def test_manifest_entries_point_at_real_proofs(manifest):
             short = decl["name"].split(".", 1)[1]
             assert short.split(".")[-1] in lines[decl["line"] - 1], decl
     names = {t["name"] for t in manifest["framework"]}
-    assert {"Chassis.all_checks_verified", "Chassis.idealise_close", "Chassis.frontSnap_close",
-            "Chassis.lateralSnap_close", "Chassis.VerifiedRule.sound_idealised"} <= names
+    assert {"Fsae.all_checks_verified", "Fsae.idealise_close", "Fsae.frontSnap_close",
+            "Fsae.lateralSnap_close", "Fsae.VerifiedRule.sound_idealised"} <= names
     assert all(set(t["axioms"]) <= ALLOWED_AXIOMS for t in manifest["framework"])
 
 
@@ -114,9 +114,9 @@ def test_reference_frame_passes(reference):
     assert "results that depend on it: F.5.6.4.a, F.5.6.4.b" in text
     with open(r.audit_path, encoding="utf-8") as f:
         page = f.read()
-    assert "Input assumption A-FRONT-PLANE" in page and "Chassis.frontSnap_close" in page
+    assert "Input assumption A-FRONT-PLANE" in page and "Fsae.frontSnap_close" in page
     assert "under A-FRONT-PLANE, A-LEVEL-TUBE; as exported: undetermined" in page
-    assert "Input assumption A-LEVEL-TUBE" in page and "Chassis.levelSnap_close" in page
+    assert "Input assumption A-LEVEL-TUBE" in page and "Fsae.levelSnap_close" in page
 
 
 def test_tightest_passes(reference):
@@ -146,7 +146,7 @@ def test_lateral_plane_assumption_and_strict(tmp_path):
     with open(d.audit_path, encoding="utf-8") as f:
         page = f.read()
     assert "Input assumption A-LATERAL-PLANE" in page and "under A-LEVEL-TUBE, A-LATERAL-PLANE; as exported: undetermined" in page
-    assert "Chassis.idealise_close" in page and "7.85e-15 mm" in page
+    assert "Fsae.idealise_close" in page and "7.85e-15 mm" in page
 
 
 def test_export_error_is_returned_not_raised(tmp_path):
@@ -171,7 +171,7 @@ def test_export_warnings_and_export_strict(tmp_path):
 
 
 def test_missing_checker_is_a_clear_error(tmp_path):
-    with pytest.raises(CheckerError, match="lake build chassis-check"):
+    with pytest.raises(CheckerError, match="lake build fsae-check"):
         check_rules(refframe.build_design(), out_dir=str(tmp_path), repo=str(tmp_path))
 
 
@@ -187,7 +187,7 @@ def test_stale_manifest_is_reported(tmp_path, monkeypatch):
 def test_checker_needing_a_rebuild_is_reported(tmp_path, monkeypatch):
     monkeypatch.setattr(P, "checker_needs_rebuild", lambda repo: True)
     r = check_file(design_file(tmp_path), out_dir=str(tmp_path), audit=False)
-    assert r.warnings == ["chassis-check may be out of date with the Lean sources; run `lake build chassis-check`"]
+    assert r.warnings == ["fsae-check may be out of date with the Lean sources; run `lake build fsae-check`"]
 
 
 def test_lake_says_the_checker_is_current():
@@ -224,7 +224,7 @@ def test_audit_page(diagonals_off, manifest):
     p.feed(page)
     assert p.errors == [] and p.stack == [], p.errors[:5]
     assert len(p.ids) == len(set(p.ids))
-    assert "<title>Chassis audit: Untitled</title>" in page and "<script" not in page
+    assert "<title>FSAE audit: Untitled</title>" in page and "<script" not in page
     assert "1 rule fails" in page and diagonals_off.design_sha256 in page
     assert "2.497 mm away" in page
     for r in diagonals_off.rules("pass", "fail", "warning", "undetermined", "depends_on_interpretation"):

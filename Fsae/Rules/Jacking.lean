@@ -1,4 +1,4 @@
-import Chassis.Rules.Bodywork
+import Fsae.Rules.Bodywork
 
 /-!
 # VE.2.1.2 Jacking Point; IC.7.2.2 Exhaust Outlet
@@ -25,7 +25,7 @@ Readings (recommended, stated in the report):
   centre (x ≥ x_rear − 450); b: at most 600 above the ground.
 -/
 
-namespace Chassis
+namespace Fsae
 
 /-! ## The Jacking Point tube -/
 
@@ -290,4 +290,4 @@ def IC_7_2_2_b : CheckEntry where
       detail := s!"z = {fmt3 o.at_.z} mm (max 600)",
       value := some (ratF o.at_.z), bound := some (.atMost 600), unit := "mm" }
 
-end Chassis
+end Fsae

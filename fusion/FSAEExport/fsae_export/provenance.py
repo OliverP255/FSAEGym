@@ -14,8 +14,8 @@ import shutil
 import subprocess
 from typing import Dict, List, Optional
 
-SOURCE_DIRS = ("Chassis", "ChassisProofs")
-SOURCE_FILES = ("Chassis.lean", "ChassisProofs.lean", "Main.lean", "MainCheck.lean", "MainLayout.lean", "lakefile.toml",
+SOURCE_DIRS = ("Fsae", "FsaeProofs")
+SOURCE_FILES = ("Fsae.lean", "FsaeProofs.lean", "Main.lean", "MainCheck.lean", "MainLayout.lean", "lakefile.toml",
                 "lean-toolchain", "lake-manifest.json", "tools/ProofManifest.lean")
 
 
@@ -30,11 +30,11 @@ def default_repo() -> str:
 
 
 def checker_path(repo: str) -> str:
-    return os.path.join(repo, ".lake", "build", "bin", "chassis-check")
+    return os.path.join(repo, ".lake", "build", "bin", "fsae-check")
 
 
 def manifest_path(repo: str) -> str:
-    return os.path.join(repo, "ChassisProofs", "manifest.json")
+    return os.path.join(repo, "FsaeProofs", "manifest.json")
 
 
 def source_files(repo: str) -> List[str]:
@@ -97,14 +97,14 @@ def _lake() -> Optional[str]:
 
 
 def checker_needs_rebuild(repo: str) -> Optional[bool]:
-    """Ask Lake whether chassis-check is out of date with its sources
-    (`lake build chassis-check --no-build` exits non-zero if a build is needed).
+    """Ask Lake whether fsae-check is out of date with its sources
+    (`lake build fsae-check --no-build` exits non-zero if a build is needed).
     Content-based, so touching a file does not count. None if Lake is unavailable."""
     lake = _lake()
     if not lake:
         return None
     try:
-        p = subprocess.run([lake, "build", "chassis-check", "--no-build"], cwd=repo, capture_output=True,
+        p = subprocess.run([lake, "build", "fsae-check", "--no-build"], cwd=repo, capture_output=True,
                            text=True, timeout=120)
     except (OSError, subprocess.SubprocessError):
         return None
@@ -120,12 +120,12 @@ def staleness(repo: str, manifest: Optional[dict]) -> List[str]:
         # checker's own sources. Can only over-warn (a touched but unchanged file).
         exe = checker_path(repo)
         srcs = [os.path.join(repo, f) for f in source_files(repo)
-                if f.startswith("Chassis/") or f in ("Chassis.lean", "MainCheck.lean")]
+                if f.startswith("Fsae/") or f in ("Fsae.lean", "MainCheck.lean")]
         rebuild = bool(os.path.exists(exe) and srcs and os.path.getmtime(exe) < max(map(os.path.getmtime, srcs)))
     if rebuild:
-        out.append("chassis-check may be out of date with the Lean sources; run `lake build chassis-check`")
+        out.append("fsae-check may be out of date with the Lean sources; run `lake build fsae-check`")
     if manifest is None:
-        out.append("no proof manifest (ChassisProofs/manifest.json); run python3 tools/gen_proof_manifest.py")
+        out.append("no proof manifest (FsaeProofs/manifest.json); run python3 tools/gen_proof_manifest.py")
     elif manifest.get("sourceDigest") != source_digest(repo):
         out.append("the proof manifest does not match the Lean sources; run python3 tools/gen_proof_manifest.py "
                    "(proof names on the audit page may be out of date)")

@@ -1,8 +1,8 @@
-import ChassisProofs.Rules.Fuel
+import FsaeProofs.Rules.Fuel
 
 /-! # V.1.1.a/b, F.8.6.1: statements and proofs -/
 
-namespace Chassis
+namespace Fsae
 
 /-- A point of box `b` lies in tyre `w`'s open plan rectangle, above the wheel centre. -/
 def OverTyreP (b : Box) (w : Wheel) : Prop :=
@@ -111,4 +111,4 @@ theorem F_8_6_1.decides (d : Design) : Decides (F_8_6_1.decide d) (F_8_6_1.Spec 
     · simp only [List.all_eq_true, aheadOf, AheadP, Bool.not_eq_eq_eq_not, Bool.not_true, decide_eq_false_iff_not]
     · simp only [List.all_eq_true, aheadOf, AheadP, Bool.not_eq_eq_eq_not, Bool.not_true, decide_eq_false_iff_not]
 
-end Chassis
+end Fsae

@@ -1,4 +1,4 @@
-import ChassisProofs.Rules.Geometry
+import FsaeProofs.Rules.Geometry
 
 /-!
 # Batch E: the driver template (F.5.6.4.a–c, F.5.6.5), statements over ℝ and proofs
@@ -7,9 +7,9 @@ Everything is in side view, (x, z). The template's helmet is the side-view
 disk of radius 150 mm about the head circle's centre.
 -/
 
-namespace Chassis
+namespace Fsae
 
-open _root_.Chassis.Interval
+open _root_.Fsae.Interval
 
 /-! ## Side-view statements -/
 
@@ -449,4 +449,4 @@ theorem F_5_6_4_c.decides (d : Design) : Decides (F_5_6_4_c.decide d) (F_5_6_4_c
   Decides.withTemplate fun t =>
     Decides.imp (Decides.any fun _ _ => Decides.any fun pq _ => decides_forward d pq) (decides_rearSurface d t)
 
-end Chassis
+end Fsae

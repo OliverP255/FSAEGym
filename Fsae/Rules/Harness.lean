@@ -1,4 +1,4 @@
-import Chassis.Rules.Envelope
+import Fsae.Rules.Envelope
 
 /-!
 # T.2 Driver restraint system (harness mounting)
@@ -21,10 +21,10 @@ Readings (agreed with the team; the lap belt reading is the team's decision):
 
 Angles are compared exactly: 30° and 45° by squares, 10° and 20° by the
 triple-angle identities already used for F.5.8.3, and 25° through
-cos²75° = (2 − √3)/4. Statements and proofs: `ChassisProofs/Rules/Harness.lean`.
+cos²75° = (2 − √3)/4. Statements and proofs: `FsaeProofs/Rules/Harness.lean`.
 -/
 
-namespace Chassis
+namespace Fsae
 
 /-! ## Exact inclination tests (from vertical, of the side-view vector (dx, dz)) -/
 
@@ -253,4 +253,4 @@ def T_2_4_1 : CheckEntry where
         detail := if inPrimary d a.at_ then "within a Primary Structure tube"
           else "not within a Primary Structure tube's solid (a tab beyond the tube needs evidence)" }
 
-end Chassis
+end Fsae

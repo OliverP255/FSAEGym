@@ -4,8 +4,8 @@ The AI agent (or a person) marks up the Fusion model with attributes in the
 attribute group ``fsae``. Everything the exporter knows about the chassis comes
 from these attributes plus the geometry of the tagged entities.
 
-The constants here must match the Lean side (``Chassis/Design.lean`` and
-``Chassis/WellFormed.lean``); ``tests/python/test_contract_sync.py`` checks that.
+The constants here must match the Lean side (``Fsae/Design.lean`` and
+``Fsae/WellFormed.lean``); ``tests/python/test_contract_sync.py`` checks that.
 """
 
 from __future__ import annotations
@@ -43,13 +43,13 @@ CONSTRUCTIONS = ("tubeFrame",)
 CERT_UNITS = ("mm", "deg", "N", "kN", "g", "J", "kg", "MPa", "GPa", "s", "%")
 
 # The F.5.6.5 driver template: circle radii (mm) and centre distances (mm).
-# Mirror of `Chassis.Rules.Template`.
+# Mirror of `Fsae.Rules.Template`.
 TEMPLATE_PARTS = ("hip", "shoulder", "head")
 TEMPLATE_RADII = {"hip": Fraction(100), "shoulder": Fraction(100), "head": Fraction(150)}
 TEMPLATE_HIP_TO_SHOULDER = Fraction(490)
 TEMPLATE_SHOULDER_TO_HEAD = Fraction(280)
 
-# Plausibility limits (mm). Mirror of `Chassis.Limits`.
+# Plausibility limits (mm). Mirror of `Fsae.Limits`.
 COORD = Fraction(10000)
 MERGE_TOL = Fraction(1, 1000)
 OD_MIN, OD_MAX = Fraction(5), Fraction(150)

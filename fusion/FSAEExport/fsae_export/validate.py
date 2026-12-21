@@ -1,5 +1,5 @@
-"""Python mirror of the Lean checker (`Chassis/StrictJson.lean`,
-`Chassis/Parse.lean`, `Chassis/WellFormed.lean`).
+"""Python mirror of the Lean checker (`Fsae/StrictJson.lean`,
+`Fsae/Parse.lean`, `Fsae/WellFormed.lean`).
 
 The exporter runs this on its own output before writing, so a design that
 leaves Fusion is one Lean will accept. Lean stays the authority; the test suite

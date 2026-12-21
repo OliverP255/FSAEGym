@@ -1,4 +1,4 @@
-import Chassis.Rules.Geometry
+import Fsae.Rules.Geometry
 
 /-!
 # Batch E: the driver template (F.5.6.4, F.5.6.5)
@@ -21,7 +21,7 @@ vertical in side view). For a hoop that leans in side view these checks report
 undetermined.
 -/
 
-namespace Chassis
+namespace Fsae
 
 /-- Radius (mm) of the 300 mm head (with helmet) circle of F.5.6.5. -/
 def helmetRadius : Rat := 150
@@ -250,4 +250,4 @@ def F_5_6_4_c : CheckEntry where
                s!"Main Hoop's rear surface (x {fmtI rear}); a Main Hoop Brace runs forward",
              value := some gap, bound := some (.atLeast 0), unit := "mm" }]
 
-end Chassis
+end Fsae

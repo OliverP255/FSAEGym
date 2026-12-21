@@ -1,10 +1,10 @@
-import ChassisProofs.Real.Section
+import FsaeProofs.Real.Section
 
 /-!
 # Batch A proofs: tube sizes
 -/
 
-namespace Chassis
+namespace Fsae
 
 /-- F.3.2.1 for one member: steel meets the row's size, aluminium is permitted
 by the row; non-structural members are exempt (F.3.3.2). -/
@@ -73,4 +73,4 @@ theorem F_3_5_3_a.decides (d : Design) : Decides (F_3_5_3_a.decide d) (F_3_5_3_a
   refine Decides.all (fun m _ => Decides.ofBool ?_)
   cases hm : m.material <;> cases hr : m.role <;> simp [hm, hr]
 
-end Chassis
+end Fsae

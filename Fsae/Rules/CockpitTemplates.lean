@@ -1,4 +1,4 @@
-import Chassis.Rules.LapPosition
+import Fsae.Rules.LapPosition
 
 /-!
 # T.1.1 Cockpit Opening and T.1.2 Internal Cross Section templates
@@ -37,7 +37,7 @@ Readings (recommended; only passes are claimed, otherwise undetermined):
 * Clearance is shown exactly with separating planes.
 -/
 
-namespace Chassis
+namespace Fsae
 
 /-! ## Convex regions and obstacles -/
 
@@ -417,4 +417,4 @@ def T_1_2 : CheckEntry where
            detail := s!"no path found from x = {fmt3 xs} to {fmt3 xe} (heights every 10 mm, moving at most 20 mm per 20 mm); " ++
              s!"at one height the fewest blockers are at centre z = {fmt3 best.1}: " ++ ", ".intercalate best.2 }]
 
-end Chassis
+end Fsae

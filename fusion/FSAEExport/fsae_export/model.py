@@ -1,4 +1,4 @@
-"""Python mirror of the Lean `Design` (Chassis/Design.lean).
+"""Python mirror of the Lean `Design` (Fsae/Design.lean).
 
 Numbers are exact ``Decimal`` millimetres. Node references inside segments are
 indices into ``Design.nodes``, as in Lean.

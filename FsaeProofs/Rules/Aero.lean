@@ -1,12 +1,12 @@
-import ChassisProofs.Rules.Ground
-import ChassisProofs.Rules.Bodywork
-import ChassisProofs.Rules.Layout
+import FsaeProofs.Rules.Ground
+import FsaeProofs.Rules.Bodywork
+import FsaeProofs.Rules.Layout
 
 /-!
 # T.7 Bodywork and Aerodynamic Devices: statements and proofs
 -/
 
-namespace Chassis
+namespace Fsae
 
 /-! ## Regions over ℝ -/
 
@@ -326,4 +326,4 @@ theorem T_7_1_2.decides (d : Design) : Decides (T_7_1_2.decide d) (T_7_1_2.Spec 
 theorem T_7_1_3.decides (d : Design) : Decides (T_7_1_3.decide d) (T_7_1_3.Spec d) := Decides.unknown _
 theorem T_7_2_3.decides (d : Design) : Decides (T_7_2_3.decide d) (T_7_2_3.Spec d) := Decides.unknown _
 
-end Chassis
+end Fsae

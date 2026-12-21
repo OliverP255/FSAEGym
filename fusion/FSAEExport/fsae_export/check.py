@@ -14,7 +14,7 @@ On a file (no Fusion needed):
     python3 -m fsae_export.check design.json [--strict] [--audit audit.html] [--json]
 
 `check_rules` exports the design with the same exporter as FSAEExport, runs
-the Lean checker (`chassis-check --json`) on that exact file, and writes
+the Lean checker (`fsae-check --json`) on that exact file, and writes
 design.json, report.json and audit.html to `out_dir`. Every verdict comes from
 the Lean checker. This module only runs it and presents the report.
 
@@ -116,9 +116,9 @@ class CheckResult:
     exported: bool
     export_problems: List[str] = field(default_factory=list)
     export_warnings: List[str] = field(default_factory=list)
-    #: chassis-check JSON report (format 2), or None if nothing was checked
+    #: fsae-check JSON report (format 2), or None if nothing was checked
     report: Optional[dict] = None
-    #: chassis-check exit code: 0 no rule fails, 1 a "must" rule fails, 3 design rejected by the parser
+    #: fsae-check exit code: 0 no rule fails, 1 a "must" rule fails, 3 design rejected by the parser
     exit_code: Optional[int] = None
     #: parser errors, when the checker rejected the design (exit code 3)
     rejected: List[str] = field(default_factory=list)
@@ -253,29 +253,29 @@ class CheckResult:
 def _checker(repo: str) -> str:
     exe = P.checker_path(repo)
     if not os.path.exists(exe):
-        raise CheckerError(f"chassis-check is not built at {exe}. In {repo} run: lake build chassis-check")
+        raise CheckerError(f"fsae-check is not built at {exe}. In {repo} run: lake build fsae-check")
     return exe
 
 
 def run_checker(design_path: str, strict: bool = False, repo: Optional[str] = None,
                 timeout: float = 300) -> Tuple[int, Optional[dict], str]:
-    """Run `chassis-check --json` on a design.json. Returns (exit code, report, stderr)."""
+    """Run `fsae-check --json` on a design.json. Returns (exit code, report, stderr)."""
     repo = repo or P.default_repo()
     args = [_checker(repo), design_path, "--json"] + (["--strict"] if strict else [])
     try:
         p = subprocess.run(args, capture_output=True, text=True, timeout=timeout)
     except subprocess.TimeoutExpired:
-        raise CheckerError(f"chassis-check took longer than {timeout} s")
+        raise CheckerError(f"fsae-check took longer than {timeout} s")
     except OSError as e:
-        raise CheckerError(f"could not run chassis-check: {e}")
+        raise CheckerError(f"could not run fsae-check: {e}")
     if p.returncode == 3:
         return 3, None, p.stderr
     if p.returncode not in (0, 1):
-        raise CheckerError(f"chassis-check exited with {p.returncode}: {p.stderr.strip()}")
+        raise CheckerError(f"fsae-check exited with {p.returncode}: {p.stderr.strip()}")
     try:
         report = json.loads(p.stdout)
     except ValueError:
-        raise CheckerError("chassis-check did not print a JSON report")
+        raise CheckerError("fsae-check did not print a JSON report")
     if report.get("format") != "fsae-chassis-check" or report.get("formatVersion") != REPORT_FORMAT_VERSION:
         raise CheckerError(f"unexpected report format {report.get('format')!r} version {report.get('formatVersion')!r}")
     return p.returncode, report, p.stderr
@@ -355,7 +355,7 @@ def main(argv: Sequence[str]) -> int:
     import argparse
     ap = argparse.ArgumentParser(prog="python3 -m fsae_export.check", description=__doc__.split("\n")[0])
     ap.add_argument("design", help="design.json")
-    ap.add_argument("--strict", action="store_true", help="no input assumptions (chassis-check --strict)")
+    ap.add_argument("--strict", action="store_true", help="no input assumptions (fsae-check --strict)")
     ap.add_argument("--audit", help="write the audit page here (default: in the output folder)")
     ap.add_argument("--out-dir", help="folder for design.json, report.json, audit.html")
     ap.add_argument("--json", action="store_true", help="print the checker's JSON report instead of text")

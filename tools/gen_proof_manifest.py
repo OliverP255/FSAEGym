@@ -1,6 +1,6 @@
-"""Generate ChassisProofs/manifest.json: which proof backs each rule check.
+"""Generate FsaeProofs/manifest.json: which proof backs each rule check.
 
-Runs tools/ProofManifest.lean (which reads the elaborated `Chassis.verified`
+Runs tools/ProofManifest.lean (which reads the elaborated `Fsae.verified`
 list) and adds:
   * the source text of every Spec, so the audit page can show what is proved;
   * `sourceDigest`, a SHA-256 over the Lean sources, lakefile and toolchain,
@@ -40,7 +40,7 @@ def _mathlib_rev() -> str:
 
 
 def generate() -> dict:
-    subprocess.run(["lake", "build", "ChassisProofs"], cwd=ROOT, check=True, capture_output=True)
+    subprocess.run(["lake", "build", "FsaeProofs"], cwd=ROOT, check=True, capture_output=True)
     with tempfile.TemporaryDirectory() as tmp:
         out = os.path.join(tmp, "manifest.json")
         p = subprocess.run(["lake", "env", "lean", "tools/ProofManifest.lean"], cwd=ROOT,

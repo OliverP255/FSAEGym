@@ -1,11 +1,11 @@
-import Chassis.Rules.Basic
-import Chassis.Exact.Section
+import Fsae.Rules.Basic
+import Fsae.Exact.Section
 
 /-!
 # Batch A: tube sizes (F.3.2.1, F.3.4.1, F.3.5.3.a and the role rules that cite them)
 -/
 
-namespace Chassis
+namespace Fsae
 
 /-- The F.3.2.1 row for a member: its role's row, except that an upper side
 impact member with a bend falls under row f ("Bent Upper Side Impact Member"). -/
@@ -123,4 +123,4 @@ def F_3_5_3_a : CheckEntry where
     { subject := m.id, verdict := alWallTri m, detail := s!"aluminium wall {fmt3 m.profile.wall} mm",
       value := some (ratF m.profile.wall), bound := some (.atLeast 2), unit := "mm" }
 
-end Chassis
+end Fsae

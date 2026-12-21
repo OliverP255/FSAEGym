@@ -1,4 +1,4 @@
-import Chassis.Rules.Brakes
+import Fsae.Rules.Brakes
 
 /-!
 # F.9 fuel system location, IC.5.4 filler neck and sight tube
@@ -21,7 +21,7 @@ Readings (recommended, stated in the report):
   is ≥ 125 tall and entirely above the tank top.
 -/
 
-namespace Chassis
+namespace Fsae
 
 def fuelParts (d : Design) : List Part := partsWith d .fuelSystem
 def fuelOf (d : Design) (c : FuelComponent) : List Part := (fuelParts d).filter (·.fuelComponent == some c)
@@ -226,4 +226,4 @@ def IC_5_4_3 : CheckEntry where
           detail := s!"visible height {fmt3 (p.max.z - p.min.z)} mm (min 125), bottom z {fmt3 p.min.z} vs tank top {fmt3 t}" }
     | none => [{ subject := "sight tube", verdict := .unknown, detail := "no fuel tank box" }]
 
-end Chassis
+end Fsae

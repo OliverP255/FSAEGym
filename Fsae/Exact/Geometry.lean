@@ -1,12 +1,12 @@
-import Chassis.Design
-import Chassis.WellFormed
-import Chassis.Exact.Interval
+import Fsae.Design
+import Fsae.WellFormed
+import Fsae.Exact.Interval
 
 /-!
 # Exact geometry kit
 
 Rational computations behind the geometric rules. Each function here has a
-real counterpart in `ChassisProofs/Real/Geometry.lean` and a lemma linking the
+real counterpart in `FsaeProofs/Real/Geometry.lean` and a lemma linking the
 two, so a rule proof only has to combine them.
 
 Modelling (see `docs/formal-model.md`):
@@ -19,7 +19,7 @@ Modelling (see `docs/formal-model.md`):
   `k = √(1 − (t·e)²/|t|²)` for tangent `t`.
 -/
 
-namespace Chassis
+namespace Fsae
 
 /-- Tolerance for "a point lies on a tube's centreline" (mm). Same as the
 exporter's merge tolerance (`Limits.mergeTol`). -/
@@ -186,7 +186,7 @@ def bottomI (d : Design) (ms : List Member) : Interval :=
 def topEdgeMinI (d : Design) (ms : List Member) : Interval :=
   Interval.scale (-1) (pairsSupI d .down (membersPairs (-1) ms))
 
-/-! ## Angles (exact tests; see `ChassisProofs/Bridge/Angle.lean`) -/
+/-! ## Angles (exact tests; see `FsaeProofs/Bridge/Angle.lean`) -/
 
 /-- Inclination from vertical of the side-view vector (dx, dz) is less than 10°. -/
 def within10 (dx dz : Rat) : Bool :=
@@ -217,4 +217,4 @@ def lineAngleDeg (u v : Vec3) : Float :=
   let n := Float.sqrt (ratToFloat u.normSq * ratToFloat v.normSq)
   if n == 0 then 0 else Float.acos (if c / n > 1 then 1 else c / n) * 180 / 3.141592653589793
 
-end Chassis
+end Fsae

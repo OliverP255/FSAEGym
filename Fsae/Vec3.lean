@@ -5,7 +5,7 @@ All geometry is over `Rat`, so every comparison made by the checker is exact.
 Lengths are millimetres. Vehicle axes: x forward, y left, z up, ground at z = 0.
 -/
 
-namespace Chassis
+namespace Fsae
 
 structure Vec3 where
   x : Rat
@@ -43,4 +43,4 @@ def circumcentre (a b c : Vec3) : Vec3 :=
 /-- Approximate conversion for human-readable messages only. Never used in a check. -/
 def ratToFloat (q : Rat) : Float := Float.ofInt q.num / Float.ofNat q.den
 
-end Chassis
+end Fsae

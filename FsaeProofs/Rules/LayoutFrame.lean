@@ -1,5 +1,5 @@
-import ChassisProofs.Rules.Layout
-import ChassisProofs.Rules.Geometry
+import FsaeProofs.Rules.Layout
+import FsaeProofs.Rules.Geometry
 
 /-!
 # Layout and frame together: statements and proofs
@@ -11,7 +11,7 @@ pedal box and the centreline's bounding box; a fail from a witness pair of
 points that the check found and verified.
 -/
 
-namespace Chassis
+namespace Fsae
 
 /-! ## Boxes and centrelines -/
 
@@ -194,4 +194,4 @@ theorem F_8_4_3.decides (d : Design) : Decides (F_8_4_3.decide d) (F_8_4_3.Spec 
         (fun _ => Decides.unknown (HasDiagonal d))) (fun _ => hy)).congr
       (by by_cases hn : NeedsDiagonal d <;> by_cases hd : HasDiagonal d <;> simp [hn, hd, hne])
 
-end Chassis
+end Fsae

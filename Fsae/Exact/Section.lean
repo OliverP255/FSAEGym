@@ -1,5 +1,5 @@
-import Chassis.Design
-import Chassis.Exact.Interval
+import Fsae.Design
+import Fsae.Exact.Interval
 
 /-!
 # Tube section properties (F.3.4.1)
@@ -10,7 +10,7 @@ the second moment is the same about every centroidal axis, so "about the weakest
 axis" (F.1.16) needs no extra care.
 -/
 
-namespace Chassis
+namespace Fsae
 
 namespace Section
 
@@ -82,4 +82,4 @@ def f321Aluminum : Char → Bool
   | 'g' | 'h' | 'k' => false
   | _ => true
 
-end Chassis
+end Fsae

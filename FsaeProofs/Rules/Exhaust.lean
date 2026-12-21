@@ -1,4 +1,4 @@
-import ChassisProofs.Rules.Fluids
+import FsaeProofs.Rules.Fluids
 
 /-!
 # Exhaust protection (IC.7) and thermal protection (T.1.6): statements and proofs
@@ -7,7 +7,7 @@ import ChassisProofs.Rules.Fluids
 an air gap of at least 25 mm is `625 ≤ boxGap2 a b`.
 -/
 
-namespace Chassis
+namespace Fsae
 
 /-! ## IC.7.1.1 -/
 
@@ -88,4 +88,4 @@ theorem IC_7_2_4.decides (d : Design) : Decides (IC_7_2_4.decide d) (IC_7_2_4.Sp
 theorem IC_7_3_2.decides (d : Design) : Decides (IC_7_3_2.decide d) (IC_7_3_2.Spec d) := Decides.unknown _
 theorem IC_7_4.decides (d : Design) : Decides (IC_7_4.decide d) (IC_7_4.Spec d) := Decides.unknown _
 
-end Chassis
+end Fsae

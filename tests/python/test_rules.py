@@ -1,4 +1,4 @@
-"""chassis-check against the reference frame, deliberate mutants, rule
+"""fsae-check against the reference frame, deliberate mutants, rule
 boundaries, and the AI agent's own hand-computed margins.
 
 Each mutant changes one thing in the reference frame (refframe.py) and
@@ -18,12 +18,12 @@ import pytest
 import refframe
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-CHECK = os.path.join(ROOT, ".lake", "build", "bin", "chassis-check")
+CHECK = os.path.join(ROOT, ".lake", "build", "bin", "fsae-check")
 
 
 @pytest.fixture(scope="session")
 def checker():
-    subprocess.run(["lake", "build", "chassis-check"], cwd=ROOT, check=True, capture_output=True)
+    subprocess.run(["lake", "build", "fsae-check"], cwd=ROOT, check=True, capture_output=True)
 
     def run(text, *extra):
         with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:

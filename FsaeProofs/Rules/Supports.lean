@@ -1,12 +1,12 @@
-import ChassisProofs.Rules.Triangulation
-import ChassisProofs.Rules.Geometry
-import ChassisProofs.Bridge.Surface
+import FsaeProofs.Rules.Triangulation
+import FsaeProofs.Rules.Geometry
+import FsaeProofs.Bridge.Surface
 
 /-!
 # Front bulkhead supports (F.6.2.3.a–c), F.6.3.5, F.6.5.2, F.5.2.3: statements and proofs
 -/
 
-namespace Chassis
+namespace Fsae
 
 open Interval
 
@@ -165,4 +165,4 @@ theorem F_5_2_3.decides (d : Design) : Decides (F_5_2_3.decide d) (F_5_2_3.Spec 
     exact ⟨⟨hm, hs⟩, hn⟩
   · exact Decides.unknown _
 
-end Chassis
+end Fsae

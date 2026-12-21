@@ -1,4 +1,4 @@
-import ChassisProofs.Rules.Aero
+import FsaeProofs.Rules.Aero
 
 /-!
 # Shutdown Circuit (IC.9, T.3.3, T.9.4): statements and proofs
@@ -9,7 +9,7 @@ counting when `cOn`. It is the least relation closed under the rules, so a net
 is live exactly when some chain of conductors reaches it from a source.
 -/
 
-namespace Chassis
+namespace Fsae
 
 inductive Live (c : Circuit) (closed : String → Bool) (rOn cOn : Bool) : String → Prop
   | src {s : CSource} : s ∈ c.sources → Live c closed rOn cOn s.positive
@@ -410,4 +410,4 @@ theorem IC_9_1_3.decides (d : Design) : Decides (IC_9_1_3.decide d) (IC_9_1_3.Sp
 theorem T_9_4_2.decides (d : Design) : Decides (T_9_4_2.decide d) (T_9_4_2.Spec d) := Decides.unknown _
 theorem T_9_4_3_a.decides (d : Design) : Decides (T_9_4_3_a.decide d) (T_9_4_3_a.Spec d) := Decides.unknown _
 
-end Chassis
+end Fsae

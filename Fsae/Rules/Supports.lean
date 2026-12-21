@@ -1,5 +1,5 @@
-import Chassis.Rules.Triangulation
-import Chassis.Rules.Geometry
+import Fsae.Rules.Triangulation
+import Fsae.Rules.Geometry
 
 /-!
 # Front bulkhead supports (F.6.2.3.a–c), F.6.3.5, F.6.5.2, F.5.2.3
@@ -12,7 +12,7 @@ meets the bulkhead. "The top of" a member at an end is the top of its cross
 section there (the circle of its radius normal to its axis).
 -/
 
-namespace Chassis
+namespace Fsae
 
 def upperFBS (d : Design) (sd : Side) : Option Member := highestBy d (membersOn d .frontBulkheadSupport sd)
 def lowerFBS (d : Design) (sd : Side) : Option Member := lowestBy d (membersOn d .frontBulkheadSupport sd)
@@ -169,4 +169,4 @@ def F_5_2_3 : CheckEntry where
       [({ subject := "frame", verdict := .yes, detail := "every structural member other than the Roll Hoops is straight" } : Finding)]
     else bent.map fun m => { subject := m.id, verdict := .unknown, detail := "bent, or not shown straight" }
 
-end Chassis
+end Fsae

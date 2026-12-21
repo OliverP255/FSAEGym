@@ -1,23 +1,23 @@
-import Chassis.Rules.Sizes
-import Chassis.Rules.Geometry
-import Chassis.Rules.Structure
-import Chassis.Rules.Triangulation
-import Chassis.Rules.Supports
-import Chassis.Rules.Template
-import Chassis.RuleText
+import Fsae.Rules.Sizes
+import Fsae.Rules.Geometry
+import Fsae.Rules.Structure
+import Fsae.Rules.Triangulation
+import Fsae.Rules.Supports
+import Fsae.Rules.Template
+import Fsae.RuleText
 
 /-!
 # The rule catalogue
 
 `allChecks` is every formal rule check the command runs. Each one has a proof
-in `ChassisProofs` (`ChassisProofs/Verified.lean` checks the list matches).
+in `FsaeProofs` (`FsaeProofs/Verified.lean` checks the list matches).
 
 `rows` gives a status for rules that are deliberately not checked here, with
 the reason. Any rule id in scope that is in neither list is reported as
 "not yet formalised".
 -/
 
-namespace Chassis
+namespace Fsae
 
 def allChecks : List CheckEntry := [
   -- A. tube sizes
@@ -131,4 +131,4 @@ def ruleText (id : String) : String := ((ruleTexts.find? (·.1 == id)).map (·.2
 /-- Ids that have sub-rules in the extract (their own text is a lead-in). -/
 def hasChildren (id : String) : Bool := ruleTexts.any fun (j, _) => j.startsWith (id ++ ".")
 
-end Chassis
+end Fsae

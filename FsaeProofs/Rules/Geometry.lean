@@ -1,10 +1,10 @@
-import ChassisProofs.Rules.Common
+import FsaeProofs.Rules.Common
 
 /-!
 # Batches B, C and V.1: statements over ℝ and proofs
 -/
 
-namespace Chassis
+namespace Fsae
 
 open Interval
 
@@ -721,4 +721,4 @@ def V_1_4_2_should.Spec (d : Design) : Prop := GroundP d 75
 theorem V_1_4_2_should.decides (d : Design) : Decides (V_1_4_2_should.decide d) (V_1_4_2_should.Spec d) :=
   decides_ground d 75
 
-end Chassis
+end Fsae

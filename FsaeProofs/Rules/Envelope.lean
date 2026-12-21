@@ -1,4 +1,4 @@
-import ChassisProofs.Rules.Cockpit
+import FsaeProofs.Rules.Cockpit
 
 /-!
 # IC.1.2: statement and proof
@@ -9,7 +9,7 @@ sets in ℝ². A pass is proved from triangles of points that lie in the envelop
 a fail from a line separating a corner from every point of the envelope.
 -/
 
-namespace Chassis
+namespace Fsae
 
 def P2.toR (p : P2) : ℝ × ℝ := ((p.u : ℝ), (p.v : ℝ))
 
@@ -495,4 +495,4 @@ theorem IC_1_2.decides (d : Design) : Decides (IC_1_2.decide d) (IC_1_2.Spec d) 
         exact ⟨fun _ hx hy hz => absurd ⟨hx, hy, hz⟩ hne', (fun e => nomatch e)⟩
     exact (Decides.all item).congr ⟨fun h _ _ => h, fun h => h hm' hw'⟩
 
-end Chassis
+end Fsae

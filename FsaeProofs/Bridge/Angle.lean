@@ -1,4 +1,4 @@
-import ChassisProofs.Decides
+import FsaeProofs.Decides
 
 /-!
 # Exact angle tests
@@ -12,7 +12,7 @@ cos 30° = √3/2 and cos 60° = 1/2 are known exactly, and t ↦ 4t³ − 3t is
 increasing on [1/2, 1], so "θ < 10°" becomes a polynomial condition on cos θ.
 -/
 
-namespace Chassis
+namespace Fsae
 
 open Real
 
@@ -318,4 +318,4 @@ theorem lineAngleGe30_iff {uv uu vv : ℝ} (huu : 0 < uu) (hvv : 0 < vv) (hcs : 
       rw [sq_abs, mul_pow, hden2, div_pow, Real.sq_sqrt (by norm_num)]; nlinarith
     exact le_of_pow_le_pow_left₀ (by norm_num) (by positivity) h2
 
-end Chassis
+end Fsae

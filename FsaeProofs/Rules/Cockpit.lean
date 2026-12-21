@@ -1,4 +1,4 @@
-import ChassisProofs.Rules.LayoutFrame
+import FsaeProofs.Rules.LayoutFrame
 
 /-!
 # T.1.4.4, T.9.2.1, T.1.5.1, T.9.3.1.b: statements and proofs
@@ -8,7 +8,7 @@ Heights are compared with the proved surface extremes of the frame tubes
 the radius of the centreline, in the plane normal to it.
 -/
 
-namespace Chassis
+namespace Fsae
 
 theorem Tri.all_yes {l : List α} {f : α → Tri} (h : Tri.all l f = .yes) : ∀ x ∈ l, f x = .yes := by
   induction l with
@@ -143,4 +143,4 @@ def T_9_3_1_b.Spec (_ : Design) : Prop := True
 
 theorem T_9_3_1_b.decides (d : Design) : Decides (T_9_3_1_b.decide d) (T_9_3_1_b.Spec d) := Decides.unknown _
 
-end Chassis
+end Fsae

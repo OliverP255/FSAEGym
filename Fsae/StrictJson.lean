@@ -17,7 +17,7 @@ one written plainly, so it could hide a duplicate, and no `design.json` key
 needs an escape.
 -/
 
-namespace Chassis.StrictJson
+namespace Fsae.StrictJson
 
 /-- Largest accepted input (bytes). -/
 def maxBytes : Nat := 5000000
@@ -102,4 +102,4 @@ def scan (s : String) : Except String Unit :=
     let cs := s.toList
     go cs.length cs []
 
-end Chassis.StrictJson
+end Fsae.StrictJson

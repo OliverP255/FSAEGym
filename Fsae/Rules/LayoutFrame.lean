@@ -1,4 +1,4 @@
-import Chassis.Rules.Layout
+import Fsae.Rules.Layout
 
 /-!
 # Rules that need the layout and the frame together
@@ -6,7 +6,7 @@ import Chassis.Rules.Layout
 `layout-check LAYOUT --frame DESIGN` merges a frame (`design.json`: nodes,
 members, steering wheel) with a layout (wheels, driver template, parts, points).
 These checks read both. Each one's statement and proof is in
-`ChassisProofs/Rules/LayoutFrame.lean`.
+`FsaeProofs/Rules/LayoutFrame.lean`.
 
 Front Bulkhead structure (F.8.6.3.b) is every member with role `frontBulkhead`
 or `frontBulkheadDiagonal`. Clearance is measured to the tube's outside: a round
@@ -14,7 +14,7 @@ tube is every point within `od / 2` of its centreline. Square tubes and bent
 bulkhead members are not formalised here and give "undetermined".
 -/
 
-namespace Chassis
+namespace Fsae
 
 def bulkheadStructure (d : Design) : List Member := d.withRoles [.frontBulkhead, .frontBulkheadDiagonal]
 
@@ -759,4 +759,4 @@ def V_3_1_1 : CheckEntry where
         value := some (ratF travel), bound := some (.atLeast 50), unit := "mm" }
 
 
-end Chassis
+end Fsae

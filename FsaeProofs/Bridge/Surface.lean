@@ -1,10 +1,10 @@
-import ChassisProofs.Bridge.Geometry
+import FsaeProofs.Bridge.Geometry
 
 /-!
 # Surface extremes: the checker's intervals contain the real values
 -/
 
-namespace Chassis
+namespace Fsae
 
 open Interval
 
@@ -260,4 +260,4 @@ theorem holds_topEdgeMinI (d : Design) (ms : List Member) : Holds (topEdgeMinI d
 theorem holds_swTop (sw : SteeringWheel) : Holds sw.topI sw.topR := holds_edgeI _ _ _ _
 theorem holds_swFront (sw : SteeringWheel) : Holds sw.frontI sw.frontR := holds_edgeI _ _ _ _
 
-end Chassis
+end Fsae

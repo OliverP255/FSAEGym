@@ -1,5 +1,5 @@
 import Mathlib
-import Chassis
+import Fsae
 
-/-! Shared imports for the proof library. `Chassis` (the executable checker)
-never imports Mathlib; only `ChassisProofs` does. -/
+/-! Shared imports for the proof library. `Fsae` (the executable checker)
+never imports Mathlib; only `FsaeProofs` does. -/

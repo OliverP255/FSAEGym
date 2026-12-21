@@ -1,19 +1,19 @@
-import Chassis.Design
-import Chassis.WellFormed
-import Chassis.Exact.Tri
-import Chassis.Exact.Interval
+import Fsae.Design
+import Fsae.WellFormed
+import Fsae.Exact.Tri
+import Fsae.Exact.Interval
 
 /-!
 # Rule checks: shared types
 
 A `CheckEntry` is one formal reading of one rule: a three-valued decision
 procedure plus human-readable findings. Its correctness (`yes` ⇒ the rule's
-statement over ℝ holds, `no` ⇒ it fails) is proved in `ChassisProofs`, and
-`ChassisProofs/Verified.lean` checks that every entry in `allChecks` has such a
+statement over ℝ holds, `no` ⇒ it fails) is proved in `FsaeProofs`, and
+`FsaeProofs/Verified.lean` checks that every entry in `allChecks` has such a
 proof. The findings are for people and play no part in the verdict.
 -/
 
-namespace Chassis
+namespace Fsae
 
 inductive Modality where
   | must | should
@@ -113,4 +113,4 @@ def Member.hasArc (m : Member) : Bool :=
 
 def Member.isStructural (m : Member) : Bool := m.role != .nonStructural
 
-end Chassis
+end Fsae

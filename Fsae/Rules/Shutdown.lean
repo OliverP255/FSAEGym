@@ -1,4 +1,4 @@
-import Chassis.Rules.Aero
+import Fsae.Rules.Aero
 
 /-!
 # Shutdown Circuit: IC.9, T.3.3, T.9.4
@@ -16,7 +16,7 @@ set contains every other state's. "Disconnect power to" a load: its supply net
 is not live.
 -/
 
-namespace Chassis
+namespace Fsae
 
 /-! ## Live nets -/
 
@@ -339,4 +339,4 @@ def T_9_4_2 : CheckEntry := evidenceEntry "T.9.4.2"
   "the Inertia Switch is a resettable automotive crash sensor, rigidly attached and removable to test: evidence"
 def T_9_4_3_a : CheckEntry := evidenceEntry "T.9.4.3.a" "the Inertia Switch trigger deceleration (8 g to 11 g): evidence"
 
-end Chassis
+end Fsae

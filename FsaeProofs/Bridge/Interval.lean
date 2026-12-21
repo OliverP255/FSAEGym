@@ -1,14 +1,14 @@
-import ChassisProofs.Decides
+import FsaeProofs.Decides
 
 /-!
 # Intervals contain what they claim
 
 `Interval.Holds I x` says the real number `x` lies in `I`. Each constructor in
-`Chassis/Exact/Interval.lean` gets a lemma here, and each comparison returns a
+`Fsae/Exact/Interval.lean` gets a lemma here, and each comparison returns a
 `Decides`.
 -/
 
-namespace Chassis.Interval
+namespace Fsae.Interval
 
 /-- The real number `x` lies in the interval. -/
 def Holds (I : Interval) (x : ℝ) : Prop := (I.lo : ℝ) ≤ x ∧ x ≤ (I.hi : ℝ)
@@ -162,4 +162,4 @@ theorem decides_leI {I J : Interval} {x y : ℝ} (hx : Holds I x) (hy : Holds J 
         linarith [hx.1, hy.2]
       · simp at e
 
-end Chassis.Interval
+end Fsae.Interval

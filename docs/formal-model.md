@@ -1,15 +1,15 @@
 # The formal model: what is proved, what is assumed, what is out of scope
 
-This is for a reviewer who wants to know what a `pass` from `chassis-check` actually guarantees. It covers the chain from the CAD model to a verdict, the mathematics each rule is stated in, the input assumptions, and the rules this tool does not settle.
+This is for a reviewer who wants to know what a `pass` from `fsae-check` actually guarantees. It covers the chain from the CAD model to a verdict, the mathematics each rule is stated in, the input assumptions, and the rules this tool does not settle.
 
 ## 1. What a verdict means
 
 Every formalised rule reading is a pair:
 
-- a **check**, `decide : Design → Tri`, computed with exact rational arithmetic in `Chassis/` (no Mathlib, compiled into `chassis-check`);
-- a **statement**, `Spec : Design → Prop`, written over the real numbers in `ChassisProofs/`.
+- a **check**, `decide : Design → Tri`, computed with exact rational arithmetic in `Fsae/` (no Mathlib, compiled into `fsae-check`);
+- a **statement**, `Spec : Design → Prop`, written over the real numbers in `FsaeProofs/`.
 
-Each pair comes with a proof of `Decides (decide d) (Spec d)` for every design `d` (`ChassisProofs/Decides.lean`):
+Each pair comes with a proof of `Decides (decide d) (Spec d)` for every design `d` (`FsaeProofs/Decides.lean`):
 
 ```lean
 structure Decides (t : Tri) (P : Prop) : Prop where
@@ -23,7 +23,7 @@ So:
 - **fail** (`no`) means it is false;
 - **undetermined** (`unknown`) promises nothing. The checker returns it when an interval enclosure is too wide to decide, or when a rule is formalised only for a case the design is not in. It is never reported as a pass.
 
-`ChassisProofs/Verified.lean` lists every check with its `Spec` and proof, as `VerifiedRule`s. The theorem `all_checks_verified : verified.map (·.entry) = allChecks` holds by `rfl`, so the list of checks that `chassis-check` runs is exactly the list of proved ones. No check can be added to the binary without a proof.
+`FsaeProofs/Verified.lean` lists every check with its `Spec` and proof, as `VerifiedRule`s. The theorem `all_checks_verified : verified.map (·.entry) = allChecks` holds by `rfl`, so the list of checks that `fsae-check` runs is exactly the list of proved ones. No check can be added to the binary without a proof.
 
 `VerifiedRule.sound` and `VerifiedRule.refute` state the two directions for any rule in that list.
 
@@ -38,7 +38,7 @@ Fusion model ──fsae_export──► design.json ──parser + gate──►
 |---|---|
 | Fusion's API reports the model faithfully | **trusted**. Run `fusion/FSAESelfTest` in real Fusion to check the stand-in matches. |
 | The exporter turns tagged sketch curves into design.json | **tested** against a stand-in Fusion API (round trips, determinism, every tagging error). Not proved. |
-| JSON is read exactly (decimals as fractions) | **trusted**: Lean's JSON parser, plus a strict pre-scan (`Chassis/StrictJson.lean`). |
+| JSON is read exactly (decimals as fractions) | **trusted**: Lean's JSON parser, plus a strict pre-scan (`Fsae/StrictJson.lean`). |
 | The well-formedness gate | **proved**: `diagnose_eq_nil_iff` says the error list is empty exactly when `Design.WellFormed` holds. Every check runs only on a design that passed the gate. |
 | Each rule check | **proved**, as in section 1. |
 | Margins, measured values, text, the audit page | **presentation**. Values are floating-point approximations for reading. The verdicts are exact. |
@@ -47,14 +47,14 @@ The design file is the trust boundary. Every proof is about the design exactly a
 
 ## 3. The design
 
-`Chassis/Design.lean`, documented for users in `docs/design-json.md`.
+`Fsae/Design.lean`, documented for users in `docs/design-json.md`.
 
 - **Units and axes**: millimetres. x forward, y left, z up, and the ground is z = 0.
 - **Nodes**: points.
 - **Members**: one continuous tube each, as a chain of segments. A segment is a straight `line a b` or a circular `arc a v b` (from `a` through via point `v` to `b`). A member has a role (`mainHoop`, `frontHoopBrace`, …), a material and a section (round or square; outside size and wall).
 - **Optional data**: a steering wheel (its outer circle), four wheels, a driver template (section 7) and certificates. The parser accepts certificates, but no rule uses them yet.
 
-**Well-formed** (`Chassis/WellFormed.lean`) means:
+**Well-formed** (`Fsae/WellFormed.lean`) means:
 
 - references resolve, ids are unique and every coordinate is in range;
 - every member is a smooth, open, non-self-visiting chain (joins turn by at most arcsin 0.001);
@@ -64,7 +64,7 @@ The rules rely on these facts. For example, an arc always has a well-defined cir
 
 ## 4. The geometry, over the reals
 
-`ChassisProofs/Real/Geometry.lean` is the model a reviewer should read. Its docstring is the summary:
+`FsaeProofs/Real/Geometry.lean` is the model a reviewer should read. Its docstring is the summary:
 
 - **Line segment**: every point a + t(b − a), 0 ≤ t ≤ 1.
 - **Arc**: every point on the circle through a, v, b on v's side of the chord ab, plus a and b.
@@ -72,7 +72,7 @@ The rules rely on these facts. For example, an arc always has a well-defined cir
 - **Tube surface**: the union of the cross-section circles of radius od/2, centred on the centreline and normal to its tangent. "Top-most surface", "lowest point" and "rear surface" are suprema or infima of one coordinate over this surface (`supOver`, `topR`, `bottomR`).
 - **Side view**: the projection onto the x–z plane. A side-view angle is the angle of the projected tangent. It is exact for straight tubes and for bends in a plane containing y. Other bends give undetermined.
 
-**How the checks stay exact.** Positions are rationals, so lengths, comparisons and dot products are computed exactly. Square roots (tube extremes, distances) are enclosed in rational intervals (`Chassis/Exact/Interval.lean`), and each enclosure is proved to contain the real value (`ChassisProofs/Bridge/`). A comparison is decided only if the interval lies wholly on one side; otherwise the result is undetermined.
+**How the checks stay exact.** Positions are rationals, so lengths, comparisons and dot products are computed exactly. Square roots (tube extremes, distances) are enclosed in rational intervals (`Fsae/Exact/Interval.lean`), and each enclosure is proved to contain the real value (`FsaeProofs/Bridge/`). A comparison is decided only if the interval lies wholly on one side; otherwise the result is undetermined.
 
 **Example**: F.5.8.4, the Main Hoop's inside width at its base.
 
@@ -97,14 +97,14 @@ A rule's text often allows more than one formal statement. Each one is a **readi
 | not yet formalised | geometry could settle it, but no check exists yet |
 | information / see sub-rules | definitions and headings |
 
-`chassis-check` exits 0 if no rule fails, 1 if a "must" rule fails, 2 on a usage or file error, and 3 if the design is rejected as not well-formed.
+`fsae-check` exits 0 if no rule fails, 1 if a "must" rule fails, 2 on a usage or file error, and 3 if the design is rejected as not well-formed.
 
 ## 6. Input assumptions
 
 CAD exports carry rounding noise of about 10⁻¹³ mm. Some rules are formalised only for exact configurations, such as a hoop lying exactly in a front-view plane. Noise would make those rules undetermined, though the designer drew the exact configuration. The checker never loosens a rule's statement to absorb it. Instead it moves the design's points, by an amount it states and proves, and says so.
 
 1. **Order of checking.** The checker first checks the design exactly as exported. It then checks `idealise d`. A rule's verdict is taken from `idealise d` only if the two differ. Such a rule is reported as `[under A-…; as exported: <status>]`, and every other result is for the exported design. `--strict` (or `check_rules(strict=True)`) turns this off.
-2. **A-FRONT-PLANE** (`Chassis/Idealise.lean`, `frontSnap`). If all of a Main Hoop's or Front Hoop's centreline points (nodes and bend via points) lie within 10⁻⁹ mm of one plane x = x0, they are moved onto it, in x only. x0 is the x most of them already have. Nodes are shared, so a tube that ends at a moved node moves with it. `frontSnap_close` proves that only node and via x coordinates change, each by at most 10⁻⁹ mm, and nothing else.
+2. **A-FRONT-PLANE** (`Fsae/Idealise.lean`, `frontSnap`). If all of a Main Hoop's or Front Hoop's centreline points (nodes and bend via points) lie within 10⁻⁹ mm of one plane x = x0, they are moved onto it, in x only. x0 is the x most of them already have. Nodes are shared, so a tube that ends at a moved node moves with it. `frontSnap_close` proves that only node and via x coordinates change, each by at most 10⁻⁹ mm, and nothing else.
 3. **A-LATERAL-PLANE** (`lateralSnap`). This runs after A-FRONT-PLANE. A bend whose via point is within 10⁻⁹ mm of the plane through its ends that contains y has its via point moved onto that plane. Three theorems cover it:
    - `lateralSnap_close`: only via points move, each by at most 10⁻⁹ mm.
    - `idealiseSeg_lateral`: the moved bend lies exactly in that plane.
@@ -131,14 +131,14 @@ F.5.6.4 to F.5.6.6 refer to the 95th percentile male template. The design may in
 
 **Proof files:**
 
-- `ChassisProofs/Rules/*.lean`: the specs and decision proofs for each formalised reading (51 at present).
-- `ChassisProofs/Verified.lean`: ties them to the checker.
-- `ChassisProofs/Idealise.lean`: the input assumptions.
-- `ChassisProofs/Bridge/`: interval and surface enclosures.
+- `FsaeProofs/Rules/*.lean`: the specs and decision proofs for each formalised reading (51 at present).
+- `FsaeProofs/Verified.lean`: ties them to the checker.
+- `FsaeProofs/Idealise.lean`: the input assumptions.
+- `FsaeProofs/Bridge/`: interval and surface enclosures.
 
-**Hygiene.** `tools/check_proofs.sh` builds the proofs and fails on any `sorry`, `admit`, `native_decide`, `axiom`, `implemented_by` or `@[extern]` in the sources. It prints the axioms of the framework theorems and fails on anything beyond Lean's standard three (`propext`, `Classical.choice`, `Quot.sound`). It also checks that `ChassisProofs/manifest.json` matches the sources.
+**Hygiene.** `tools/check_proofs.sh` builds the proofs and fails on any `sorry`, `admit`, `native_decide`, `axiom`, `implemented_by` or `@[extern]` in the sources. It prints the axioms of the framework theorems and fails on anything beyond Lean's standard three (`propext`, `Classical.choice`, `Quot.sound`). It also checks that `FsaeProofs/manifest.json` matches the sources.
 
-**The manifest** is generated from the elaborated `Chassis.verified` term (`tools/gen_proof_manifest.py`). It records, for each check, its spec's name, file, line and source, its theorem, and that theorem's axioms. The audit page cites proofs from it. A source digest marks it stale when any Lean file changes.
+**The manifest** is generated from the elaborated `Fsae.verified` term (`tools/gen_proof_manifest.py`). It records, for each check, its spec's name, file, line and source, its theorem, and that theorem's axioms. The audit page cites proofs from it. A source digest marks it stale when any Lean file changes.
 
 ## 9. Trusted, not proved
 
@@ -150,7 +150,7 @@ F.5.6.4 to F.5.6.6 refer to the 95th percentile male template. The design may in
 
 ## 10. Out of scope (for now)
 
-- **Not yet formalised** (32 rule entries). Most need a model of triangulation or of "supported" (F.5.2.3, F.5.6.2, F.5.6.3, F.6.2.3.a–d, F.6.3.3's triangulated-node branch, F.6.5.2). The rest are vehicle-level dimensions (V.1.1, V.1.3.1, V.1.4.1, V.1.4.3). The catalogue in `Chassis/Catalogue.lean` gives the reason for each.
+- **Not yet formalised** (32 rule entries). Most need a model of triangulation or of "supported" (F.5.2.3, F.5.6.2, F.5.6.3, F.6.2.3.a–d, F.6.3.3's triangulated-node branch, F.6.5.2). The rest are vehicle-level dimensions (V.1.1, V.1.3.1, V.1.4.1, V.1.4.3). The catalogue in `Fsae/Catalogue.lean` gives the reason for each.
 - **Needs evidence** (76 rule entries): welding and joining, material properties and certificates, structural equivalency, inspection holes, and everything about components that are not frame tubes.
 - **Known formalisation limits**, all reported as undetermined:
   - F.5.6.4.a–c with a leaning Main Hoop or Front Hoop;
@@ -162,7 +162,7 @@ F.5.6.4 to F.5.6.6 refer to the 95th percentile male template. The design may in
 
 ## 11. The car layout, before the frame exists
 
-`layout-check` (`MainLayout.lean`, `Chassis/Layout.lean`) reads a car layout such as `examples/car-layout/layout.json`: wheels, the 95th percentile template's side-view centres, components as axis-aligned boxes, and points. It becomes a `Design` with no nodes or members. Only `layoutChecks` run, and each has a proof. `layout_checks_verified` (by `rfl`) ties them to `layoutVerified`, and V.1.2 and V.1.3.2 are the frame checker's own checks. Rules read a box or point only through its `role` and typed fields (`material`, `construction`, `kind`, `covers`), never its name. Rules that need the frame are listed as waiting for it, with what they need.
+`layout-check` (`MainLayout.lean`, `Fsae/Layout.lean`) reads a car layout such as `examples/car-layout/layout.json`: wheels, the 95th percentile template's side-view centres, components as axis-aligned boxes, and points. It becomes a `Design` with no nodes or members. Only `layoutChecks` run, and each has a proof. `layout_checks_verified` (by `rfl`) ties them to `layoutVerified`, and V.1.2 and V.1.3.2 are the frame checker's own checks. Rules read a box or point only through its `role` and typed fields (`material`, `construction`, `kind`, `covers`), never its name. Rules that need the frame are listed as waiting for it, with what they need.
 
 | rule | reading | statement over |
 |---|---|---|
@@ -182,7 +182,7 @@ The shoulder readings were chosen with the team. The strict upper limit for the 
 
 | F.8.6.3.c | every point of the pedal box is ≥ 25 mm from every point of every box tagged `nonCrushable` (master cylinders, reservoirs, batteries); undetermined while none is tagged | ℝ |
 
-**With the frame (`layout-check LAYOUT --frame design.json`).** The frame's tubes, steering wheel and certificates join the layout's wheels, template, parts and points. `mergeFrame` uses the layout's wheels and template, and the frame's own are ignored. The frame's input assumptions (A-FRONT-PLANE, A-LATERAL-PLANE) apply as in `chassis-check`. `layoutFrameChecks` adds the following, each proved, tied by `rfl` in `layout_frame_checks_verified`:
+**With the frame (`layout-check LAYOUT --frame design.json`).** The frame's tubes, steering wheel and certificates join the layout's wheels, template, parts and points. `mergeFrame` uses the layout's wheels and template, and the frame's own are ignored. The frame's input assumptions (A-FRONT-PLANE, A-LATERAL-PLANE) apply as in `fsae-check`. `layoutFrameChecks` adds the following, each proved, tied by `rfl` in `layout_frame_checks_verified`:
 
 | rule | reading | statement over |
 |---|---|---|
@@ -205,8 +205,8 @@ The layout's gate (min ≤ max, ±10 m bounds, at most one box or point per role
 
 ## 12. Adding a rule
 
-1. Write the check, a `CheckEntry` with `decide`, `explain` and a plain-words `statement`, in `Chassis/Rules/`. Add it to `allChecks` in `Chassis/Catalogue.lean`, and remove the rule's catalogue row.
-2. Write its `Spec` over the reals and prove `Decides`, in `ChassisProofs/Rules/`.
-3. Append it to `verified` in `ChassisProofs/Verified.lean`. `all_checks_verified` fails to compile until the two lists match.
+1. Write the check, a `CheckEntry` with `decide`, `explain` and a plain-words `statement`, in `Fsae/Rules/`. Add it to `allChecks` in `Fsae/Catalogue.lean`, and remove the rule's catalogue row.
+2. Write its `Spec` over the reals and prove `Decides`, in `FsaeProofs/Rules/`.
+3. Append it to `verified` in `FsaeProofs/Verified.lean`. `all_checks_verified` fails to compile until the two lists match.
 4. Add mutants and boundary tests in `tests/python/test_rules.py`. Each mutant names exactly the rules whose verdict must change.
-5. Run `lake build ChassisProofs`, `python3 tools/gen_proof_manifest.py`, `bash tools/check_proofs.sh` and `python3 -m pytest`.
+5. Run `lake build FsaeProofs`, `python3 tools/gen_proof_manifest.py`, `bash tools/check_proofs.sh` and `python3 -m pytest`.

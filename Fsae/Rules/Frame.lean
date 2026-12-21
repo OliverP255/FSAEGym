@@ -1,5 +1,5 @@
-import Chassis.Rules.Basic
-import Chassis.Exact.Geometry
+import Fsae.Rules.Basic
+import Fsae.Exact.Geometry
 
 /-!
 # Frame helpers: member ends, sides, attachment
@@ -9,7 +9,7 @@ lies on member `m`" means the centreline of `m` passes within `onTol`
 (0.001 mm, the exporter's merge tolerance) of `e`.
 -/
 
-namespace Chassis
+namespace Fsae
 
 /-- The two end points of a member's centreline (empty if it has no segments). -/
 def Member.ends (d : Design) (m : Member) : List Vec3 :=
@@ -74,4 +74,4 @@ def nearestStr (d : Design) (ps : List Vec3) (r : Role) : String :=
     s!"the nearest {r.toString} centreline is {if lb then "at least " else ""}{fmtF3 v} mm away; " ++
       s!"a joint must be within {fmt3 onTol} mm"
 
-end Chassis
+end Fsae

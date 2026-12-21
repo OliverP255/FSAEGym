@@ -1,8 +1,8 @@
-import Chassis
+import Fsae
 
-/-! Compile-time tests: `lake build ChassisTest` fails if any `#guard` fails. -/
+/-! Compile-time tests: `lake build FsaeTest` fails if any `#guard` fails. -/
 
-open Chassis
+open Fsae
 
 -- ids
 #guard validId "MH" && validId "FBS_U-L.2" && validId (String.ofList (List.replicate 64 'a'))

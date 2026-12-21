@@ -1,10 +1,10 @@
-import ChassisProofs.Rules.Geometry
+import FsaeProofs.Rules.Geometry
 
 /-!
 # Batch D and F.5.9.5: statements over ℝ and proofs
 -/
 
-namespace Chassis
+namespace Fsae
 
 open Interval
 
@@ -173,7 +173,7 @@ def F_6_3_6.Spec (d : Design) : Prop := ∀ m ∈ d.withRole .frontHoopBrace, m.
 theorem F_6_3_6.decides (d : Design) : Decides (F_6_3_6.decide d) (F_6_3_6.Spec d) :=
   Decides.all fun m _ => Decides.ofBool (by simp)
 
-/-- Reading (a) of F.6.3.3, used with (b) in `ChassisProofs/Rules/Triangulation.lean`. -/
+/-- Reading (a) of F.6.3.3, used with (b) in `FsaeProofs/Rules/Triangulation.lean`. -/
 theorem bulkheadEnd_decides (d : Design) (b : Member) :
     Decides (bulkheadEndTri d b) (∃ e ∈ b.ends d, OnRole d e.toR .frontBulkhead) :=
   Decides.onlyYes (Decides.any fun e _ => decides_onRole d e .frontBulkhead)
@@ -283,4 +283,4 @@ theorem F_5_10_1_a.decides (d : Design) : Decides (F_5_10_1_a.decide d) (F_5_10_
   Decides.all fun m _ => Decides.all fun e _ => Decides.any fun b _ => Decides.any fun f _ =>
     (decides_onRole d f _).and Decides.ofBoolDecide
 
-end Chassis
+end Fsae

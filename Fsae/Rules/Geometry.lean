@@ -1,11 +1,11 @@
-import Chassis.Rules.Frame
-import Chassis.Idealise
+import Fsae.Rules.Frame
+import Fsae.Idealise
 
 /-!
 # Batches B and C: lengths, heights and angles
 -/
 
-namespace Chassis
+namespace Fsae
 
 /-! ## F.5.2.1 bend radius -/
 
@@ -483,4 +483,4 @@ def V_1_4_2_should : CheckEntry where
   decide d := groundTri d 75
   explain d := groundFindings d 75
 
-end Chassis
+end Fsae

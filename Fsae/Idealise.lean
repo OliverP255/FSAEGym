@@ -1,6 +1,6 @@
-import Chassis.Design
-import Chassis.WellFormed
-import Chassis.Rules.Basic
+import Fsae.Design
+import Fsae.WellFormed
+import Fsae.Rules.Basic
 
 /-!
 # Input assumptions A-LATERAL-PLANE and A-FRONT-PLANE
@@ -28,7 +28,7 @@ via points) onto x = x0, x only, when all of them are within `bendPlaneTol` of
 it. A moved node can be shared with other members, which then move too.
 
 `idealise` applies A-FRONT-PLANE to the Main Hoop and the Front Hoop, then
-A-LATERAL-PLANE. `ChassisProofs/Idealise.lean` proves that each step moves
+A-LATERAL-PLANE. `FsaeProofs/Idealise.lean` proves that each step moves
 points by at most `bendPlaneTol` and changes nothing else (`frontSnap_close`,
 `lateralSnap_close`, `idealise_close`), that every bend A-LATERAL-PLANE moves
 ends up exactly in a plane containing the lateral direction
@@ -36,12 +36,12 @@ ends up exactly in a plane containing the lateral direction
 (`bendMoves_moved2`).
 
 What is *assumed* is that the moved geometry is the one the designer meant.
-`chassis-check` uses the idealised design only for a rule whose verdict it
+`fsae-check` uses the idealised design only for a rule whose verdict it
 changes, and marks that rule with the assumptions that moved anything.
 `--strict` turns the idealisation off.
 -/
 
-namespace Chassis
+namespace Fsae
 
 /-- The largest via-point offset (mm) that A-LATERAL-PLANE removes. That is
 about 10⁵ times the rounding seen in Fusion exports, and far below any
@@ -285,4 +285,4 @@ def fmtSqrtSci (q : Rat) : String :=
 
 def BendMove.label (b : BendMove) : String := s!"{b.member} {b.fromNode}->{b.toNode}"
 
-end Chassis
+end Fsae

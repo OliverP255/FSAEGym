@@ -3,7 +3,7 @@
     In Fusion (MCP):  import frame; frame.build()     # new document: tubes, wheels, steering wheel, template
                       frame.redraw()                  # or: clear the active frame document and draw again
                       frame.export()                  # examples/car-frame/design.json (strict)
-    Check:            lake exe chassis-check examples/car-frame/design.json
+    Check:            lake exe fsae-check examples/car-frame/design.json
                       lake exe layout-check examples/car-layout/layout.json --frame examples/car-frame/design.json
 
 mm; x forward, y left, z up; ground z = 0; Main Hoop at x = 0. Wheels, the driver template and the

@@ -1,4 +1,4 @@
-import Chassis.Rules.CockpitTemplates
+import Fsae.Rules.CockpitTemplates
 
 /-!
 # V.3.2 Steering: tyre clearance at the stops (V.3.2.4.a) and free play (V.3.2.5)
@@ -24,7 +24,7 @@ plane: the cylinder's largest n·p is n·c + (W/2)|n_y| + R·√(n_x² + n_z²),
 the square root bounded above by a rational.
 -/
 
-namespace Chassis
+namespace Fsae
 
 /-! ## Rational rotations -/
 
@@ -193,4 +193,4 @@ def V_3_2_5 : CheckEntry where
     | fs => fs.map fun f => { subject := "free play", verdict := Tri.ofBool (f < 7),
                                detail := s!"{fmt3 f}° declared (limit < 7°)" }
 
-end Chassis
+end Fsae

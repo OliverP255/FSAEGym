@@ -1,13 +1,13 @@
-import Chassis.Rules.Geometry
+import Fsae.Rules.Geometry
 
 /-!
 # Rules checked on a car layout, before the frame exists
 
-A layout (`Chassis/Layout.lean`) gives the wheels, the 95th percentile driver
+A layout (`Fsae/Layout.lean`) gives the wheels, the 95th percentile driver
 template, components as axis-aligned boxes (`Design.parts`) and points
 (`Design.points`). The checks below read a part or point only through its
 `role` and typed fields, never its name. Each one's statement over ℝ and its
-proof are in `ChassisProofs/Rules/Layout.lean`.
+proof are in `FsaeProofs/Rules/Layout.lean`.
 
 Readings that the rule text leaves open, chosen with the team:
 
@@ -22,7 +22,7 @@ Readings that the rule text leaves open, chosen with the team:
   distance from that box to the plate's rear face.
 -/
 
-namespace Chassis
+namespace Fsae
 
 def Design.part? (d : Design) (r : PartRole) : Option Part := d.parts.find? (·.role == r)
 def Design.point? (d : Design) (r : PointRole) : Option NamedPoint := d.points.find? (·.role == r)
@@ -300,4 +300,4 @@ def T_9_3_1_c : CheckEntry where
     | _, _ => [{ subject := "master switch", verdict := .unknown,
                  detail := "the layout needs a driver template and a point with role primaryMasterSwitch" }]
 
-end Chassis
+end Fsae

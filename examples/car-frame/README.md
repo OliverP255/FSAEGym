@@ -6,7 +6,7 @@ mm; x forward, y left, z up; ground z = 0; Main Hoop at x = 0.
 | file | what |
 |---|---|
 | `frame.py` | the frame's members (1 in 4130, the parts list's three walls), drawn in Fusion with `fsae_export.drawing` |
-| `design.json` | the frame exported from Fusion (strict), checked by `chassis-check` and `layout-check --frame` |
+| `design.json` | the frame exported from Fusion (strict), checked by `fsae-check` and `layout-check --frame` |
 | `suspension.py` | double wishbone hard points, pushrods, rockers and dampers; roll centres, camber, motion ratios |
 | `mass.py` | mass, weight distribution and CG height against E-MASS, E-WDIST, E-CGH |
 | `steering.py` | rack and tie rods, Ackermann, bump steer, full lock (E-STEER 28°) and the tyre's sweep |
@@ -23,7 +23,7 @@ mm; x forward, y left, z up; ground z = 0; Main Hoop at x = 0.
    tagged bodies must not share it.
 3. Check:
    ```bash
-   lake exe chassis-check examples/car-frame/design.json
+   lake exe fsae-check examples/car-frame/design.json
    lake exe layout-check examples/car-layout/layout.json --frame examples/car-frame/design.json
    python3 examples/car-frame/suspension.py
    python3 examples/car-frame/mass.py

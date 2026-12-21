@@ -1,6 +1,6 @@
 # design.json, format version 1
 
-`design.json` carries a tube-frame chassis from CAD to the Lean checker. The Fusion exporter (`fusion/FSAEExport`) writes it, and `chassis-parse` (Lean) reads it. The Lean parser is the authority. `schema/design.schema.json` describes the shape only.
+`design.json` carries a tube-frame chassis from CAD to the Lean checker. The Fusion exporter (`fusion/FSAEExport`) writes it, and `fsae-parse` (Lean) reads it. The Lean parser is the authority. `schema/design.schema.json` describes the shape only.
 
 ## Conventions
 
@@ -54,7 +54,7 @@ A member is **one piece of tubing**, exactly as F.1.2 defines a Frame Member ("a
 }
 ```
 
-- **`role`**: one of `frontBulkhead`, `frontBulkheadSupport`, `frontBulkheadDiagonal`, `frontHoop`, `frontHoopBrace`, `sideImpactUpper`, `sideImpactLower`, `sideImpactDiagonal`, `mainHoop`, `mainHoopBrace`, `mainHoopBraceSupport`, `headRestraintProtection`, `shoulderHarnessBar`, `shoulderHarnessBarBrace`, `harnessAttachment`, `seatProtection`, `componentProtection`, `structural`, `nonStructural`. Each maps to a row of F.3.2.1 (`Role.f321Row` in `Chassis/Design.lean`).
+- **`role`**: one of `frontBulkhead`, `frontBulkheadSupport`, `frontBulkheadDiagonal`, `frontHoop`, `frontHoopBrace`, `sideImpactUpper`, `sideImpactLower`, `sideImpactDiagonal`, `mainHoop`, `mainHoopBrace`, `mainHoopBraceSupport`, `headRestraintProtection`, `shoulderHarnessBar`, `shoulderHarnessBarBrace`, `harnessAttachment`, `seatProtection`, `componentProtection`, `structural`, `nonStructural`. Each maps to a row of F.3.2.1 (`Role.f321Row` in `Fsae/Design.lean`).
   - "Bent Upper Side Impact Member" (F.3.2.1.f) is not a role. It is a `sideImpactUpper` member that has an arc.
 - **`material`**: `steel` or `aluminum`.
 - **`section`**:
@@ -132,7 +132,7 @@ These are not rulebook checks. They exist to catch unit mistakes, such as a desi
 
 ## Errors
 
-`chassis-parse design.json` exits as follows:
+`fsae-parse design.json` exits as follows:
 
 | exit code | meaning | output |
 |---|---|---|
@@ -142,4 +142,4 @@ These are not rulebook checks. They exist to catch unit mistakes, such as a desi
 
 Shape errors (wrong JSON) stop at the first one. Once the shape is right, every well-formedness problem is reported at once.
 
-`chassis-parse design.json --canonical` prints the parsed design back with every number as an exact fraction (`"127/5"`). It is used by the tests.
+`fsae-parse design.json --canonical` prints the parsed design back with every number as an exact fraction (`"127/5"`). It is used by the tests.

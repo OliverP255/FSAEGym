@@ -1,4 +1,4 @@
-import Chassis.Design
+import Fsae.Design
 
 /-!
 # Well-formedness of a parsed design
@@ -13,7 +13,7 @@ returns `[]` exactly when `d.WellFormed` holds, so the error report can never
 disagree with the gate.
 -/
 
-namespace Chassis
+namespace Fsae
 
 /-! ## Limits
 
@@ -463,9 +463,9 @@ theorem diagnose_eq_nil_iff (d : Design) : diagnose d = [] ↔ d.WellFormed := b
     nodesSeparatedDiag_eq_nil, memberIdsDiag_eq_nil, membersDiag_eq_nil, steeringDiag_eq_nil,
     wheelsDiag_eq_nil, certificatesDiag_eq_nil, templateDiag_eq_nil, and_assoc]
 
-end Chassis
+end Fsae
 
-namespace Chassis.Design.WellFormed
+namespace Fsae.Design.WellFormed
 
 /-! ## Facts later rule checks can use directly -/
 
@@ -487,4 +487,4 @@ theorem member_section {m : Member} (hm : m ∈ d.members) :
     Limits.odMin ≤ m.profile.od ∧ 2 * m.profile.wall < m.profile.od :=
   ⟨(h.members m hm).profile.1, (h.members m hm).profile.2.2.2.2⟩
 
-end Chassis.Design.WellFormed
+end Fsae.Design.WellFormed

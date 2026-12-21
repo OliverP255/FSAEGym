@@ -1,5 +1,5 @@
-import Chassis.Catalogue
-import Chassis.Idealise
+import Fsae.Catalogue
+import Fsae.Idealise
 import Lean.Data.Json
 
 /-!
@@ -15,7 +15,7 @@ Combines the formal checks with the catalogue into one status per rule id:
 * needs evidence / not yet formalised / not applicable / information: from the catalogue.
 
 Every rule is first checked on the design exactly as exported. If input
-assumption A-LATERAL-PLANE (`Chassis/Idealise.lean`) moves any bend, every rule
+assumption A-LATERAL-PLANE (`Fsae/Idealise.lean`) moves any bend, every rule
 is checked again on the idealised design. A rule whose verdicts change is
 reported from the idealised design, marked as depending on A-LATERAL-PLANE, and
 shows its as-exported status as well. Every other rule is reported as exported,
@@ -25,7 +25,7 @@ so an unmarked result is a proof about the exported geometry itself.
 
 open Lean
 
-namespace Chassis
+namespace Fsae
 
 inductive RuleStatus where
   | pass | fail | interpretation | undetermined | warning
@@ -302,4 +302,4 @@ def renderJson (run : Run) : Json :=
       .notYetFormalised, .notApplicable, .information, .seeSubRules].map fun st => (st.key, Json.num (counts rs st)))),
     ("rules", Json.arr (rs.map ruleJ).toArray)]
 
-end Chassis
+end Fsae

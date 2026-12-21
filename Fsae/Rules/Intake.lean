@@ -1,4 +1,4 @@
-import Chassis.Rules.Steering
+import Fsae.Rules.Steering
 
 /-!
 # IC.2.4 intake restrictor and IC.3.1.1 throttle, from the declared intake components
@@ -9,7 +9,7 @@ airflow (`flowOrder`, larger is further downstream). The restrictor gives its th
 location rules (IC.1.2, IC.2.2.2) are checked from the geometry elsewhere.
 -/
 
-namespace Chassis
+namespace Fsae
 
 def intakeParts (d : Design) : List Part := partsWith d .airIntake
 
@@ -33,7 +33,7 @@ def upstream (a b : Part) : Bool :=
 def allBefore (as bs : List Part) : Bool := as.all fun a => bs.all fun b => upstream a b
 
 def orderStr (p : Part) : String :=
-  s!"{p.name} ({(p.intakeComponent.map fun c => (reprStr c).replace "Chassis.IntakeComponent." "").getD "?"}, " ++
+  s!"{p.name} ({(p.intakeComponent.map fun c => (reprStr c).replace "Fsae.IntakeComponent." "").getD "?"}, " ++
     s!"flow order {(p.flowOrder.map fmt3).getD "missing"})"
 
 /-! ## IC.2.4.1 a single restrictor -/
@@ -133,4 +133,4 @@ def IC_3_1_1 : CheckEntry where
          detail := s!"{(intakeOf d .throttleBody).length} throttle body, {(intakeOf d .carburetor).length} " ++
            s!"carburetor, {(intakeOf d .compressor).length} compressor declared" }]
 
-end Chassis
+end Fsae

@@ -1,7 +1,7 @@
-import Chassis
+import Fsae
 
 /-!
-`chassis-parse FILE [--canonical]`
+`fsae-parse FILE [--canonical]`
 
 Reads a `design.json`, checks it, and prints either a one-line summary or, with
 `--canonical`, the parsed design with exact rational numbers.
@@ -10,7 +10,7 @@ Exit codes: 0 valid, 1 invalid design (problems on stderr, one per line),
 2 usage or file error.
 -/
 
-open Chassis
+open Fsae
 
 def summary (d : Design) : String :=
   let segs := d.members.foldl (fun n m => n + m.segments.length) 0
@@ -20,7 +20,7 @@ def summary (d : Design) : String :=
   s!"{d.wheels.length} wheels, steering wheel: {if d.steeringWheel.isSome then "yes" else "no"}, " ++
   s!"{d.certificates.length} certificates, driver template: {if d.driverTemplate.isSome then "yes" else "no"}"
 
-def usage : String := "usage: chassis-parse FILE [--canonical]"
+def usage : String := "usage: fsae-parse FILE [--canonical]"
 
 def main (args : List String) : IO UInt32 := do
   let (path, canonical) ← match args with

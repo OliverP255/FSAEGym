@@ -1,5 +1,5 @@
-import ChassisProofs.Rules.Envelope
-import ChassisProofs.Rules.Structure
+import FsaeProofs.Rules.Envelope
+import FsaeProofs.Rules.Structure
 
 /-!
 # Triangulation (F.1.17): statements and proofs
@@ -10,7 +10,7 @@ of straight member pieces, every triangle wound as the sign of `σ` says and
 thicker than `onTol` (`ThickP`). Rotating a polygon's list of points does not change it.
 -/
 
-namespace Chassis
+namespace Fsae
 
 /-! ## Statements -/
 
@@ -467,4 +467,4 @@ theorem F_5_7_8.decides (d : Design) : Decides (F_5_7_8.decide d) (F_5_7_8.Spec 
     exact ⟨fun _ => ⟨h.1, fun m hm => hoopConvex_spec (h.2 m hm)⟩, fun h => nomatch h⟩
   · exact Decides.unknown _
 
-end Chassis
+end Fsae

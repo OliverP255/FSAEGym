@@ -1,4 +1,4 @@
-import ChassisProofs.Bridge.Interval
+import FsaeProofs.Bridge.Interval
 
 /-!
 # The frame over ℝ
@@ -17,7 +17,7 @@ read (see `docs/formal-model.md`):
   circle in an axis direction e is e·p + r·√(1 − (t·e)²/|t|²).
 -/
 
-namespace Chassis
+namespace Fsae
 
 @[ext] structure RV where
   x : ℝ
@@ -209,4 +209,4 @@ noncomputable def SteeringWheel.topR (sw : SteeringWheel) : ℝ :=
 noncomputable def SteeringWheel.frontR (sw : SteeringWheel) : ℝ :=
   edgeR .fwd sw.outerRadius sw.center.toR sw.normal.toR
 
-end Chassis
+end Fsae

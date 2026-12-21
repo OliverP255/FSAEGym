@@ -1,6 +1,6 @@
-import Chassis.Rules.Ground
-import Chassis.Rules.Bodywork
-import Chassis.Rules.Layout
+import Fsae.Rules.Ground
+import Fsae.Rules.Bodywork
+import Fsae.Rules.Layout
 
 /-!
 # T.7 Bodywork and Aerodynamic Devices
@@ -18,7 +18,7 @@ height limit L applies where R holds: a box's top is the same over its whole
 plan, so the box meets the limit when its top is within L or it avoids R.
 -/
 
-namespace Chassis
+namespace Fsae
 
 /-! ## Regions -/
 
@@ -319,4 +319,4 @@ def T_7_1_3 : CheckEntry := evidenceEntry "T.7.1.3" "Aerodynamic Device mounting
 def T_7_2_3 : CheckEntry := evidenceEntry "T.7.2.3"
   "no openings into the cockpit from the front back to the Main Hoop or Firewall, other than the cockpit opening and minimal openings around the front suspension: boxes cannot represent openings, evidence"
 
-end Chassis
+end Fsae

@@ -1,5 +1,5 @@
 import Lean.Data.Json
-import Chassis.Design
+import Fsae.Design
 
 /-!
 # Canonical printing
@@ -11,7 +11,7 @@ parsed against what the exporter meant, with no floating point in between.
 
 open Lean
 
-namespace Chassis.Canonical
+namespace Fsae.Canonical
 
 def rat (q : Rat) : Json := Json.str (toString q)
 
@@ -68,4 +68,4 @@ def design (d : Design) : Json :=
          ("head", vec t.head)] : Fields))]
      | none => []))
 
-end Chassis.Canonical
+end Fsae.Canonical

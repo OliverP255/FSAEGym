@@ -1,8 +1,8 @@
-import ChassisProofs.Rules.Intake
+import FsaeProofs.Rules.Intake
 
 /-! # V.1.4.1 ground clearance over the wheel travel, V.1.4.2.a: statements and proofs -/
 
-namespace Chassis
+namespace Fsae
 
 /-- A rigid body drop a + b·x + c·y that keeps every wheel centre within its travel. -/
 def Feasible (cs : List TravelCorner) (a b c : ℝ) : Prop :=
@@ -225,4 +225,4 @@ def V_1_4_2_a.Spec (_ : Design) : Prop := True
 
 theorem V_1_4_2_a.decides (d : Design) : Decides (V_1_4_2_a.decide d) (V_1_4_2_a.Spec d) := Decides.unknown _
 
-end Chassis
+end Fsae

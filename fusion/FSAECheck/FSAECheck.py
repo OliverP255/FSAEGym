@@ -1,7 +1,7 @@
 """Fusion script: check the FSAE rules on the active design and open the audit page.
 
 Run from Fusion (Utilities > Scripts and Add-Ins). It exports the active design,
-runs the Lean checker (chassis-check, built with `lake build chassis-check`),
+runs the Lean checker (fsae-check, built with `lake build fsae-check`),
 shows a summary, and opens the audit page in the browser.
 
 An MCP agent should call the same function directly:

@@ -1,4 +1,4 @@
-import Chassis.Rules.Fuel
+import Fsae.Rules.Fuel
 
 /-!
 # V.1.1.a/b open wheels from above and the side; F.8.6.1 objects ahead of the plate
@@ -16,7 +16,7 @@ Readings (recommended; drawn items only, like V.1.1.c):
   frame members are not drawn as parts and need evidence.
 -/
 
-namespace Chassis
+namespace Fsae
 
 /-! ## V.1.1.a -/
 
@@ -87,4 +87,4 @@ def F_8_6_1 : CheckEntry where
            else "forward of the plate and not attenuator or bodywork: " ++ ", ".intercalate bad }]
     | none => [{ subject := "plate", verdict := .unknown, detail := "no part tagged antiIntrusionPlate" }]
 
-end Chassis
+end Fsae

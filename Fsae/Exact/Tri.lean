@@ -5,11 +5,11 @@ Every rule check answers `yes`, `no` or `unknown`. `unknown` is only used when a
 quantity can't be compared exactly (it involves π or a square root) and it lies
 within a certified interval of about 10⁻¹² around a limit, or when the rule
 needs geometry the checker does not formalise yet. The proofs in
-`ChassisProofs` show that `yes` implies the rule's statement over ℝ and `no`
+`FsaeProofs` show that `yes` implies the rule's statement over ℝ and `no`
 implies its negation.
 -/
 
-namespace Chassis
+namespace Fsae
 
 inductive Tri where
   | yes | no | unknown
@@ -63,4 +63,4 @@ instance : ToString Tri := ⟨Tri.toString⟩
 
 end Tri
 
-end Chassis
+end Fsae

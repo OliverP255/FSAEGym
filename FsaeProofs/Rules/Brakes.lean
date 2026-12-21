@@ -1,8 +1,8 @@
-import ChassisProofs.Rules.Harness
+import FsaeProofs.Rules.Harness
 
 /-! # T.3.1 brake system geometry: statements and proofs -/
 
-namespace Chassis
+namespace Fsae
 
 /-- No brake part is lower than the lowest point of the structural tubes' surface. -/
 def T_3_1_9.Spec (d : Design) : Prop :=
@@ -41,4 +41,4 @@ theorem T_3_1_4.decides (d : Design) : Decides (T_3_1_4.decide d) (T_3_1_4.Spec 
   · exact Decides.unknown _
   · exact Decides.softenNo Decides.ofBoolDecide true
 
-end Chassis
+end Fsae

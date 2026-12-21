@@ -11,7 +11,7 @@ import framegen, test_lean_checker as T
 from helpers import export
 from jsontext import load, dump
 from fsae_export.validate import validate_text
-BIN = os.path.join(ROOT, ".lake", "build", "bin", "chassis-parse")
+BIN = os.path.join(ROOT, ".lake", "build", "bin", "fsae-parse")
 def lean_ok(text):
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as f:
         f.write(text); p = f.name

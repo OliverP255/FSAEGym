@@ -26,13 +26,13 @@ def lean_string_cases(src, fn):
 
 
 def test_roles_match_lean():
-    src = lean("Chassis/Design.lean")
+    src = lean("Fsae/Design.lean")
     assert tuple(lean_list(src, "Role.all")) == C.ROLES
     assert tuple(lean_string_cases(src, "Role.toString")) == C.ROLES
 
 
 def test_enums_match_lean():
-    src = lean("Chassis/Design.lean")
+    src = lean("Fsae/Design.lean")
     assert tuple(lean_string_cases(src, "Material.toString")) == C.MATERIALS
     assert tuple(lean_string_cases(src, "Shape.toString")) == C.SHAPES
     assert tuple(lean_string_cases(src, "WheelPosition.toString")) == C.WHEEL_POSITIONS
@@ -47,7 +47,7 @@ def lean_rat(src, name):
 
 
 def test_limits_match_lean():
-    src = lean("Chassis/WellFormed.lean")
+    src = lean("Fsae/WellFormed.lean")
     pairs = {
         "coord": C.COORD, "mergeTol": C.MERGE_TOL, "odMin": C.OD_MIN, "odMax": C.OD_MAX,
         "wallMin": C.WALL_MIN, "wallMax": C.WALL_MAX, "wheelRadiusMin": C.WHEEL_RADIUS_MIN,
@@ -62,14 +62,14 @@ def test_limits_match_lean():
 
 def test_strict_json_limits_match_lean():
     from fsae_export import validate as V
-    src = lean("Chassis/StrictJson.lean")
+    src = lean("Fsae/StrictJson.lean")
     for lean_name, py in (("maxBytes", V.MAX_BYTES), ("maxDigits", V.MAX_DIGITS), ("maxExponent", V.MAX_EXPONENT),
                          ("maxDepth", V.MAX_DEPTH)):
         assert int(re.search(r"def " + lean_name + r" : Nat := ([0-9]+)", src).group(1)) == py
 
 
 def test_format_name_and_version_match_lean():
-    src = lean("Chassis/Parse.lean")
+    src = lean("Fsae/Parse.lean")
     assert re.search(r'def formatName : String := "([^"]+)"', src).group(1) == C.FORMAT
     assert int(re.search(r"def formatVersion : Nat := ([0-9]+)", src).group(1)) == C.FORMAT_VERSION
 
@@ -86,10 +86,10 @@ def test_exporter_runs_on_python_39_syntax():
 
 
 def test_driver_template_matches_lean():
-    src = lean("Chassis/Rules/Template.lean")
+    src = lean("Fsae/Rules/Template.lean")
     assert lean_rat(src, "hipToShoulder") == C.TEMPLATE_HIP_TO_SHOULDER
     assert lean_rat(src, "shoulderToHead") == C.TEMPLATE_SHOULDER_TO_HEAD
     assert lean_rat(src, "helmetRadius") == C.TEMPLATE_RADII["head"]
-    parse = lean("Chassis/Parse.lean")
+    parse = lean("Fsae/Parse.lean")
     keys = re.search(r'parseDriverTemplate[^\n]*\n[^\n]*\n\s*expectKeys path kvs \[([^\]]*)\]', parse).group(1)
     assert tuple(k.strip().strip('"') for k in keys.split(",")) == C.TEMPLATE_PARTS

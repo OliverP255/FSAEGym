@@ -1,8 +1,8 @@
-import ChassisProofs.Rules.Bodywork
+import FsaeProofs.Rules.Bodywork
 
 /-! # VE.2.1.2 Jacking Point and IC.7.2.2 Exhaust Outlet: statements and proofs -/
 
-namespace Chassis
+namespace Fsae
 
 /-! ## The Jacking Point tube runs along y -/
 
@@ -375,4 +375,4 @@ theorem IC_7_2_2_b.decides (d : Design) : Decides (IC_7_2_2_b.decide d) (IC_7_2_
   · apply Decides.ofBool
     simp [List.all_eq_true, IC_7_2_2_b.Spec]
 
-end Chassis
+end Fsae

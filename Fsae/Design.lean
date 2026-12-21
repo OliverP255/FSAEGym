@@ -1,11 +1,11 @@
-import Chassis.Vec3
+import Fsae.Vec3
 
 /-!
 # The `Design` data model
 
 This is the Lean side of `design.json` (see `docs/design-json.md`). A `Design` as
-parsed is only *structurally* typed; `Chassis.Design.WellFormed` (in
-`Chassis/WellFormed.lean`) states the invariants every later rule may assume.
+parsed is only *structurally* typed; `Fsae.Design.WellFormed` (in
+`Fsae/WellFormed.lean`) states the invariants every later rule may assume.
 
 A *member* is one piece of tubing, exactly as the rulebook defines a Frame Member
 (F.1.2: "a minimum representative single piece of uncut, continuous tubing").
@@ -13,7 +13,7 @@ Its centreline is a chain of straight and circular-arc segments. A tube built
 from several welded pieces is several members.
 -/
 
-namespace Chassis
+namespace Fsae
 
 /-- The job a tube does. Each role corresponds to one row of rule F.3.2.1
 (see `Role.f321Row`), plus the F.3.3 `nonStructural` case. -/
@@ -148,7 +148,7 @@ structure Source where
 
 /-! ## Car layout parts
 
-A car layout (`layout.json`, parsed by `Chassis/Layout.lean`) places components
+A car layout (`layout.json`, parsed by `Fsae/Layout.lean`) places components
 as axis-aligned boxes and points before the frame exists. Rules read only the
 `role` and the typed fields below, never a part's name. -/
 
@@ -572,4 +572,4 @@ theorem CertUnit.ofString?_toString (u : CertUnit) : CertUnit.ofString? u.toStri
 theorem Role.mem_all (r : Role) : r ∈ Role.all := by
   cases r <;> simp [Role.all]
 
-end Chassis
+end Fsae

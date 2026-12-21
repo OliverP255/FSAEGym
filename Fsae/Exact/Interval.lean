@@ -1,4 +1,4 @@
-import Chassis.Exact.Tri
+import Fsae.Exact.Tri
 
 /-!
 # Certified rational intervals
@@ -9,11 +9,11 @@ computes an interval that provably contains the real value, then compares the
 whole interval with a limit. If the interval straddles the limit the answer is
 `unknown`.
 
-Every constructor here has a lemma in `ChassisProofs/Bridge/Interval.lean`
+Every constructor here has a lemma in `FsaeProofs/Bridge/Interval.lean`
 saying it contains the real value it stands for.
 -/
 
-namespace Chassis
+namespace Fsae
 
 structure Interval where
   lo : Rat
@@ -84,4 +84,4 @@ def sqrt (x : Rat) : Interval :=
 
 end Interval
 
-end Chassis
+end Fsae

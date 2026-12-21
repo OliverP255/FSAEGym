@@ -2,7 +2,7 @@
 
 It shows, for the exact design.json that was checked (by SHA-256): every rule's
 result; for each formal reading, its statement, its verdict, the Lean theorem
-that proves the check correct (from ChassisProofs/manifest.json) and the
+that proves the check correct (from FsaeProofs/manifest.json) and the
 axioms it uses; each finding with its measured value, limit and margin; the
 input assumptions a result depends on; and what the tool trusts without proof.
 
@@ -218,7 +218,7 @@ def _assumptions(res, manifest: Optional[dict]) -> str:
             rows = "".join(f"<tr><td>{e(h['role'])}</td><td class=\"num\">{e(h['points'])}</td><td>x = "
                            f"{e(fmt_num(h['x']))} mm</td><td class=\"num\">{e(fmt_num(h['maxMovedMm']))} mm</td></tr>"
                            for h in a["hoops"])
-            names = ("Chassis.frontSnap_close", "Chassis.idealise_close", "Chassis.VerifiedRule.sound_idealised")
+            names = ("Fsae.frontSnap_close", "Fsae.idealise_close", "Fsae.VerifiedRule.sound_idealised")
             proved = ("Proved: only the x coordinates of nodes and bend via points move, each by at most the "
                       "tolerance, and nothing else in the design changes. Nodes are shared, so a member that ends "
                       "at a moved hoop node moves with it. The distances above are reported by the checker, not proved.")
@@ -226,7 +226,7 @@ def _assumptions(res, manifest: Optional[dict]) -> str:
             head = "<th>Height</th><th>Nodes moved</th><th>Largest move</th>"
             rows = "".join(f"<tr><td>z = {e(fmt_num(t['z']))} mm</td><td class=\"num\">{e(t['nodes'])}</td>"
                            f"<td class=\"num\">{e(fmt_num(t['maxMovedMm']))} mm</td></tr>" for t in a["tubes"])
-            names = ("Chassis.levelSnap_close", "Chassis.idealise_close", "Chassis.VerifiedRule.sound_idealised")
+            names = ("Fsae.levelSnap_close", "Fsae.idealise_close", "Fsae.VerifiedRule.sound_idealised")
             proved = ("Proved: only the z coordinates of nodes move, each by at most the tolerance, and nothing "
                       "else in the design changes. Nodes are shared, so every member ending at a moved node moves "
                       "with it. The distances above are reported by the checker, not proved.")
@@ -235,8 +235,8 @@ def _assumptions(res, manifest: Optional[dict]) -> str:
             rows = "".join(f"<tr><td>{e(b['member'])}</td><td>{e(b['segment'])}</td><td>{e(b['from'])} → "
                            f"{e(b['to'])}</td><td class=\"num\">{e(fmt_num(b['movedMm']))} mm</td></tr>"
                            for b in a.get("bends", []))
-            names = ("Chassis.lateralSnap_close", "Chassis.idealiseSeg_lateral", "Chassis.bendMoves_moved2",
-                     "Chassis.idealise_close", "Chassis.VerifiedRule.sound_idealised")
+            names = ("Fsae.lateralSnap_close", "Fsae.idealiseSeg_lateral", "Fsae.bendMoves_moved2",
+                     "Fsae.idealise_close", "Fsae.VerifiedRule.sound_idealised")
             proved = ("Proved: only bend via points move, each by at most the tolerance; every moved bend then lies "
                       "exactly in a plane containing the lateral direction; the distances above are the real moves.")
         thms = " ".join(_decl(_framework(manifest, n), n) for n in names)
@@ -261,8 +261,8 @@ def _assumptions(res, manifest: Optional[dict]) -> str:
 def _trust(res, manifest: Optional[dict]) -> str:
     axioms = sorted({a for c in (manifest or {}).get("checks", []) for a in c["theorem"]["axioms"]})
     n = len((manifest or {}).get("checks", []))
-    allv = _framework(manifest, "Chassis.all_checks_verified")
-    gate = _framework(manifest, "Chassis.diagnose_eq_nil_iff")
+    allv = _framework(manifest, "Fsae.all_checks_verified")
+    gate = _framework(manifest, "Fsae.diagnose_eq_nil_iff")
     proved = (f"<li>Every formalised check ({n} formal readings) is proved correct in Lean: a pass implies the "
               f"reading's statement about the exact geometry, over the real numbers, and a fail implies its "
               f"negation. The checks run are exactly the proved ones ({_decl(allv, 'all_checks_verified')}, by "
@@ -338,7 +338,7 @@ def render(res, manifest: Optional[dict], design_text: str) -> str:
         doc = _json.loads(design_text).get("source", {}).get("document") or "design.json"
     except ValueError:
         doc = "design.json"
-    title = f"Chassis audit: {doc}"
+    title = f"FSAE audit: {doc}"
     if res.report is None:
         msg = "; ".join(res.rejected) or "the checker rejected the design"
         body = (f"<div class=\"verdict none\"><b>Not checked</b><span>{e(msg)}</span></div>")
@@ -373,7 +373,7 @@ def render(res, manifest: Optional[dict], design_text: str) -> str:
     head = verdict + _facts(res, manifest, design_text) + chips
     body = warn + _assumptions(res, manifest) + _trust(res, manifest) + "".join(sections) + _catalogue(res.rules())
     digest = (manifest or {}).get("sourceDigest", "")
-    foot = (f"Generated by fsae_export.audit from the chassis-check report (format "
+    foot = (f"Generated by fsae_export.audit from the fsae-check report (format "
             f"{e(res.report.get('formatVersion'))}) and the proof manifest (source digest {e(digest[:16])}).")
     return _page(title, doc, head, body, foot)
 

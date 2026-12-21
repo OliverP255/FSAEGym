@@ -1,9 +1,9 @@
-import ChassisProofs.Prelude
+import FsaeProofs.Prelude
 
 /-!
 # What input assumption A-LATERAL-PLANE changes
 
-`Chassis.idealise` (in `Chassis/Idealise.lean`) moves the via point of a bend
+`Fsae.idealise` (in `Fsae/Idealise.lean`) moves the via point of a bend
 onto the plane through the bend's end nodes that contains the lateral direction.
 It does this only when the via point is at most `bendPlaneTol` = 10⁻⁹ mm off
 that plane. Proved here:
@@ -18,7 +18,7 @@ that plane. Proved here:
   distance the via point actually moved.
 -/
 
-namespace Chassis
+namespace Fsae
 
 /-- What A-LATERAL-PLANE may do to one segment: a line stays as it is; an arc
 keeps its end nodes and its via point moves at most `tol`. -/
@@ -294,4 +294,4 @@ theorem idealise_close (d : Design) : IdealiseClose bendPlaneTol d (idealise d) 
   ⟨frontSnap d .mainHoop, frontSnapHoops d, levelSnap (frontSnapHoops d), frontSnap_close d _, frontSnap_close _ _,
     levelSnap_close _, lateralSnap_close _⟩
 
-end Chassis
+end Fsae

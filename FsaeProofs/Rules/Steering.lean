@@ -1,4 +1,4 @@
-import ChassisProofs.Rules.CockpitTemplates
+import FsaeProofs.Rules.CockpitTemplates
 
 /-! # V.3.2.4.a tyre clearance at the steering stops, V.3.2.5 free play: statements and proofs
 
@@ -7,7 +7,7 @@ u = tan(θ/2)/|k|, which makes cos θ and sin θ/|k| rational in u. Over a step 
 point is a convex combination of three rational linear images of the same point (`coeffs`), so a
 plane bound for those three images bounds the whole step (`step_le`). -/
 
-namespace Chassis
+namespace Fsae
 
 open Real
 
@@ -457,4 +457,4 @@ theorem V_3_2_5.decides (d : Design) : Decides (V_3_2_5.decide d) (V_3_2_5.Spec 
     simp only [List.all_eq_true, decide_eq_true_eq]
     exact ⟨fun h => ⟨List.cons_ne_nil _ _, h⟩, fun h => h.2⟩
 
-end Chassis
+end Fsae

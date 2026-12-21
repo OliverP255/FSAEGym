@@ -1,4 +1,4 @@
-import Chassis.Rules.Shutdown
+import Fsae.Rules.Shutdown
 
 /-!
 # Fluids: drain holes (T.5.5.4) and catch cans (T.5.6)
@@ -11,7 +11,7 @@ The chassis's nodes are the segment ends of all its members; its lowest point is
 the lowest point of its tube surfaces (`bottomI`).
 -/
 
-namespace Chassis
+namespace Fsae
 
 /-! ## Chassis references -/
 
@@ -191,4 +191,4 @@ def T_5_5_5 : CheckEntry := evidenceEntry "T.5.5.5" "no absorbent material or op
 def T_5_6_2_a : CheckEntry := evidenceEntry "T.5.6.2.a" "catch cans hold boiling water without deformation: evidence"
 def T_5_6_2_c : CheckEntry := evidenceEntry "T.5.6.2.c" "catch cans positively retained, no tie wraps or tape: evidence"
 
-end Chassis
+end Fsae

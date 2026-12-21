@@ -1,5 +1,5 @@
-import ChassisProofs.Rules.NewChecks
-import ChassisProofs.Bridge.Angle
+import FsaeProofs.Rules.NewChecks
+import FsaeProofs.Bridge.Angle
 
 /-!
 # T.2 harness mounting: statements and proofs
@@ -9,7 +9,7 @@ vectors. The lap belt reading is the line from the anchor to the hip circle
 centre (the team's decision).
 -/
 
-namespace Chassis
+namespace Fsae
 
 open Real
 
@@ -419,4 +419,4 @@ theorem T_2_4_1.decides (d : Design) : Decides (T_2_4_1.decide d) (T_2_4_1.Spec 
       cases hb : (beltAnchors d).all fun a => inPrimary d a.at_ <;> simp_all [Tri.ofBool]
     exact inPrimary_yes d a.at_ (List.all_eq_true.mp hall a ha)
 
-end Chassis
+end Fsae

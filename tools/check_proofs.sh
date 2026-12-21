@@ -4,32 +4,32 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-lake build ChassisProofs >/dev/null
+lake build FsaeProofs >/dev/null
 
 bad=$(grep -rnE '\bsorry\b|\badmit\b|native_decide|^\s*axiom\b|implemented_by|@\[extern' \
-        Chassis ChassisProofs ChassisTest Main.lean MainCheck.lean MainLayout.lean || true)
+        Fsae FsaeProofs FsaeTest Main.lean MainCheck.lean MainLayout.lean || true)
 if [ -n "$bad" ]; then
   echo "forbidden construct found:"; echo "$bad"; exit 1
 fi
 
 tmp=$(mktemp -d)/Audit.lean
 cat > "$tmp" <<'LEAN'
-import ChassisProofs
-#print axioms Chassis.all_checks_verified
-#print axioms Chassis.verified
-#print axioms Chassis.layout_checks_verified
-#print axioms Chassis.layoutVerified
-#print axioms Chassis.layout_frame_checks_verified
-#print axioms Chassis.layoutFrameVerified
-#print axioms Chassis.diagnose_eq_nil_iff
-#print axioms Chassis.idealise_close
-#print axioms Chassis.frontSnap_close
-#print axioms Chassis.levelSnap_close
-#print axioms Chassis.lateralSnap_close
-#print axioms Chassis.idealiseSeg_lateral
-#print axioms Chassis.bendMoves_moved2
-#print axioms Chassis.VerifiedRule.sound_idealised
-#print axioms Chassis.VerifiedRule.refute_idealised
+import FsaeProofs
+#print axioms Fsae.all_checks_verified
+#print axioms Fsae.verified
+#print axioms Fsae.layout_checks_verified
+#print axioms Fsae.layoutVerified
+#print axioms Fsae.layout_frame_checks_verified
+#print axioms Fsae.layoutFrameVerified
+#print axioms Fsae.diagnose_eq_nil_iff
+#print axioms Fsae.idealise_close
+#print axioms Fsae.frontSnap_close
+#print axioms Fsae.levelSnap_close
+#print axioms Fsae.lateralSnap_close
+#print axioms Fsae.idealiseSeg_lateral
+#print axioms Fsae.bendMoves_moved2
+#print axioms Fsae.VerifiedRule.sound_idealised
+#print axioms Fsae.VerifiedRule.refute_idealised
 LEAN
 out=$(lake env lean "$tmp")
 echo "$out"

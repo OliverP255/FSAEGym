@@ -1,4 +1,4 @@
-import Chassis.Rules.LayoutFrame
+import Fsae.Rules.LayoutFrame
 
 /-!
 # IC.1.2: the engine air system and fuel system inside the Tire Surface Envelope
@@ -22,10 +22,10 @@ and points of the hoop's solid), with exact barycentric coordinates. A fail is
 certified by a line separating a corner from an outer bound of the envelope
 (tyre discs bounded with exact rational norms, the hoop by its proved surface
 extremes). Anything in between is undetermined. Statements and proofs are in
-`ChassisProofs/Rules/Envelope.lean`.
+`FsaeProofs/Rules/Envelope.lean`.
 -/
 
-namespace Chassis
+namespace Fsae
 
 /-- A point of a view: side view (x, z) or front view (y, z). -/
 structure P2 where
@@ -216,4 +216,4 @@ def T_9_3_1_b : CheckEntry where
     | none => [{ subject := "master switch", verdict := .unknown,
                  detail := "the layout has no point with role primaryMasterSwitch" }]
 
-end Chassis
+end Fsae

@@ -1,4 +1,4 @@
-import Chassis.Rules.Jacking
+import Fsae.Rules.Jacking
 
 /-!
 # T.2.5.4.b lap belt position at the seat bottom (should)
@@ -17,7 +17,7 @@ Reading (recommended; template geometry, lap belt reading (i)):
   Reclined one the rule does not apply. Decided exactly (|b| compared by squares).
 -/
 
-namespace Chassis
+namespace Fsae
 
 def seatBottomZ (t : DriverTemplate) : Rat := t.hip.z - 100
 
@@ -72,4 +72,4 @@ def T_2_5_4_b : CheckEntry where
           detail := s!"crosses the seat bottom about {fmtF3 off} mm forward of the seat back junction (0 to 75)",
           value := some off, bound := some (.within 0 75), unit := "mm" }
 
-end Chassis
+end Fsae

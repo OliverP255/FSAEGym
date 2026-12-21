@@ -1,7 +1,7 @@
 import Lean.Data.Json
 import Std.Data.HashMap
-import Chassis.WellFormed
-import Chassis.StrictJson
+import Fsae.WellFormed
+import Fsae.StrictJson
 
 /-!
 # design.json → `ValidDesign`
@@ -19,7 +19,7 @@ error messages.
 
 open Lean
 
-namespace Chassis.Parse
+namespace Fsae.Parse
 
 abbrev M := Except String
 
@@ -252,4 +252,4 @@ def parseText (text : String) : Except (List String) ValidDesign := do
   | [] => pure ⟨d, (diagnose_eq_nil_iff d).mp h⟩
   | errs => throw errs
 
-end Chassis.Parse
+end Fsae.Parse

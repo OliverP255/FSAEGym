@@ -25,7 +25,7 @@ def pt(p) -> dict:
 
 
 def expected_canonical(d) -> dict:
-    """What `chassis-parse --canonical` must print for the Python model `d`."""
+    """What `fsae-parse --canonical` must print for the Python model `d`."""
     names = [n.id for n in d.nodes]
     out = {
         "format": "fsae-chassis-design-canonical",

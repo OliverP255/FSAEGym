@@ -1,11 +1,11 @@
-import ChassisProofs.Bridge.Surface
-import ChassisProofs.Bridge.Angle
+import FsaeProofs.Bridge.Surface
+import FsaeProofs.Bridge.Angle
 
 /-!
 # Shared statements and combinators for the rule proofs
 -/
 
-namespace Chassis
+namespace Fsae
 
 open Interval
 
@@ -50,4 +50,4 @@ theorem Decides.onlyYes {t : Tri} {P : Prop} (h : Decides t P) : Decides t.onlyY
 /-- On side `sd` as a real statement. -/
 def Side.hasP (sd : Side) (p : Vec3) : Prop := sd.has p = true
 
-end Chassis
+end Fsae

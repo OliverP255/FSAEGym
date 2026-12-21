@@ -1,6 +1,6 @@
-name = "chassis"
+name = "fsae"
 version = "0.1.0"
-defaultTargets = ["Chassis", "chassis-parse", "chassis-check", "layout-check", "ChassisTest"]
+defaultTargets = ["Fsae", "fsae-parse", "fsae-check", "layout-check", "FsaeTest"]
 
 [[require]]
 name = "mathlib"
@@ -9,21 +9,21 @@ rev = "v4.35.0"
 
 # Executable checks over exact rationals. Must not import Mathlib.
 [[lean_lib]]
-name = "Chassis"
+name = "Fsae"
 
 [[lean_lib]]
-name = "ChassisTest"
+name = "FsaeTest"
 
-# Rule statements over ℝ and the proofs about the checks in `Chassis`. Uses Mathlib.
+# Rule statements over ℝ and the proofs about the checks in `Fsae`. Uses Mathlib.
 [[lean_lib]]
-name = "ChassisProofs"
+name = "FsaeProofs"
 
 [[lean_exe]]
-name = "chassis-parse"
+name = "fsae-parse"
 root = "Main"
 
 [[lean_exe]]
-name = "chassis-check"
+name = "fsae-check"
 root = "MainCheck"
 
 [[lean_exe]]

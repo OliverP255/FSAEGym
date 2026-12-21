@@ -1,4 +1,4 @@
-import ChassisProofs.Bridge.Interval
+import FsaeProofs.Bridge.Interval
 
 /-!
 # Tube section properties over ℝ
@@ -6,7 +6,7 @@ import ChassisProofs.Bridge.Interval
 The F.3.4.1 quantities as engineers write them, with the real π.
 -/
 
-namespace Chassis
+namespace Fsae
 
 open Interval
 
@@ -60,4 +60,4 @@ theorem decides_meetsSize (s : Section) (z : Size) : Decides (meetsSizeTri s z) 
   have h4 := Decides.ofDecide (z.minWall ≤ s.wall)
   exact ((h1.and h2).and (h3.and h4)).congr (by tauto)
 
-end Chassis
+end Fsae

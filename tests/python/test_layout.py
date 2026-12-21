@@ -257,5 +257,5 @@ def test_committed_layout_is_accepted(run):
 
 
 def test_shoulder_radius_matches_contract():
-    src = open(os.path.join(ROOT, "Chassis", "Rules", "Layout.lean"), encoding="utf-8").read()
+    src = open(os.path.join(ROOT, "Fsae", "Rules", "Layout.lean"), encoding="utf-8").read()
     assert int(re.search(r"def shoulderRadius : Rat := (\d+)", src).group(1)) == C.TEMPLATE_RADII["shoulder"]

@@ -1,4 +1,4 @@
-import Chassis.Rules.Intake
+import Fsae.Rules.Intake
 
 /-!
 # V.1.4 Ground clearance
@@ -17,7 +17,7 @@ coordinates λ of s, and λᵢ·Δᵢ ≤ max(λᵢ·hiᵢ, λᵢ·loᵢ). Over 
 at a corner.
 -/
 
-namespace Chassis
+namespace Fsae
 
 /-! ## The ground -/
 
@@ -134,4 +134,4 @@ def V_1_4_1 : CheckEntry where
     | _, none => [{ subject := "wheel travel", verdict := .unknown,
                     detail := "needs wheelZFullBump and wheelZFullDroop for every wheel in suspension.json" }]
 
-end Chassis
+end Fsae

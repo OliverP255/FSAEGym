@@ -1,8 +1,8 @@
-import ChassisProofs.Rules.Jacking
+import FsaeProofs.Rules.Jacking
 
 /-! # T.2.5.4.b: statement and proof -/
 
-namespace Chassis
+namespace Fsae
 
 /-- Where the seat back (tangent to the rear of the hip and shoulder circles) meets the
 seat bottom z = hip − 100. -/
@@ -121,4 +121,4 @@ theorem T_2_5_4_b.decides (d : Design) : Decides (T_2_5_4_b.decide d) (T_2_5_4_b
       · rename_i hup
         exact ⟨fun _ hp => absurd (hu.mpr hp) hup, (fun e => nomatch e)⟩
 
-end Chassis
+end Fsae

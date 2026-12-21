@@ -1,4 +1,4 @@
-import ChassisProofs.Rules.LapPosition
+import FsaeProofs.Rules.LapPosition
 
 /-! # T.1.1 Cockpit Opening and T.1.2 Internal Cross Section: statements and proofs
 
@@ -6,7 +6,7 @@ A template position is the convex hull of its vertices (`Hull`). The executable 
 each obstacle clear of a region by a plane with the region on one side and the obstacle
 strictly on the other (`regionClear_spec`). -/
 
-namespace Chassis
+namespace Fsae
 
 /-! ## Largest and smallest values -/
 
@@ -715,4 +715,4 @@ theorem T_1_2.decides (d : Design) : Decides (T_1_2.decide d) (T_1_2.Spec d) := 
         hend, t12Insert_clear hins, movesClear_spec d _ hmv⟩
   · exact Decides.unknown _
 
-end Chassis
+end Fsae

@@ -1,4 +1,4 @@
-import Chassis.Rules.Harness
+import Fsae.Rules.Harness
 
 /-!
 # T.3.1 brake system geometry
@@ -8,10 +8,10 @@ the structural tubes' surface; every brake part drawn (master cylinders,
 reservoirs, pedal box) must be no lower. T.3.1.3/T.3.1.4 (structure only):
 a master cylinder and a reservoir tagged for each of the front and rear
 circuits; an OEM-style single reservoir and the circuits' independence need
-evidence. Statements and proofs: `ChassisProofs/Rules/Brakes.lean`.
+evidence. Statements and proofs: `FsaeProofs/Rules/Brakes.lean`.
 -/
 
-namespace Chassis
+namespace Fsae
 
 def brakeParts (d : Design) : List Part :=
   d.parts.filter fun p => p.role == .brakeMasterCylinder || p.role == .brakeReservoir || p.role == .pedalBox
@@ -61,4 +61,4 @@ def T_3_1_4 : CheckEntry where
     else (Tri.ofBool (decide (HasCircuit d .brakeReservoir .front ∧ HasCircuit d .brakeReservoir .rear))).softenNo true
   explain d := circuitFindings d .brakeReservoir "reservoir"
 
-end Chassis
+end Fsae

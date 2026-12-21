@@ -1,11 +1,11 @@
-import Chassis
-import Chassis.Layout
+import Fsae
+import Fsae.Layout
 
 /-!
 `layout-check FILE [--frame DESIGN] [--suspension SUSP] [--json] [--all] [--strict]`
 
 Parses a car layout (`layout.json`, format `fsae-car-layout`) and reports the
-rules that can be checked before the frame exists (`Chassis.layoutChecks`),
+rules that can be checked before the frame exists (`Fsae.layoutChecks`),
 then the rules that wait for the frame (shown with `--all`).
 
 `--frame DESIGN` adds a frame `design.json` (format `fsae-chassis-design`): its
@@ -26,7 +26,7 @@ Exit codes: 0 no rule fails, 1 at least one "must" rule fails, 2 usage or file
 error, 3 the layout was rejected by the parser.
 -/
 
-open Chassis
+open Fsae
 
 def usage : String :=
   "usage: layout-check FILE [--frame DESIGN] [--suspension SUSP] [--circuit CIRCUIT] [--json] [--all] [--strict]"

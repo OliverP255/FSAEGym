@@ -1,14 +1,14 @@
-import ChassisProofs.Prelude
+import FsaeProofs.Prelude
 
 /-!
 # `Decides t P`: a three-valued answer `t` is correct about the proposition `P`
 
 `yes` must imply `P`, `no` must imply `¬P`; `unknown` promises nothing. Every
-rule check in `Chassis` returns a `Tri`, and each rule's proof is a
+rule check in `Fsae` returns a `Tri`, and each rule's proof is a
 `Decides (check d) (Spec d)`, built from the combinators below.
 -/
 
-namespace Chassis
+namespace Fsae
 
 structure Decides (t : Tri) (P : Prop) : Prop where
   yes : t = .yes → P
@@ -33,16 +33,16 @@ theorem ofDecide (P : Prop) [Decidable P] : Decides (Tri.ofBool (decide P)) P :=
 theorem congr {t : Tri} {P Q : Prop} (h : Decides t P) (e : P ↔ Q) : Decides t Q :=
   ⟨fun ht => e.mp (h.yes ht), fun ht hq => h.no ht (e.mpr hq)⟩
 
-theorem _root_.Chassis.Tri.and_eq_yes {s t : Tri} : s.and t = .yes ↔ s = .yes ∧ t = .yes := by
+theorem _root_.Fsae.Tri.and_eq_yes {s t : Tri} : s.and t = .yes ↔ s = .yes ∧ t = .yes := by
   cases s <;> cases t <;> decide
-theorem _root_.Chassis.Tri.and_eq_no {s t : Tri} : s.and t = .no ↔ s = .no ∨ t = .no := by
+theorem _root_.Fsae.Tri.and_eq_no {s t : Tri} : s.and t = .no ↔ s = .no ∨ t = .no := by
   cases s <;> cases t <;> decide
-theorem _root_.Chassis.Tri.or_eq_yes {s t : Tri} : s.or t = .yes ↔ s = .yes ∨ t = .yes := by
+theorem _root_.Fsae.Tri.or_eq_yes {s t : Tri} : s.or t = .yes ↔ s = .yes ∨ t = .yes := by
   cases s <;> cases t <;> decide
-theorem _root_.Chassis.Tri.or_eq_no {s t : Tri} : s.or t = .no ↔ s = .no ∧ t = .no := by
+theorem _root_.Fsae.Tri.or_eq_no {s t : Tri} : s.or t = .no ↔ s = .no ∧ t = .no := by
   cases s <;> cases t <;> decide
-theorem _root_.Chassis.Tri.not_eq_yes {t : Tri} : t.not = .yes ↔ t = .no := by cases t <;> decide
-theorem _root_.Chassis.Tri.not_eq_no {t : Tri} : t.not = .no ↔ t = .yes := by cases t <;> decide
+theorem _root_.Fsae.Tri.not_eq_yes {t : Tri} : t.not = .yes ↔ t = .no := by cases t <;> decide
+theorem _root_.Fsae.Tri.not_eq_no {t : Tri} : t.not = .no ↔ t = .yes := by cases t <;> decide
 
 theorem and {s t : Tri} {P Q : Prop} (hs : Decides s P) (ht : Decides t Q) :
     Decides (s.and t) (P ∧ Q) := by
@@ -107,4 +107,4 @@ theorem ite {c : Prop} [Decidable c] {s t : Tri} {P Q : Prop} (hs : c → Decide
 
 end Decides
 
-end Chassis
+end Fsae

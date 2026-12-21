@@ -1,21 +1,21 @@
-import ChassisProofs.Rules.Sizes
-import ChassisProofs.Rules.Geometry
-import ChassisProofs.Rules.Structure
-import ChassisProofs.Rules.Template
-import ChassisProofs.Rules.Envelope
-import ChassisProofs.Rules.Seat
-import ChassisProofs.Rules.LapPosition
-import ChassisProofs.Rules.CockpitTemplates
-import ChassisProofs.Rules.Steering
-import ChassisProofs.Rules.Intake
-import ChassisProofs.Rules.Ground
-import ChassisProofs.Rules.Triangulation
-import ChassisProofs.Rules.Supports
-import ChassisProofs.Rules.Aero
-import ChassisProofs.Rules.Shutdown
-import ChassisProofs.Rules.Fluids
-import ChassisProofs.Rules.Exhaust
-import ChassisProofs.Idealise
+import FsaeProofs.Rules.Sizes
+import FsaeProofs.Rules.Geometry
+import FsaeProofs.Rules.Structure
+import FsaeProofs.Rules.Template
+import FsaeProofs.Rules.Envelope
+import FsaeProofs.Rules.Seat
+import FsaeProofs.Rules.LapPosition
+import FsaeProofs.Rules.CockpitTemplates
+import FsaeProofs.Rules.Steering
+import FsaeProofs.Rules.Intake
+import FsaeProofs.Rules.Ground
+import FsaeProofs.Rules.Triangulation
+import FsaeProofs.Rules.Supports
+import FsaeProofs.Rules.Aero
+import FsaeProofs.Rules.Shutdown
+import FsaeProofs.Rules.Fluids
+import FsaeProofs.Rules.Exhaust
+import FsaeProofs.Idealise
 
 /-!
 # Every check the command runs is proved
@@ -25,11 +25,11 @@ that the check's three-valued answer is correct about it: `yes` implies the
 statement, `no` implies its negation, for every design.
 
 `all_checks_verified` holds by `rfl`: the list of checks in `verified` is
-literally `Chassis.allChecks`, the list `chassis-check` runs. A check added to
+literally `Fsae.allChecks`, the list `fsae-check` runs. A check added to
 the command without a proof here breaks the build.
 -/
 
-namespace Chassis
+namespace Fsae
 
 structure VerifiedRule where
   entry : CheckEntry
@@ -125,7 +125,7 @@ theorem all_checks_verified : verified.map (·.entry) = allChecks := rfl
 
 /-! ## The car layout checks
 
-`layout-check` runs `Chassis.layoutChecks` on a car layout. The same holds:
+`layout-check` runs `Fsae.layoutChecks` on a car layout. The same holds:
 every check it runs is proved, and V.1.2 / V.1.3.2 are literally the frame
 checker's own checks and proofs. -/
 
@@ -269,7 +269,7 @@ theorem layout_frame_checks_verified : layoutFrameVerified.map (·.entry) = layo
 
 /-! ## Results under the input assumptions
 
-`chassis-check` reports a rule as "under A-FRONT-PLANE" or "under
+`fsae-check` reports a rule as "under A-FRONT-PLANE" or "under
 A-LATERAL-PLANE" (or A-LEVEL-TUBE) when its verdict on
 `idealise d` differs from its verdict on `d`, the design as exported. What
 such a pass or fail means: -/
@@ -288,4 +288,4 @@ theorem VerifiedRule.refute_idealised (r : VerifiedRule) (d : Design)
     IdealiseClose bendPlaneTol d (idealise d) ∧ ¬ r.Spec (idealise d) :=
   ⟨idealise_close d, r.refute _ h⟩
 
-end Chassis
+end Fsae

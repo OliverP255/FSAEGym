@@ -1,4 +1,4 @@
-import ChassisProofs.Rules.Cockpit
+import FsaeProofs.Rules.Cockpit
 
 /-!
 # T.1.8, T.2.8, T.5.2, IC.2.2, IC.9.4.2, V.3.1.1: statements and proofs
@@ -9,7 +9,7 @@ passes are claimed (T.1.8, IC.2.2). IC.9.4.2 never decides (needs evidence).
 The others compare dimensions of tagged boxes with the rule's numbers.
 -/
 
-namespace Chassis
+namespace Fsae
 
 /-- `if P then yes else if Q then no else unknown` decides `P` when `Q` rules `P` out. -/
 theorem Decides.tri3 {P Q : Prop} [Decidable P] [Decidable Q] (hq : Q → ¬P) :
@@ -201,4 +201,4 @@ theorem T_1_8.decides (d : Design) : Decides (T_1_8.decide d) (T_1_8.Spec d) := 
       · intro h hh
         exact firewallBlocks_yes d dr h (Tri.all_yes hy h hh)
 
-end Chassis
+end Fsae

@@ -1,5 +1,5 @@
-import ChassisProofs.Real.Geometry
-import ChassisProofs.Decides
+import FsaeProofs.Real.Geometry
+import FsaeProofs.Decides
 
 /-!
 # Geometry kit: the checker's rational computations are correct
@@ -11,7 +11,7 @@ import ChassisProofs.Decides
   the real extremes.
 -/
 
-namespace Chassis
+namespace Fsae
 
 open Interval
 
@@ -186,4 +186,4 @@ theorem decides_onRole (d : Design) (p : Vec3) (r : Role) :
     Decides (onRoleTri d p r) (OnRole d p.toR r) :=
   Decides.any (fun m _ => decides_onMember d p m)
 
-end Chassis
+end Fsae

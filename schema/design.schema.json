@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://example.invalid/fsae-chassis-design/1",
   "title": "FSAE chassis design (design.json), format version 1",
-  "description": "Shape only. The Lean checker (chassis-parse) is the authority and also checks references, smoothness, separation and plausibility ranges, which JSON Schema cannot express. See docs/design-json.md.",
+  "description": "Shape only. The Lean checker (fsae-parse) is the authority and also checks references, smoothness, separation and plausibility ranges, which JSON Schema cannot express. See docs/design-json.md.",
   "type": "object",
   "additionalProperties": false,
   "required": [

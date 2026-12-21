@@ -1,13 +1,13 @@
-import ChassisProofs
+import FsaeProofs
 
 /-!
 # Proof manifest generator
 
-Writes, as JSON, what each check `chassis-check` runs is proved against: its
+Writes, as JSON, what each check `fsae-check` runs is proved against: its
 statement over ℝ (`Spec`), the theorem that proves the check correct about it,
 and the axioms that theorem depends on. Everything is read from the elaborated
-`Chassis.verified` list. `all_checks_verified` ties that list to
-`Chassis.allChecks` by `rfl`, so the manifest names the real proofs.
+`Fsae.verified` list. `all_checks_verified` ties that list to
+`Fsae.allChecks` by `rfl`, so the manifest names the real proofs.
 
 Run through `tools/gen_proof_manifest.py`, which adds the source text and a
 digest of the sources. Output path: `$MANIFEST_OUT`.
@@ -15,7 +15,7 @@ digest of the sources. Output path: `$MANIFEST_OUT`.
 
 open Lean Meta Elab Command
 
-namespace Chassis.ManifestGen
+namespace Fsae.ManifestGen
 
 def modulePath (env : Environment) (n : Name) : String :=
   match env.getModuleIdxFor? n with
@@ -46,7 +46,7 @@ partial def listElems (e : Expr) : MetaM (List Expr) := do
   | (``List.nil, #[_]) => return []
   | _ =>
     let e' ← whnfR e
-    if e' == e then throwError "unexpected form in Chassis.verified: {e}" else listElems e'
+    if e' == e then throwError "unexpected form in Fsae.verified: {e}" else listElems e'
 
 def constOf (what : String) (e : Expr) : MetaM Name :=
   match e.consumeMData.getAppFn with
@@ -57,40 +57,40 @@ def constOf (what : String) (e : Expr) : MetaM Name :=
 arguments it is applied to), and the theorem. -/
 def entryJ (id reading : String) (e : Expr) : MetaM Json := do
   match e.consumeMData.getAppFnArgs with
-  | (``Chassis.VerifiedRule.mk, #[entry, spec, proof]) =>
+  | (``Fsae.VerifiedRule.mk, #[entry, spec, proof]) =>
     let check ← constOf "check" entry
     let specN ← constOf "Spec" spec
     let thm ← constOf "proof" proof
     return Json.mkObj [("id", toJson id), ("reading", toJson reading), ("check", toJson check.toString),
       ("spec", ← declJ specN), ("specArgs", toJson ""), ("theorem", ← declJ thm), ("via", Json.null)]
-  | (``Chassis.roleSizeRule, #[entry, roles, _]) =>
+  | (``Fsae.roleSizeRule, #[entry, roles, _]) =>
     let check ← constOf "check" entry
     let used (n : Name) : MetaM (Array Name) := do
       return match ← getConstInfo n with
         | .thmInfo t => t.value.getUsedConstants
         | .defnInfo t => t.value.getUsedConstants
         | _ => #[]
-    let direct ← used ``Chassis.roleSizeRule
+    let direct ← used ``Fsae.roleSizeRule
     -- Tactic proofs inside `roleSizeRule` are compiled to auxiliary lemmas `roleSizeRule.proof_*`.
-    let aux ← (direct.filter (``Chassis.roleSizeRule).isPrefixOf).mapM used
+    let aux ← (direct.filter (``Fsae.roleSizeRule).isPrefixOf).mapM used
     let body := aux.foldl (· ++ ·) direct
-    unless body.contains ``Chassis.decides_roleSize && body.contains ``Chassis.RoleSizeSpec do
+    unless body.contains ``Fsae.decides_roleSize && body.contains ``Fsae.RoleSizeSpec do
       throwError "roleSizeRule no longer uses RoleSizeSpec / decides_roleSize"
     let args := toString (← ppExpr roles)
     -- `roleSizeRule e roles h` is ⟨e, RoleSizeSpec roles, fun d => … Decides.all … decides_roleSize⟩.
-    let thm ← declJ ``Chassis.decides_roleSize
+    let thm ← declJ ``Fsae.decides_roleSize
     return Json.mkObj [("id", toJson id), ("reading", toJson reading), ("check", toJson check.toString),
-      ("spec", ← declJ ``Chassis.RoleSizeSpec), ("specArgs", toJson args), ("theorem", thm),
-      ("via", ← declJ ``Chassis.roleSizeRule)]
-  | _ => throwError "unexpected entry in Chassis.verified: {e}"
+      ("spec", ← declJ ``Fsae.RoleSizeSpec), ("specArgs", toJson args), ("theorem", thm),
+      ("via", ← declJ ``Fsae.roleSizeRule)]
+  | _ => throwError "unexpected entry in Fsae.verified: {e}"
 
 /-- Theorems about the whole run that the audit page cites. -/
 def framework : List Name := [
-  ``Chassis.all_checks_verified, ``Chassis.layout_checks_verified, ``Chassis.layout_frame_checks_verified, ``Chassis.VerifiedRule.sound, ``Chassis.VerifiedRule.refute,
-  ``Chassis.diagnose_eq_nil_iff,
-  ``Chassis.idealise_close, ``Chassis.frontSnap_close, ``Chassis.levelSnap_close, ``Chassis.lateralSnap_close,
-  ``Chassis.idealiseSeg_lateral, ``Chassis.bendMoves_moved2,
-  ``Chassis.VerifiedRule.sound_idealised, ``Chassis.VerifiedRule.refute_idealised]
+  ``Fsae.all_checks_verified, ``Fsae.layout_checks_verified, ``Fsae.layout_frame_checks_verified, ``Fsae.VerifiedRule.sound, ``Fsae.VerifiedRule.refute,
+  ``Fsae.diagnose_eq_nil_iff,
+  ``Fsae.idealise_close, ``Fsae.frontSnap_close, ``Fsae.levelSnap_close, ``Fsae.lateralSnap_close,
+  ``Fsae.idealiseSeg_lateral, ``Fsae.bendMoves_moved2,
+  ``Fsae.VerifiedRule.sound_idealised, ``Fsae.VerifiedRule.refute_idealised]
 
 def entriesJ (list : Name) (rs : List VerifiedRule) : MetaM (List Json) := do
   let elems ← listElems (← getConstInfoDefn list).value
@@ -100,16 +100,16 @@ def entriesJ (list : Name) (rs : List VerifiedRule) : MetaM (List Json) := do
 
 def run : MetaM Unit := do
   let some out ← IO.getEnv "MANIFEST_OUT" | throwError "set MANIFEST_OUT"
-  let checks ← entriesJ ``Chassis.verified Chassis.verified
-  let layout ← entriesJ ``Chassis.layoutVerified Chassis.layoutVerified
+  let checks ← entriesJ ``Fsae.verified Fsae.verified
+  let layout ← entriesJ ``Fsae.layoutVerified Fsae.layoutVerified
   -- The frame-only additions (the rest of layoutFrameVerified is layoutVerified).
-  let extra ← entriesJ ``Chassis.layoutFrameExtra Chassis.layoutFrameExtra
+  let extra ← entriesJ ``Fsae.layoutFrameExtra Fsae.layoutFrameExtra
   let fw ← framework.mapM declJ
   let j := Json.mkObj [("format", toJson "fsae-proof-manifest"), ("formatVersion", toJson 1),
     ("lean", toJson Lean.versionString), ("checks", toJson checks),
     ("layoutChecks", toJson layout), ("layoutFrameChecks", toJson extra), ("framework", toJson fw)]
   IO.FS.writeFile out (j.pretty ++ "\n")
 
-end Chassis.ManifestGen
+end Fsae.ManifestGen
 
-#eval Chassis.ManifestGen.run
+#eval Fsae.ManifestGen.run

@@ -1,7 +1,7 @@
 {
  "checks": [
   {
-   "check": "Chassis.F_3_2_1",
+   "check": "Fsae.F_3_2_1",
    "id": "F.3.2.1",
    "reading": "",
    "spec": {
@@ -12,10 +12,10 @@
     ],
     "doc": "",
     "endLine": 41,
-    "file": "ChassisProofs/Rules/Sizes.lean",
+    "file": "FsaeProofs/Rules/Sizes.lean",
     "kind": "def",
     "line": 41,
-    "name": "Chassis.F_3_2_1.Spec",
+    "name": "Fsae.F_3_2_1.Spec",
     "source": "def F_3_2_1.Spec (d : Design) : Prop := ∀ m ∈ d.members, RoleSizeOK m",
     "startLine": 41
    },
@@ -28,16 +28,16 @@
     ],
     "doc": "",
     "endLine": 44,
-    "file": "ChassisProofs/Rules/Sizes.lean",
+    "file": "FsaeProofs/Rules/Sizes.lean",
     "kind": "theorem",
     "line": 43,
-    "name": "Chassis.F_3_2_1.decides",
+    "name": "Fsae.F_3_2_1.decides",
     "startLine": 43
    },
    "via": null
   },
   {
-   "check": "Chassis.F_3_5_3_a",
+   "check": "Fsae.F_3_5_3_a",
    "id": "F.3.5.3.a",
    "reading": "non-welded",
    "spec": {
@@ -47,10 +47,10 @@
     ],
     "doc": "F.3.5.3.a (non-welded reading).",
     "endLine": 70,
-    "file": "ChassisProofs/Rules/Sizes.lean",
+    "file": "FsaeProofs/Rules/Sizes.lean",
     "kind": "def",
     "line": 69,
-    "name": "Chassis.F_3_5_3_a.Spec",
+    "name": "Fsae.F_3_5_3_a.Spec",
     "source": "/-- F.3.5.3.a (non-welded reading). -/\ndef F_3_5_3_a.Spec (d : Design) : Prop :=\n  ∀ m ∈ d.members, m.material = .aluminum → m.role ≠ .nonStructural → 2 ≤ m.profile.wall",
     "startLine": 68
    },
@@ -63,16 +63,16 @@
     ],
     "doc": "",
     "endLine": 74,
-    "file": "ChassisProofs/Rules/Sizes.lean",
+    "file": "FsaeProofs/Rules/Sizes.lean",
     "kind": "theorem",
     "line": 72,
-    "name": "Chassis.F_3_5_3_a.decides",
+    "name": "Fsae.F_3_5_3_a.decides",
     "startLine": 72
    },
    "via": null
   },
   {
-   "check": "Chassis.F_5_7_1",
+   "check": "Fsae.F_5_7_1",
    "id": "F.5.7.1",
    "reading": "",
    "spec": {
@@ -83,14 +83,14 @@
     ],
     "doc": "",
     "endLine": 35,
-    "file": "ChassisProofs/Rules/Sizes.lean",
+    "file": "FsaeProofs/Rules/Sizes.lean",
     "kind": "def",
     "line": 34,
-    "name": "Chassis.RoleSizeSpec",
+    "name": "Fsae.RoleSizeSpec",
     "source": "def RoleSizeSpec (roles : List Role) (d : Design) : Prop :=\n  ∀ m ∈ d.withRoles roles, RoleSizeOK m",
     "startLine": 34
    },
-   "specArgs": "[Chassis.Role.frontHoop]",
+   "specArgs": "[Fsae.Role.frontHoop]",
    "theorem": {
     "axioms": [
      "Classical.choice",
@@ -99,10 +99,10 @@
     ],
     "doc": "",
     "endLine": 32,
-    "file": "ChassisProofs/Rules/Sizes.lean",
+    "file": "FsaeProofs/Rules/Sizes.lean",
     "kind": "theorem",
     "line": 22,
-    "name": "Chassis.decides_roleSize",
+    "name": "Fsae.decides_roleSize",
     "startLine": 22
    },
    "via": {
@@ -113,15 +113,15 @@
     ],
     "doc": "",
     "endLine": 47,
-    "file": "ChassisProofs/Verified.lean",
+    "file": "FsaeProofs/Verified.lean",
     "kind": "def",
     "line": 45,
-    "name": "Chassis.roleSizeRule",
+    "name": "Fsae.roleSizeRule",
     "startLine": 45
    }
   },
   {
-   "check": "Chassis.F_5_8_1",
+   "check": "Fsae.F_5_8_1",
    "id": "F.5.8.1",
    "reading": "",
    "spec": {
@@ -132,10 +132,10 @@
     ],
     "doc": "",
     "endLine": 53,
-    "file": "ChassisProofs/Rules/Sizes.lean",
+    "file": "FsaeProofs/Rules/Sizes.lean",
     "kind": "def",
     "line": 52,
-    "name": "Chassis.F_5_8_1.Spec",
+    "name": "Fsae.F_5_8_1.Spec",
     "source": "def F_5_8_1.Spec (d : Design) : Prop :=\n  (d.withRole .mainHoop).length = 1 ∧ ∀ m ∈ d.withRole .mainHoop, SteelSize .A m",
     "startLine": 52
    },
@@ -148,16 +148,16 @@
     ],
     "doc": "",
     "endLine": 56,
-    "file": "ChassisProofs/Rules/Sizes.lean",
+    "file": "FsaeProofs/Rules/Sizes.lean",
     "kind": "theorem",
     "line": 55,
-    "name": "Chassis.F_5_8_1.decides",
+    "name": "Fsae.F_5_8_1.decides",
     "startLine": 55
    },
    "via": null
   },
   {
-   "check": "Chassis.F_5_9_1_size",
+   "check": "Fsae.F_5_9_1_size",
    "id": "F.5.9.1",
    "reading": "",
    "spec": {
@@ -168,14 +168,14 @@
     ],
     "doc": "",
     "endLine": 35,
-    "file": "ChassisProofs/Rules/Sizes.lean",
+    "file": "FsaeProofs/Rules/Sizes.lean",
     "kind": "def",
     "line": 34,
-    "name": "Chassis.RoleSizeSpec",
+    "name": "Fsae.RoleSizeSpec",
     "source": "def RoleSizeSpec (roles : List Role) (d : Design) : Prop :=\n  ∀ m ∈ d.withRoles roles, RoleSizeOK m",
     "startLine": 34
    },
-   "specArgs": "[Chassis.Role.mainHoopBrace]",
+   "specArgs": "[Fsae.Role.mainHoopBrace]",
    "theorem": {
     "axioms": [
      "Classical.choice",
@@ -184,10 +184,10 @@
     ],
     "doc": "",
     "endLine": 32,
-    "file": "ChassisProofs/Rules/Sizes.lean",
+    "file": "FsaeProofs/Rules/Sizes.lean",
     "kind": "theorem",
     "line": 22,
-    "name": "Chassis.decides_roleSize",
+    "name": "Fsae.decides_roleSize",
     "startLine": 22
    },
    "via": {
@@ -198,15 +198,15 @@
     ],
     "doc": "",
     "endLine": 47,
-    "file": "ChassisProofs/Verified.lean",
+    "file": "FsaeProofs/Verified.lean",
     "kind": "def",
     "line": 45,
-    "name": "Chassis.roleSizeRule",
+    "name": "Fsae.roleSizeRule",
     "startLine": 45
    }
   },
   {
-   "check": "Chassis.F_5_10_1_b",
+   "check": "Fsae.F_5_10_1_b",
    "id": "F.5.10.1.b",
    "reading": "",
    "spec": {
@@ -217,10 +217,10 @@
     ],
     "doc": "",
     "endLine": 58,
-    "file": "ChassisProofs/Rules/Sizes.lean",
+    "file": "FsaeProofs/Rules/Sizes.lean",
     "kind": "def",
     "line": 58,
-    "name": "Chassis.F_5_10_1_b.Spec",
+    "name": "Fsae.F_5_10_1_b.Spec",
     "source": "def F_5_10_1_b.Spec (d : Design) : Prop := ∀ m ∈ d.withRole .headRestraintProtection, SteelSize .B m",
     "startLine": 58
    },
@@ -233,16 +233,16 @@
     ],
     "doc": "",
     "endLine": 61,
-    "file": "ChassisProofs/Rules/Sizes.lean",
+    "file": "FsaeProofs/Rules/Sizes.lean",
     "kind": "theorem",
     "line": 60,
-    "name": "Chassis.F_5_10_1_b.decides",
+    "name": "Fsae.F_5_10_1_b.decides",
     "startLine": 60
    },
    "via": null
   },
   {
-   "check": "Chassis.F_6_1",
+   "check": "Fsae.F_6_1",
    "id": "F.6.1",
    "reading": "",
    "spec": {
@@ -253,14 +253,14 @@
     ],
     "doc": "",
     "endLine": 35,
-    "file": "ChassisProofs/Rules/Sizes.lean",
+    "file": "FsaeProofs/Rules/Sizes.lean",
     "kind": "def",
     "line": 34,
-    "name": "Chassis.RoleSizeSpec",
+    "name": "Fsae.RoleSizeSpec",
     "source": "def RoleSizeSpec (roles : List Role) (d : Design) : Prop :=\n  ∀ m ∈ d.withRoles roles, RoleSizeOK m",
     "startLine": 34
    },
-   "specArgs": "[Chassis.Role.frontBulkhead]",
+   "specArgs": "[Fsae.Role.frontBulkhead]",
    "theorem": {
     "axioms": [
      "Classical.choice",
@@ -269,10 +269,10 @@
     ],
     "doc": "",
     "endLine": 32,
-    "file": "ChassisProofs/Rules/Sizes.lean",
+    "file": "FsaeProofs/Rules/Sizes.lean",
     "kind": "theorem",
     "line": 22,
-    "name": "Chassis.decides_roleSize",
+    "name": "Fsae.decides_roleSize",
     "startLine": 22
    },
    "via": {
@@ -283,15 +283,15 @@
     ],
     "doc": "",
     "endLine": 47,
-    "file": "ChassisProofs/Verified.lean",
+    "file": "FsaeProofs/Verified.lean",
     "kind": "def",
     "line": 45,
-    "name": "Chassis.roleSizeRule",
+    "name": "Fsae.roleSizeRule",
     "startLine": 45
    }
   },
   {
-   "check": "Chassis.F_6_2_1",
+   "check": "Fsae.F_6_2_1",
    "id": "F.6.2.1",
    "reading": "",
    "spec": {
@@ -302,14 +302,14 @@
     ],
     "doc": "",
     "endLine": 35,
-    "file": "ChassisProofs/Rules/Sizes.lean",
+    "file": "FsaeProofs/Rules/Sizes.lean",
     "kind": "def",
     "line": 34,
-    "name": "Chassis.RoleSizeSpec",
+    "name": "Fsae.RoleSizeSpec",
     "source": "def RoleSizeSpec (roles : List Role) (d : Design) : Prop :=\n  ∀ m ∈ d.withRoles roles, RoleSizeOK m",
     "startLine": 34
    },
-   "specArgs": "[Chassis.Role.frontBulkheadSupport]",
+   "specArgs": "[Fsae.Role.frontBulkheadSupport]",
    "theorem": {
     "axioms": [
      "Classical.choice",
@@ -318,10 +318,10 @@
     ],
     "doc": "",
     "endLine": 32,
-    "file": "ChassisProofs/Rules/Sizes.lean",
+    "file": "FsaeProofs/Rules/Sizes.lean",
     "kind": "theorem",
     "line": 22,
-    "name": "Chassis.decides_roleSize",
+    "name": "Fsae.decides_roleSize",
     "startLine": 22
    },
    "via": {
@@ -332,15 +332,15 @@
     ],
     "doc": "",
     "endLine": 47,
-    "file": "ChassisProofs/Verified.lean",
+    "file": "FsaeProofs/Verified.lean",
     "kind": "def",
     "line": 45,
-    "name": "Chassis.roleSizeRule",
+    "name": "Fsae.roleSizeRule",
     "startLine": 45
    }
   },
   {
-   "check": "Chassis.F_6_3_1",
+   "check": "Fsae.F_6_3_1",
    "id": "F.6.3.1",
    "reading": "",
    "spec": {
@@ -351,14 +351,14 @@
     ],
     "doc": "",
     "endLine": 35,
-    "file": "ChassisProofs/Rules/Sizes.lean",
+    "file": "FsaeProofs/Rules/Sizes.lean",
     "kind": "def",
     "line": 34,
-    "name": "Chassis.RoleSizeSpec",
+    "name": "Fsae.RoleSizeSpec",
     "source": "def RoleSizeSpec (roles : List Role) (d : Design) : Prop :=\n  ∀ m ∈ d.withRoles roles, RoleSizeOK m",
     "startLine": 34
    },
-   "specArgs": "[Chassis.Role.frontHoopBrace]",
+   "specArgs": "[Fsae.Role.frontHoopBrace]",
    "theorem": {
     "axioms": [
      "Classical.choice",
@@ -367,10 +367,10 @@
     ],
     "doc": "",
     "endLine": 32,
-    "file": "ChassisProofs/Rules/Sizes.lean",
+    "file": "FsaeProofs/Rules/Sizes.lean",
     "kind": "theorem",
     "line": 22,
-    "name": "Chassis.decides_roleSize",
+    "name": "Fsae.decides_roleSize",
     "startLine": 22
    },
    "via": {
@@ -381,15 +381,15 @@
     ],
     "doc": "",
     "endLine": 47,
-    "file": "ChassisProofs/Verified.lean",
+    "file": "FsaeProofs/Verified.lean",
     "kind": "def",
     "line": 45,
-    "name": "Chassis.roleSizeRule",
+    "name": "Fsae.roleSizeRule",
     "startLine": 45
    }
   },
   {
-   "check": "Chassis.F_6_4_1",
+   "check": "Fsae.F_6_4_1",
    "id": "F.6.4.1",
    "reading": "",
    "spec": {
@@ -400,14 +400,14 @@
     ],
     "doc": "",
     "endLine": 35,
-    "file": "ChassisProofs/Rules/Sizes.lean",
+    "file": "FsaeProofs/Rules/Sizes.lean",
     "kind": "def",
     "line": 34,
-    "name": "Chassis.RoleSizeSpec",
+    "name": "Fsae.RoleSizeSpec",
     "source": "def RoleSizeSpec (roles : List Role) (d : Design) : Prop :=\n  ∀ m ∈ d.withRoles roles, RoleSizeOK m",
     "startLine": 34
    },
-   "specArgs": "[Chassis.Role.sideImpactUpper, Chassis.Role.sideImpactLower, Chassis.Role.sideImpactDiagonal]",
+   "specArgs": "[Fsae.Role.sideImpactUpper, Fsae.Role.sideImpactLower, Fsae.Role.sideImpactDiagonal]",
    "theorem": {
     "axioms": [
      "Classical.choice",
@@ -416,10 +416,10 @@
     ],
     "doc": "",
     "endLine": 32,
-    "file": "ChassisProofs/Rules/Sizes.lean",
+    "file": "FsaeProofs/Rules/Sizes.lean",
     "kind": "theorem",
     "line": 22,
-    "name": "Chassis.decides_roleSize",
+    "name": "Fsae.decides_roleSize",
     "startLine": 22
    },
    "via": {
@@ -430,15 +430,15 @@
     ],
     "doc": "",
     "endLine": 47,
-    "file": "ChassisProofs/Verified.lean",
+    "file": "FsaeProofs/Verified.lean",
     "kind": "def",
     "line": 45,
-    "name": "Chassis.roleSizeRule",
+    "name": "Fsae.roleSizeRule",
     "startLine": 45
    }
   },
   {
-   "check": "Chassis.F_6_5_1_a",
+   "check": "Fsae.F_6_5_1_a",
    "id": "F.6.5.1.a",
    "reading": "",
    "spec": {
@@ -449,10 +449,10 @@
     ],
     "doc": "",
     "endLine": 63,
-    "file": "ChassisProofs/Rules/Sizes.lean",
+    "file": "FsaeProofs/Rules/Sizes.lean",
     "kind": "def",
     "line": 63,
-    "name": "Chassis.F_6_5_1_a.Spec",
+    "name": "Fsae.F_6_5_1_a.Spec",
     "source": "def F_6_5_1_a.Spec (d : Design) : Prop := ∀ m ∈ d.withRole .shoulderHarnessBar, SteelSize .A m",
     "startLine": 63
    },
@@ -465,16 +465,16 @@
     ],
     "doc": "",
     "endLine": 66,
-    "file": "ChassisProofs/Rules/Sizes.lean",
+    "file": "FsaeProofs/Rules/Sizes.lean",
     "kind": "theorem",
     "line": 65,
-    "name": "Chassis.F_6_5_1_a.decides",
+    "name": "Fsae.F_6_5_1_a.decides",
     "startLine": 65
    },
    "via": null
   },
   {
-   "check": "Chassis.F_6_6_1",
+   "check": "Fsae.F_6_6_1",
    "id": "F.6.6.1",
    "reading": "",
    "spec": {
@@ -485,14 +485,14 @@
     ],
     "doc": "",
     "endLine": 35,
-    "file": "ChassisProofs/Rules/Sizes.lean",
+    "file": "FsaeProofs/Rules/Sizes.lean",
     "kind": "def",
     "line": 34,
-    "name": "Chassis.RoleSizeSpec",
+    "name": "Fsae.RoleSizeSpec",
     "source": "def RoleSizeSpec (roles : List Role) (d : Design) : Prop :=\n  ∀ m ∈ d.withRoles roles, RoleSizeOK m",
     "startLine": 34
    },
-   "specArgs": "[Chassis.Role.mainHoopBraceSupport]",
+   "specArgs": "[Fsae.Role.mainHoopBraceSupport]",
    "theorem": {
     "axioms": [
      "Classical.choice",
@@ -501,10 +501,10 @@
     ],
     "doc": "",
     "endLine": 32,
-    "file": "ChassisProofs/Rules/Sizes.lean",
+    "file": "FsaeProofs/Rules/Sizes.lean",
     "kind": "theorem",
     "line": 22,
-    "name": "Chassis.decides_roleSize",
+    "name": "Fsae.decides_roleSize",
     "startLine": 22
    },
    "via": {
@@ -515,15 +515,15 @@
     ],
     "doc": "",
     "endLine": 47,
-    "file": "ChassisProofs/Verified.lean",
+    "file": "FsaeProofs/Verified.lean",
     "kind": "def",
     "line": 45,
-    "name": "Chassis.roleSizeRule",
+    "name": "Fsae.roleSizeRule",
     "startLine": 45
    }
   },
   {
-   "check": "Chassis.F_5_2_1",
+   "check": "Fsae.F_5_2_1",
    "id": "F.5.2.1",
    "reading": "",
    "spec": {
@@ -534,10 +534,10 @@
     ],
     "doc": "",
     "endLine": 19,
-    "file": "ChassisProofs/Rules/Geometry.lean",
+    "file": "FsaeProofs/Rules/Geometry.lean",
     "kind": "def",
     "line": 17,
-    "name": "Chassis.F_5_2_1.Spec",
+    "name": "Fsae.F_5_2_1.Spec",
     "source": "def F_5_2_1.Spec (d : Design) : Prop :=\n  ∀ m ∈ d.members.filter (·.isStructural), ∀ s ∈ m.segments, s.isArc = true →\n    (3 * m.profile.od : ℝ) ≤ arcRadiusR d s",
     "startLine": 17
    },
@@ -550,16 +550,16 @@
     ],
     "doc": "",
     "endLine": 54,
-    "file": "ChassisProofs/Rules/Geometry.lean",
+    "file": "FsaeProofs/Rules/Geometry.lean",
     "kind": "theorem",
     "line": 53,
-    "name": "Chassis.F_5_2_1.decides",
+    "name": "Fsae.F_5_2_1.decides",
     "startLine": 53
    },
    "via": null
   },
   {
-   "check": "Chassis.F_5_8_4",
+   "check": "Fsae.F_5_8_4",
    "id": "F.5.8.4",
    "reading": "",
    "spec": {
@@ -570,10 +570,10 @@
     ],
     "doc": "",
     "endLine": 59,
-    "file": "ChassisProofs/Rules/Geometry.lean",
+    "file": "FsaeProofs/Rules/Geometry.lean",
     "kind": "def",
     "line": 58,
-    "name": "Chassis.F_5_8_4.Spec",
+    "name": "Fsae.F_5_8_4.Spec",
     "source": "def F_5_8_4.Spec (d : Design) : Prop :=\n  ∀ m ∈ d.withRole .mainHoop, PairP (m.ends d) (fun p q => 380 ≤ rabs (p.y - q.y) - m.profile.od) False",
     "startLine": 58
    },
@@ -586,16 +586,16 @@
     ],
     "doc": "",
     "endLine": 64,
-    "file": "ChassisProofs/Rules/Geometry.lean",
+    "file": "FsaeProofs/Rules/Geometry.lean",
     "kind": "theorem",
     "line": 61,
-    "name": "Chassis.F_5_8_4.decides",
+    "name": "Fsae.F_5_8_4.decides",
     "startLine": 61
    },
    "via": null
   },
   {
-   "check": "Chassis.F_5_9_4",
+   "check": "Fsae.F_5_9_4",
    "id": "F.5.9.4",
    "reading": "",
    "spec": {
@@ -606,10 +606,10 @@
     ],
     "doc": "",
     "endLine": 79,
-    "file": "ChassisProofs/Rules/Geometry.lean",
+    "file": "FsaeProofs/Rules/Geometry.lean",
     "kind": "def",
     "line": 79,
-    "name": "Chassis.F_5_9_4.Spec",
+    "name": "Fsae.F_5_9_4.Spec",
     "source": "def F_5_9_4.Spec (d : Design) : Prop := BraceAttach d .mainHoop .mainHoopBrace 160",
     "startLine": 79
    },
@@ -622,16 +622,16 @@
     ],
     "doc": "",
     "endLine": 81,
-    "file": "ChassisProofs/Rules/Geometry.lean",
+    "file": "FsaeProofs/Rules/Geometry.lean",
     "kind": "theorem",
     "line": 80,
-    "name": "Chassis.F_5_9_4.decides",
+    "name": "Fsae.F_5_9_4.decides",
     "startLine": 80
    },
    "via": null
   },
   {
-   "check": "Chassis.F_6_3_4",
+   "check": "Fsae.F_6_3_4",
    "id": "F.6.3.4",
    "reading": "",
    "spec": {
@@ -642,10 +642,10 @@
     ],
     "doc": "",
     "endLine": 83,
-    "file": "ChassisProofs/Rules/Geometry.lean",
+    "file": "FsaeProofs/Rules/Geometry.lean",
     "kind": "def",
     "line": 83,
-    "name": "Chassis.F_6_3_4.Spec",
+    "name": "Fsae.F_6_3_4.Spec",
     "source": "def F_6_3_4.Spec (d : Design) : Prop := BraceAttach d .frontHoop .frontHoopBrace 50",
     "startLine": 83
    },
@@ -658,16 +658,16 @@
     ],
     "doc": "",
     "endLine": 85,
-    "file": "ChassisProofs/Rules/Geometry.lean",
+    "file": "FsaeProofs/Rules/Geometry.lean",
     "kind": "theorem",
     "line": 84,
-    "name": "Chassis.F_6_3_4.decides",
+    "name": "Fsae.F_6_3_4.decides",
     "startLine": 84
    },
    "via": null
   },
   {
-   "check": "Chassis.F_5_7_4",
+   "check": "Fsae.F_5_7_4",
    "id": "F.5.7.4",
    "reading": "",
    "spec": {
@@ -678,10 +678,10 @@
     ],
     "doc": "",
     "endLine": 90,
-    "file": "ChassisProofs/Rules/Geometry.lean",
+    "file": "FsaeProofs/Rules/Geometry.lean",
     "kind": "def",
     "line": 89,
-    "name": "Chassis.F_5_7_4.Spec",
+    "name": "Fsae.F_5_7_4.Spec",
     "source": "def F_5_7_4.Spec (d : Design) : Prop :=\n  ∀ sw, d.steeringWheel = some sw → sw.topR ≤ topR d (d.withRole .frontHoop)",
     "startLine": 89
    },
@@ -694,16 +694,16 @@
     ],
     "doc": "",
     "endLine": 101,
-    "file": "ChassisProofs/Rules/Geometry.lean",
+    "file": "FsaeProofs/Rules/Geometry.lean",
     "kind": "theorem",
     "line": 92,
-    "name": "Chassis.F_5_7_4.decides",
+    "name": "Fsae.F_5_7_4.decides",
     "startLine": 92
    },
    "via": null
   },
   {
-   "check": "Chassis.F_5_7_5",
+   "check": "Fsae.F_5_7_5",
    "id": "F.5.7.5",
    "reading": "",
    "spec": {
@@ -714,10 +714,10 @@
     ],
     "doc": "",
     "endLine": 117,
-    "file": "ChassisProofs/Rules/Geometry.lean",
+    "file": "FsaeProofs/Rules/Geometry.lean",
     "kind": "def",
     "line": 114,
-    "name": "Chassis.F_5_7_5.Spec",
+    "name": "Fsae.F_5_7_5.Spec",
     "source": "def F_5_7_5.Spec (d : Design) : Prop :=\n  ∀ sw, d.steeringWheel = some sw →\n    (∃ m ∈ d.withRole .frontHoop, ∃ s ∈ m.segments, CrossesP d s) ∧\n    (∀ m ∈ d.withRole .frontHoop, ∀ s ∈ m.segments, RearOKP d sw.frontR m.r s)",
     "startLine": 114
    },
@@ -730,16 +730,16 @@
     ],
     "doc": "",
     "endLine": 375,
-    "file": "ChassisProofs/Rules/Geometry.lean",
+    "file": "FsaeProofs/Rules/Geometry.lean",
     "kind": "theorem",
     "line": 362,
-    "name": "Chassis.F_5_7_5.decides",
+    "name": "Fsae.F_5_7_5.decides",
     "startLine": 362
    },
    "via": null
   },
   {
-   "check": "Chassis.F_6_4_4_b",
+   "check": "Fsae.F_6_4_4_b",
    "id": "F.6.4.4.b",
    "reading": "",
    "spec": {
@@ -750,10 +750,10 @@
     ],
     "doc": "",
     "endLine": 383,
-    "file": "ChassisProofs/Rules/Geometry.lean",
+    "file": "FsaeProofs/Rules/Geometry.lean",
     "kind": "def",
     "line": 379,
-    "name": "Chassis.F_6_4_4_b.Spec",
+    "name": "Fsae.F_6_4_4_b.Spec",
     "source": "def F_6_4_4_b.Spec (d : Design) : Prop :=\n  ∀ sd ∈ Side.all, d.withRoleOn .sideImpactLower sd ≠ [] →\n    ∀ u ∈ d.withRoleOn .sideImpactUpper sd,\n      290 ≤ topEdgeMinR d [u] - bottomR d (d.withRoleOn .sideImpactLower sd) ∧\n      topR d [u] - bottomR d (d.withRoleOn .sideImpactLower sd) ≤ 345",
     "startLine": 379
    },
@@ -766,16 +766,16 @@
     ],
     "doc": "",
     "endLine": 395,
-    "file": "ChassisProofs/Rules/Geometry.lean",
+    "file": "FsaeProofs/Rules/Geometry.lean",
     "kind": "theorem",
     "line": 385,
-    "name": "Chassis.F_6_4_4_b.decides",
+    "name": "Fsae.F_6_4_4_b.decides",
     "startLine": 385
    },
    "via": null
   },
   {
-   "check": "Chassis.V_1_2_side",
+   "check": "Fsae.V_1_2_side",
    "id": "V.1.2",
    "reading": "each side",
    "spec": {
@@ -786,10 +786,10 @@
     ],
     "doc": "",
     "endLine": 688,
-    "file": "ChassisProofs/Rules/Geometry.lean",
+    "file": "FsaeProofs/Rules/Geometry.lean",
     "kind": "def",
     "line": 687,
-    "name": "Chassis.V_1_2_side.Spec",
+    "name": "Fsae.V_1_2_side.Spec",
     "source": "def V_1_2_side.Spec (d : Design) : Prop :=\n  WheelsP d fun fl fr rl rr => 1525 ≤ rabs (fl.center.x - rl.center.x) ∧ 1525 ≤ rabs (fr.center.x - rr.center.x)",
     "startLine": 687
    },
@@ -802,16 +802,16 @@
     ],
     "doc": "",
     "endLine": 691,
-    "file": "ChassisProofs/Rules/Geometry.lean",
+    "file": "FsaeProofs/Rules/Geometry.lean",
     "kind": "theorem",
     "line": 690,
-    "name": "Chassis.V_1_2_side.decides",
+    "name": "Fsae.V_1_2_side.decides",
     "startLine": 690
    },
    "via": null
   },
   {
-   "check": "Chassis.V_1_2_axle",
+   "check": "Fsae.V_1_2_axle",
    "id": "V.1.2",
    "reading": "axle midpoints",
    "spec": {
@@ -822,10 +822,10 @@
     ],
     "doc": "",
     "endLine": 694,
-    "file": "ChassisProofs/Rules/Geometry.lean",
+    "file": "FsaeProofs/Rules/Geometry.lean",
     "kind": "def",
     "line": 693,
-    "name": "Chassis.V_1_2_axle.Spec",
+    "name": "Fsae.V_1_2_axle.Spec",
     "source": "def V_1_2_axle.Spec (d : Design) : Prop :=\n  WheelsP d fun fl fr rl rr => 1525 ≤ rabs ((fl.center.x + fr.center.x) / 2 - (rl.center.x + rr.center.x) / 2)",
     "startLine": 693
    },
@@ -838,16 +838,16 @@
     ],
     "doc": "",
     "endLine": 697,
-    "file": "ChassisProofs/Rules/Geometry.lean",
+    "file": "FsaeProofs/Rules/Geometry.lean",
     "kind": "theorem",
     "line": 696,
-    "name": "Chassis.V_1_2_axle.decides",
+    "name": "Fsae.V_1_2_axle.decides",
     "startLine": 696
    },
    "via": null
   },
   {
-   "check": "Chassis.V_1_3_2",
+   "check": "Fsae.V_1_3_2",
    "id": "V.1.3.2",
    "reading": "",
    "spec": {
@@ -858,10 +858,10 @@
     ],
     "doc": "",
     "endLine": 702,
-    "file": "ChassisProofs/Rules/Geometry.lean",
+    "file": "FsaeProofs/Rules/Geometry.lean",
     "kind": "def",
     "line": 699,
-    "name": "Chassis.V_1_3_2.Spec",
+    "name": "Fsae.V_1_3_2.Spec",
     "source": "def V_1_3_2.Spec (d : Design) : Prop :=\n  WheelsP d fun fl fr rl rr =>\n    4 * min (rabs (fl.center.y - fr.center.y)) (rabs (rl.center.y - rr.center.y)) ≥\n      3 * max (rabs (fl.center.y - fr.center.y)) (rabs (rl.center.y - rr.center.y))",
     "startLine": 699
    },
@@ -874,16 +874,16 @@
     ],
     "doc": "",
     "endLine": 705,
-    "file": "ChassisProofs/Rules/Geometry.lean",
+    "file": "FsaeProofs/Rules/Geometry.lean",
     "kind": "theorem",
     "line": 704,
-    "name": "Chassis.V_1_3_2.decides",
+    "name": "Fsae.V_1_3_2.decides",
     "startLine": 704
    },
    "via": null
   },
   {
-   "check": "Chassis.V_1_4_2",
+   "check": "Fsae.V_1_4_2",
    "id": "V.1.4.2",
    "reading": "",
    "spec": {
@@ -894,10 +894,10 @@
     ],
     "doc": "",
     "endLine": 717,
-    "file": "ChassisProofs/Rules/Geometry.lean",
+    "file": "FsaeProofs/Rules/Geometry.lean",
     "kind": "def",
     "line": 717,
-    "name": "Chassis.V_1_4_2.Spec",
+    "name": "Fsae.V_1_4_2.Spec",
     "source": "def V_1_4_2.Spec (d : Design) : Prop := GroundP d 90",
     "startLine": 717
    },
@@ -910,16 +910,16 @@
     ],
     "doc": "",
     "endLine": 718,
-    "file": "ChassisProofs/Rules/Geometry.lean",
+    "file": "FsaeProofs/Rules/Geometry.lean",
     "kind": "theorem",
     "line": 718,
-    "name": "Chassis.V_1_4_2.decides",
+    "name": "Fsae.V_1_4_2.decides",
     "startLine": 718
    },
    "via": null
   },
   {
-   "check": "Chassis.V_1_4_2_should",
+   "check": "Fsae.V_1_4_2_should",
    "id": "V.1.4.2",
    "reading": "should: 75 mm",
    "spec": {
@@ -930,10 +930,10 @@
     ],
     "doc": "",
     "endLine": 720,
-    "file": "ChassisProofs/Rules/Geometry.lean",
+    "file": "FsaeProofs/Rules/Geometry.lean",
     "kind": "def",
     "line": 720,
-    "name": "Chassis.V_1_4_2_should.Spec",
+    "name": "Fsae.V_1_4_2_should.Spec",
     "source": "def V_1_4_2_should.Spec (d : Design) : Prop := GroundP d 75",
     "startLine": 720
    },
@@ -946,16 +946,16 @@
     ],
     "doc": "",
     "endLine": 722,
-    "file": "ChassisProofs/Rules/Geometry.lean",
+    "file": "FsaeProofs/Rules/Geometry.lean",
     "kind": "theorem",
     "line": 721,
-    "name": "Chassis.V_1_4_2_should.decides",
+    "name": "Fsae.V_1_4_2_should.decides",
     "startLine": 721
    },
    "via": null
   },
   {
-   "check": "Chassis.F_5_8_3_a",
+   "check": "Fsae.F_5_8_3_a",
    "id": "F.5.8.3.a",
    "reading": "",
    "spec": {
@@ -966,10 +966,10 @@
     ],
     "doc": "",
     "endLine": 650,
-    "file": "ChassisProofs/Rules/Geometry.lean",
+    "file": "FsaeProofs/Rules/Geometry.lean",
     "kind": "def",
     "line": 649,
-    "name": "Chassis.F_5_8_3_a.Spec",
+    "name": "Fsae.F_5_8_3_a.Spec",
     "source": "def F_5_8_3_a.Spec (d : Design) : Prop :=\n  ∀ h ∈ d.withRole .mainHoop, HoopAttachP d .sideImpactUpper (AboveP d (Real.pi / 18)) h",
     "startLine": 649
    },
@@ -982,16 +982,16 @@
     ],
     "doc": "",
     "endLine": 654,
-    "file": "ChassisProofs/Rules/Geometry.lean",
+    "file": "FsaeProofs/Rules/Geometry.lean",
     "kind": "theorem",
     "line": 652,
-    "name": "Chassis.F_5_8_3_a.decides",
+    "name": "Fsae.F_5_8_3_a.decides",
     "startLine": 652
    },
    "via": null
   },
   {
-   "check": "Chassis.F_5_8_3_b",
+   "check": "Fsae.F_5_8_3_b",
    "id": "F.5.8.3.b",
    "reading": "",
    "spec": {
@@ -1002,10 +1002,10 @@
     ],
     "doc": "",
     "endLine": 657,
-    "file": "ChassisProofs/Rules/Geometry.lean",
+    "file": "FsaeProofs/Rules/Geometry.lean",
     "kind": "def",
     "line": 656,
-    "name": "Chassis.F_5_8_3_b.Spec",
+    "name": "Fsae.F_5_8_3_b.Spec",
     "source": "def F_5_8_3_b.Spec (d : Design) : Prop :=\n  ∀ h ∈ d.withRole .mainHoop, HoopAttachP d .sideImpactUpper (BelowP d) h",
     "startLine": 656
    },
@@ -1018,16 +1018,16 @@
     ],
     "doc": "",
     "endLine": 660,
-    "file": "ChassisProofs/Rules/Geometry.lean",
+    "file": "FsaeProofs/Rules/Geometry.lean",
     "kind": "theorem",
     "line": 659,
-    "name": "Chassis.F_5_8_3_b.decides",
+    "name": "Fsae.F_5_8_3_b.decides",
     "startLine": 659
    },
    "via": null
   },
   {
-   "check": "Chassis.F_5_7_6",
+   "check": "Fsae.F_5_7_6",
    "id": "F.5.7.6",
    "reading": "",
    "spec": {
@@ -1038,10 +1038,10 @@
     ],
     "doc": "",
     "endLine": 663,
-    "file": "ChassisProofs/Rules/Geometry.lean",
+    "file": "FsaeProofs/Rules/Geometry.lean",
     "kind": "def",
     "line": 662,
-    "name": "Chassis.F_5_7_6.Spec",
+    "name": "Fsae.F_5_7_6.Spec",
     "source": "def F_5_7_6.Spec (d : Design) : Prop :=\n  ∀ h ∈ d.withRole .frontHoop, HoopAttachP d .sideImpactUpper (AboveP d (Real.pi / 9)) h",
     "startLine": 662
    },
@@ -1054,16 +1054,16 @@
     ],
     "doc": "",
     "endLine": 667,
-    "file": "ChassisProofs/Rules/Geometry.lean",
+    "file": "FsaeProofs/Rules/Geometry.lean",
     "kind": "theorem",
     "line": 665,
-    "name": "Chassis.F_5_7_6.decides",
+    "name": "Fsae.F_5_7_6.decides",
     "startLine": 665
    },
    "via": null
   },
   {
-   "check": "Chassis.F_5_9_5_3d",
+   "check": "Fsae.F_5_9_5_3d",
    "id": "F.5.9.5",
    "reading": "3D",
    "spec": {
@@ -1074,10 +1074,10 @@
     ],
     "doc": "",
     "endLine": 113,
-    "file": "ChassisProofs/Rules/Structure.lean",
+    "file": "FsaeProofs/Rules/Structure.lean",
     "kind": "def",
     "line": 113,
-    "name": "Chassis.F_5_9_5_3d.Spec",
+    "name": "Fsae.F_5_9_5_3d.Spec",
     "source": "def F_5_9_5_3d.Spec (d : Design) : Prop := BraceAngleP d Angle3DP",
     "startLine": 113
    },
@@ -1090,16 +1090,16 @@
     ],
     "doc": "",
     "endLine": 115,
-    "file": "ChassisProofs/Rules/Structure.lean",
+    "file": "FsaeProofs/Rules/Structure.lean",
     "kind": "theorem",
     "line": 114,
-    "name": "Chassis.F_5_9_5_3d.decides",
+    "name": "Fsae.F_5_9_5_3d.decides",
     "startLine": 114
    },
    "via": null
   },
   {
-   "check": "Chassis.F_5_9_5_side",
+   "check": "Fsae.F_5_9_5_side",
    "id": "F.5.9.5",
    "reading": "side view",
    "spec": {
@@ -1110,10 +1110,10 @@
     ],
     "doc": "",
     "endLine": 117,
-    "file": "ChassisProofs/Rules/Structure.lean",
+    "file": "FsaeProofs/Rules/Structure.lean",
     "kind": "def",
     "line": 117,
-    "name": "Chassis.F_5_9_5_side.Spec",
+    "name": "Fsae.F_5_9_5_side.Spec",
     "source": "def F_5_9_5_side.Spec (d : Design) : Prop := BraceAngleP d AngleSideP",
     "startLine": 117
    },
@@ -1126,26 +1126,26 @@
     ],
     "doc": "",
     "endLine": 119,
-    "file": "ChassisProofs/Rules/Structure.lean",
+    "file": "FsaeProofs/Rules/Structure.lean",
     "kind": "theorem",
     "line": 118,
-    "name": "Chassis.F_5_9_5_side.decides",
+    "name": "Fsae.F_5_9_5_side.decides",
     "startLine": 118
    },
    "via": null
   },
   {
-   "check": "Chassis.F_5_6_1",
+   "check": "Fsae.F_5_6_1",
    "id": "F.5.6.1",
    "reading": "",
    "spec": {
     "axioms": [],
     "doc": "",
     "endLine": 123,
-    "file": "ChassisProofs/Rules/Structure.lean",
+    "file": "FsaeProofs/Rules/Structure.lean",
     "kind": "def",
     "line": 123,
-    "name": "Chassis.F_5_6_1.Spec",
+    "name": "Fsae.F_5_6_1.Spec",
     "source": "def F_5_6_1.Spec (d : Design) : Prop := d.withRole .mainHoop ≠ [] ∧ d.withRole .frontHoop ≠ []",
     "startLine": 123
    },
@@ -1156,16 +1156,16 @@
     ],
     "doc": "",
     "endLine": 126,
-    "file": "ChassisProofs/Rules/Structure.lean",
+    "file": "FsaeProofs/Rules/Structure.lean",
     "kind": "theorem",
     "line": 125,
-    "name": "Chassis.F_5_6_1.decides",
+    "name": "Fsae.F_5_6_1.decides",
     "startLine": 125
    },
    "via": null
   },
   {
-   "check": "Chassis.F_5_8_2",
+   "check": "Fsae.F_5_8_2",
    "id": "F.5.8.2",
    "reading": "ends on lower side impact members",
    "spec": {
@@ -1176,10 +1176,10 @@
     ],
     "doc": "",
     "endLine": 138,
-    "file": "ChassisProofs/Rules/Structure.lean",
+    "file": "FsaeProofs/Rules/Structure.lean",
     "kind": "def",
     "line": 138,
-    "name": "Chassis.F_5_8_2.Spec",
+    "name": "Fsae.F_5_8_2.Spec",
     "source": "def F_5_8_2.Spec (d : Design) : Prop := HoopFeetP d .mainHoop",
     "startLine": 138
    },
@@ -1192,16 +1192,16 @@
     ],
     "doc": "",
     "endLine": 139,
-    "file": "ChassisProofs/Rules/Structure.lean",
+    "file": "FsaeProofs/Rules/Structure.lean",
     "kind": "theorem",
     "line": 139,
-    "name": "Chassis.F_5_8_2.decides",
+    "name": "Fsae.F_5_8_2.decides",
     "startLine": 139
    },
    "via": null
   },
   {
-   "check": "Chassis.F_5_7_3",
+   "check": "Fsae.F_5_7_3",
    "id": "F.5.7.3",
    "reading": "ends on lower side impact members",
    "spec": {
@@ -1212,10 +1212,10 @@
     ],
     "doc": "",
     "endLine": 140,
-    "file": "ChassisProofs/Rules/Structure.lean",
+    "file": "FsaeProofs/Rules/Structure.lean",
     "kind": "def",
     "line": 140,
-    "name": "Chassis.F_5_7_3.Spec",
+    "name": "Fsae.F_5_7_3.Spec",
     "source": "def F_5_7_3.Spec (d : Design) : Prop := HoopFeetP d .frontHoop",
     "startLine": 140
    },
@@ -1228,16 +1228,16 @@
     ],
     "doc": "",
     "endLine": 141,
-    "file": "ChassisProofs/Rules/Structure.lean",
+    "file": "FsaeProofs/Rules/Structure.lean",
     "kind": "theorem",
     "line": 141,
-    "name": "Chassis.F_5_7_3.decides",
+    "name": "Fsae.F_5_7_3.decides",
     "startLine": 141
    },
    "via": null
   },
   {
-   "check": "Chassis.F_5_9_2",
+   "check": "Fsae.F_5_9_2",
    "id": "F.5.9.2",
    "reading": "",
    "spec": {
@@ -1248,10 +1248,10 @@
     ],
     "doc": "",
     "endLine": 164,
-    "file": "ChassisProofs/Rules/Structure.lean",
+    "file": "FsaeProofs/Rules/Structure.lean",
     "kind": "def",
     "line": 164,
-    "name": "Chassis.F_5_9_2.Spec",
+    "name": "Fsae.F_5_9_2.Spec",
     "source": "def F_5_9_2.Spec (d : Design) : Prop := BraceOnSideP d .mainHoopBrace .mainHoop false",
     "startLine": 164
    },
@@ -1264,16 +1264,16 @@
     ],
     "doc": "",
     "endLine": 165,
-    "file": "ChassisProofs/Rules/Structure.lean",
+    "file": "FsaeProofs/Rules/Structure.lean",
     "kind": "theorem",
     "line": 165,
-    "name": "Chassis.F_5_9_2.decides",
+    "name": "Fsae.F_5_9_2.decides",
     "startLine": 165
    },
    "via": null
   },
   {
-   "check": "Chassis.F_5_9_6",
+   "check": "Fsae.F_5_9_6",
    "id": "F.5.9.6",
    "reading": "",
    "spec": {
@@ -1282,10 +1282,10 @@
     ],
     "doc": "",
     "endLine": 169,
-    "file": "ChassisProofs/Rules/Structure.lean",
+    "file": "FsaeProofs/Rules/Structure.lean",
     "kind": "def",
     "line": 169,
-    "name": "Chassis.F_5_9_6.Spec",
+    "name": "Fsae.F_5_9_6.Spec",
     "source": "def F_5_9_6.Spec (d : Design) : Prop := ∀ m ∈ d.withRole .mainHoopBrace, m.hasArc = false",
     "startLine": 169
    },
@@ -1297,16 +1297,16 @@
     ],
     "doc": "",
     "endLine": 171,
-    "file": "ChassisProofs/Rules/Structure.lean",
+    "file": "FsaeProofs/Rules/Structure.lean",
     "kind": "theorem",
     "line": 170,
-    "name": "Chassis.F_5_9_6.decides",
+    "name": "Fsae.F_5_9_6.decides",
     "startLine": 170
    },
    "via": null
   },
   {
-   "check": "Chassis.F_6_3_2",
+   "check": "Fsae.F_6_3_2",
    "id": "F.6.3.2",
    "reading": "",
    "spec": {
@@ -1317,10 +1317,10 @@
     ],
     "doc": "",
     "endLine": 166,
-    "file": "ChassisProofs/Rules/Structure.lean",
+    "file": "FsaeProofs/Rules/Structure.lean",
     "kind": "def",
     "line": 166,
-    "name": "Chassis.F_6_3_2.Spec",
+    "name": "Fsae.F_6_3_2.Spec",
     "source": "def F_6_3_2.Spec (d : Design) : Prop := BraceOnSideP d .frontHoopBrace .frontHoop true",
     "startLine": 166
    },
@@ -1333,16 +1333,16 @@
     ],
     "doc": "",
     "endLine": 167,
-    "file": "ChassisProofs/Rules/Structure.lean",
+    "file": "FsaeProofs/Rules/Structure.lean",
     "kind": "theorem",
     "line": 167,
-    "name": "Chassis.F_6_3_2.decides",
+    "name": "Fsae.F_6_3_2.decides",
     "startLine": 167
    },
    "via": null
   },
   {
-   "check": "Chassis.F_6_3_3",
+   "check": "Fsae.F_6_3_3",
    "id": "F.6.3.3",
    "reading": "",
    "spec": {
@@ -1353,10 +1353,10 @@
     ],
     "doc": "Every Front Hoop Brace reaches the Front Bulkhead (a) or ends forward at a triangulated node (b).",
     "endLine": 408,
-    "file": "ChassisProofs/Rules/Triangulation.lean",
+    "file": "FsaeProofs/Rules/Triangulation.lean",
     "kind": "def",
     "line": 406,
-    "name": "Chassis.F_6_3_3.Spec",
+    "name": "Fsae.F_6_3_3.Spec",
     "source": "/-- Every Front Hoop Brace reaches the Front Bulkhead (a) or ends forward at a triangulated node (b). -/\ndef F_6_3_3.Spec (d : Design) : Prop :=\n  ∀ b ∈ d.withRole .frontHoopBrace,\n    (∃ e ∈ b.ends d, OnRole d e.toR .frontBulkhead) ∨ ∃ e, braceFwd d b = some e ∧ TriNodeP d e",
     "startLine": 405
    },
@@ -1369,16 +1369,16 @@
     ],
     "doc": "",
     "endLine": 443,
-    "file": "ChassisProofs/Rules/Triangulation.lean",
+    "file": "FsaeProofs/Rules/Triangulation.lean",
     "kind": "theorem",
     "line": 442,
-    "name": "Chassis.F_6_3_3.decides",
+    "name": "Fsae.F_6_3_3.decides",
     "startLine": 442
    },
    "via": null
   },
   {
-   "check": "Chassis.F_6_3_6",
+   "check": "Fsae.F_6_3_6",
    "id": "F.6.3.6",
    "reading": "",
    "spec": {
@@ -1387,10 +1387,10 @@
     ],
     "doc": "",
     "endLine": 172,
-    "file": "ChassisProofs/Rules/Structure.lean",
+    "file": "FsaeProofs/Rules/Structure.lean",
     "kind": "def",
     "line": 172,
-    "name": "Chassis.F_6_3_6.Spec",
+    "name": "Fsae.F_6_3_6.Spec",
     "source": "def F_6_3_6.Spec (d : Design) : Prop := ∀ m ∈ d.withRole .frontHoopBrace, m.hasArc = false",
     "startLine": 172
    },
@@ -1402,16 +1402,16 @@
     ],
     "doc": "",
     "endLine": 174,
-    "file": "ChassisProofs/Rules/Structure.lean",
+    "file": "FsaeProofs/Rules/Structure.lean",
     "kind": "theorem",
     "line": 173,
-    "name": "Chassis.F_6_3_6.decides",
+    "name": "Fsae.F_6_3_6.decides",
     "startLine": 173
    },
    "via": null
   },
   {
-   "check": "Chassis.F_6_4_3",
+   "check": "Fsae.F_6_4_3",
    "id": "F.6.4.3",
    "reading": "",
    "spec": {
@@ -1421,10 +1421,10 @@
     ],
     "doc": "",
     "endLine": 183,
-    "file": "ChassisProofs/Rules/Structure.lean",
+    "file": "FsaeProofs/Rules/Structure.lean",
     "kind": "def",
     "line": 183,
-    "name": "Chassis.F_6_4_3.Spec",
+    "name": "Fsae.F_6_4_3.Spec",
     "source": "def F_6_4_3.Spec (d : Design) : Prop := ∀ sd ∈ Side.all, 3 ≤ sisCount d sd",
     "startLine": 183
    },
@@ -1436,16 +1436,16 @@
     ],
     "doc": "",
     "endLine": 185,
-    "file": "ChassisProofs/Rules/Structure.lean",
+    "file": "FsaeProofs/Rules/Structure.lean",
     "kind": "theorem",
     "line": 184,
-    "name": "Chassis.F_6_4_3.decides",
+    "name": "Fsae.F_6_4_3.decides",
     "startLine": 184
    },
    "via": null
   },
   {
-   "check": "Chassis.F_6_4_4_a",
+   "check": "Fsae.F_6_4_4_a",
    "id": "F.6.4.4.a",
    "reading": "",
    "spec": {
@@ -1456,10 +1456,10 @@
     ],
     "doc": "",
     "endLine": 197,
-    "file": "ChassisProofs/Rules/Structure.lean",
+    "file": "FsaeProofs/Rules/Structure.lean",
     "kind": "def",
     "line": 196,
-    "name": "Chassis.F_6_4_4_a.Spec",
+    "name": "Fsae.F_6_4_4_a.Spec",
     "source": "def F_6_4_4_a.Spec (d : Design) : Prop :=\n  ∀ sd ∈ Side.all, ConnectsP d .sideImpactUpper sd (fun p => OnRole d p.toR .mainHoop) (fun p => OnRole d p.toR .frontHoop)",
     "startLine": 196
    },
@@ -1472,16 +1472,16 @@
     ],
     "doc": "",
     "endLine": 201,
-    "file": "ChassisProofs/Rules/Structure.lean",
+    "file": "FsaeProofs/Rules/Structure.lean",
     "kind": "theorem",
     "line": 199,
-    "name": "Chassis.F_6_4_4_a.decides",
+    "name": "Fsae.F_6_4_4_a.decides",
     "startLine": 199
    },
    "via": null
   },
   {
-   "check": "Chassis.F_6_4_5",
+   "check": "Fsae.F_6_4_5",
    "id": "F.6.4.5",
    "reading": "",
    "spec": {
@@ -1492,10 +1492,10 @@
     ],
     "doc": "",
     "endLine": 210,
-    "file": "ChassisProofs/Rules/Structure.lean",
+    "file": "FsaeProofs/Rules/Structure.lean",
     "kind": "def",
     "line": 209,
-    "name": "Chassis.F_6_4_5.Spec",
+    "name": "Fsae.F_6_4_5.Spec",
     "source": "def F_6_4_5.Spec (d : Design) : Prop :=\n  ∀ sd ∈ Side.all, ConnectsP d .sideImpactLower sd (NearEndP d .mainHoop) (NearEndP d .frontHoop)",
     "startLine": 209
    },
@@ -1508,16 +1508,16 @@
     ],
     "doc": "",
     "endLine": 213,
-    "file": "ChassisProofs/Rules/Structure.lean",
+    "file": "FsaeProofs/Rules/Structure.lean",
     "kind": "theorem",
     "line": 212,
-    "name": "Chassis.F_6_4_5.decides",
+    "name": "Fsae.F_6_4_5.decides",
     "startLine": 212
    },
    "via": null
   },
   {
-   "check": "Chassis.F_6_4_6_a",
+   "check": "Fsae.F_6_4_6_a",
    "id": "F.6.4.6.a",
    "reading": "between the hoops",
    "spec": {
@@ -1528,10 +1528,10 @@
     ],
     "doc": "",
     "endLine": 236,
-    "file": "ChassisProofs/Rules/Structure.lean",
+    "file": "FsaeProofs/Rules/Structure.lean",
     "kind": "def",
     "line": 235,
-    "name": "Chassis.F_6_4_6_a.Spec",
+    "name": "Fsae.F_6_4_6_a.Spec",
     "source": "def F_6_4_6_a.Spec (d : Design) : Prop :=\n  d.withRole .sideImpactDiagonal ≠ [] ∧ ∀ g ∈ d.withRole .sideImpactDiagonal, DiagonalP d true g",
     "startLine": 235
    },
@@ -1544,16 +1544,16 @@
     ],
     "doc": "",
     "endLine": 238,
-    "file": "ChassisProofs/Rules/Structure.lean",
+    "file": "FsaeProofs/Rules/Structure.lean",
     "kind": "theorem",
     "line": 237,
-    "name": "Chassis.F_6_4_6_a.decides",
+    "name": "Fsae.F_6_4_6_a.decides",
     "startLine": 237
    },
    "via": null
   },
   {
-   "check": "Chassis.F_6_4_6_a_incl",
+   "check": "Fsae.F_6_4_6_a_incl",
    "id": "F.6.4.6.a",
    "reading": "at or between the hoops",
    "spec": {
@@ -1564,10 +1564,10 @@
     ],
     "doc": "",
     "endLine": 241,
-    "file": "ChassisProofs/Rules/Structure.lean",
+    "file": "FsaeProofs/Rules/Structure.lean",
     "kind": "def",
     "line": 240,
-    "name": "Chassis.F_6_4_6_a_incl.Spec",
+    "name": "Fsae.F_6_4_6_a_incl.Spec",
     "source": "def F_6_4_6_a_incl.Spec (d : Design) : Prop :=\n  d.withRole .sideImpactDiagonal ≠ [] ∧ ∀ g ∈ d.withRole .sideImpactDiagonal, DiagonalP d false g",
     "startLine": 240
    },
@@ -1580,16 +1580,16 @@
     ],
     "doc": "",
     "endLine": 243,
-    "file": "ChassisProofs/Rules/Structure.lean",
+    "file": "FsaeProofs/Rules/Structure.lean",
     "kind": "theorem",
     "line": 242,
-    "name": "Chassis.F_6_4_6_a_incl.decides",
+    "name": "Fsae.F_6_4_6_a_incl.decides",
     "startLine": 242
    },
    "via": null
   },
   {
-   "check": "Chassis.F_6_2_3_count",
+   "check": "Fsae.F_6_2_3_count",
    "id": "F.6.2.3",
    "reading": "three members each side",
    "spec": {
@@ -1599,10 +1599,10 @@
     ],
     "doc": "",
     "endLine": 248,
-    "file": "ChassisProofs/Rules/Structure.lean",
+    "file": "FsaeProofs/Rules/Structure.lean",
     "kind": "def",
     "line": 247,
-    "name": "Chassis.F_6_2_3_count.Spec",
+    "name": "Fsae.F_6_2_3_count.Spec",
     "source": "def F_6_2_3_count.Spec (d : Design) : Prop :=\n  ∀ sd ∈ Side.all, 3 ≤ (d.withRoleOn .frontBulkheadSupport sd).length",
     "startLine": 247
    },
@@ -1614,16 +1614,16 @@
     ],
     "doc": "",
     "endLine": 250,
-    "file": "ChassisProofs/Rules/Structure.lean",
+    "file": "FsaeProofs/Rules/Structure.lean",
     "kind": "theorem",
     "line": 249,
-    "name": "Chassis.F_6_2_3_count.decides",
+    "name": "Fsae.F_6_2_3_count.decides",
     "startLine": 249
    },
    "via": null
   },
   {
-   "check": "Chassis.F_6_5_1_b",
+   "check": "Fsae.F_6_5_1_b",
    "id": "F.6.5.1.b",
    "reading": "",
    "spec": {
@@ -1634,10 +1634,10 @@
     ],
     "doc": "",
     "endLine": 256,
-    "file": "ChassisProofs/Rules/Structure.lean",
+    "file": "FsaeProofs/Rules/Structure.lean",
     "kind": "def",
     "line": 255,
-    "name": "Chassis.F_6_5_1_b.Spec",
+    "name": "Fsae.F_6_5_1_b.Spec",
     "source": "def F_6_5_1_b.Spec (d : Design) : Prop :=\n  d.withRole .shoulderHarnessBar ≠ [] ∧ ∀ m ∈ d.withRole .shoulderHarnessBar, ShbP d m",
     "startLine": 255
    },
@@ -1650,16 +1650,16 @@
     ],
     "doc": "",
     "endLine": 261,
-    "file": "ChassisProofs/Rules/Structure.lean",
+    "file": "FsaeProofs/Rules/Structure.lean",
     "kind": "theorem",
     "line": 257,
-    "name": "Chassis.F_6_5_1_b.decides",
+    "name": "Fsae.F_6_5_1_b.decides",
     "startLine": 257
    },
    "via": null
   },
   {
-   "check": "Chassis.F_6_6_2_a",
+   "check": "Fsae.F_6_6_2_a",
    "id": "F.6.6.2.a",
    "reading": "",
    "spec": {
@@ -1670,10 +1670,10 @@
     ],
     "doc": "",
     "endLine": 272,
-    "file": "ChassisProofs/Rules/Structure.lean",
+    "file": "FsaeProofs/Rules/Structure.lean",
     "kind": "def",
     "line": 272,
-    "name": "Chassis.F_6_6_2_a.Spec",
+    "name": "Fsae.F_6_6_2_a.Spec",
     "source": "def F_6_6_2_a.Spec (d : Design) : Prop := ∀ sd ∈ Side.all, SupportAtNodeP d .sideImpactUpper sd",
     "startLine": 272
    },
@@ -1686,16 +1686,16 @@
     ],
     "doc": "",
     "endLine": 274,
-    "file": "ChassisProofs/Rules/Structure.lean",
+    "file": "FsaeProofs/Rules/Structure.lean",
     "kind": "theorem",
     "line": 273,
-    "name": "Chassis.F_6_6_2_a.decides",
+    "name": "Fsae.F_6_6_2_a.decides",
     "startLine": 273
    },
    "via": null
   },
   {
-   "check": "Chassis.F_6_6_2_b",
+   "check": "Fsae.F_6_6_2_b",
    "id": "F.6.6.2.b",
    "reading": "",
    "spec": {
@@ -1706,10 +1706,10 @@
     ],
     "doc": "",
     "endLine": 275,
-    "file": "ChassisProofs/Rules/Structure.lean",
+    "file": "FsaeProofs/Rules/Structure.lean",
     "kind": "def",
     "line": 275,
-    "name": "Chassis.F_6_6_2_b.Spec",
+    "name": "Fsae.F_6_6_2_b.Spec",
     "source": "def F_6_6_2_b.Spec (d : Design) : Prop := ∀ sd ∈ Side.all, SupportAtNodeP d .sideImpactLower sd",
     "startLine": 275
    },
@@ -1722,16 +1722,16 @@
     ],
     "doc": "",
     "endLine": 277,
-    "file": "ChassisProofs/Rules/Structure.lean",
+    "file": "FsaeProofs/Rules/Structure.lean",
     "kind": "theorem",
     "line": 276,
-    "name": "Chassis.F_6_6_2_b.decides",
+    "name": "Fsae.F_6_6_2_b.decides",
     "startLine": 276
    },
    "via": null
   },
   {
-   "check": "Chassis.F_5_10_1_a",
+   "check": "Fsae.F_5_10_1_a",
    "id": "F.5.10.1.a",
    "reading": "",
    "spec": {
@@ -1742,10 +1742,10 @@
     ],
     "doc": "",
     "endLine": 281,
-    "file": "ChassisProofs/Rules/Structure.lean",
+    "file": "FsaeProofs/Rules/Structure.lean",
     "kind": "def",
     "line": 279,
-    "name": "Chassis.F_5_10_1_a.Spec",
+    "name": "Fsae.F_5_10_1_a.Spec",
     "source": "def F_5_10_1_a.Spec (d : Design) : Prop :=\n  ∀ m ∈ d.withRole .headRestraintProtection, ∀ e ∈ m.ends d,\n    ∃ b ∈ d.withRole .mainHoopBrace, ∃ f ∈ b.ends d, OnRole d f.toR .mainHoop ∧ (e - f).normSq ≤ onTol * onTol",
     "startLine": 279
    },
@@ -1758,16 +1758,16 @@
     ],
     "doc": "",
     "endLine": 284,
-    "file": "ChassisProofs/Rules/Structure.lean",
+    "file": "FsaeProofs/Rules/Structure.lean",
     "kind": "theorem",
     "line": 282,
-    "name": "Chassis.F_5_10_1_a.decides",
+    "name": "Fsae.F_5_10_1_a.decides",
     "startLine": 282
    },
    "via": null
   },
   {
-   "check": "Chassis.F_6_4_6_b",
+   "check": "Fsae.F_6_4_6_b",
    "id": "F.6.4.6.b",
    "reading": "",
    "spec": {
@@ -1778,10 +1778,10 @@
     ],
     "doc": "",
     "endLine": 47,
-    "file": "ChassisProofs/Rules/Triangulation.lean",
+    "file": "FsaeProofs/Rules/Triangulation.lean",
     "kind": "def",
     "line": 47,
-    "name": "Chassis.F_6_4_6_b.Spec",
+    "name": "Fsae.F_6_4_6_b.Spec",
     "source": "def F_6_4_6_b.Spec (d : Design) : Prop := BaysP (siBay d) d",
     "startLine": 47
    },
@@ -1794,16 +1794,16 @@
     ],
     "doc": "",
     "endLine": 192,
-    "file": "ChassisProofs/Rules/Triangulation.lean",
+    "file": "FsaeProofs/Rules/Triangulation.lean",
     "kind": "theorem",
     "line": 192,
-    "name": "Chassis.F_6_4_6_b.decides",
+    "name": "Fsae.F_6_4_6_b.decides",
     "startLine": 192
    },
    "via": null
   },
   {
-   "check": "Chassis.F_6_2_3_d",
+   "check": "Fsae.F_6_2_3_d",
    "id": "F.6.2.3.d",
    "reading": "",
    "spec": {
@@ -1814,10 +1814,10 @@
     ],
     "doc": "",
     "endLine": 48,
-    "file": "ChassisProofs/Rules/Triangulation.lean",
+    "file": "FsaeProofs/Rules/Triangulation.lean",
     "kind": "def",
     "line": 48,
-    "name": "Chassis.F_6_2_3_d.Spec",
+    "name": "Fsae.F_6_2_3_d.Spec",
     "source": "def F_6_2_3_d.Spec (d : Design) : Prop := BaysP (supportBay d .frontBulkheadSupport) d",
     "startLine": 48
    },
@@ -1830,16 +1830,16 @@
     ],
     "doc": "",
     "endLine": 193,
-    "file": "ChassisProofs/Rules/Triangulation.lean",
+    "file": "FsaeProofs/Rules/Triangulation.lean",
     "kind": "theorem",
     "line": 193,
-    "name": "Chassis.F_6_2_3_d.decides",
+    "name": "Fsae.F_6_2_3_d.decides",
     "startLine": 193
    },
    "via": null
   },
   {
-   "check": "Chassis.F_6_6_2",
+   "check": "Fsae.F_6_6_2",
    "id": "F.6.6.2",
    "reading": "triangulation",
    "spec": {
@@ -1850,10 +1850,10 @@
     ],
     "doc": "",
     "endLine": 49,
-    "file": "ChassisProofs/Rules/Triangulation.lean",
+    "file": "FsaeProofs/Rules/Triangulation.lean",
     "kind": "def",
     "line": 49,
-    "name": "Chassis.F_6_6_2.Spec",
+    "name": "Fsae.F_6_6_2.Spec",
     "source": "def F_6_6_2.Spec (d : Design) : Prop := BaysP (supportBay d .mainHoopBraceSupport) d",
     "startLine": 49
    },
@@ -1866,16 +1866,16 @@
     ],
     "doc": "",
     "endLine": 194,
-    "file": "ChassisProofs/Rules/Triangulation.lean",
+    "file": "FsaeProofs/Rules/Triangulation.lean",
     "kind": "theorem",
     "line": 194,
-    "name": "Chassis.F_6_6_2.decides",
+    "name": "Fsae.F_6_6_2.decides",
     "startLine": 194
    },
    "via": null
   },
   {
-   "check": "Chassis.F_5_6_2",
+   "check": "Fsae.F_5_6_2",
    "id": "F.5.6.2",
    "reading": "",
    "spec": {
@@ -1886,10 +1886,10 @@
     ],
     "doc": "",
     "endLine": 50,
-    "file": "ChassisProofs/Rules/Triangulation.lean",
+    "file": "FsaeProofs/Rules/Triangulation.lean",
     "kind": "def",
     "line": 50,
-    "name": "Chassis.F_5_6_2.Spec",
+    "name": "Fsae.F_5_6_2.Spec",
     "source": "def F_5_6_2.Spec (d : Design) : Prop := F_6_4_6_b.Spec d ∧ F_6_2_3_d.Spec d ∧ F_6_6_2.Spec d",
     "startLine": 50
    },
@@ -1902,16 +1902,16 @@
     ],
     "doc": "",
     "endLine": 204,
-    "file": "ChassisProofs/Rules/Triangulation.lean",
+    "file": "FsaeProofs/Rules/Triangulation.lean",
     "kind": "theorem",
     "line": 196,
-    "name": "Chassis.F_5_6_2.decides",
+    "name": "Fsae.F_5_6_2.decides",
     "startLine": 196
    },
    "via": null
   },
   {
-   "check": "Chassis.F_5_6_3",
+   "check": "Fsae.F_5_6_3",
    "id": "F.5.6.3",
    "reading": "",
    "spec": {
@@ -1922,10 +1922,10 @@
     ],
     "doc": "",
     "endLine": 74,
-    "file": "ChassisProofs/Rules/Triangulation.lean",
+    "file": "FsaeProofs/Rules/Triangulation.lean",
     "kind": "def",
     "line": 73,
-    "name": "Chassis.F_5_6_3.Spec",
+    "name": "Fsae.F_5_6_3.Spec",
     "source": "def F_5_6_3.Spec (d : Design) : Prop :=\n  HoopBendsP d .mainHoop .mainHoopBrace ∧ HoopBendsP d .frontHoop .frontHoopBrace",
     "startLine": 73
    },
@@ -1938,16 +1938,16 @@
     ],
     "doc": "",
     "endLine": 369,
-    "file": "ChassisProofs/Rules/Triangulation.lean",
+    "file": "FsaeProofs/Rules/Triangulation.lean",
     "kind": "theorem",
     "line": 362,
-    "name": "Chassis.F_5_6_3.decides",
+    "name": "Fsae.F_5_6_3.decides",
     "startLine": 362
    },
    "via": null
   },
   {
-   "check": "Chassis.F_5_9_3",
+   "check": "Fsae.F_5_9_3",
    "id": "F.5.9.3",
    "reading": "",
    "spec": {
@@ -1958,10 +1958,10 @@
     ],
     "doc": "On each side, each Main Hoop Brace's lower end is on the side of the hoop line the lean says.",
     "endLine": 79,
-    "file": "ChassisProofs/Rules/Triangulation.lean",
+    "file": "FsaeProofs/Rules/Triangulation.lean",
     "kind": "def",
     "line": 77,
-    "name": "Chassis.F_5_9_3.Spec",
+    "name": "Fsae.F_5_9_3.Spec",
     "source": "/-- On each side, each Main Hoop Brace's lower end is on the side of the hoop line the lean says. -/\ndef F_5_9_3.Spec (d : Design) : Prop :=\n  ∀ sd ∈ Side.all, ∃ bt, mhLine d sd = some bt ∧ ∀ m ∈ membersOn d .mainHoopBrace sd, ∃ p, braceLow d m = some p ∧\n    (0 < leanOf bt → 0 < fwdOf bt p) ∧ (leanOf bt < 0 → fwdOf bt p < 0)",
     "startLine": 76
    },
@@ -1974,16 +1974,16 @@
     ],
     "doc": "",
     "endLine": 395,
-    "file": "ChassisProofs/Rules/Triangulation.lean",
+    "file": "FsaeProofs/Rules/Triangulation.lean",
     "kind": "theorem",
     "line": 391,
-    "name": "Chassis.F_5_9_3.decides",
+    "name": "Fsae.F_5_9_3.decides",
     "startLine": 391
    },
    "via": null
   },
   {
-   "check": "Chassis.F_5_7_8",
+   "check": "Fsae.F_5_7_8",
    "id": "F.5.7.8",
    "reading": "",
    "spec": {
@@ -1994,10 +1994,10 @@
     ],
     "doc": "The Front Hoop exists, and each of its members, read in front view with one turning sign and one\nside, has the conditions of `SegConvex` on every segment and `JoinConvex` at every node.",
     "endLine": 451,
-    "file": "ChassisProofs/Rules/Triangulation.lean",
+    "file": "FsaeProofs/Rules/Triangulation.lean",
     "kind": "def",
     "line": 449,
-    "name": "Chassis.F_5_7_8.Spec",
+    "name": "Fsae.F_5_7_8.Spec",
     "source": "/-- The Front Hoop exists, and each of its members, read in front view with one turning sign and one\nside, has the conditions of `SegConvex` on every segment and `JoinConvex` at every node. -/\ndef F_5_7_8.Spec (d : Design) : Prop :=\n  d.withRole .frontHoop ≠ [] ∧ ∀ m ∈ d.withRole .frontHoop, ∃ σs ∈ signs, m.segments ≠ [] ∧\n    (∀ s ∈ m.segments, SegConvex d σs.1 σs.2 s) ∧ ∀ p ∈ m.segments.zip m.segments.tail, JoinConvex d σs.1 p",
     "startLine": 447
    },
@@ -2010,16 +2010,16 @@
     ],
     "doc": "",
     "endLine": 468,
-    "file": "ChassisProofs/Rules/Triangulation.lean",
+    "file": "FsaeProofs/Rules/Triangulation.lean",
     "kind": "theorem",
     "line": 461,
-    "name": "Chassis.F_5_7_8.decides",
+    "name": "Fsae.F_5_7_8.decides",
     "startLine": 461
    },
    "via": null
   },
   {
-   "check": "Chassis.F_6_2_3_a",
+   "check": "Fsae.F_6_2_3_a",
    "id": "F.6.2.3.a",
    "reading": "",
    "spec": {
@@ -2030,10 +2030,10 @@
     ],
     "doc": "On each side the upper support's top is within 50 mm of the bulkhead top at its front end, and at\nmost 50 mm below the upper side impact top at its rear end.",
     "endLine": 61,
-    "file": "ChassisProofs/Rules/Supports.lean",
+    "file": "FsaeProofs/Rules/Supports.lean",
     "kind": "def",
     "line": 59,
-    "name": "Chassis.F_6_2_3_a.Spec",
+    "name": "Fsae.F_6_2_3_a.Spec",
     "source": "/-- On each side the upper support's top is within 50 mm of the bulkhead top at its front end, and at\nmost 50 mm below the upper side impact top at its rear end. -/\ndef F_6_2_3_a.Spec (d : Design) : Prop :=\n  ∀ sd ∈ Side.all, SupportP d upperFBS (fun m rf =>\n    (((-50 : ℚ) : ℝ) ≤ fbGapR d m rf ∧ fbGapR d m rf ≤ ((50 : ℚ) : ℝ)) ∧ siuGapR d sd m rf ≤ ((50 : ℚ) : ℝ)) sd",
     "startLine": 57
    },
@@ -2046,16 +2046,16 @@
     ],
     "doc": "",
     "endLine": 66,
-    "file": "ChassisProofs/Rules/Supports.lean",
+    "file": "FsaeProofs/Rules/Supports.lean",
     "kind": "theorem",
     "line": 63,
-    "name": "Chassis.F_6_2_3_a.decides",
+    "name": "Fsae.F_6_2_3_a.decides",
     "startLine": 63
    },
    "via": null
   },
   {
-   "check": "Chassis.F_6_2_3_b",
+   "check": "Fsae.F_6_2_3_b",
    "id": "F.6.2.3.b",
    "reading": "",
    "spec": {
@@ -2066,10 +2066,10 @@
     ],
     "doc": "On each side the upper support's top at its rear end is at most 100 mm above the upper side impact\ntop.",
     "endLine": 71,
-    "file": "ChassisProofs/Rules/Supports.lean",
+    "file": "FsaeProofs/Rules/Supports.lean",
     "kind": "def",
     "line": 70,
-    "name": "Chassis.F_6_2_3_b.Spec",
+    "name": "Fsae.F_6_2_3_b.Spec",
     "source": "/-- On each side the upper support's top at its rear end is at most 100 mm above the upper side impact\ntop. -/\ndef F_6_2_3_b.Spec (d : Design) : Prop :=\n  ∀ sd ∈ Side.all, SupportP d upperFBS (fun m rf => ((-100 : ℚ) : ℝ) ≤ siuGapR d sd m rf) sd",
     "startLine": 68
    },
@@ -2082,16 +2082,16 @@
     ],
     "doc": "",
     "endLine": 75,
-    "file": "ChassisProofs/Rules/Supports.lean",
+    "file": "FsaeProofs/Rules/Supports.lean",
     "kind": "theorem",
     "line": 73,
-    "name": "Chassis.F_6_2_3_b.decides",
+    "name": "Fsae.F_6_2_3_b.decides",
     "startLine": 73
    },
    "via": null
   },
   {
-   "check": "Chassis.F_6_2_3_c",
+   "check": "Fsae.F_6_2_3_c",
    "id": "F.6.2.3.c",
    "reading": "",
    "spec": {
@@ -2102,10 +2102,10 @@
     ],
     "doc": "",
     "endLine": 87,
-    "file": "ChassisProofs/Rules/Supports.lean",
+    "file": "FsaeProofs/Rules/Supports.lean",
     "kind": "def",
     "line": 87,
-    "name": "Chassis.F_6_2_3_c.Spec",
+    "name": "Fsae.F_6_2_3_c.Spec",
     "source": "def F_6_2_3_c.Spec (d : Design) : Prop := ∀ sd ∈ Side.all, CSideP d sd",
     "startLine": 87
    },
@@ -2118,16 +2118,16 @@
     ],
     "doc": "",
     "endLine": 105,
-    "file": "ChassisProofs/Rules/Supports.lean",
+    "file": "FsaeProofs/Rules/Supports.lean",
     "kind": "theorem",
     "line": 104,
-    "name": "Chassis.F_6_2_3_c.decides",
+    "name": "Fsae.F_6_2_3_c.decides",
     "startLine": 104
    },
    "via": null
   },
   {
-   "check": "Chassis.F_6_3_5",
+   "check": "Fsae.F_6_3_5",
    "id": "F.6.3.5",
    "reading": "",
    "spec": {
@@ -2138,10 +2138,10 @@
     ],
     "doc": "Every part of the Front Hoop above an upper side impact attachment is inclined less than 10° from\nvertical in side view (so none leans rearward by more than 10°).",
     "endLine": 112,
-    "file": "ChassisProofs/Rules/Supports.lean",
+    "file": "FsaeProofs/Rules/Supports.lean",
     "kind": "def",
     "line": 111,
-    "name": "Chassis.F_6_3_5.Spec",
+    "name": "Fsae.F_6_3_5.Spec",
     "source": "/-- Every part of the Front Hoop above an upper side impact attachment is inclined less than 10° from\nvertical in side view (so none leans rearward by more than 10°). -/\ndef F_6_3_5.Spec (d : Design) : Prop :=\n  ∀ h ∈ d.withRole .frontHoop, HoopAttachP d .sideImpactUpper (AboveP d (Real.pi / 18)) h",
     "startLine": 109
    },
@@ -2154,16 +2154,16 @@
     ],
     "doc": "",
     "endLine": 116,
-    "file": "ChassisProofs/Rules/Supports.lean",
+    "file": "FsaeProofs/Rules/Supports.lean",
     "kind": "theorem",
     "line": 114,
-    "name": "Chassis.F_6_3_5.decides",
+    "name": "Fsae.F_6_3_5.decides",
     "startLine": 114
    },
    "via": null
   },
   {
-   "check": "Chassis.F_6_5_2",
+   "check": "Fsae.F_6_5_2",
    "id": "F.6.5.2",
    "reading": "",
    "spec": {
@@ -2174,10 +2174,10 @@
     ],
     "doc": "There is a Shoulder Harness Mounting Bar and every one is straight.",
     "endLine": 143,
-    "file": "ChassisProofs/Rules/Supports.lean",
+    "file": "FsaeProofs/Rules/Supports.lean",
     "kind": "def",
     "line": 142,
-    "name": "Chassis.F_6_5_2.Spec",
+    "name": "Fsae.F_6_5_2.Spec",
     "source": "/-- There is a Shoulder Harness Mounting Bar and every one is straight. -/\ndef F_6_5_2.Spec (d : Design) : Prop :=\n  d.withRole .shoulderHarnessBar ≠ [] ∧ ∀ m ∈ d.withRole .shoulderHarnessBar, StraightP d m",
     "startLine": 141
    },
@@ -2190,16 +2190,16 @@
     ],
     "doc": "",
     "endLine": 152,
-    "file": "ChassisProofs/Rules/Supports.lean",
+    "file": "FsaeProofs/Rules/Supports.lean",
     "kind": "theorem",
     "line": 145,
-    "name": "Chassis.F_6_5_2.decides",
+    "name": "Fsae.F_6_5_2.decides",
     "startLine": 145
    },
    "via": null
   },
   {
-   "check": "Chassis.F_5_2_3",
+   "check": "Fsae.F_5_2_3",
    "id": "F.5.2.3",
    "reading": "",
    "spec": {
@@ -2210,10 +2210,10 @@
     ],
     "doc": "Every structural member other than the Roll Hoops is straight.",
     "endLine": 156,
-    "file": "ChassisProofs/Rules/Supports.lean",
+    "file": "FsaeProofs/Rules/Supports.lean",
     "kind": "def",
     "line": 155,
-    "name": "Chassis.F_5_2_3.Spec",
+    "name": "Fsae.F_5_2_3.Spec",
     "source": "/-- Every structural member other than the Roll Hoops is straight. -/\ndef F_5_2_3.Spec (d : Design) : Prop :=\n  ∀ m ∈ d.members, m.isStructural = true → notHoop m = true → StraightP d m",
     "startLine": 154
    },
@@ -2226,16 +2226,16 @@
     ],
     "doc": "",
     "endLine": 166,
-    "file": "ChassisProofs/Rules/Supports.lean",
+    "file": "FsaeProofs/Rules/Supports.lean",
     "kind": "theorem",
     "line": 158,
-    "name": "Chassis.F_5_2_3.decides",
+    "name": "Fsae.F_5_2_3.decides",
     "startLine": 158
    },
    "via": null
   },
   {
-   "check": "Chassis.F_5_6_5",
+   "check": "Fsae.F_5_6_5",
    "id": "F.5.6.5",
    "reading": "",
    "spec": {
@@ -2246,10 +2246,10 @@
     ],
     "doc": "",
     "endLine": 344,
-    "file": "ChassisProofs/Rules/Template.lean",
+    "file": "FsaeProofs/Rules/Template.lean",
     "kind": "def",
     "line": 344,
-    "name": "Chassis.F_5_6_5.Spec",
+    "name": "Fsae.F_5_6_5.Spec",
     "source": "def F_5_6_5.Spec (d : Design) : Prop := WithTemplate d TemplateDims",
     "startLine": 344
    },
@@ -2262,16 +2262,16 @@
     ],
     "doc": "",
     "endLine": 347,
-    "file": "ChassisProofs/Rules/Template.lean",
+    "file": "FsaeProofs/Rules/Template.lean",
     "kind": "theorem",
     "line": 346,
-    "name": "Chassis.F_5_6_5.decides",
+    "name": "Fsae.F_5_6_5.decides",
     "startLine": 346
    },
    "via": null
   },
   {
-   "check": "Chassis.F_5_6_4_a",
+   "check": "Fsae.F_5_6_4_a",
    "id": "F.5.6.4.a",
    "reading": "",
    "spec": {
@@ -2282,10 +2282,10 @@
     ],
     "doc": "",
     "endLine": 355,
-    "file": "ChassisProofs/Rules/Template.lean",
+    "file": "FsaeProofs/Rules/Template.lean",
     "kind": "def",
     "line": 355,
-    "name": "Chassis.F_5_6_4_a.Spec",
+    "name": "Fsae.F_5_6_4_a.Spec",
     "source": "def F_5_6_4_a.Spec (d : Design) : Prop := WithTemplate d (HelmetBelowHoops d)",
     "startLine": 355
    },
@@ -2298,16 +2298,16 @@
     ],
     "doc": "",
     "endLine": 380,
-    "file": "ChassisProofs/Rules/Template.lean",
+    "file": "FsaeProofs/Rules/Template.lean",
     "kind": "theorem",
     "line": 361,
-    "name": "Chassis.F_5_6_4_a.decides",
+    "name": "Fsae.F_5_6_4_a.decides",
     "startLine": 361
    },
    "via": null
   },
   {
-   "check": "Chassis.F_5_6_4_b",
+   "check": "Fsae.F_5_6_4_b",
    "id": "F.5.6.4.b",
    "reading": "",
    "spec": {
@@ -2318,10 +2318,10 @@
     ],
     "doc": "",
     "endLine": 396,
-    "file": "ChassisProofs/Rules/Template.lean",
+    "file": "FsaeProofs/Rules/Template.lean",
     "kind": "def",
     "line": 394,
-    "name": "Chassis.F_5_6_4_b.Spec",
+    "name": "Fsae.F_5_6_4_b.Spec",
     "source": "def F_5_6_4_b.Spec (d : Design) : Prop :=\n  WithTemplate d fun t => ∀ b ∈ d.withRole .mainHoopBrace, ∀ pq ∈ b.endPairs d,\n    RearwardP d pq → HelmetBelowBrace d t pq.2",
     "startLine": 394
    },
@@ -2334,16 +2334,16 @@
     ],
     "doc": "",
     "endLine": 419,
-    "file": "ChassisProofs/Rules/Template.lean",
+    "file": "FsaeProofs/Rules/Template.lean",
     "kind": "theorem",
     "line": 417,
-    "name": "Chassis.F_5_6_4_b.decides",
+    "name": "Fsae.F_5_6_4_b.decides",
     "startLine": 417
    },
    "via": null
   },
   {
-   "check": "Chassis.F_5_6_4_c",
+   "check": "Fsae.F_5_6_4_c",
    "id": "F.5.6.4.c",
    "reading": "",
    "spec": {
@@ -2354,10 +2354,10 @@
     ],
     "doc": "",
     "endLine": 430,
-    "file": "ChassisProofs/Rules/Template.lean",
+    "file": "FsaeProofs/Rules/Template.lean",
     "kind": "def",
     "line": 428,
-    "name": "Chassis.F_5_6_4_c.Spec",
+    "name": "Fsae.F_5_6_4_c.Spec",
     "source": "def F_5_6_4_c.Spec (d : Design) : Prop :=\n  WithTemplate d fun t => (∃ b ∈ d.withRole .mainHoopBrace, ∃ pq ∈ b.endPairs d, ForwardP d pq) →\n    HelmetForwardOfRear d t",
     "startLine": 428
    },
@@ -2370,10 +2370,10 @@
     ],
     "doc": "",
     "endLine": 450,
-    "file": "ChassisProofs/Rules/Template.lean",
+    "file": "FsaeProofs/Rules/Template.lean",
     "kind": "theorem",
     "line": 448,
-    "name": "Chassis.F_5_6_4_c.decides",
+    "name": "Fsae.F_5_6_4_c.decides",
     "startLine": 448
    },
    "via": null
@@ -2390,10 +2390,10 @@
    ],
    "doc": "The checks with proofs are exactly the checks the command runs, in order.",
    "endLine": 124,
-   "file": "ChassisProofs/Verified.lean",
+   "file": "FsaeProofs/Verified.lean",
    "kind": "theorem",
    "line": 124,
-   "name": "Chassis.all_checks_verified",
+   "name": "Fsae.all_checks_verified",
    "startLine": 123
   },
   {
@@ -2404,10 +2404,10 @@
    ],
    "doc": "The layout checks with proofs are exactly the checks `layout-check` runs, in order.",
    "endLine": 148,
-   "file": "ChassisProofs/Verified.lean",
+   "file": "FsaeProofs/Verified.lean",
    "kind": "theorem",
    "line": 148,
-   "name": "Chassis.layout_checks_verified",
+   "name": "Fsae.layout_checks_verified",
    "startLine": 147
   },
   {
@@ -2418,30 +2418,30 @@
    ],
    "doc": "The checks `layout-check --frame` runs are exactly these proved ones, in order.",
    "endLine": 268,
-   "file": "ChassisProofs/Verified.lean",
+   "file": "FsaeProofs/Verified.lean",
    "kind": "theorem",
    "line": 268,
-   "name": "Chassis.layout_frame_checks_verified",
+   "name": "Fsae.layout_frame_checks_verified",
    "startLine": 267
   },
   {
    "axioms": [],
    "doc": "",
    "endLine": 40,
-   "file": "ChassisProofs/Verified.lean",
+   "file": "FsaeProofs/Verified.lean",
    "kind": "theorem",
    "line": 39,
-   "name": "Chassis.VerifiedRule.sound",
+   "name": "Fsae.VerifiedRule.sound",
    "startLine": 39
   },
   {
    "axioms": [],
    "doc": "",
    "endLine": 43,
-   "file": "ChassisProofs/Verified.lean",
+   "file": "FsaeProofs/Verified.lean",
    "kind": "theorem",
    "line": 42,
-   "name": "Chassis.VerifiedRule.refute",
+   "name": "Fsae.VerifiedRule.refute",
    "startLine": 42
   },
   {
@@ -2452,10 +2452,10 @@
    ],
    "doc": "The diagnostics are empty exactly when the design is well-formed.",
    "endLine": 464,
-   "file": "Chassis/WellFormed.lean",
+   "file": "Fsae/WellFormed.lean",
    "kind": "theorem",
    "line": 459,
-   "name": "Chassis.diagnose_eq_nil_iff",
+   "name": "Fsae.diagnose_eq_nil_iff",
    "startLine": 458
   },
   {
@@ -2466,10 +2466,10 @@
    ],
    "doc": "",
    "endLine": 295,
-   "file": "ChassisProofs/Idealise.lean",
+   "file": "FsaeProofs/Idealise.lean",
    "kind": "theorem",
    "line": 293,
-   "name": "Chassis.idealise_close",
+   "name": "Fsae.idealise_close",
    "startLine": 293
   },
   {
@@ -2480,10 +2480,10 @@
    ],
    "doc": "",
    "endLine": 256,
-   "file": "ChassisProofs/Idealise.lean",
+   "file": "FsaeProofs/Idealise.lean",
    "kind": "theorem",
    "line": 207,
-   "name": "Chassis.frontSnap_close",
+   "name": "Fsae.frontSnap_close",
    "startLine": 207
   },
   {
@@ -2494,10 +2494,10 @@
    ],
    "doc": "",
    "endLine": 285,
-   "file": "ChassisProofs/Idealise.lean",
+   "file": "FsaeProofs/Idealise.lean",
    "kind": "theorem",
    "line": 284,
-   "name": "Chassis.levelSnap_close",
+   "name": "Fsae.levelSnap_close",
    "startLine": 284
   },
   {
@@ -2508,10 +2508,10 @@
    ],
    "doc": "A-LATERAL-PLANE changes only arc via points, each by at most `bendPlaneTol` = 10⁻⁹ mm.",
    "endLine": 118,
-   "file": "ChassisProofs/Idealise.lean",
+   "file": "FsaeProofs/Idealise.lean",
    "kind": "theorem",
    "line": 117,
-   "name": "Chassis.lateralSnap_close",
+   "name": "Fsae.lateralSnap_close",
    "startLine": 116
   },
   {
@@ -2522,10 +2522,10 @@
    ],
    "doc": "A bend A-LATERAL-PLANE moves lies, afterwards, exactly in a plane containing\nthe lateral direction: its rotation axis has y = 0.",
    "endLine": 138,
-   "file": "ChassisProofs/Idealise.lean",
+   "file": "FsaeProofs/Idealise.lean",
    "kind": "theorem",
    "line": 127,
-   "name": "Chassis.idealiseSeg_lateral",
+   "name": "Fsae.idealiseSeg_lateral",
    "startLine": 125
   },
   {
@@ -2536,10 +2536,10 @@
    ],
    "doc": "Every move in the report is a real move of a segment of the design, by the\ndistance it states.",
    "endLine": 165,
-   "file": "ChassisProofs/Idealise.lean",
+   "file": "FsaeProofs/Idealise.lean",
    "kind": "theorem",
    "line": 159,
-   "name": "Chassis.bendMoves_moved2",
+   "name": "Fsae.bendMoves_moved2",
    "startLine": 157
   },
   {
@@ -2550,10 +2550,10 @@
    ],
    "doc": "A pass under the input assumptions: the rule's statement holds for a design\nreached from the exported one by A-FRONT-PLANE, A-LEVEL-TUBE and A-LATERAL-PLANE, each step\nmoving points by at most 10⁻⁹ mm and changing nothing else (`idealise_close`).",
    "endLine": 283,
-   "file": "ChassisProofs/Verified.lean",
+   "file": "FsaeProofs/Verified.lean",
    "kind": "theorem",
    "line": 280,
-   "name": "Chassis.VerifiedRule.sound_idealised",
+   "name": "Fsae.VerifiedRule.sound_idealised",
    "startLine": 277
   },
   {
@@ -2564,16 +2564,16 @@
    ],
    "doc": "A fail under the input assumptions: the rule's statement is false for that design.",
    "endLine": 289,
-   "file": "ChassisProofs/Verified.lean",
+   "file": "FsaeProofs/Verified.lean",
    "kind": "theorem",
    "line": 286,
-   "name": "Chassis.VerifiedRule.refute_idealised",
+   "name": "Fsae.VerifiedRule.refute_idealised",
    "startLine": 285
   }
  ],
  "layoutChecks": [
   {
-   "check": "Chassis.V_1_2_side",
+   "check": "Fsae.V_1_2_side",
    "id": "V.1.2",
    "reading": "each side",
    "spec": {
@@ -2584,10 +2584,10 @@
     ],
     "doc": "",
     "endLine": 688,
-    "file": "ChassisProofs/Rules/Geometry.lean",
+    "file": "FsaeProofs/Rules/Geometry.lean",
     "kind": "def",
     "line": 687,
-    "name": "Chassis.V_1_2_side.Spec",
+    "name": "Fsae.V_1_2_side.Spec",
     "source": "def V_1_2_side.Spec (d : Design) : Prop :=\n  WheelsP d fun fl fr rl rr => 1525 ≤ rabs (fl.center.x - rl.center.x) ∧ 1525 ≤ rabs (fr.center.x - rr.center.x)",
     "startLine": 687
    },
@@ -2600,16 +2600,16 @@
     ],
     "doc": "",
     "endLine": 691,
-    "file": "ChassisProofs/Rules/Geometry.lean",
+    "file": "FsaeProofs/Rules/Geometry.lean",
     "kind": "theorem",
     "line": 690,
-    "name": "Chassis.V_1_2_side.decides",
+    "name": "Fsae.V_1_2_side.decides",
     "startLine": 690
    },
    "via": null
   },
   {
-   "check": "Chassis.V_1_2_axle",
+   "check": "Fsae.V_1_2_axle",
    "id": "V.1.2",
    "reading": "axle midpoints",
    "spec": {
@@ -2620,10 +2620,10 @@
     ],
     "doc": "",
     "endLine": 694,
-    "file": "ChassisProofs/Rules/Geometry.lean",
+    "file": "FsaeProofs/Rules/Geometry.lean",
     "kind": "def",
     "line": 693,
-    "name": "Chassis.V_1_2_axle.Spec",
+    "name": "Fsae.V_1_2_axle.Spec",
     "source": "def V_1_2_axle.Spec (d : Design) : Prop :=\n  WheelsP d fun fl fr rl rr => 1525 ≤ rabs ((fl.center.x + fr.center.x) / 2 - (rl.center.x + rr.center.x) / 2)",
     "startLine": 693
    },
@@ -2636,16 +2636,16 @@
     ],
     "doc": "",
     "endLine": 697,
-    "file": "ChassisProofs/Rules/Geometry.lean",
+    "file": "FsaeProofs/Rules/Geometry.lean",
     "kind": "theorem",
     "line": 696,
-    "name": "Chassis.V_1_2_axle.decides",
+    "name": "Fsae.V_1_2_axle.decides",
     "startLine": 696
    },
    "via": null
   },
   {
-   "check": "Chassis.V_1_3_2",
+   "check": "Fsae.V_1_3_2",
    "id": "V.1.3.2",
    "reading": "",
    "spec": {
@@ -2656,10 +2656,10 @@
     ],
     "doc": "",
     "endLine": 702,
-    "file": "ChassisProofs/Rules/Geometry.lean",
+    "file": "FsaeProofs/Rules/Geometry.lean",
     "kind": "def",
     "line": 699,
-    "name": "Chassis.V_1_3_2.Spec",
+    "name": "Fsae.V_1_3_2.Spec",
     "source": "def V_1_3_2.Spec (d : Design) : Prop :=\n  WheelsP d fun fl fr rl rr =>\n    4 * min (rabs (fl.center.y - fr.center.y)) (rabs (rl.center.y - rr.center.y)) ≥\n      3 * max (rabs (fl.center.y - fr.center.y)) (rabs (rl.center.y - rr.center.y))",
     "startLine": 699
    },
@@ -2672,16 +2672,16 @@
     ],
     "doc": "",
     "endLine": 705,
-    "file": "ChassisProofs/Rules/Geometry.lean",
+    "file": "FsaeProofs/Rules/Geometry.lean",
     "kind": "theorem",
     "line": 704,
-    "name": "Chassis.V_1_3_2.decides",
+    "name": "Fsae.V_1_3_2.decides",
     "startLine": 704
    },
    "via": null
   },
   {
-   "check": "Chassis.V_1_1_c",
+   "check": "Fsae.V_1_1_c",
    "id": "V.1.1.c",
    "reading": "",
    "spec": {
@@ -2692,10 +2692,10 @@
     ],
     "doc": "No point of any part or point of the layout is inside any tyre's keep-out zone.",
     "endLine": 102,
-    "file": "ChassisProofs/Rules/Layout.lean",
+    "file": "FsaeProofs/Rules/Layout.lean",
     "kind": "def",
     "line": 101,
-    "name": "Chassis.V_1_1_c.Spec",
+    "name": "Fsae.V_1_1_c.Spec",
     "source": "/-- No point of any part or point of the layout is inside any tyre's keep-out zone. -/\ndef V_1_1_c.Spec (d : Design) : Prop :=\n  ∀ b ∈ d.boxes, ∀ w ∈ d.wheels, ¬ ∃ x y z : ℝ, InBoxR b x y z ∧ InZoneR (tyreZone w) x y",
     "startLine": 100
    },
@@ -2708,16 +2708,16 @@
     ],
     "doc": "",
     "endLine": 110,
-    "file": "ChassisProofs/Rules/Layout.lean",
+    "file": "FsaeProofs/Rules/Layout.lean",
     "kind": "theorem",
     "line": 104,
-    "name": "Chassis.V_1_1_c.decides",
+    "name": "Fsae.V_1_1_c.decides",
     "startLine": 104
    },
    "via": null
   },
   {
-   "check": "Chassis.F_8_2_1",
+   "check": "Fsae.F_8_2_1",
    "id": "F.8.2.1",
    "reading": "",
    "spec": {
@@ -2728,10 +2728,10 @@
     ],
     "doc": "Solid steel at least 1.5 mm thick, solid aluminium at least 4.0 mm thick, or\ncomposite (F.8.3, not decided here).",
     "endLine": 192,
-    "file": "ChassisProofs/Rules/Layout.lean",
+    "file": "FsaeProofs/Rules/Layout.lean",
     "kind": "def",
     "line": 187,
-    "name": "Chassis.F_8_2_1.Spec",
+    "name": "Fsae.F_8_2_1.Spec",
     "source": "/-- Solid steel at least 1.5 mm thick, solid aluminium at least 4.0 mm thick, or\ncomposite (F.8.3, not decided here). -/\ndef F_8_2_1.Spec (d : Design) : Prop :=\n  match d.part? .antiIntrusionPlate with\n  | some p => p.material = some .composite ∨\n      (p.construction = some .solid ∧\n        ((p.material = some .steel ∧ 3 / 2 ≤ p.thickness) ∨ (p.material = some .aluminum ∧ 4 ≤ p.thickness)))\n  | none => True",
     "startLine": 185
    },
@@ -2744,16 +2744,16 @@
     ],
     "doc": "",
     "endLine": 202,
-    "file": "ChassisProofs/Rules/Layout.lean",
+    "file": "FsaeProofs/Rules/Layout.lean",
     "kind": "theorem",
     "line": 194,
-    "name": "Chassis.F_8_2_1.decides",
+    "name": "Fsae.F_8_2_1.decides",
     "startLine": 194
    },
    "via": null
   },
   {
-   "check": "Chassis.F_8_5_7_a",
+   "check": "Fsae.F_8_5_7_a",
    "id": "F.8.5.7.a",
    "reading": "",
    "spec": {
@@ -2764,10 +2764,10 @@
     ],
     "doc": "The attenuator's lateral centre is the Front Bulkhead's (middle of its nodes'\ny extent, straight members only); with no bulkhead, the plate's (A-PLATE-ON-BULKHEAD).",
     "endLine": 214,
-    "file": "ChassisProofs/Rules/Layout.lean",
+    "file": "FsaeProofs/Rules/Layout.lean",
     "kind": "def",
     "line": 208,
-    "name": "Chassis.F_8_5_7_a.Spec",
+    "name": "Fsae.F_8_5_7_a.Spec",
     "source": "/-- The attenuator's lateral centre is the Front Bulkhead's (middle of its nodes'\ny extent, straight members only); with no bulkhead, the plate's (A-PLATE-ON-BULKHEAD). -/\ndef F_8_5_7_a.Spec (d : Design) : Prop :=\n  match d.part? .impactAttenuator with\n  | some a =>\n    if d.withRole .frontBulkhead = [] then\n      (match d.part? .antiIntrusionPlate with | some p => a.midY = p.midY | none => True)\n    else bulkheadBent d = false → a.midY = bulkheadMidY d\n  | none => True",
     "startLine": 206
    },
@@ -2780,16 +2780,16 @@
     ],
     "doc": "",
     "endLine": 232,
-    "file": "ChassisProofs/Rules/Layout.lean",
+    "file": "FsaeProofs/Rules/Layout.lean",
     "kind": "theorem",
     "line": 216,
-    "name": "Chassis.F_8_5_7_a.decides",
+    "name": "Fsae.F_8_5_7_a.decides",
     "startLine": 216
    },
    "via": null
   },
   {
-   "check": "Chassis.F_8_5_7_b",
+   "check": "Fsae.F_8_5_7_b",
    "id": "F.8.5.7.b",
    "reading": "",
    "spec": {
@@ -2800,10 +2800,10 @@
     ],
     "doc": "",
     "endLine": 237,
-    "file": "ChassisProofs/Rules/Layout.lean",
+    "file": "FsaeProofs/Rules/Layout.lean",
     "kind": "def",
     "line": 234,
-    "name": "Chassis.F_8_5_7_b.Spec",
+    "name": "Fsae.F_8_5_7_b.Spec",
     "source": "def F_8_5_7_b.Spec (d : Design) : Prop :=\n  match d.part? .impactAttenuator with\n  | some a => a.kind = some .standardHoneycomb → a.width = 200 ∧ a.height = 100\n  | none => True",
     "startLine": 234
    },
@@ -2816,16 +2816,16 @@
     ],
     "doc": "",
     "endLine": 247,
-    "file": "ChassisProofs/Rules/Layout.lean",
+    "file": "FsaeProofs/Rules/Layout.lean",
     "kind": "theorem",
     "line": 239,
-    "name": "Chassis.F_8_5_7_b.decides",
+    "name": "Fsae.F_8_5_7_b.decides",
     "startLine": 239
    },
    "via": null
   },
   {
-   "check": "Chassis.F_8_6_3_a",
+   "check": "Fsae.F_8_6_3_a",
    "id": "F.8.6.3.a",
    "reading": "",
    "spec": {
@@ -2836,10 +2836,10 @@
     ],
     "doc": "",
     "endLine": 167,
-    "file": "ChassisProofs/Rules/Layout.lean",
+    "file": "FsaeProofs/Rules/Layout.lean",
     "kind": "def",
     "line": 164,
-    "name": "Chassis.F_8_6_3_a.Spec",
+    "name": "Fsae.F_8_6_3_a.Spec",
     "source": "def F_8_6_3_a.Spec (d : Design) : Prop :=\n  match d.part? .pedalBox, d.part? .antiIntrusionPlate with\n  | some pb, some p => pb.coversFullTravel = true → ClearP (pedalBoxOf pb) (rearFace p)\n  | _, _ => True",
     "startLine": 164
    },
@@ -2852,16 +2852,16 @@
     ],
     "doc": "",
     "endLine": 181,
-    "file": "ChassisProofs/Rules/Layout.lean",
+    "file": "FsaeProofs/Rules/Layout.lean",
     "kind": "theorem",
     "line": 169,
-    "name": "Chassis.F_8_6_3_a.decides",
+    "name": "Fsae.F_8_6_3_a.decides",
     "startLine": 169
    },
    "via": null
   },
   {
-   "check": "Chassis.F_8_6_3_c",
+   "check": "Fsae.F_8_6_3_c",
    "id": "F.8.6.3.c",
    "reading": "",
    "spec": {
@@ -2872,10 +2872,10 @@
     ],
     "doc": "",
     "endLine": 135,
-    "file": "ChassisProofs/Rules/LayoutFrame.lean",
+    "file": "FsaeProofs/Rules/LayoutFrame.lean",
     "kind": "def",
     "line": 132,
-    "name": "Chassis.F_8_6_3_c.Spec",
+    "name": "Fsae.F_8_6_3_c.Spec",
     "source": "def F_8_6_3_c.Spec (d : Design) : Prop :=\n  match d.part? .pedalBox with\n  | some pb => pb.coversFullTravel = true → ∀ q ∈ nonCrushables d, ClearP (pedalBoxOf pb) (pedalBoxOf q)\n  | none => True",
     "startLine": 132
    },
@@ -2888,16 +2888,16 @@
     ],
     "doc": "",
     "endLine": 150,
-    "file": "ChassisProofs/Rules/LayoutFrame.lean",
+    "file": "FsaeProofs/Rules/LayoutFrame.lean",
     "kind": "theorem",
     "line": 137,
-    "name": "Chassis.F_8_6_3_c.decides",
+    "name": "Fsae.F_8_6_3_c.decides",
     "startLine": 137
    },
    "via": null
   },
   {
-   "check": "Chassis.T_3_4_2_c",
+   "check": "Fsae.T_3_4_2_c",
    "id": "T.3.4.2.c",
    "reading": "",
    "spec": {
@@ -2907,10 +2907,10 @@
     ],
     "doc": "",
     "endLine": 258,
-    "file": "ChassisProofs/Rules/Layout.lean",
+    "file": "FsaeProofs/Rules/Layout.lean",
     "kind": "def",
     "line": 255,
-    "name": "Chassis.T_3_4_2_c.Spec",
+    "name": "Fsae.T_3_4_2_c.Spec",
     "source": "def T_3_4_2_c.Spec (d : Design) : Prop :=\n  match d.driverTemplate, d.point? .brakeLight with\n  | some t, some l => LightP d t l.at_\n  | _, _ => True",
     "startLine": 255
    },
@@ -2923,16 +2923,16 @@
     ],
     "doc": "",
     "endLine": 278,
-    "file": "ChassisProofs/Rules/Layout.lean",
+    "file": "FsaeProofs/Rules/Layout.lean",
     "kind": "theorem",
     "line": 268,
-    "name": "Chassis.T_3_4_2_c.decides",
+    "name": "Fsae.T_3_4_2_c.decides",
     "startLine": 268
    },
    "via": null
   },
   {
-   "check": "Chassis.T_9_3_1_a",
+   "check": "Fsae.T_9_3_1_a",
    "id": "T.9.3.1.a",
    "reading": "",
    "spec": {
@@ -2942,10 +2942,10 @@
     ],
     "doc": "",
     "endLine": 285,
-    "file": "ChassisProofs/Rules/Layout.lean",
+    "file": "FsaeProofs/Rules/Layout.lean",
     "kind": "def",
     "line": 282,
-    "name": "Chassis.T_9_3_1_a.Spec",
+    "name": "Fsae.T_9_3_1_a.Spec",
     "source": "def T_9_3_1_a.Spec (d : Design) : Prop :=\n  match d.point? .primaryMasterSwitch with\n  | some s => s.at_.y < 0\n  | none => True",
     "startLine": 282
    },
@@ -2958,16 +2958,16 @@
     ],
     "doc": "",
     "endLine": 293,
-    "file": "ChassisProofs/Rules/Layout.lean",
+    "file": "FsaeProofs/Rules/Layout.lean",
     "kind": "theorem",
     "line": 287,
-    "name": "Chassis.T_9_3_1_a.decides",
+    "name": "Fsae.T_9_3_1_a.decides",
     "startLine": 287
    },
    "via": null
   },
   {
-   "check": "Chassis.T_9_3_1_c",
+   "check": "Fsae.T_9_3_1_c",
    "id": "T.9.3.1.c",
    "reading": "",
    "spec": {
@@ -2978,10 +2978,10 @@
     ],
     "doc": "Within the height of the template's shoulder circle.",
     "endLine": 299,
-    "file": "ChassisProofs/Rules/Layout.lean",
+    "file": "FsaeProofs/Rules/Layout.lean",
     "kind": "def",
     "line": 296,
-    "name": "Chassis.T_9_3_1_c.Spec",
+    "name": "Fsae.T_9_3_1_c.Spec",
     "source": "/-- Within the height of the template's shoulder circle. -/\ndef T_9_3_1_c.Spec (d : Design) : Prop :=\n  match d.driverTemplate, d.point? .primaryMasterSwitch with\n  | some t, some s => t.shoulder.z - shoulderRadius ≤ s.at_.z ∧ s.at_.z ≤ t.shoulder.z + shoulderRadius\n  | _, _ => True",
     "startLine": 295
    },
@@ -2994,10 +2994,10 @@
     ],
     "doc": "",
     "endLine": 309,
-    "file": "ChassisProofs/Rules/Layout.lean",
+    "file": "FsaeProofs/Rules/Layout.lean",
     "kind": "theorem",
     "line": 301,
-    "name": "Chassis.T_9_3_1_c.decides",
+    "name": "Fsae.T_9_3_1_c.decides",
     "startLine": 301
    },
    "via": null
@@ -3005,7 +3005,7 @@
  ],
  "layoutFrameChecks": [
   {
-   "check": "Chassis.F_8_6_3_b",
+   "check": "Fsae.F_8_6_3_b",
    "id": "F.8.6.3.b",
    "reading": "",
    "spec": {
@@ -3016,10 +3016,10 @@
     ],
     "doc": "The pedal box (declared full travel and adjustment) is at least 25 mm from the\noutside of every straight, round Front Bulkhead and bulkhead diagonal tube.",
     "endLine": 111,
-    "file": "ChassisProofs/Rules/LayoutFrame.lean",
+    "file": "FsaeProofs/Rules/LayoutFrame.lean",
     "kind": "def",
     "line": 107,
-    "name": "Chassis.F_8_6_3_b.Spec",
+    "name": "Fsae.F_8_6_3_b.Spec",
     "source": "/-- The pedal box (declared full travel and adjustment) is at least 25 mm from the\noutside of every straight, round Front Bulkhead and bulkhead diagonal tube. -/\ndef F_8_6_3_b.Spec (d : Design) : Prop :=\n  match d.part? .pedalBox with\n  | some pb => pb.coversFullTravel = true →\n      ∀ m ∈ bulkheadStructure d, ∀ s ∈ m.segments, SegClearP d pedalClearance (pedalBoxOf pb) m s\n  | none => True",
     "startLine": 105
    },
@@ -3032,16 +3032,16 @@
     ],
     "doc": "",
     "endLine": 128,
-    "file": "ChassisProofs/Rules/LayoutFrame.lean",
+    "file": "FsaeProofs/Rules/LayoutFrame.lean",
     "kind": "theorem",
     "line": 113,
-    "name": "Chassis.F_8_6_3_b.decides",
+    "name": "Fsae.F_8_6_3_b.decides",
     "startLine": 113
    },
    "via": null
   },
   {
-   "check": "Chassis.F_8_5_6_a",
+   "check": "Fsae.F_8_5_6_a",
    "id": "F.8.5.6.a",
    "reading": "",
    "spec": {
@@ -3052,10 +3052,10 @@
     ],
     "doc": "The attenuator's bottom is at most 175 mm above the lowest point of the Lower Side Impact members.",
     "endLine": 158,
-    "file": "ChassisProofs/Rules/LayoutFrame.lean",
+    "file": "FsaeProofs/Rules/LayoutFrame.lean",
     "kind": "def",
     "line": 155,
-    "name": "Chassis.F_8_5_6_a.Spec",
+    "name": "Fsae.F_8_5_6_a.Spec",
     "source": "/-- The attenuator's bottom is at most 175 mm above the lowest point of the Lower Side Impact members. -/\ndef F_8_5_6_a.Spec (d : Design) : Prop :=\n  match d.part? .impactAttenuator with\n  | some a => d.withRole .sideImpactLower ≠ [] → (a.min.z : ℝ) ≤ bottomR d (d.withRole .sideImpactLower) + 175\n  | none => True",
     "startLine": 154
    },
@@ -3068,16 +3068,16 @@
     ],
     "doc": "",
     "endLine": 174,
-    "file": "ChassisProofs/Rules/LayoutFrame.lean",
+    "file": "FsaeProofs/Rules/LayoutFrame.lean",
     "kind": "theorem",
     "line": 160,
-    "name": "Chassis.F_8_5_6_a.decides",
+    "name": "Fsae.F_8_5_6_a.decides",
     "startLine": 160
    },
    "via": null
   },
   {
-   "check": "Chassis.F_8_4_3",
+   "check": "Fsae.F_8_4_3",
    "id": "F.8.4.3",
    "reading": "",
    "spec": {
@@ -3088,10 +3088,10 @@
     ],
     "doc": "With a Standard Honeycomb attenuator or a large bulkhead, a diagonal joins two opposite corners.",
     "endLine": 180,
-    "file": "ChassisProofs/Rules/LayoutFrame.lean",
+    "file": "FsaeProofs/Rules/LayoutFrame.lean",
     "kind": "def",
     "line": 179,
-    "name": "Chassis.F_8_4_3.Spec",
+    "name": "Fsae.F_8_4_3.Spec",
     "source": "/-- With a Standard Honeycomb attenuator or a large bulkhead, a diagonal joins two opposite corners. -/\ndef F_8_4_3.Spec (d : Design) : Prop :=\n  d.withRole .frontBulkhead ≠ [] → NeedsDiagonal d → HasDiagonal d",
     "startLine": 178
    },
@@ -3104,16 +3104,16 @@
     ],
     "doc": "",
     "endLine": 195,
-    "file": "ChassisProofs/Rules/LayoutFrame.lean",
+    "file": "FsaeProofs/Rules/LayoutFrame.lean",
     "kind": "theorem",
     "line": 182,
-    "name": "Chassis.F_8_4_3.decides",
+    "name": "Fsae.F_8_4_3.decides",
     "startLine": 182
    },
    "via": null
   },
   {
-   "check": "Chassis.F_5_6_5",
+   "check": "Fsae.F_5_6_5",
    "id": "F.5.6.5",
    "reading": "",
    "spec": {
@@ -3124,10 +3124,10 @@
     ],
     "doc": "",
     "endLine": 344,
-    "file": "ChassisProofs/Rules/Template.lean",
+    "file": "FsaeProofs/Rules/Template.lean",
     "kind": "def",
     "line": 344,
-    "name": "Chassis.F_5_6_5.Spec",
+    "name": "Fsae.F_5_6_5.Spec",
     "source": "def F_5_6_5.Spec (d : Design) : Prop := WithTemplate d TemplateDims",
     "startLine": 344
    },
@@ -3140,16 +3140,16 @@
     ],
     "doc": "",
     "endLine": 347,
-    "file": "ChassisProofs/Rules/Template.lean",
+    "file": "FsaeProofs/Rules/Template.lean",
     "kind": "theorem",
     "line": 346,
-    "name": "Chassis.F_5_6_5.decides",
+    "name": "Fsae.F_5_6_5.decides",
     "startLine": 346
    },
    "via": null
   },
   {
-   "check": "Chassis.F_5_6_4_a",
+   "check": "Fsae.F_5_6_4_a",
    "id": "F.5.6.4.a",
    "reading": "",
    "spec": {
@@ -3160,10 +3160,10 @@
     ],
     "doc": "",
     "endLine": 355,
-    "file": "ChassisProofs/Rules/Template.lean",
+    "file": "FsaeProofs/Rules/Template.lean",
     "kind": "def",
     "line": 355,
-    "name": "Chassis.F_5_6_4_a.Spec",
+    "name": "Fsae.F_5_6_4_a.Spec",
     "source": "def F_5_6_4_a.Spec (d : Design) : Prop := WithTemplate d (HelmetBelowHoops d)",
     "startLine": 355
    },
@@ -3176,16 +3176,16 @@
     ],
     "doc": "",
     "endLine": 380,
-    "file": "ChassisProofs/Rules/Template.lean",
+    "file": "FsaeProofs/Rules/Template.lean",
     "kind": "theorem",
     "line": 361,
-    "name": "Chassis.F_5_6_4_a.decides",
+    "name": "Fsae.F_5_6_4_a.decides",
     "startLine": 361
    },
    "via": null
   },
   {
-   "check": "Chassis.F_5_6_4_b",
+   "check": "Fsae.F_5_6_4_b",
    "id": "F.5.6.4.b",
    "reading": "",
    "spec": {
@@ -3196,10 +3196,10 @@
     ],
     "doc": "",
     "endLine": 396,
-    "file": "ChassisProofs/Rules/Template.lean",
+    "file": "FsaeProofs/Rules/Template.lean",
     "kind": "def",
     "line": 394,
-    "name": "Chassis.F_5_6_4_b.Spec",
+    "name": "Fsae.F_5_6_4_b.Spec",
     "source": "def F_5_6_4_b.Spec (d : Design) : Prop :=\n  WithTemplate d fun t => ∀ b ∈ d.withRole .mainHoopBrace, ∀ pq ∈ b.endPairs d,\n    RearwardP d pq → HelmetBelowBrace d t pq.2",
     "startLine": 394
    },
@@ -3212,16 +3212,16 @@
     ],
     "doc": "",
     "endLine": 419,
-    "file": "ChassisProofs/Rules/Template.lean",
+    "file": "FsaeProofs/Rules/Template.lean",
     "kind": "theorem",
     "line": 417,
-    "name": "Chassis.F_5_6_4_b.decides",
+    "name": "Fsae.F_5_6_4_b.decides",
     "startLine": 417
    },
    "via": null
   },
   {
-   "check": "Chassis.F_5_6_4_c",
+   "check": "Fsae.F_5_6_4_c",
    "id": "F.5.6.4.c",
    "reading": "",
    "spec": {
@@ -3232,10 +3232,10 @@
     ],
     "doc": "",
     "endLine": 430,
-    "file": "ChassisProofs/Rules/Template.lean",
+    "file": "FsaeProofs/Rules/Template.lean",
     "kind": "def",
     "line": 428,
-    "name": "Chassis.F_5_6_4_c.Spec",
+    "name": "Fsae.F_5_6_4_c.Spec",
     "source": "def F_5_6_4_c.Spec (d : Design) : Prop :=\n  WithTemplate d fun t => (∃ b ∈ d.withRole .mainHoopBrace, ∃ pq ∈ b.endPairs d, ForwardP d pq) →\n    HelmetForwardOfRear d t",
     "startLine": 428
    },
@@ -3248,16 +3248,16 @@
     ],
     "doc": "",
     "endLine": 450,
-    "file": "ChassisProofs/Rules/Template.lean",
+    "file": "FsaeProofs/Rules/Template.lean",
     "kind": "theorem",
     "line": 448,
-    "name": "Chassis.F_5_6_4_c.decides",
+    "name": "Fsae.F_5_6_4_c.decides",
     "startLine": 448
    },
    "via": null
   },
   {
-   "check": "Chassis.T_1_4_4",
+   "check": "Fsae.T_1_4_4",
    "id": "T.1.4.4",
    "reading": "",
    "spec": {
@@ -3268,10 +3268,10 @@
     ],
     "doc": "The steering wheel's outer circle and every control is strictly below the Front Hoop's top.",
     "endLine": 53,
-    "file": "ChassisProofs/Rules/Cockpit.lean",
+    "file": "FsaeProofs/Rules/Cockpit.lean",
     "kind": "def",
     "line": 49,
-    "name": "Chassis.T_1_4_4.Spec",
+    "name": "Fsae.T_1_4_4.Spec",
     "source": "/-- The steering wheel's outer circle and every control is strictly below the Front Hoop's top. -/\ndef T_1_4_4.Spec (d : Design) : Prop :=\n  d.withRole .frontHoop ≠ [] →\n    ((∀ sw, d.steeringWheel = some sw → sw.topR < topR d (d.withRole .frontHoop)) ∧\n     ((∀ p ∈ partsWith d .control, (p.max.z : ℝ) < topR d (d.withRole .frontHoop)) ∧\n      (∀ q ∈ pointsWith d .control, (q.at_.z : ℝ) < topR d (d.withRole .frontHoop))))",
     "startLine": 48
    },
@@ -3284,16 +3284,16 @@
     ],
     "doc": "",
     "endLine": 72,
-    "file": "ChassisProofs/Rules/Cockpit.lean",
+    "file": "FsaeProofs/Rules/Cockpit.lean",
     "kind": "theorem",
     "line": 55,
-    "name": "Chassis.T_1_4_4.decides",
+    "name": "Fsae.T_1_4_4.decides",
     "startLine": 55
    },
    "via": null
   },
   {
-   "check": "Chassis.T_9_2_1",
+   "check": "Fsae.T_9_2_1",
    "id": "T.9.2.1",
    "reading": "",
    "spec": {
@@ -3304,10 +3304,10 @@
     ],
     "doc": "Every battery's top is strictly below the lowest point of the shoulder harness bar's surface.",
     "endLine": 79,
-    "file": "ChassisProofs/Rules/Cockpit.lean",
+    "file": "FsaeProofs/Rules/Cockpit.lean",
     "kind": "def",
     "line": 77,
-    "name": "Chassis.T_9_2_1.Spec",
+    "name": "Fsae.T_9_2_1.Spec",
     "source": "/-- Every battery's top is strictly below the lowest point of the shoulder harness bar's surface. -/\ndef T_9_2_1.Spec (d : Design) : Prop :=\n  d.withRole .shoulderHarnessBar ≠ [] →\n    ∀ b ∈ partsWith d .lowVoltageBattery, (b.max.z : ℝ) < bottomR d (d.withRole .shoulderHarnessBar)",
     "startLine": 76
    },
@@ -3320,16 +3320,16 @@
     ],
     "doc": "",
     "endLine": 92,
-    "file": "ChassisProofs/Rules/Cockpit.lean",
+    "file": "FsaeProofs/Rules/Cockpit.lean",
     "kind": "theorem",
     "line": 81,
-    "name": "Chassis.T_9_2_1.decides",
+    "name": "Fsae.T_9_2_1.decides",
     "startLine": 81
    },
    "via": null
   },
   {
-   "check": "Chassis.T_1_5_1",
+   "check": "Fsae.T_1_5_1",
    "id": "T.1.5.1",
    "reading": "",
    "spec": {
@@ -3340,10 +3340,10 @@
     ],
     "doc": "(a): for every seat, the lowest structural tube under it is nowhere above its bottom where it\nis under it: every tube that is lowest is, or (when tubes tie for the lowest point) one that is\nlowest is.",
     "endLine": 31,
-    "file": "ChassisProofs/Rules/Seat.lean",
+    "file": "FsaeProofs/Rules/Seat.lean",
     "kind": "def",
     "line": 28,
-    "name": "Chassis.T_1_5_1.Spec",
+    "name": "Fsae.T_1_5_1.Spec",
     "source": "/-- (a): for every seat, the lowest structural tube under it is nowhere above its bottom where it\nis under it: every tube that is lowest is, or (when tubes tie for the lowest point) one that is\nlowest is. -/\ndef T_1_5_1.Spec (d : Design) : Prop :=\n  ∀ seat ∈ partsWith d .seat,\n    (∀ m ∈ underSeat d seat, LowestIn d seat (underSeat d seat) m → ∀ s ∈ m.segments, SeatSegP d seat m s) ∨\n    (∃ m ∈ underSeat d seat, LowestIn d seat (underSeat d seat) m ∧ ∀ s ∈ m.segments, SeatSegP d seat m s)",
     "startLine": 25
    },
@@ -3356,16 +3356,16 @@
     ],
     "doc": "",
     "endLine": 307,
-    "file": "ChassisProofs/Rules/Seat.lean",
+    "file": "FsaeProofs/Rules/Seat.lean",
     "kind": "theorem",
     "line": 303,
-    "name": "Chassis.T_1_5_1.decides",
+    "name": "Fsae.T_1_5_1.decides",
     "startLine": 303
    },
    "via": null
   },
   {
-   "check": "Chassis.IC_1_2",
+   "check": "Fsae.IC_1_2",
    "id": "IC.1.2",
    "reading": "",
    "spec": {
@@ -3376,10 +3376,10 @@
     ],
     "doc": "Every part tagged airIntake or fuelSystem is inside the Tire Surface Envelope in\nside view (x, z) and in front view (y, z).",
     "endLine": 48,
-    "file": "ChassisProofs/Rules/Envelope.lean",
+    "file": "FsaeProofs/Rules/Envelope.lean",
     "kind": "def",
     "line": 44,
-    "name": "Chassis.IC_1_2.Spec",
+    "name": "Fsae.IC_1_2.Spec",
     "source": "/-- Every part tagged airIntake or fuelSystem is inside the Tire Surface Envelope in\nside view (x, z) and in front view (y, z). -/\ndef IC_1_2.Spec (d : Design) : Prop :=\n  mainHoops d ≠ [] → wheelsAlongY d = true → ∀ p ∈ envelopeItems d,\n    p.min.x ≤ p.max.x → p.min.y ≤ p.max.y → p.min.z ≤ p.max.z →\n    RectIn (SideEnv d) ⟨p.min.x, p.min.z⟩ ⟨p.max.x, p.max.z⟩ ∧\n    RectIn (FrontEnv d) ⟨p.min.y, p.min.z⟩ ⟨p.max.y, p.max.z⟩",
     "startLine": 42
    },
@@ -3392,26 +3392,26 @@
     ],
     "doc": "",
     "endLine": 496,
-    "file": "ChassisProofs/Rules/Envelope.lean",
+    "file": "FsaeProofs/Rules/Envelope.lean",
     "kind": "theorem",
     "line": 467,
-    "name": "Chassis.IC_1_2.decides",
+    "name": "Fsae.IC_1_2.decides",
     "startLine": 467
    },
    "via": null
   },
   {
-   "check": "Chassis.T_9_3_1_b",
+   "check": "Fsae.T_9_3_1_b",
    "id": "T.9.3.1.b",
    "reading": "",
    "spec": {
     "axioms": [],
     "doc": "",
     "endLine": 142,
-    "file": "ChassisProofs/Rules/Cockpit.lean",
+    "file": "FsaeProofs/Rules/Cockpit.lean",
     "kind": "def",
     "line": 142,
-    "name": "Chassis.T_9_3_1_b.Spec",
+    "name": "Fsae.T_9_3_1_b.Spec",
     "source": "def T_9_3_1_b.Spec (_ : Design) : Prop := True",
     "startLine": 142
    },
@@ -3424,16 +3424,16 @@
     ],
     "doc": "",
     "endLine": 144,
-    "file": "ChassisProofs/Rules/Cockpit.lean",
+    "file": "FsaeProofs/Rules/Cockpit.lean",
     "kind": "theorem",
     "line": 144,
-    "name": "Chassis.T_9_3_1_b.decides",
+    "name": "Fsae.T_9_3_1_b.decides",
     "startLine": 144
    },
    "via": null
   },
   {
-   "check": "Chassis.T_1_8",
+   "check": "Fsae.T_1_8",
    "id": "T.1.8",
    "reading": "",
    "spec": {
@@ -3444,10 +3444,10 @@
     ],
     "doc": "",
     "endLine": 138,
-    "file": "ChassisProofs/Rules/NewChecks.lean",
+    "file": "FsaeProofs/Rules/NewChecks.lean",
     "kind": "def",
     "line": 135,
-    "name": "Chassis.T_1_8.Spec",
+    "name": "Fsae.T_1_8.Spec",
     "source": "def T_1_8.Spec (d : Design) : Prop :=\n  match driverRegion d with\n  | none => True\n  | some dr => ∀ h ∈ d.parts.filter (fun p => hazardousRoles.contains p.role), BlockedP d dr h",
     "startLine": 135
    },
@@ -3460,16 +3460,16 @@
     ],
     "doc": "",
     "endLine": 202,
-    "file": "ChassisProofs/Rules/NewChecks.lean",
+    "file": "FsaeProofs/Rules/NewChecks.lean",
     "kind": "theorem",
     "line": 184,
-    "name": "Chassis.T_1_8.decides",
+    "name": "Fsae.T_1_8.decides",
     "startLine": 184
    },
    "via": null
   },
   {
-   "check": "Chassis.T_2_8",
+   "check": "Fsae.T_2_8",
    "id": "T.2.8",
    "reading": "",
    "spec": {
@@ -3480,10 +3480,10 @@
     ],
     "doc": "",
     "endLine": 76,
-    "file": "ChassisProofs/Rules/NewChecks.lean",
+    "file": "FsaeProofs/Rules/NewChecks.lean",
     "kind": "def",
     "line": 73,
-    "name": "Chassis.T_2_8.Spec",
+    "name": "Fsae.T_2_8.Spec",
     "source": "def T_2_8.Spec (d : Design) : Prop :=\n  match d.driverTemplate with\n  | none => True\n  | some tmpl => ∀ hr ∈ partsWith d .headRestraint, HeadRestraintP tmpl hr",
     "startLine": 73
    },
@@ -3496,16 +3496,16 @@
     ],
     "doc": "",
     "endLine": 90,
-    "file": "ChassisProofs/Rules/NewChecks.lean",
+    "file": "FsaeProofs/Rules/NewChecks.lean",
     "kind": "theorem",
     "line": 78,
-    "name": "Chassis.T_2_8.decides",
+    "name": "Fsae.T_2_8.decides",
     "startLine": 78
    },
    "via": null
   },
   {
-   "check": "Chassis.T_5_2",
+   "check": "Fsae.T_5_2",
    "id": "T.5.2",
    "reading": "",
    "spec": {
@@ -3516,10 +3516,10 @@
     ],
     "doc": "The guard covers the chain from sprocket to sprocket (T.5.2.2.b), reaches no higher\nthan the lowest sprocket point at its bottom (T.5.2.2.c), is at least three chain widths\nwide (T.5.2.7.b) and is centred on the chain plane (T.5.2.7.c).",
     "endLine": 107,
-    "file": "ChassisProofs/Rules/NewChecks.lean",
+    "file": "FsaeProofs/Rules/NewChecks.lean",
     "kind": "def",
     "line": 104,
-    "name": "Chassis.T_5_2.Spec",
+    "name": "Fsae.T_5_2.Spec",
     "source": "/-- The guard covers the chain from sprocket to sprocket (T.5.2.2.b), reaches no higher\nthan the lowest sprocket point at its bottom (T.5.2.2.c), is at least three chain widths\nwide (T.5.2.7.b) and is centred on the chain plane (T.5.2.7.c). -/\ndef T_5_2.Spec (d : Design) : Prop :=\n  match d.chain with\n  | none => True\n  | some ch => ∀ g ∈ partsWith d .chainGuard, ChainGuardP ch g",
     "startLine": 101
    },
@@ -3532,16 +3532,16 @@
     ],
     "doc": "",
     "endLine": 123,
-    "file": "ChassisProofs/Rules/NewChecks.lean",
+    "file": "FsaeProofs/Rules/NewChecks.lean",
     "kind": "theorem",
     "line": 109,
-    "name": "Chassis.T_5_2.decides",
+    "name": "Fsae.T_5_2.decides",
     "startLine": 109
    },
    "via": null
   },
   {
-   "check": "Chassis.IC_2_2_2",
+   "check": "Fsae.IC_2_2_2",
    "id": "IC.2.2",
    "reading": "",
    "spec": {
@@ -3551,10 +3551,10 @@
     ],
     "doc": "Every intake part is entirely at or above 350 mm, so IC.2.2.2's shielding does not apply.",
     "endLine": 47,
-    "file": "ChassisProofs/Rules/NewChecks.lean",
+    "file": "FsaeProofs/Rules/NewChecks.lean",
     "kind": "def",
     "line": 47,
-    "name": "Chassis.IC_2_2_2.Spec",
+    "name": "Fsae.IC_2_2_2.Spec",
     "source": "/-- Every intake part is entirely at or above 350 mm, so IC.2.2.2's shielding does not apply. -/\ndef IC_2_2_2.Spec (d : Design) : Prop := ∀ p ∈ partsWith d .airIntake, p.min.z ≥ (350 : ℚ)",
     "startLine": 46
    },
@@ -3567,26 +3567,26 @@
     ],
     "doc": "",
     "endLine": 54,
-    "file": "ChassisProofs/Rules/NewChecks.lean",
+    "file": "FsaeProofs/Rules/NewChecks.lean",
     "kind": "theorem",
     "line": 49,
-    "name": "Chassis.IC_2_2_2.decides",
+    "name": "Fsae.IC_2_2_2.decides",
     "startLine": 49
    },
    "via": null
   },
   {
-   "check": "Chassis.IC_9_4_2",
+   "check": "Fsae.IC_9_4_2",
    "id": "IC.9.4.2",
    "reading": "",
    "spec": {
     "axioms": [],
     "doc": "",
     "endLine": 58,
-    "file": "ChassisProofs/Rules/NewChecks.lean",
+    "file": "FsaeProofs/Rules/NewChecks.lean",
     "kind": "def",
     "line": 58,
-    "name": "Chassis.IC_9_4_2.Spec",
+    "name": "Fsae.IC_9_4_2.Spec",
     "source": "def IC_9_4_2.Spec (_ : Design) : Prop := True",
     "startLine": 58
    },
@@ -3599,16 +3599,16 @@
     ],
     "doc": "",
     "endLine": 60,
-    "file": "ChassisProofs/Rules/NewChecks.lean",
+    "file": "FsaeProofs/Rules/NewChecks.lean",
     "kind": "theorem",
     "line": 60,
-    "name": "Chassis.IC_9_4_2.decides",
+    "name": "Fsae.IC_9_4_2.decides",
     "startLine": 60
    },
    "via": null
   },
   {
-   "check": "Chassis.V_3_1_1",
+   "check": "Fsae.V_3_1_1",
    "id": "V.3.1.1",
    "reading": "",
    "spec": {
@@ -3619,10 +3619,10 @@
     ],
     "doc": "",
     "endLine": 35,
-    "file": "ChassisProofs/Rules/NewChecks.lean",
+    "file": "FsaeProofs/Rules/NewChecks.lean",
     "kind": "def",
     "line": 35,
-    "name": "Chassis.V_3_1_1.Spec",
+    "name": "Fsae.V_3_1_1.Spec",
     "source": "def V_3_1_1.Spec (d : Design) : Prop := ∀ wt ∈ d.wheelTravel, wt.bump - wt.droop ≥ 50",
     "startLine": 35
    },
@@ -3635,16 +3635,16 @@
     ],
     "doc": "",
     "endLine": 42,
-    "file": "ChassisProofs/Rules/NewChecks.lean",
+    "file": "FsaeProofs/Rules/NewChecks.lean",
     "kind": "theorem",
     "line": 37,
-    "name": "Chassis.V_3_1_1.decides",
+    "name": "Fsae.V_3_1_1.decides",
     "startLine": 37
    },
    "via": null
   },
   {
-   "check": "Chassis.T_2_5_4_a",
+   "check": "Fsae.T_2_5_4_a",
    "id": "T.2.5.4.a",
    "reading": "",
    "spec": {
@@ -3655,10 +3655,10 @@
     ],
     "doc": "",
     "endLine": 201,
-    "file": "ChassisProofs/Rules/Harness.lean",
+    "file": "FsaeProofs/Rules/Harness.lean",
     "kind": "def",
     "line": 198,
-    "name": "Chassis.T_2_5_4_a.Spec",
+    "name": "Fsae.T_2_5_4_a.Spec",
     "source": "def T_2_5_4_a.Spec (d : Design) : Prop :=\n  match d.driverTemplate with\n  | none => True\n  | some t => UprightP t → ∀ a ∈ lapAnchors d, LapUprightP t a.at_",
     "startLine": 198
    },
@@ -3671,16 +3671,16 @@
     ],
     "doc": "",
     "endLine": 230,
-    "file": "ChassisProofs/Rules/Harness.lean",
+    "file": "FsaeProofs/Rules/Harness.lean",
     "kind": "theorem",
     "line": 208,
-    "name": "Chassis.T_2_5_4_a.decides",
+    "name": "Fsae.T_2_5_4_a.decides",
     "startLine": 208
    },
    "via": null
   },
   {
-   "check": "Chassis.T_2_5_5",
+   "check": "Fsae.T_2_5_5",
    "id": "T.2.5.5",
    "reading": "",
    "spec": {
@@ -3691,10 +3691,10 @@
     ],
     "doc": "",
     "endLine": 206,
-    "file": "ChassisProofs/Rules/Harness.lean",
+    "file": "FsaeProofs/Rules/Harness.lean",
     "kind": "def",
     "line": 203,
-    "name": "Chassis.T_2_5_5.Spec",
+    "name": "Fsae.T_2_5_5.Spec",
     "source": "def T_2_5_5.Spec (d : Design) : Prop :=\n  match d.driverTemplate with\n  | none => True\n  | some t => ¬ UprightP t → ∀ a ∈ lapAnchors d, LapReclinedP t a.at_",
     "startLine": 203
    },
@@ -3707,16 +3707,16 @@
     ],
     "doc": "",
     "endLine": 254,
-    "file": "ChassisProofs/Rules/Harness.lean",
+    "file": "FsaeProofs/Rules/Harness.lean",
     "kind": "theorem",
     "line": 232,
-    "name": "Chassis.T_2_5_5.decides",
+    "name": "Fsae.T_2_5_5.decides",
     "startLine": 232
    },
    "via": null
   },
   {
-   "check": "Chassis.T_2_6_2",
+   "check": "Fsae.T_2_6_2",
    "id": "T.2.6.2",
    "reading": "",
    "spec": {
@@ -3727,10 +3727,10 @@
     ],
     "doc": "",
     "endLine": 261,
-    "file": "ChassisProofs/Rules/Harness.lean",
+    "file": "FsaeProofs/Rules/Harness.lean",
     "kind": "def",
     "line": 258,
-    "name": "Chassis.T_2_6_2.Spec",
+    "name": "Fsae.T_2_6_2.Spec",
     "source": "def T_2_6_2.Spec (d : Design) : Prop :=\n  match shoulderAnchors d with\n  | [a, b] => 175 ≤ shoulderSpacing a b ∧ shoulderSpacing a b ≤ 235\n  | _ => True",
     "startLine": 258
    },
@@ -3743,16 +3743,16 @@
     ],
     "doc": "",
     "endLine": 270,
-    "file": "ChassisProofs/Rules/Harness.lean",
+    "file": "FsaeProofs/Rules/Harness.lean",
     "kind": "theorem",
     "line": 263,
-    "name": "Chassis.T_2_6_2.decides",
+    "name": "Fsae.T_2_6_2.decides",
     "startLine": 263
    },
    "via": null
   },
   {
-   "check": "Chassis.T_2_6_3_a",
+   "check": "Fsae.T_2_6_3_a",
    "id": "T.2.6.3.a",
    "reading": "",
    "spec": {
@@ -3763,10 +3763,10 @@
     ],
     "doc": "Every shoulder belt anchor is on the Shoulder Harness Bar's centreline.",
     "endLine": 273,
-    "file": "ChassisProofs/Rules/Harness.lean",
+    "file": "FsaeProofs/Rules/Harness.lean",
     "kind": "def",
     "line": 273,
-    "name": "Chassis.T_2_6_3_a.Spec",
+    "name": "Fsae.T_2_6_3_a.Spec",
     "source": "/-- Every shoulder belt anchor is on the Shoulder Harness Bar's centreline. -/\ndef T_2_6_3_a.Spec (d : Design) : Prop := ∀ a ∈ shoulderAnchors d, OnRole d a.at_.toR .shoulderHarnessBar",
     "startLine": 272
    },
@@ -3779,16 +3779,16 @@
     ],
     "doc": "",
     "endLine": 280,
-    "file": "ChassisProofs/Rules/Harness.lean",
+    "file": "FsaeProofs/Rules/Harness.lean",
     "kind": "theorem",
     "line": 275,
-    "name": "Chassis.T_2_6_3_a.decides",
+    "name": "Fsae.T_2_6_3_a.decides",
     "startLine": 275
    },
    "via": null
   },
   {
-   "check": "Chassis.T_2_7_2_a",
+   "check": "Fsae.T_2_7_2_a",
    "id": "T.2.7.2.a",
    "reading": "",
    "spec": {
@@ -3799,10 +3799,10 @@
     ],
     "doc": "",
     "endLine": 346,
-    "file": "ChassisProofs/Rules/Harness.lean",
+    "file": "FsaeProofs/Rules/Harness.lean",
     "kind": "def",
     "line": 343,
-    "name": "Chassis.T_2_7_2_a.Spec",
+    "name": "Fsae.T_2_7_2_a.Spec",
     "source": "def T_2_7_2_a.Spec (d : Design) : Prop :=\n  match d.point? .groin with\n  | none => True\n  | some g => ∀ a ∈ antiSubAnchors d, AntiSubP g.at_ a.at_",
     "startLine": 343
    },
@@ -3815,16 +3815,16 @@
     ],
     "doc": "",
     "endLine": 377,
-    "file": "ChassisProofs/Rules/Harness.lean",
+    "file": "FsaeProofs/Rules/Harness.lean",
     "kind": "theorem",
     "line": 364,
-    "name": "Chassis.T_2_7_2_a.decides",
+    "name": "Fsae.T_2_7_2_a.decides",
     "startLine": 364
    },
    "via": null
   },
   {
-   "check": "Chassis.T_2_4_1",
+   "check": "Fsae.T_2_4_1",
    "id": "T.2.4.1",
    "reading": "",
    "spec": {
@@ -3835,10 +3835,10 @@
     ],
     "doc": "",
     "endLine": 388,
-    "file": "ChassisProofs/Rules/Harness.lean",
+    "file": "FsaeProofs/Rules/Harness.lean",
     "kind": "def",
     "line": 388,
-    "name": "Chassis.T_2_4_1.Spec",
+    "name": "Fsae.T_2_4_1.Spec",
     "source": "def T_2_4_1.Spec (d : Design) : Prop := ∀ a ∈ beltAnchors d, InPrimaryP d a.at_",
     "startLine": 388
    },
@@ -3851,16 +3851,16 @@
     ],
     "doc": "",
     "endLine": 420,
-    "file": "ChassisProofs/Rules/Harness.lean",
+    "file": "FsaeProofs/Rules/Harness.lean",
     "kind": "theorem",
     "line": 410,
-    "name": "Chassis.T_2_4_1.decides",
+    "name": "Fsae.T_2_4_1.decides",
     "startLine": 410
    },
    "via": null
   },
   {
-   "check": "Chassis.T_3_1_9",
+   "check": "Fsae.T_3_1_9",
    "id": "T.3.1.9",
    "reading": "",
    "spec": {
@@ -3871,10 +3871,10 @@
     ],
     "doc": "No brake part is lower than the lowest point of the structural tubes' surface.",
     "endLine": 9,
-    "file": "ChassisProofs/Rules/Brakes.lean",
+    "file": "FsaeProofs/Rules/Brakes.lean",
     "kind": "def",
     "line": 8,
-    "name": "Chassis.T_3_1_9.Spec",
+    "name": "Fsae.T_3_1_9.Spec",
     "source": "/-- No brake part is lower than the lowest point of the structural tubes' surface. -/\ndef T_3_1_9.Spec (d : Design) : Prop :=\n  structural d ≠ [] → ∀ p ∈ brakeParts d, bottomR d (structural d) ≤ (p.min.z : ℝ)",
     "startLine": 7
    },
@@ -3887,26 +3887,26 @@
     ],
     "doc": "",
     "endLine": 20,
-    "file": "ChassisProofs/Rules/Brakes.lean",
+    "file": "FsaeProofs/Rules/Brakes.lean",
     "kind": "theorem",
     "line": 11,
-    "name": "Chassis.T_3_1_9.decides",
+    "name": "Fsae.T_3_1_9.decides",
     "startLine": 11
    },
    "via": null
   },
   {
-   "check": "Chassis.T_3_1_3",
+   "check": "Fsae.T_3_1_3",
    "id": "T.3.1.3",
    "reading": "",
    "spec": {
     "axioms": [],
     "doc": "",
     "endLine": 23,
-    "file": "ChassisProofs/Rules/Brakes.lean",
+    "file": "FsaeProofs/Rules/Brakes.lean",
     "kind": "def",
     "line": 22,
-    "name": "Chassis.T_3_1_3.Spec",
+    "name": "Fsae.T_3_1_3.Spec",
     "source": "def T_3_1_3.Spec (d : Design) : Prop :=\n  HasCircuit d .brakeMasterCylinder .front ∧ HasCircuit d .brakeMasterCylinder .rear",
     "startLine": 22
    },
@@ -3917,26 +3917,26 @@
     ],
     "doc": "",
     "endLine": 30,
-    "file": "ChassisProofs/Rules/Brakes.lean",
+    "file": "FsaeProofs/Rules/Brakes.lean",
     "kind": "theorem",
     "line": 25,
-    "name": "Chassis.T_3_1_3.decides",
+    "name": "Fsae.T_3_1_3.decides",
     "startLine": 25
    },
    "via": null
   },
   {
-   "check": "Chassis.T_3_1_4",
+   "check": "Fsae.T_3_1_4",
    "id": "T.3.1.4",
    "reading": "",
    "spec": {
     "axioms": [],
     "doc": "Separate reservoirs for the front and rear circuits (an OEM-style reservoir is evidence,\nso only passes are claimed).",
     "endLine": 35,
-    "file": "ChassisProofs/Rules/Brakes.lean",
+    "file": "FsaeProofs/Rules/Brakes.lean",
     "kind": "def",
     "line": 34,
-    "name": "Chassis.T_3_1_4.Spec",
+    "name": "Fsae.T_3_1_4.Spec",
     "source": "/-- Separate reservoirs for the front and rear circuits (an OEM-style reservoir is evidence,\nso only passes are claimed). -/\ndef T_3_1_4.Spec (d : Design) : Prop :=\n  HasCircuit d .brakeReservoir .front ∧ HasCircuit d .brakeReservoir .rear",
     "startLine": 32
    },
@@ -3947,16 +3947,16 @@
     ],
     "doc": "",
     "endLine": 42,
-    "file": "ChassisProofs/Rules/Brakes.lean",
+    "file": "FsaeProofs/Rules/Brakes.lean",
     "kind": "theorem",
     "line": 37,
-    "name": "Chassis.T_3_1_4.decides",
+    "name": "Fsae.T_3_1_4.decides",
     "startLine": 37
    },
    "via": null
   },
   {
-   "check": "Chassis.T_2_6_1",
+   "check": "Fsae.T_2_6_1",
    "id": "T.2.6.1",
    "reading": "",
    "spec": {
@@ -3967,10 +3967,10 @@
     ],
     "doc": "",
     "endLine": 294,
-    "file": "ChassisProofs/Rules/Harness.lean",
+    "file": "FsaeProofs/Rules/Harness.lean",
     "kind": "def",
     "line": 291,
-    "name": "Chassis.T_2_6_1.Spec",
+    "name": "Fsae.T_2_6_1.Spec",
     "source": "def T_2_6_1.Spec (d : Design) : Prop :=\n  match d.driverTemplate, shbRadius d with\n  | some t, some r => ∀ a ∈ shoulderAnchors d, ShoulderAngleP t r a.at_\n  | _, _ => True",
     "startLine": 291
    },
@@ -3983,16 +3983,16 @@
     ],
     "doc": "",
     "endLine": 335,
-    "file": "ChassisProofs/Rules/Harness.lean",
+    "file": "FsaeProofs/Rules/Harness.lean",
     "kind": "theorem",
     "line": 320,
-    "name": "Chassis.T_2_6_1.decides",
+    "name": "Fsae.T_2_6_1.decides",
     "startLine": 320
    },
    "via": null
   },
   {
-   "check": "Chassis.F_9_1_2",
+   "check": "Fsae.F_9_1_2",
    "id": "F.9.1.2",
    "reading": "",
    "spec": {
@@ -4003,10 +4003,10 @@
     ],
     "doc": "",
     "endLine": 8,
-    "file": "ChassisProofs/Rules/Fuel.lean",
+    "file": "FsaeProofs/Rules/Fuel.lean",
     "kind": "def",
     "line": 7,
-    "name": "Chassis.F_9_1_2.Spec",
+    "name": "Fsae.F_9_1_2.Spec",
     "source": "def F_9_1_2.Spec (d : Design) : Prop :=\n  structural d ≠ [] → ∀ p ∈ fuelParts d, bottomR d (structural d) ≤ (p.min.z : ℝ)",
     "startLine": 7
    },
@@ -4019,16 +4019,16 @@
     ],
     "doc": "",
     "endLine": 19,
-    "file": "ChassisProofs/Rules/Fuel.lean",
+    "file": "FsaeProofs/Rules/Fuel.lean",
     "kind": "theorem",
     "line": 10,
-    "name": "Chassis.F_9_1_2.decides",
+    "name": "Fsae.F_9_1_2.decides",
     "startLine": 10
    },
    "via": null
   },
   {
-   "check": "Chassis.F_9_1_1_a",
+   "check": "Fsae.F_9_1_1_a",
    "id": "F.9.1.1.a",
    "reading": "",
    "spec": {
@@ -4039,10 +4039,10 @@
     ],
     "doc": "",
     "endLine": 88,
-    "file": "ChassisProofs/Rules/Fuel.lean",
+    "file": "FsaeProofs/Rules/Fuel.lean",
     "kind": "def",
     "line": 85,
-    "name": "Chassis.F_9_1_1_a.Spec",
+    "name": "Fsae.F_9_1_1_a.Spec",
     "source": "def F_9_1_1_a.Spec (d : Design) : Prop :=\n  match sis? d with\n  | some s => ∀ p ∈ fuelParts d, BayP s p\n  | none => True",
     "startLine": 85
    },
@@ -4055,16 +4055,16 @@
     ],
     "doc": "",
     "endLine": 103,
-    "file": "ChassisProofs/Rules/Fuel.lean",
+    "file": "FsaeProofs/Rules/Fuel.lean",
     "kind": "theorem",
     "line": 90,
-    "name": "Chassis.F_9_1_1_a.decides",
+    "name": "Fsae.F_9_1_1_a.decides",
     "startLine": 90
    },
    "via": null
   },
   {
-   "check": "Chassis.F_9_1_1_b",
+   "check": "Fsae.F_9_1_1_b",
    "id": "F.9.1.1.b",
    "reading": "",
    "spec": {
@@ -4075,10 +4075,10 @@
     ],
     "doc": "",
     "endLine": 108,
-    "file": "ChassisProofs/Rules/Fuel.lean",
+    "file": "FsaeProofs/Rules/Fuel.lean",
     "kind": "def",
     "line": 105,
-    "name": "Chassis.F_9_1_1_b.Spec",
+    "name": "Fsae.F_9_1_1_b.Spec",
     "source": "def F_9_1_1_b.Spec (d : Design) : Prop :=\n  match sis? d with\n  | some s => ∀ p ∈ fuelOf d .tank, p.max.z ≤ s.topMin\n  | none => True",
     "startLine": 105
    },
@@ -4091,16 +4091,16 @@
     ],
     "doc": "",
     "endLine": 121,
-    "file": "ChassisProofs/Rules/Fuel.lean",
+    "file": "FsaeProofs/Rules/Fuel.lean",
     "kind": "theorem",
     "line": 110,
-    "name": "Chassis.F_9_1_1_b.decides",
+    "name": "Fsae.F_9_1_1_b.decides",
     "startLine": 110
    },
    "via": null
   },
   {
-   "check": "Chassis.IC_5_4_1",
+   "check": "Fsae.IC_5_4_1",
    "id": "IC.5.4.1",
    "reading": "",
    "spec": {
@@ -4110,10 +4110,10 @@
     ],
     "doc": "",
     "endLine": 126,
-    "file": "ChassisProofs/Rules/Fuel.lean",
+    "file": "FsaeProofs/Rules/Fuel.lean",
     "kind": "def",
     "line": 123,
-    "name": "Chassis.IC_5_4_1.Spec",
+    "name": "Fsae.IC_5_4_1.Spec",
     "source": "def IC_5_4_1.Spec (d : Design) : Prop :=\n  ∀ p ∈ fuelOf d .fillerNeck, match p.innerDiameterMm with\n    | some id => 35 ≤ id\n    | none => True",
     "startLine": 123
    },
@@ -4126,16 +4126,16 @@
     ],
     "doc": "",
     "endLine": 138,
-    "file": "ChassisProofs/Rules/Fuel.lean",
+    "file": "FsaeProofs/Rules/Fuel.lean",
     "kind": "theorem",
     "line": 128,
-    "name": "Chassis.IC_5_4_1.decides",
+    "name": "Fsae.IC_5_4_1.decides",
     "startLine": 128
    },
    "via": null
   },
   {
-   "check": "Chassis.IC_5_4_2_a",
+   "check": "Fsae.IC_5_4_2_a",
    "id": "IC.5.4.2.a",
    "reading": "",
    "spec": {
@@ -4146,10 +4146,10 @@
     ],
     "doc": "",
     "endLine": 143,
-    "file": "ChassisProofs/Rules/Fuel.lean",
+    "file": "FsaeProofs/Rules/Fuel.lean",
     "kind": "def",
     "line": 140,
-    "name": "Chassis.IC_5_4_2_a.Spec",
+    "name": "Fsae.IC_5_4_2_a.Spec",
     "source": "def IC_5_4_2_a.Spec (d : Design) : Prop :=\n  match capNeck? d, tankTop? d with\n  | some n, some t => 125 ≤ n.max.z - t\n  | _, _ => True",
     "startLine": 140
    },
@@ -4162,16 +4162,16 @@
     ],
     "doc": "",
     "endLine": 154,
-    "file": "ChassisProofs/Rules/Fuel.lean",
+    "file": "FsaeProofs/Rules/Fuel.lean",
     "kind": "theorem",
     "line": 145,
-    "name": "Chassis.IC_5_4_2_a.decides",
+    "name": "Fsae.IC_5_4_2_a.decides",
     "startLine": 145
    },
    "via": null
   },
   {
-   "check": "Chassis.IC_5_4_2_b",
+   "check": "Fsae.IC_5_4_2_b",
    "id": "IC.5.4.2.b",
    "reading": "",
    "spec": {
@@ -4181,10 +4181,10 @@
     ],
     "doc": "",
     "endLine": 159,
-    "file": "ChassisProofs/Rules/Fuel.lean",
+    "file": "FsaeProofs/Rules/Fuel.lean",
     "kind": "def",
     "line": 156,
-    "name": "Chassis.IC_5_4_2_b.Spec",
+    "name": "Fsae.IC_5_4_2_b.Spec",
     "source": "def IC_5_4_2_b.Spec (d : Design) : Prop :=\n  match capNeck? d with\n  | some n => neckAxis n ≤ 30\n  | none => True",
     "startLine": 156
    },
@@ -4197,16 +4197,16 @@
     ],
     "doc": "",
     "endLine": 168,
-    "file": "ChassisProofs/Rules/Fuel.lean",
+    "file": "FsaeProofs/Rules/Fuel.lean",
     "kind": "theorem",
     "line": 161,
-    "name": "Chassis.IC_5_4_2_b.decides",
+    "name": "Fsae.IC_5_4_2_b.decides",
     "startLine": 161
    },
    "via": null
   },
   {
-   "check": "Chassis.IC_5_4_3",
+   "check": "Fsae.IC_5_4_3",
    "id": "IC.5.4.3",
    "reading": "",
    "spec": {
@@ -4217,10 +4217,10 @@
     ],
     "doc": "",
     "endLine": 173,
-    "file": "ChassisProofs/Rules/Fuel.lean",
+    "file": "FsaeProofs/Rules/Fuel.lean",
     "kind": "def",
     "line": 170,
-    "name": "Chassis.IC_5_4_3.Spec",
+    "name": "Fsae.IC_5_4_3.Spec",
     "source": "def IC_5_4_3.Spec (d : Design) : Prop :=\n  match tankTop? d with\n  | some t => sightTubes d ≠ [] → ∃ p ∈ sightTubes d, 125 ≤ p.max.z - p.min.z ∧ t ≤ p.min.z\n  | none => True",
     "startLine": 170
    },
@@ -4233,16 +4233,16 @@
     ],
     "doc": "",
     "endLine": 189,
-    "file": "ChassisProofs/Rules/Fuel.lean",
+    "file": "FsaeProofs/Rules/Fuel.lean",
     "kind": "theorem",
     "line": 175,
-    "name": "Chassis.IC_5_4_3.decides",
+    "name": "Fsae.IC_5_4_3.decides",
     "startLine": 175
    },
    "via": null
   },
   {
-   "check": "Chassis.V_1_1_a",
+   "check": "Fsae.V_1_1_a",
    "id": "V.1.1.a",
    "reading": "",
    "spec": {
@@ -4253,10 +4253,10 @@
     ],
     "doc": "",
     "endLine": 24,
-    "file": "ChassisProofs/Rules/Bodywork.lean",
+    "file": "FsaeProofs/Rules/Bodywork.lean",
     "kind": "def",
     "line": 24,
-    "name": "Chassis.V_1_1_a.Spec",
+    "name": "Fsae.V_1_1_a.Spec",
     "source": "def V_1_1_a.Spec (d : Design) : Prop := ∀ b ∈ d.boxes, ∀ w ∈ d.wheels, ¬ OverTyreP b w",
     "startLine": 24
    },
@@ -4269,16 +4269,16 @@
     ],
     "doc": "",
     "endLine": 33,
-    "file": "ChassisProofs/Rules/Bodywork.lean",
+    "file": "FsaeProofs/Rules/Bodywork.lean",
     "kind": "theorem",
     "line": 26,
-    "name": "Chassis.V_1_1_a.decides",
+    "name": "Fsae.V_1_1_a.decides",
     "startLine": 26
    },
    "via": null
   },
   {
-   "check": "Chassis.V_1_1_b",
+   "check": "Fsae.V_1_1_b",
    "id": "V.1.1.b",
    "reading": "",
    "spec": {
@@ -4289,10 +4289,10 @@
     ],
     "doc": "",
     "endLine": 74,
-    "file": "ChassisProofs/Rules/Bodywork.lean",
+    "file": "FsaeProofs/Rules/Bodywork.lean",
     "kind": "def",
     "line": 74,
-    "name": "Chassis.V_1_1_b.Spec",
+    "name": "Fsae.V_1_1_b.Spec",
     "source": "def V_1_1_b.Spec (d : Design) : Prop := ∀ b ∈ d.boxes, ∀ w ∈ d.wheels, ¬ (OutboardP b w ∧ SideDiscP b w)",
     "startLine": 74
    },
@@ -4305,26 +4305,26 @@
     ],
     "doc": "",
     "endLine": 88,
-    "file": "ChassisProofs/Rules/Bodywork.lean",
+    "file": "FsaeProofs/Rules/Bodywork.lean",
     "kind": "theorem",
     "line": 76,
-    "name": "Chassis.V_1_1_b.decides",
+    "name": "Fsae.V_1_1_b.decides",
     "startLine": 76
    },
    "via": null
   },
   {
-   "check": "Chassis.F_8_6_1",
+   "check": "Fsae.F_8_6_1",
    "id": "F.8.6.1",
    "reading": "",
    "spec": {
     "axioms": [],
     "doc": "Nothing but the attenuator or bodywork (and the plate itself) reaches forward of the plate's front face.",
     "endLine": 99,
-    "file": "ChassisProofs/Rules/Bodywork.lean",
+    "file": "FsaeProofs/Rules/Bodywork.lean",
     "kind": "def",
     "line": 93,
-    "name": "Chassis.F_8_6_1.Spec",
+    "name": "Fsae.F_8_6_1.Spec",
     "source": "/-- Nothing but the attenuator or bodywork (and the plate itself) reaches forward of the plate's front face. -/\ndef F_8_6_1.Spec (d : Design) : Prop :=\n  match d.part? .antiIntrusionPlate with\n  | some pl =>\n    (∀ p ∈ d.parts.filter (fun p => p.role != .impactAttenuator && p.role != .bodywork &&\n        p.role != .antiIntrusionPlate), ¬ AheadP pl.max.x p.min p.max) ∧\n    (∀ q ∈ d.points, ¬ AheadP pl.max.x q.at_ q.at_)\n  | none => True",
     "startLine": 92
    },
@@ -4337,16 +4337,16 @@
     ],
     "doc": "",
     "endLine": 112,
-    "file": "ChassisProofs/Rules/Bodywork.lean",
+    "file": "FsaeProofs/Rules/Bodywork.lean",
     "kind": "theorem",
     "line": 101,
-    "name": "Chassis.F_8_6_1.decides",
+    "name": "Fsae.F_8_6_1.decides",
     "startLine": 101
    },
    "via": null
   },
   {
-   "check": "Chassis.VE_2_1_2_d",
+   "check": "Fsae.VE_2_1_2_d",
    "id": "VE.2.1.2.d",
    "reading": "",
    "spec": {
@@ -4357,10 +4357,10 @@
     ],
     "doc": "",
     "endLine": 35,
-    "file": "ChassisProofs/Rules/Jacking.lean",
+    "file": "FsaeProofs/Rules/Jacking.lean",
     "kind": "def",
     "line": 33,
-    "name": "Chassis.VE_2_1_2_d.Spec",
+    "name": "Fsae.VE_2_1_2_d.Spec",
     "source": "def VE_2_1_2_d.Spec (d : Design) : Prop :=\n  ∀ t, jack? d = some t → ∃ i j, t.m.segments = [.line i j] ∧ (d.pos i).x = (d.pos j).x ∧\n    (d.pos i).z = (d.pos j).z ∧ (d.pos i).y ≠ (d.pos j).y",
     "startLine": 33
    },
@@ -4373,16 +4373,16 @@
     ],
     "doc": "",
     "endLine": 45,
-    "file": "ChassisProofs/Rules/Jacking.lean",
+    "file": "FsaeProofs/Rules/Jacking.lean",
     "kind": "theorem",
     "line": 37,
-    "name": "Chassis.VE_2_1_2_d.decides",
+    "name": "Fsae.VE_2_1_2_d.decides",
     "startLine": 37
    },
    "via": null
   },
   {
-   "check": "Chassis.VE_2_1_2_e",
+   "check": "Fsae.VE_2_1_2_e",
    "id": "VE.2.1.2.e",
    "reading": "",
    "spec": {
@@ -4393,10 +4393,10 @@
     ],
     "doc": "",
     "endLine": 50,
-    "file": "ChassisProofs/Rules/Jacking.lean",
+    "file": "FsaeProofs/Rules/Jacking.lean",
     "kind": "def",
     "line": 47,
-    "name": "Chassis.VE_2_1_2_e.Spec",
+    "name": "Fsae.VE_2_1_2_e.Spec",
     "source": "def VE_2_1_2_e.Spec (d : Design) : Prop :=\n  match jack? d with\n  | some t => 25 ≤ t.m.profile.od ∧ t.m.profile.od ≤ 30 ∧ t.m.profile.shape = .round\n  | none => True",
     "startLine": 47
    },
@@ -4409,16 +4409,16 @@
     ],
     "doc": "",
     "endLine": 59,
-    "file": "ChassisProofs/Rules/Jacking.lean",
+    "file": "FsaeProofs/Rules/Jacking.lean",
     "kind": "theorem",
     "line": 52,
-    "name": "Chassis.VE_2_1_2_e.decides",
+    "name": "Fsae.VE_2_1_2_e.decides",
     "startLine": 52
    },
    "via": null
   },
   {
-   "check": "Chassis.VE_2_1_2_f",
+   "check": "Fsae.VE_2_1_2_f",
    "id": "VE.2.1.2.f",
    "reading": "",
    "spec": {
@@ -4429,10 +4429,10 @@
     ],
     "doc": "",
     "endLine": 192,
-    "file": "ChassisProofs/Rules/Jacking.lean",
+    "file": "FsaeProofs/Rules/Jacking.lean",
     "kind": "def",
     "line": 189,
-    "name": "Chassis.VE_2_1_2_f.Spec",
+    "name": "Fsae.VE_2_1_2_f.Spec",
     "source": "def VE_2_1_2_f.Spec (d : Design) : Prop :=\n  match jack? d with\n  | some t => ∃ y1 : ℚ, t.ya ≤ y1 ∧ y1 + 280 ≤ t.yb ∧ RegionClear d t (underRegion t y1)\n  | none => True",
     "startLine": 189
    },
@@ -4445,16 +4445,16 @@
     ],
     "doc": "",
     "endLine": 207,
-    "file": "ChassisProofs/Rules/Jacking.lean",
+    "file": "FsaeProofs/Rules/Jacking.lean",
     "kind": "theorem",
     "line": 194,
-    "name": "Chassis.VE_2_1_2_f.decides",
+    "name": "Fsae.VE_2_1_2_f.decides",
     "startLine": 194
    },
    "via": null
   },
   {
-   "check": "Chassis.VE_2_1_2_g",
+   "check": "Fsae.VE_2_1_2_g",
    "id": "VE.2.1.2.g",
    "reading": "",
    "spec": {
@@ -4465,10 +4465,10 @@
     ],
     "doc": "",
     "endLine": 212,
-    "file": "ChassisProofs/Rules/Jacking.lean",
+    "file": "FsaeProofs/Rules/Jacking.lean",
     "kind": "def",
     "line": 209,
-    "name": "Chassis.VE_2_1_2_g.Spec",
+    "name": "Fsae.VE_2_1_2_g.Spec",
     "source": "def VE_2_1_2_g.Spec (d : Design) : Prop :=\n  match jack? d with\n  | some t => ∃ y1 : ℚ, t.ya ≤ y1 ∧ y1 + 300 ≤ t.yb ∧ RegionClear d t (behindRegion t y1)\n  | none => True",
     "startLine": 209
    },
@@ -4481,16 +4481,16 @@
     ],
     "doc": "",
     "endLine": 227,
-    "file": "ChassisProofs/Rules/Jacking.lean",
+    "file": "FsaeProofs/Rules/Jacking.lean",
     "kind": "theorem",
     "line": 214,
-    "name": "Chassis.VE_2_1_2_g.decides",
+    "name": "Fsae.VE_2_1_2_g.decides",
     "startLine": 214
    },
    "via": null
   },
   {
-   "check": "Chassis.VE_2_1_2_h",
+   "check": "Fsae.VE_2_1_2_h",
    "id": "VE.2.1.2.h",
    "reading": "",
    "spec": {
@@ -4501,10 +4501,10 @@
     ],
     "doc": "",
     "endLine": 64,
-    "file": "ChassisProofs/Rules/Jacking.lean",
+    "file": "FsaeProofs/Rules/Jacking.lean",
     "kind": "def",
     "line": 61,
-    "name": "Chassis.VE_2_1_2_h.Spec",
+    "name": "Fsae.VE_2_1_2_h.Spec",
     "source": "def VE_2_1_2_h.Spec (d : Design) : Prop :=\n  match jack? d with\n  | some t => 75 ≤ t.z - t.r\n  | none => True",
     "startLine": 61
    },
@@ -4517,16 +4517,16 @@
     ],
     "doc": "",
     "endLine": 73,
-    "file": "ChassisProofs/Rules/Jacking.lean",
+    "file": "FsaeProofs/Rules/Jacking.lean",
     "kind": "theorem",
     "line": 66,
-    "name": "Chassis.VE_2_1_2_h.decides",
+    "name": "Fsae.VE_2_1_2_h.decides",
     "startLine": 66
    },
    "via": null
   },
   {
-   "check": "Chassis.VE_2_1_2_i",
+   "check": "Fsae.VE_2_1_2_i",
    "id": "VE.2.1.2.i",
    "reading": "",
    "spec": {
@@ -4537,10 +4537,10 @@
     ],
     "doc": "",
     "endLine": 337,
-    "file": "ChassisProofs/Rules/Jacking.lean",
+    "file": "FsaeProofs/Rules/Jacking.lean",
     "kind": "def",
     "line": 333,
-    "name": "Chassis.VE_2_1_2_i.Spec",
+    "name": "Fsae.VE_2_1_2_i.Spec",
     "source": "def VE_2_1_2_i.Spec (d : Design) : Prop :=\n  match jack? d, pivotX? d, rearDroop? d with\n  | some t, some px, some ws => (liftOf t px).ok →\n      ∀ wd ∈ ws, (wd.1.radius : ℝ) < (liftOf t px).height (wd.1.center.x - px : ℚ) wd.2\n  | _, _, _ => True",
     "startLine": 333
    },
@@ -4553,16 +4553,16 @@
     ],
     "doc": "",
     "endLine": 354,
-    "file": "ChassisProofs/Rules/Jacking.lean",
+    "file": "FsaeProofs/Rules/Jacking.lean",
     "kind": "theorem",
     "line": 339,
-    "name": "Chassis.VE_2_1_2_i.decides",
+    "name": "Fsae.VE_2_1_2_i.decides",
     "startLine": 339
    },
    "via": null
   },
   {
-   "check": "Chassis.IC_7_2_2_a",
+   "check": "Fsae.IC_7_2_2_a",
    "id": "IC.7.2.2.a",
    "reading": "",
    "spec": {
@@ -4573,10 +4573,10 @@
     ],
     "doc": "",
     "endLine": 358,
-    "file": "ChassisProofs/Rules/Jacking.lean",
+    "file": "FsaeProofs/Rules/Jacking.lean",
     "kind": "def",
     "line": 358,
-    "name": "Chassis.IC_7_2_2_a.Spec",
+    "name": "Fsae.IC_7_2_2_a.Spec",
     "source": "def IC_7_2_2_a.Spec (d : Design) : Prop := ∀ o ∈ outlets d, ∀ x ∈ rearXs d, x - 450 ≤ o.at_.x",
     "startLine": 358
    },
@@ -4589,16 +4589,16 @@
     ],
     "doc": "",
     "endLine": 366,
-    "file": "ChassisProofs/Rules/Jacking.lean",
+    "file": "FsaeProofs/Rules/Jacking.lean",
     "kind": "theorem",
     "line": 360,
-    "name": "Chassis.IC_7_2_2_a.decides",
+    "name": "Fsae.IC_7_2_2_a.decides",
     "startLine": 360
    },
    "via": null
   },
   {
-   "check": "Chassis.IC_7_2_2_b",
+   "check": "Fsae.IC_7_2_2_b",
    "id": "IC.7.2.2.b",
    "reading": "",
    "spec": {
@@ -4608,10 +4608,10 @@
     ],
     "doc": "",
     "endLine": 368,
-    "file": "ChassisProofs/Rules/Jacking.lean",
+    "file": "FsaeProofs/Rules/Jacking.lean",
     "kind": "def",
     "line": 368,
-    "name": "Chassis.IC_7_2_2_b.Spec",
+    "name": "Fsae.IC_7_2_2_b.Spec",
     "source": "def IC_7_2_2_b.Spec (d : Design) : Prop := ∀ o ∈ outlets d, o.at_.z ≤ 600",
     "startLine": 368
    },
@@ -4624,16 +4624,16 @@
     ],
     "doc": "",
     "endLine": 376,
-    "file": "ChassisProofs/Rules/Jacking.lean",
+    "file": "FsaeProofs/Rules/Jacking.lean",
     "kind": "theorem",
     "line": 370,
-    "name": "Chassis.IC_7_2_2_b.decides",
+    "name": "Fsae.IC_7_2_2_b.decides",
     "startLine": 370
    },
    "via": null
   },
   {
-   "check": "Chassis.T_2_5_4_b",
+   "check": "Fsae.T_2_5_4_b",
    "id": "T.2.5.4.b",
    "reading": "",
    "spec": {
@@ -4644,10 +4644,10 @@
     ],
     "doc": "",
     "endLine": 89,
-    "file": "ChassisProofs/Rules/LapPosition.lean",
+    "file": "FsaeProofs/Rules/LapPosition.lean",
     "kind": "def",
     "line": 85,
-    "name": "Chassis.T_2_5_4_b.Spec",
+    "name": "Fsae.T_2_5_4_b.Spec",
     "source": "def T_2_5_4_b.Spec (d : Design) : Prop :=\n  match d.driverTemplate with\n  | none => True\n  | some t => UprightP t → (0 : ℚ) < (backVec t).2 → (∀ a ∈ lapAnchors d, t.hip.z ≠ a.at_.z) →\n      ∀ a ∈ lapAnchors d, 0 ≤ (lapCrossX t a.at_ : ℝ) - junctionXR t ∧ (lapCrossX t a.at_ : ℝ) - junctionXR t ≤ 75",
     "startLine": 85
    },
@@ -4660,16 +4660,16 @@
     ],
     "doc": "",
     "endLine": 122,
-    "file": "ChassisProofs/Rules/LapPosition.lean",
+    "file": "FsaeProofs/Rules/LapPosition.lean",
     "kind": "theorem",
     "line": 91,
-    "name": "Chassis.T_2_5_4_b.decides",
+    "name": "Fsae.T_2_5_4_b.decides",
     "startLine": 91
    },
    "via": null
   },
   {
-   "check": "Chassis.T_1_1",
+   "check": "Fsae.T_1_1",
    "id": "T.1.1",
    "reading": "",
    "spec": {
@@ -4680,10 +4680,10 @@
     ],
     "doc": "Some fore-aft position x0 and depth zf (at least 25 below the lowest point of the upper\nside impact tubes' top, at most 320 above the chassis's lowest point) such that the\ntemplate at every height from zf up meets no frame tube, no drawn part except the seat and\nsteering column, and no drawn point except on the steering wheel.",
     "endLine": 492,
-    "file": "ChassisProofs/Rules/CockpitTemplates.lean",
+    "file": "FsaeProofs/Rules/CockpitTemplates.lean",
     "kind": "def",
     "line": 489,
-    "name": "Chassis.T_1_1.Spec",
+    "name": "Fsae.T_1_1.Spec",
     "source": "/-- Some fore-aft position x0 and depth zf (at least 25 below the lowest point of the upper\nside impact tubes' top, at most 320 above the chassis's lowest point) such that the\ntemplate at every height from zf up meets no frame tube, no drawn part except the seat and\nsteering column, and no drawn point except on the steering wheel. -/\ndef T_1_1.Spec (d : Design) : Prop :=\n  ∃ x0 zf : ℚ, (zf : ℝ) ≤ topEdgeMinR d (d.withRole .sideImpactUpper) - 25 ∧\n    (zf : ℝ) ≤ bottomR d (structural d) + 320 ∧\n    ∀ h : ℝ, 0 ≤ h → Clear d t11Keep (Hull (t11PolyR x0 (zf + h)))",
     "startLine": 485
    },
@@ -4696,16 +4696,16 @@
     ],
     "doc": "",
     "endLine": 547,
-    "file": "ChassisProofs/Rules/CockpitTemplates.lean",
+    "file": "FsaeProofs/Rules/CockpitTemplates.lean",
     "kind": "theorem",
     "line": 531,
-    "name": "Chassis.T_1_1.decides",
+    "name": "Fsae.T_1_1.decides",
     "startLine": 531
    },
    "via": null
   },
   {
-   "check": "Chassis.T_1_2",
+   "check": "Fsae.T_1_2",
    "id": "T.1.2",
    "reading": "",
    "spec": {
@@ -4716,10 +4716,10 @@
     ],
     "doc": "A path of positions (front face x, centre z): the first at or behind the steering wheel\ncentre and every drawn steering column; both halves clear there at every height above (so\nthe template can be lowered in); every straight move between consecutive positions clear;\nthe last at or ahead of 100 behind the pedal box's rear face. Nothing may block except the\nsteering wheel's points.",
     "endLine": 596,
-    "file": "ChassisProofs/Rules/CockpitTemplates.lean",
+    "file": "FsaeProofs/Rules/CockpitTemplates.lean",
     "kind": "def",
     "line": 588,
-    "name": "Chassis.T_1_2.Spec",
+    "name": "Fsae.T_1_2.Spec",
     "source": "/-- A path of positions (front face x, centre z): the first at or behind the steering wheel\ncentre and every drawn steering column; both halves clear there at every height above (so\nthe template can be lowered in); every straight move between consecutive positions clear;\nthe last at or ahead of 100 behind the pedal box's rear face. Nothing may block except the\nsteering wheel's points. -/\ndef T_1_2.Spec (d : Design) : Prop :=\n  match d.steeringWheel, d.part? .pedalBox with\n  | some sw, some pb => ∃ (p0 : ℚ × ℚ) (rest : List (ℚ × ℚ)),\n      p0.1 ≤ sw.center.x ∧ (∀ c ∈ partsWith d .steeringColumn, p0.1 ≤ c.min.x) ∧\n      pb.min.x - 100 ≤ ((p0 :: rest).getLast (List.cons_ne_nil _ _)).1 ∧\n      (∀ s ∈ ([1, -1] : List ℚ), ∀ h : ℝ, 0 ≤ h →\n        Clear d (fun _ => true) (Hull (t12SlabR s p0.1 (p0.2 + h)))) ∧\n      T12Steps d (p0 :: rest)\n  | _, _ => False",
     "startLine": 583
    },
@@ -4732,16 +4732,16 @@
     ],
     "doc": "",
     "endLine": 716,
-    "file": "ChassisProofs/Rules/CockpitTemplates.lean",
+    "file": "FsaeProofs/Rules/CockpitTemplates.lean",
     "kind": "theorem",
     "line": 697,
-    "name": "Chassis.T_1_2.decides",
+    "name": "Fsae.T_1_2.decides",
     "startLine": 697
    },
    "via": null
   },
   {
-   "check": "Chassis.V_3_2_4_a",
+   "check": "Fsae.V_3_2_4_a",
    "id": "V.3.2.4.a",
    "reading": "",
    "spec": {
@@ -4752,10 +4752,10 @@
     ],
     "doc": "V.3.2.4.a: there are front wheels, and for each the steering data is present and the swept\ntyre meets no frame tube, drawn part or drawn point.",
     "endLine": 44,
-    "file": "ChassisProofs/Rules/Steering.lean",
+    "file": "FsaeProofs/Rules/Steering.lean",
     "kind": "def",
     "line": 42,
-    "name": "Chassis.V_3_2_4_a.Spec",
+    "name": "Fsae.V_3_2_4_a.Spec",
     "source": "/-- V.3.2.4.a: there are front wheels, and for each the steering data is present and the swept\ntyre meets no frame tube, drawn part or drawn point. -/\ndef V_3_2_4_a.Spec (d : Design) : Prop :=\n  d.wheels.filter isFront ≠ [] ∧\n  ∀ w ∈ d.wheels.filter isFront, ∃ sc, steerCorner? d w = some sc ∧ Clear d (fun _ => true) (SteerSwept sc)",
     "startLine": 40
    },
@@ -4768,16 +4768,16 @@
     ],
     "doc": "",
     "endLine": 443,
-    "file": "ChassisProofs/Rules/Steering.lean",
+    "file": "FsaeProofs/Rules/Steering.lean",
     "kind": "theorem",
     "line": 426,
-    "name": "Chassis.V_3_2_4_a.decides",
+    "name": "Fsae.V_3_2_4_a.decides",
     "startLine": 426
    },
    "via": null
   },
   {
-   "check": "Chassis.V_3_2_5",
+   "check": "Fsae.V_3_2_5",
    "id": "V.3.2.5",
    "reading": "",
    "spec": {
@@ -4787,10 +4787,10 @@
     ],
     "doc": "",
     "endLine": 447,
-    "file": "ChassisProofs/Rules/Steering.lean",
+    "file": "FsaeProofs/Rules/Steering.lean",
     "kind": "def",
     "line": 447,
-    "name": "Chassis.V_3_2_5.Spec",
+    "name": "Fsae.V_3_2_5.Spec",
     "source": "def V_3_2_5.Spec (d : Design) : Prop := freePlays d ≠ [] ∧ ∀ f ∈ freePlays d, f < 7",
     "startLine": 447
    },
@@ -4803,26 +4803,26 @@
     ],
     "doc": "",
     "endLine": 458,
-    "file": "ChassisProofs/Rules/Steering.lean",
+    "file": "FsaeProofs/Rules/Steering.lean",
     "kind": "theorem",
     "line": 449,
-    "name": "Chassis.V_3_2_5.decides",
+    "name": "Fsae.V_3_2_5.decides",
     "startLine": 449
    },
    "via": null
   },
   {
-   "check": "Chassis.IC_2_4_1",
+   "check": "Fsae.IC_2_4_1",
    "id": "IC.2.4.1",
    "reading": "",
    "spec": {
     "axioms": [],
     "doc": "Exactly one restrictor is declared.",
     "endLine": 20,
-    "file": "ChassisProofs/Rules/Intake.lean",
+    "file": "FsaeProofs/Rules/Intake.lean",
     "kind": "def",
     "line": 20,
-    "name": "Chassis.IC_2_4_1.Spec",
+    "name": "Fsae.IC_2_4_1.Spec",
     "source": "/-- Exactly one restrictor is declared. -/\ndef IC_2_4_1.Spec (d : Design) : Prop := (intakeOf d .restrictor).length = 1",
     "startLine": 19
    },
@@ -4833,26 +4833,26 @@
     ],
     "doc": "",
     "endLine": 28,
-    "file": "ChassisProofs/Rules/Intake.lean",
+    "file": "FsaeProofs/Rules/Intake.lean",
     "kind": "theorem",
     "line": 22,
-    "name": "Chassis.IC_2_4_1.decides",
+    "name": "Fsae.IC_2_4_1.decides",
     "startLine": 22
    },
    "via": null
   },
   {
-   "check": "Chassis.IC_2_4_2",
+   "check": "Fsae.IC_2_4_2",
    "id": "IC.2.4.2",
    "reading": "",
    "spec": {
     "axioms": [],
     "doc": "There is a restrictor and a throttle body or carburetor, and by the declared flow order: with no\ncompressor, every throttle is upstream of every restrictor; with one, every restrictor is upstream\nof every compressor and every compressor of every throttle.",
     "endLine": 39,
-    "file": "ChassisProofs/Rules/Intake.lean",
+    "file": "FsaeProofs/Rules/Intake.lean",
     "kind": "def",
     "line": 35,
-    "name": "Chassis.IC_2_4_2.Spec",
+    "name": "Fsae.IC_2_4_2.Spec",
     "source": "/-- There is a restrictor and a throttle body or carburetor, and by the declared flow order: with no\ncompressor, every throttle is upstream of every restrictor; with one, every restrictor is upstream\nof every compressor and every compressor of every throttle. -/\ndef IC_2_4_2.Spec (d : Design) : Prop :=\n  intakeOf d .restrictor ≠ [] ∧ throttles d ≠ [] ∧\n  (boosted d = true → (∀ r ∈ intakeOf d .restrictor, ∀ c ∈ intakeOf d .compressor, Upstream r c) ∧\n    (∀ c ∈ intakeOf d .compressor, ∀ t ∈ throttles d, Upstream c t)) ∧\n  (boosted d = false → ∀ t ∈ throttles d, ∀ r ∈ intakeOf d .restrictor, Upstream t r)",
     "startLine": 32
    },
@@ -4865,16 +4865,16 @@
     ],
     "doc": "",
     "endLine": 58,
-    "file": "ChassisProofs/Rules/Intake.lean",
+    "file": "FsaeProofs/Rules/Intake.lean",
     "kind": "theorem",
     "line": 49,
-    "name": "Chassis.IC_2_4_2.decides",
+    "name": "Fsae.IC_2_4_2.decides",
     "startLine": 49
    },
    "via": null
   },
   {
-   "check": "Chassis.IC_2_4_3",
+   "check": "Fsae.IC_2_4_3",
    "id": "IC.2.4.3",
    "reading": "",
    "spec": {
@@ -4884,10 +4884,10 @@
     ],
     "doc": "Every declared restrictor has a diameter at most the limit for its declared fuel (19.0 mm when\nno fuel is declared), and there is one.",
     "endLine": 66,
-    "file": "ChassisProofs/Rules/Intake.lean",
+    "file": "FsaeProofs/Rules/Intake.lean",
     "kind": "def",
     "line": 64,
-    "name": "Chassis.IC_2_4_3.Spec",
+    "name": "Fsae.IC_2_4_3.Spec",
     "source": "/-- Every declared restrictor has a diameter at most the limit for its declared fuel (19.0 mm when\nno fuel is declared), and there is one. -/\ndef IC_2_4_3.Spec (d : Design) : Prop :=\n  intakeOf d .restrictor ≠ [] ∧\n  ∀ r ∈ intakeOf d .restrictor, ∃ dia, r.innerDiameterMm = some dia ∧ dia ≤ restrictorLimit r.fuel",
     "startLine": 62
    },
@@ -4900,26 +4900,26 @@
     ],
     "doc": "",
     "endLine": 85,
-    "file": "ChassisProofs/Rules/Intake.lean",
+    "file": "FsaeProofs/Rules/Intake.lean",
     "kind": "theorem",
     "line": 79,
-    "name": "Chassis.IC_2_4_3.decides",
+    "name": "Fsae.IC_2_4_3.decides",
     "startLine": 79
    },
    "via": null
   },
   {
-   "check": "Chassis.IC_3_1_1",
+   "check": "Fsae.IC_3_1_1",
    "id": "IC.3.1.1",
    "reading": "",
    "spec": {
     "axioms": [],
     "doc": "A throttle body or carburetor is declared, and with a compressor no carburetor is.",
     "endLine": 91,
-    "file": "ChassisProofs/Rules/Intake.lean",
+    "file": "FsaeProofs/Rules/Intake.lean",
     "kind": "def",
     "line": 90,
-    "name": "Chassis.IC_3_1_1.Spec",
+    "name": "Fsae.IC_3_1_1.Spec",
     "source": "/-- A throttle body or carburetor is declared, and with a compressor no carburetor is. -/\ndef IC_3_1_1.Spec (d : Design) : Prop :=\n  throttles d ≠ [] ∧ (boosted d = true → intakeOf d .carburetor = [])",
     "startLine": 89
    },
@@ -4930,16 +4930,16 @@
     ],
     "doc": "",
     "endLine": 99,
-    "file": "ChassisProofs/Rules/Intake.lean",
+    "file": "FsaeProofs/Rules/Intake.lean",
     "kind": "theorem",
     "line": 93,
-    "name": "Chassis.IC_3_1_1.decides",
+    "name": "Fsae.IC_3_1_1.decides",
     "startLine": 93
    },
    "via": null
   },
   {
-   "check": "Chassis.V_1_4_1",
+   "check": "Fsae.V_1_4_1",
    "id": "V.1.4.1",
    "reading": "",
    "spec": {
@@ -4950,10 +4950,10 @@
     ],
     "doc": "V.1.4.1: for every rigid body drop that keeps each wheel centre between full droop and full bump,\nno frame tube, drawn part or drawn point reaches the ground under the tyres.",
     "endLine": 19,
-    "file": "ChassisProofs/Rules/Ground.lean",
+    "file": "FsaeProofs/Rules/Ground.lean",
     "kind": "def",
     "line": 16,
-    "name": "Chassis.V_1_4_1.Spec",
+    "name": "Fsae.V_1_4_1.Spec",
     "source": "/-- V.1.4.1: for every rigid body drop that keeps each wheel centre between full droop and full bump,\nno frame tube, drawn part or drawn point reaches the ground under the tyres. -/\ndef V_1_4_1.Spec (d : Design) : Prop :=\n  match ground? d, travelCorners? d with\n  | some g, some cs => ∀ a b c : ℝ, Feasible cs a b c → Clear d (fun _ => true) (Grounded g a b c)\n  | _, _ => False",
     "startLine": 14
    },
@@ -4966,16 +4966,16 @@
     ],
     "doc": "",
     "endLine": 222,
-    "file": "ChassisProofs/Rules/Ground.lean",
+    "file": "FsaeProofs/Rules/Ground.lean",
     "kind": "theorem",
     "line": 209,
-    "name": "Chassis.V_1_4_1.decides",
+    "name": "Fsae.V_1_4_1.decides",
     "startLine": 209
    },
    "via": null
   },
   {
-   "check": "Chassis.V_1_4_2",
+   "check": "Fsae.V_1_4_2",
    "id": "V.1.4.2",
    "reading": "",
    "spec": {
@@ -4986,10 +4986,10 @@
     ],
     "doc": "",
     "endLine": 717,
-    "file": "ChassisProofs/Rules/Geometry.lean",
+    "file": "FsaeProofs/Rules/Geometry.lean",
     "kind": "def",
     "line": 717,
-    "name": "Chassis.V_1_4_2.Spec",
+    "name": "Fsae.V_1_4_2.Spec",
     "source": "def V_1_4_2.Spec (d : Design) : Prop := GroundP d 90",
     "startLine": 717
    },
@@ -5002,16 +5002,16 @@
     ],
     "doc": "",
     "endLine": 718,
-    "file": "ChassisProofs/Rules/Geometry.lean",
+    "file": "FsaeProofs/Rules/Geometry.lean",
     "kind": "theorem",
     "line": 718,
-    "name": "Chassis.V_1_4_2.decides",
+    "name": "Fsae.V_1_4_2.decides",
     "startLine": 718
    },
    "via": null
   },
   {
-   "check": "Chassis.V_1_4_2_should",
+   "check": "Fsae.V_1_4_2_should",
    "id": "V.1.4.2",
    "reading": "should: 75 mm",
    "spec": {
@@ -5022,10 +5022,10 @@
     ],
     "doc": "",
     "endLine": 720,
-    "file": "ChassisProofs/Rules/Geometry.lean",
+    "file": "FsaeProofs/Rules/Geometry.lean",
     "kind": "def",
     "line": 720,
-    "name": "Chassis.V_1_4_2_should.Spec",
+    "name": "Fsae.V_1_4_2_should.Spec",
     "source": "def V_1_4_2_should.Spec (d : Design) : Prop := GroundP d 75",
     "startLine": 720
    },
@@ -5038,26 +5038,26 @@
     ],
     "doc": "",
     "endLine": 722,
-    "file": "ChassisProofs/Rules/Geometry.lean",
+    "file": "FsaeProofs/Rules/Geometry.lean",
     "kind": "theorem",
     "line": 721,
-    "name": "Chassis.V_1_4_2_should.decides",
+    "name": "Fsae.V_1_4_2_should.decides",
     "startLine": 721
    },
    "via": null
   },
   {
-   "check": "Chassis.V_1_4_2_a",
+   "check": "Fsae.V_1_4_2_a",
    "id": "V.1.4.2.a",
    "reading": "",
    "spec": {
     "axioms": [],
     "doc": "",
     "endLine": 224,
-    "file": "ChassisProofs/Rules/Ground.lean",
+    "file": "FsaeProofs/Rules/Ground.lean",
     "kind": "def",
     "line": 224,
-    "name": "Chassis.V_1_4_2_a.Spec",
+    "name": "Fsae.V_1_4_2_a.Spec",
     "source": "def V_1_4_2_a.Spec (_ : Design) : Prop := True",
     "startLine": 224
    },
@@ -5068,26 +5068,26 @@
     ],
     "doc": "",
     "endLine": 226,
-    "file": "ChassisProofs/Rules/Ground.lean",
+    "file": "FsaeProofs/Rules/Ground.lean",
     "kind": "theorem",
     "line": 226,
-    "name": "Chassis.V_1_4_2_a.decides",
+    "name": "Fsae.V_1_4_2_a.decides",
     "startLine": 226
    },
    "via": null
   },
   {
-   "check": "Chassis.T_7_1_2",
+   "check": "Fsae.T_7_1_2",
    "id": "T.7.1.2",
    "reading": "",
    "spec": {
     "axioms": [],
     "doc": "",
     "endLine": 322,
-    "file": "ChassisProofs/Rules/Aero.lean",
+    "file": "FsaeProofs/Rules/Aero.lean",
     "kind": "def",
     "line": 322,
-    "name": "Chassis.T_7_1_2.Spec",
+    "name": "Fsae.T_7_1_2.Spec",
     "source": "def T_7_1_2.Spec (_ : Design) : Prop := True",
     "startLine": 322
    },
@@ -5096,26 +5096,26 @@
     "axioms": [],
     "doc": "",
     "endLine": 325,
-    "file": "ChassisProofs/Rules/Aero.lean",
+    "file": "FsaeProofs/Rules/Aero.lean",
     "kind": "theorem",
     "line": 325,
-    "name": "Chassis.T_7_1_2.decides",
+    "name": "Fsae.T_7_1_2.decides",
     "startLine": 325
    },
    "via": null
   },
   {
-   "check": "Chassis.T_7_1_3",
+   "check": "Fsae.T_7_1_3",
    "id": "T.7.1.3",
    "reading": "",
    "spec": {
     "axioms": [],
     "doc": "",
     "endLine": 323,
-    "file": "ChassisProofs/Rules/Aero.lean",
+    "file": "FsaeProofs/Rules/Aero.lean",
     "kind": "def",
     "line": 323,
-    "name": "Chassis.T_7_1_3.Spec",
+    "name": "Fsae.T_7_1_3.Spec",
     "source": "def T_7_1_3.Spec (_ : Design) : Prop := True",
     "startLine": 323
    },
@@ -5124,26 +5124,26 @@
     "axioms": [],
     "doc": "",
     "endLine": 326,
-    "file": "ChassisProofs/Rules/Aero.lean",
+    "file": "FsaeProofs/Rules/Aero.lean",
     "kind": "theorem",
     "line": 326,
-    "name": "Chassis.T_7_1_3.decides",
+    "name": "Fsae.T_7_1_3.decides",
     "startLine": 326
    },
    "via": null
   },
   {
-   "check": "Chassis.T_7_1_4",
+   "check": "Fsae.T_7_1_4",
    "id": "T.7.1.4",
    "reading": "",
    "spec": {
     "axioms": [],
     "doc": "",
     "endLine": 310,
-    "file": "ChassisProofs/Rules/Aero.lean",
+    "file": "FsaeProofs/Rules/Aero.lean",
     "kind": "def",
     "line": 310,
-    "name": "Chassis.T_7_1_4.Spec",
+    "name": "Fsae.T_7_1_4.Spec",
     "source": "def T_7_1_4.Spec (d : Design) : Prop := aeroParts d = []",
     "startLine": 310
    },
@@ -5154,26 +5154,26 @@
     ],
     "doc": "",
     "endLine": 319,
-    "file": "ChassisProofs/Rules/Aero.lean",
+    "file": "FsaeProofs/Rules/Aero.lean",
     "kind": "theorem",
     "line": 319,
-    "name": "Chassis.T_7_1_4.decides",
+    "name": "Fsae.T_7_1_4.decides",
     "startLine": 319
    },
    "via": null
   },
   {
-   "check": "Chassis.T_7_1_5",
+   "check": "Fsae.T_7_1_5",
    "id": "T.7.1.5",
    "reading": "",
    "spec": {
     "axioms": [],
     "doc": "",
     "endLine": 311,
-    "file": "ChassisProofs/Rules/Aero.lean",
+    "file": "FsaeProofs/Rules/Aero.lean",
     "kind": "def",
     "line": 311,
-    "name": "Chassis.T_7_1_5.Spec",
+    "name": "Fsae.T_7_1_5.Spec",
     "source": "def T_7_1_5.Spec (d : Design) : Prop := aeroParts d = []",
     "startLine": 311
    },
@@ -5184,26 +5184,26 @@
     ],
     "doc": "",
     "endLine": 320,
-    "file": "ChassisProofs/Rules/Aero.lean",
+    "file": "FsaeProofs/Rules/Aero.lean",
     "kind": "theorem",
     "line": 320,
-    "name": "Chassis.T_7_1_5.decides",
+    "name": "Fsae.T_7_1_5.decides",
     "startLine": 320
    },
    "via": null
   },
   {
-   "check": "Chassis.T_7_2_3",
+   "check": "Fsae.T_7_2_3",
    "id": "T.7.2.3",
    "reading": "",
    "spec": {
     "axioms": [],
     "doc": "",
     "endLine": 324,
-    "file": "ChassisProofs/Rules/Aero.lean",
+    "file": "FsaeProofs/Rules/Aero.lean",
     "kind": "def",
     "line": 324,
-    "name": "Chassis.T_7_2_3.Spec",
+    "name": "Fsae.T_7_2_3.Spec",
     "source": "def T_7_2_3.Spec (_ : Design) : Prop := True",
     "startLine": 324
    },
@@ -5212,16 +5212,16 @@
     "axioms": [],
     "doc": "",
     "endLine": 327,
-    "file": "ChassisProofs/Rules/Aero.lean",
+    "file": "FsaeProofs/Rules/Aero.lean",
     "kind": "theorem",
     "line": 327,
-    "name": "Chassis.T_7_2_3.decides",
+    "name": "Fsae.T_7_2_3.decides",
     "startLine": 327
    },
    "via": null
   },
   {
-   "check": "Chassis.T_7_2_4",
+   "check": "Fsae.T_7_2_4",
    "id": "T.7.2.4",
    "reading": "",
    "spec": {
@@ -5231,10 +5231,10 @@
     ],
     "doc": "",
     "endLine": 292,
-    "file": "ChassisProofs/Rules/Aero.lean",
+    "file": "FsaeProofs/Rules/Aero.lean",
     "kind": "def",
     "line": 291,
-    "name": "Chassis.T_7_2_4.Spec",
+    "name": "Fsae.T_7_2_4.Spec",
     "source": "def T_7_2_4.Spec (d : Design) : Prop :=\n  bodyParts d ≠ [] ∧ ∀ p ∈ edgeParts d, ∃ r, p.forwardEdgeRadiusMm = some r ∧ 38 ≤ r",
     "startLine": 291
    },
@@ -5247,16 +5247,16 @@
     ],
     "doc": "",
     "endLine": 306,
-    "file": "ChassisProofs/Rules/Aero.lean",
+    "file": "FsaeProofs/Rules/Aero.lean",
     "kind": "theorem",
     "line": 300,
-    "name": "Chassis.T_7_2_4.decides",
+    "name": "Fsae.T_7_2_4.decides",
     "startLine": 300
    },
    "via": null
   },
   {
-   "check": "Chassis.T_7_4",
+   "check": "Fsae.T_7_4",
    "id": "T.7.4",
    "reading": "",
    "spec": {
@@ -5267,10 +5267,10 @@
     ],
     "doc": "",
     "endLine": 278,
-    "file": "ChassisProofs/Rules/Aero.lean",
+    "file": "FsaeProofs/Rules/Aero.lean",
     "kind": "def",
     "line": 277,
-    "name": "Chassis.T_7_4.Spec",
+    "name": "Fsae.T_7_4.Spec",
     "source": "def T_7_4.Spec (d : Design) : Prop :=\n  d.wheels ≠ [] ∧ ∀ p ∈ bodyParts d ++ aeroParts d, V11BoxP d p ∧ GroundBoxP d p",
     "startLine": 277
    },
@@ -5283,16 +5283,16 @@
     ],
     "doc": "",
     "endLine": 287,
-    "file": "ChassisProofs/Rules/Aero.lean",
+    "file": "FsaeProofs/Rules/Aero.lean",
     "kind": "theorem",
     "line": 280,
-    "name": "Chassis.T_7_4.decides",
+    "name": "Fsae.T_7_4.decides",
     "startLine": 280
    },
    "via": null
   },
   {
-   "check": "Chassis.T_7_5",
+   "check": "Fsae.T_7_5",
    "id": "T.7.5",
    "reading": "",
    "spec": {
@@ -5303,10 +5303,10 @@
     ],
     "doc": "",
     "endLine": 129,
-    "file": "ChassisProofs/Rules/Aero.lean",
+    "file": "FsaeProofs/Rules/Aero.lean",
     "kind": "def",
     "line": 129,
-    "name": "Chassis.T_7_5.Spec",
+    "name": "Fsae.T_7_5.Spec",
     "source": "def T_7_5.Spec (d : Design) : Prop := ∀ p ∈ aeroParts d, WithGeoP d fun G _ => LengthP G p",
     "startLine": 129
    },
@@ -5319,16 +5319,16 @@
     ],
     "doc": "",
     "endLine": 132,
-    "file": "ChassisProofs/Rules/Aero.lean",
+    "file": "FsaeProofs/Rules/Aero.lean",
     "kind": "theorem",
     "line": 131,
-    "name": "Chassis.T_7_5.decides",
+    "name": "Fsae.T_7_5.decides",
     "startLine": 131
    },
    "via": null
   },
   {
-   "check": "Chassis.T_7_6",
+   "check": "Fsae.T_7_6",
    "id": "T.7.6",
    "reading": "",
    "spec": {
@@ -5339,10 +5339,10 @@
     ],
     "doc": "",
     "endLine": 229,
-    "file": "ChassisProofs/Rules/Aero.lean",
+    "file": "FsaeProofs/Rules/Aero.lean",
     "kind": "def",
     "line": 229,
-    "name": "Chassis.T_7_6.Spec",
+    "name": "Fsae.T_7_6.Spec",
     "source": "def T_7_6.Spec (d : Design) : Prop := ∀ p ∈ aeroParts d, WithGeoP d fun G h => WidthP G h p",
     "startLine": 229
    },
@@ -5355,16 +5355,16 @@
     ],
     "doc": "",
     "endLine": 235,
-    "file": "ChassisProofs/Rules/Aero.lean",
+    "file": "FsaeProofs/Rules/Aero.lean",
     "kind": "theorem",
     "line": 231,
-    "name": "Chassis.T_7_6.decides",
+    "name": "Fsae.T_7_6.decides",
     "startLine": 231
    },
    "via": null
   },
   {
-   "check": "Chassis.T_7_7_1",
+   "check": "Fsae.T_7_7_1",
    "id": "T.7.7.1",
    "reading": "",
    "spec": {
@@ -5375,10 +5375,10 @@
     ],
     "doc": "",
     "endLine": 238,
-    "file": "ChassisProofs/Rules/Aero.lean",
+    "file": "FsaeProofs/Rules/Aero.lean",
     "kind": "def",
     "line": 237,
-    "name": "Chassis.T_7_7_1.Spec",
+    "name": "Fsae.T_7_7_1.Spec",
     "source": "def T_7_7_1.Spec (d : Design) : Prop :=\n  ∀ p ∈ aeroParts d, WithGeoP d fun G h => ∀ l ∈ aeroLimits G h, HeightP p G.g l.2 l.1",
     "startLine": 237
    },
@@ -5391,16 +5391,16 @@
     ],
     "doc": "",
     "endLine": 241,
-    "file": "ChassisProofs/Rules/Aero.lean",
+    "file": "FsaeProofs/Rules/Aero.lean",
     "kind": "theorem",
     "line": 240,
-    "name": "Chassis.T_7_7_1.decides",
+    "name": "Fsae.T_7_7_1.decides",
     "startLine": 240
    },
    "via": null
   },
   {
-   "check": "Chassis.T_7_7_2",
+   "check": "Fsae.T_7_7_2",
    "id": "T.7.7.2",
    "reading": "",
    "spec": {
@@ -5411,10 +5411,10 @@
     ],
     "doc": "",
     "endLine": 244,
-    "file": "ChassisProofs/Rules/Aero.lean",
+    "file": "FsaeProofs/Rules/Aero.lean",
     "kind": "def",
     "line": 243,
-    "name": "Chassis.T_7_7_2.Spec",
+    "name": "Fsae.T_7_7_2.Spec",
     "source": "def T_7_7_2.Spec (d : Design) : Prop :=\n  ∀ p ∈ bodyParts d, WithGeoP d fun G h => ∀ l ∈ bodyLimits G h, HeightP p G.g l.2 l.1",
     "startLine": 243
    },
@@ -5427,26 +5427,26 @@
     ],
     "doc": "",
     "endLine": 247,
-    "file": "ChassisProofs/Rules/Aero.lean",
+    "file": "FsaeProofs/Rules/Aero.lean",
     "kind": "theorem",
     "line": 246,
-    "name": "Chassis.T_7_7_2.decides",
+    "name": "Fsae.T_7_7_2.decides",
     "startLine": 246
    },
    "via": null
   },
   {
-   "check": "Chassis.IC_9_1_1",
+   "check": "Fsae.IC_9_1_1",
    "id": "IC.9.1.1",
    "reading": "",
    "spec": {
     "axioms": [],
     "doc": "",
     "endLine": 239,
-    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "file": "FsaeProofs/Rules/Shutdown.lean",
     "kind": "def",
     "line": 239,
-    "name": "Chassis.IC_9_1_1.Spec",
+    "name": "Fsae.IC_9_1_1.Spec",
     "source": "def IC_9_1_1.Spec (d : Design) : Prop := WithCircuitP d ComponentsP",
     "startLine": 239
    },
@@ -5458,26 +5458,26 @@
     ],
     "doc": "",
     "endLine": 253,
-    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "file": "FsaeProofs/Rules/Shutdown.lean",
     "kind": "theorem",
     "line": 241,
-    "name": "Chassis.IC_9_1_1.decides",
+    "name": "Fsae.IC_9_1_1.decides",
     "startLine": 241
    },
    "via": null
   },
   {
-   "check": "Chassis.IC_9_1_2",
+   "check": "Fsae.IC_9_1_2",
    "id": "IC.9.1.2",
    "reading": "",
    "spec": {
     "axioms": [],
     "doc": "",
     "endLine": 404,
-    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "file": "FsaeProofs/Rules/Shutdown.lean",
     "kind": "def",
     "line": 404,
-    "name": "Chassis.IC_9_1_2.Spec",
+    "name": "Fsae.IC_9_1_2.Spec",
     "source": "def IC_9_1_2.Spec (_ : Design) : Prop := True",
     "startLine": 404
    },
@@ -5486,26 +5486,26 @@
     "axioms": [],
     "doc": "",
     "endLine": 408,
-    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "file": "FsaeProofs/Rules/Shutdown.lean",
     "kind": "theorem",
     "line": 408,
-    "name": "Chassis.IC_9_1_2.decides",
+    "name": "Fsae.IC_9_1_2.decides",
     "startLine": 408
    },
    "via": null
   },
   {
-   "check": "Chassis.IC_9_1_3",
+   "check": "Fsae.IC_9_1_3",
    "id": "IC.9.1.3",
    "reading": "",
    "spec": {
     "axioms": [],
     "doc": "",
     "endLine": 405,
-    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "file": "FsaeProofs/Rules/Shutdown.lean",
     "kind": "def",
     "line": 405,
-    "name": "Chassis.IC_9_1_3.Spec",
+    "name": "Fsae.IC_9_1_3.Spec",
     "source": "def IC_9_1_3.Spec (_ : Design) : Prop := True",
     "startLine": 405
    },
@@ -5514,16 +5514,16 @@
     "axioms": [],
     "doc": "",
     "endLine": 409,
-    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "file": "FsaeProofs/Rules/Shutdown.lean",
     "kind": "theorem",
     "line": 409,
-    "name": "Chassis.IC_9_1_3.decides",
+    "name": "Fsae.IC_9_1_3.decides",
     "startLine": 409
    },
    "via": null
   },
   {
-   "check": "Chassis.IC_9_2_1",
+   "check": "Fsae.IC_9_2_1",
    "id": "IC.9.2.1",
    "reading": "",
    "spec": {
@@ -5532,10 +5532,10 @@
     ],
     "doc": "",
     "endLine": 214,
-    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "file": "FsaeProofs/Rules/Shutdown.lean",
     "kind": "def",
     "line": 214,
-    "name": "Chassis.IC_9_2_1.Spec",
+    "name": "Fsae.IC_9_2_1.Spec",
     "source": "def IC_9_2_1.Spec (d : Design) : Prop := WithCircuitP d fun c => ShutP c (comps c) protectedKinds",
     "startLine": 214
    },
@@ -5547,16 +5547,16 @@
     ],
     "doc": "",
     "endLine": 223,
-    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "file": "FsaeProofs/Rules/Shutdown.lean",
     "kind": "theorem",
     "line": 222,
-    "name": "Chassis.IC_9_2_1.decides",
+    "name": "Fsae.IC_9_2_1.decides",
     "startLine": 222
    },
    "via": null
   },
   {
-   "check": "Chassis.IC_9_2_2_a",
+   "check": "Fsae.IC_9_2_2_a",
    "id": "IC.9.2.2.a",
    "reading": "",
    "spec": {
@@ -5565,10 +5565,10 @@
     ],
     "doc": "",
     "endLine": 215,
-    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "file": "FsaeProofs/Rules/Shutdown.lean",
     "kind": "def",
     "line": 215,
-    "name": "Chassis.IC_9_2_2_a.Spec",
+    "name": "Fsae.IC_9_2_2_a.Spec",
     "source": "def IC_9_2_2_a.Spec (d : Design) : Prop := WithCircuitP d fun c => ShutP c (comps c) [.fuelPump, .ignition, .injectors]",
     "startLine": 215
    },
@@ -5580,16 +5580,16 @@
     ],
     "doc": "",
     "endLine": 225,
-    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "file": "FsaeProofs/Rules/Shutdown.lean",
     "kind": "theorem",
     "line": 224,
-    "name": "Chassis.IC_9_2_2_a.decides",
+    "name": "Fsae.IC_9_2_2_a.decides",
     "startLine": 224
    },
    "via": null
   },
   {
-   "check": "Chassis.IC_9_2_2_b",
+   "check": "Fsae.IC_9_2_2_b",
    "id": "IC.9.2.2.b",
    "reading": "",
    "spec": {
@@ -5598,10 +5598,10 @@
     ],
     "doc": "",
     "endLine": 217,
-    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "file": "FsaeProofs/Rules/Shutdown.lean",
     "kind": "def",
     "line": 216,
-    "name": "Chassis.IC_9_2_2_b.Spec",
+    "name": "Fsae.IC_9_2_2_b.Spec",
     "source": "def IC_9_2_2_b.Spec (d : Design) : Prop :=\n  WithCircuitP d fun c => ShutP c (comps c) [.fuelPump, .ignition, .electronicThrottle]",
     "startLine": 216
    },
@@ -5613,16 +5613,16 @@
     ],
     "doc": "",
     "endLine": 227,
-    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "file": "FsaeProofs/Rules/Shutdown.lean",
     "kind": "theorem",
     "line": 226,
-    "name": "Chassis.IC_9_2_2_b.decides",
+    "name": "Fsae.IC_9_2_2_b.decides",
     "startLine": 226
    },
    "via": null
   },
   {
-   "check": "Chassis.IC_9_3_2_a",
+   "check": "Fsae.IC_9_3_2_a",
    "id": "IC.9.3.2.a",
    "reading": "",
    "spec": {
@@ -5631,10 +5631,10 @@
     ],
     "doc": "",
     "endLine": 300,
-    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "file": "FsaeProofs/Rules/Shutdown.lean",
     "kind": "def",
     "line": 300,
-    "name": "Chassis.IC_9_3_2_a.Spec",
+    "name": "Fsae.IC_9_3_2_a.Spec",
     "source": "def IC_9_3_2_a.Spec (d : Design) : Prop := WithCircuitP d fun c => OneP c .primaryMasterSwitch (PmsCutP c)",
     "startLine": 300
    },
@@ -5646,16 +5646,16 @@
     ],
     "doc": "",
     "endLine": 303,
-    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "file": "FsaeProofs/Rules/Shutdown.lean",
     "kind": "theorem",
     "line": 302,
-    "name": "Chassis.IC_9_3_2_a.decides",
+    "name": "Fsae.IC_9_3_2_a.decides",
     "startLine": 302
    },
    "via": null
   },
   {
-   "check": "Chassis.IC_9_3_2_b",
+   "check": "Fsae.IC_9_3_2_b",
    "id": "IC.9.3.2.b",
    "reading": "",
    "spec": {
@@ -5664,10 +5664,10 @@
     ],
     "doc": "",
     "endLine": 318,
-    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "file": "FsaeProofs/Rules/Shutdown.lean",
     "kind": "def",
     "line": 318,
-    "name": "Chassis.IC_9_3_2_b.Spec",
+    "name": "Fsae.IC_9_3_2_b.Spec",
     "source": "def IC_9_3_2_b.Spec (d : Design) : Prop := WithCircuitP d fun c => OneP c .primaryMasterSwitch (PmsDirectP c)",
     "startLine": 318
    },
@@ -5679,16 +5679,16 @@
     ],
     "doc": "",
     "endLine": 321,
-    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "file": "FsaeProofs/Rules/Shutdown.lean",
     "kind": "theorem",
     "line": 320,
-    "name": "Chassis.IC_9_3_2_b.decides",
+    "name": "Fsae.IC_9_3_2_b.decides",
     "startLine": 320
    },
    "via": null
   },
   {
-   "check": "Chassis.IC_9_4_1_a",
+   "check": "Fsae.IC_9_4_1_a",
    "id": "IC.9.4.1.a",
    "reading": "",
    "spec": {
@@ -5697,10 +5697,10 @@
     ],
     "doc": "",
     "endLine": 345,
-    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "file": "FsaeProofs/Rules/Shutdown.lean",
     "kind": "def",
     "line": 344,
-    "name": "Chassis.IC_9_4_1_a.Spec",
+    "name": "Fsae.IC_9_4_1_a.Spec",
     "source": "def IC_9_4_1_a.Spec (d : Design) : Prop :=\n  WithCircuitP d fun c => OneP c .cockpitMainSwitch fun x => ∃ t, x.type = some t ∧ t ∈ [.pushPull, .pushRotate]",
     "startLine": 344
    },
@@ -5712,16 +5712,16 @@
     ],
     "doc": "",
     "endLine": 357,
-    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "file": "FsaeProofs/Rules/Shutdown.lean",
     "kind": "theorem",
     "line": 356,
-    "name": "Chassis.IC_9_4_1_a.decides",
+    "name": "Fsae.IC_9_4_1_a.decides",
     "startLine": 356
    },
    "via": null
   },
   {
-   "check": "Chassis.IC_9_4_1_b",
+   "check": "Fsae.IC_9_4_1_b",
    "id": "IC.9.4.1.b",
    "reading": "",
    "spec": {
@@ -5731,10 +5731,10 @@
     ],
     "doc": "",
     "endLine": 347,
-    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "file": "FsaeProofs/Rules/Shutdown.lean",
     "kind": "def",
     "line": 346,
-    "name": "Chassis.IC_9_4_1_b.Spec",
+    "name": "Fsae.IC_9_4_1_b.Spec",
     "source": "def IC_9_4_1_b.Spec (d : Design) : Prop :=\n  WithCircuitP d fun c => OneP c .cockpitMainSwitch fun x => ∃ r, x.diameterMm = some r ∧ 24 ≤ r",
     "startLine": 346
    },
@@ -5747,16 +5747,16 @@
     ],
     "doc": "",
     "endLine": 359,
-    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "file": "FsaeProofs/Rules/Shutdown.lean",
     "kind": "theorem",
     "line": 358,
-    "name": "Chassis.IC_9_4_1_b.decides",
+    "name": "Fsae.IC_9_4_1_b.decides",
     "startLine": 358
    },
    "via": null
   },
   {
-   "check": "Chassis.T_3_3_2_a",
+   "check": "Fsae.T_3_3_2_a",
    "id": "T.3.3.2.a",
    "reading": "",
    "spec": {
@@ -5765,10 +5765,10 @@
     ],
     "doc": "",
     "endLine": 350,
-    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "file": "FsaeProofs/Rules/Shutdown.lean",
     "kind": "def",
     "line": 348,
-    "name": "Chassis.T_3_3_2_a.Spec",
+    "name": "Fsae.T_3_3_2_a.Spec",
     "source": "def T_3_3_2_a.Spec (d : Design) : Prop :=\n  WithCircuitP d fun c => OneP c .brakeOverTravelSwitch fun x =>\n    x.contacts.length = 1 ∧ ∃ t, x.type = some t ∧ t ∈ [.pushPull, .pushRotate, .flip]",
     "startLine": 348
    },
@@ -5780,16 +5780,16 @@
     ],
     "doc": "",
     "endLine": 362,
-    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "file": "FsaeProofs/Rules/Shutdown.lean",
     "kind": "theorem",
     "line": 360,
-    "name": "Chassis.T_3_3_2_a.decides",
+    "name": "Fsae.T_3_3_2_a.decides",
     "startLine": 360
    },
    "via": null
   },
   {
-   "check": "Chassis.T_3_3_2_b",
+   "check": "Fsae.T_3_3_2_b",
    "id": "T.3.3.2.b",
    "reading": "",
    "spec": {
@@ -5798,10 +5798,10 @@
     ],
     "doc": "",
     "endLine": 352,
-    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "file": "FsaeProofs/Rules/Shutdown.lean",
     "kind": "def",
     "line": 351,
-    "name": "Chassis.T_3_3_2_b.Spec",
+    "name": "Fsae.T_3_3_2_b.Spec",
     "source": "def T_3_3_2_b.Spec (d : Design) : Prop :=\n  WithCircuitP d fun c => OneP c .brakeOverTravelSwitch fun x => x.latching = some true",
     "startLine": 351
    },
@@ -5812,26 +5812,26 @@
     ],
     "doc": "",
     "endLine": 364,
-    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "file": "FsaeProofs/Rules/Shutdown.lean",
     "kind": "theorem",
     "line": 363,
-    "name": "Chassis.T_3_3_2_b.decides",
+    "name": "Fsae.T_3_3_2_b.decides",
     "startLine": 363
    },
    "via": null
   },
   {
-   "check": "Chassis.T_3_3_3",
+   "check": "Fsae.T_3_3_3",
    "id": "T.3.3.3",
    "reading": "",
    "spec": {
     "axioms": [],
     "doc": "",
     "endLine": 219,
-    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "file": "FsaeProofs/Rules/Shutdown.lean",
     "kind": "def",
     "line": 218,
-    "name": "Chassis.T_3_3_3.Spec",
+    "name": "Fsae.T_3_3_3.Spec",
     "source": "def T_3_3_3.Spec (d : Design) : Prop :=\n  WithCircuitP d fun c => ShutP c (switchesOf c .brakeOverTravelSwitch) protectedKinds",
     "startLine": 218
    },
@@ -5843,16 +5843,16 @@
     ],
     "doc": "",
     "endLine": 229,
-    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "file": "FsaeProofs/Rules/Shutdown.lean",
     "kind": "theorem",
     "line": 228,
-    "name": "Chassis.T_3_3_3.decides",
+    "name": "Fsae.T_3_3_3.decides",
     "startLine": 228
    },
    "via": null
   },
   {
-   "check": "Chassis.T_3_3_4",
+   "check": "Fsae.T_3_3_4",
    "id": "T.3.3.4",
    "reading": "",
    "spec": {
@@ -5861,10 +5861,10 @@
     ],
     "doc": "",
     "endLine": 354,
-    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "file": "FsaeProofs/Rules/Shutdown.lean",
     "kind": "def",
     "line": 353,
-    "name": "Chassis.T_3_3_4.Spec",
+    "name": "Fsae.T_3_3_4.Spec",
     "source": "def T_3_3_4.Spec (d : Design) : Prop :=\n  WithCircuitP d fun c => OneP c .brakeOverTravelSwitch fun x => x.driverResettable = some false",
     "startLine": 353
    },
@@ -5875,16 +5875,16 @@
     ],
     "doc": "",
     "endLine": 366,
-    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "file": "FsaeProofs/Rules/Shutdown.lean",
     "kind": "theorem",
     "line": 365,
-    "name": "Chassis.T_3_3_4.decides",
+    "name": "Fsae.T_3_3_4.decides",
     "startLine": 365
    },
    "via": null
   },
   {
-   "check": "Chassis.T_3_3_5",
+   "check": "Fsae.T_3_3_5",
    "id": "T.3.3.5",
    "reading": "",
    "spec": {
@@ -5893,10 +5893,10 @@
     ],
     "doc": "",
     "endLine": 383,
-    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "file": "FsaeProofs/Rules/Shutdown.lean",
     "kind": "def",
     "line": 382,
-    "name": "Chassis.T_3_3_5.Spec",
+    "name": "Fsae.T_3_3_5.Spec",
     "source": "def T_3_3_5.Spec (d : Design) : Prop :=\n  WithCircuitP d fun c => OneP c .brakeOverTravelSwitch fun x => ShutP c [x] protectedKinds ∧ BotsFedP c x",
     "startLine": 382
    },
@@ -5908,26 +5908,26 @@
     ],
     "doc": "",
     "endLine": 387,
-    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "file": "FsaeProofs/Rules/Shutdown.lean",
     "kind": "theorem",
     "line": 385,
-    "name": "Chassis.T_3_3_5.decides",
+    "name": "Fsae.T_3_3_5.decides",
     "startLine": 385
    },
    "via": null
   },
   {
-   "check": "Chassis.T_9_4_1",
+   "check": "Fsae.T_9_4_1",
    "id": "T.9.4.1",
    "reading": "",
    "spec": {
     "axioms": [],
     "doc": "",
     "endLine": 391,
-    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "file": "FsaeProofs/Rules/Shutdown.lean",
     "kind": "def",
     "line": 391,
-    "name": "Chassis.T_9_4_1.Spec",
+    "name": "Fsae.T_9_4_1.Spec",
     "source": "def T_9_4_1.Spec (d : Design) : Prop := WithCircuitP d fun c => switchesOf c .inertiaSwitch ≠ []",
     "startLine": 391
    },
@@ -5938,26 +5938,26 @@
     ],
     "doc": "",
     "endLine": 394,
-    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "file": "FsaeProofs/Rules/Shutdown.lean",
     "kind": "theorem",
     "line": 393,
-    "name": "Chassis.T_9_4_1.decides",
+    "name": "Fsae.T_9_4_1.decides",
     "startLine": 393
    },
    "via": null
   },
   {
-   "check": "Chassis.T_9_4_2",
+   "check": "Fsae.T_9_4_2",
    "id": "T.9.4.2",
    "reading": "",
    "spec": {
     "axioms": [],
     "doc": "",
     "endLine": 406,
-    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "file": "FsaeProofs/Rules/Shutdown.lean",
     "kind": "def",
     "line": 406,
-    "name": "Chassis.T_9_4_2.Spec",
+    "name": "Fsae.T_9_4_2.Spec",
     "source": "def T_9_4_2.Spec (_ : Design) : Prop := True",
     "startLine": 406
    },
@@ -5966,26 +5966,26 @@
     "axioms": [],
     "doc": "",
     "endLine": 410,
-    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "file": "FsaeProofs/Rules/Shutdown.lean",
     "kind": "theorem",
     "line": 410,
-    "name": "Chassis.T_9_4_2.decides",
+    "name": "Fsae.T_9_4_2.decides",
     "startLine": 410
    },
    "via": null
   },
   {
-   "check": "Chassis.T_9_4_3_a",
+   "check": "Fsae.T_9_4_3_a",
    "id": "T.9.4.3.a",
    "reading": "",
    "spec": {
     "axioms": [],
     "doc": "",
     "endLine": 407,
-    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "file": "FsaeProofs/Rules/Shutdown.lean",
     "kind": "def",
     "line": 407,
-    "name": "Chassis.T_9_4_3_a.Spec",
+    "name": "Fsae.T_9_4_3_a.Spec",
     "source": "def T_9_4_3_a.Spec (_ : Design) : Prop := True",
     "startLine": 407
    },
@@ -5994,26 +5994,26 @@
     "axioms": [],
     "doc": "",
     "endLine": 411,
-    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "file": "FsaeProofs/Rules/Shutdown.lean",
     "kind": "theorem",
     "line": 411,
-    "name": "Chassis.T_9_4_3_a.decides",
+    "name": "Fsae.T_9_4_3_a.decides",
     "startLine": 411
    },
    "via": null
   },
   {
-   "check": "Chassis.T_9_4_3_b",
+   "check": "Fsae.T_9_4_3_b",
    "id": "T.9.4.3.b",
    "reading": "",
    "spec": {
     "axioms": [],
     "doc": "",
     "endLine": 220,
-    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "file": "FsaeProofs/Rules/Shutdown.lean",
     "kind": "def",
     "line": 220,
-    "name": "Chassis.T_9_4_3_b.Spec",
+    "name": "Fsae.T_9_4_3_b.Spec",
     "source": "def T_9_4_3_b.Spec (d : Design) : Prop := WithCircuitP d fun c => ShutP c (switchesOf c .inertiaSwitch) protectedKinds",
     "startLine": 220
    },
@@ -6025,26 +6025,26 @@
     ],
     "doc": "",
     "endLine": 231,
-    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "file": "FsaeProofs/Rules/Shutdown.lean",
     "kind": "theorem",
     "line": 230,
-    "name": "Chassis.T_9_4_3_b.decides",
+    "name": "Fsae.T_9_4_3_b.decides",
     "startLine": 230
    },
    "via": null
   },
   {
-   "check": "Chassis.T_9_4_3_c",
+   "check": "Fsae.T_9_4_3_c",
    "id": "T.9.4.3.c",
    "reading": "",
    "spec": {
     "axioms": [],
     "doc": "",
     "endLine": 397,
-    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "file": "FsaeProofs/Rules/Shutdown.lean",
     "kind": "def",
     "line": 396,
-    "name": "Chassis.T_9_4_3_c.Spec",
+    "name": "Fsae.T_9_4_3_c.Spec",
     "source": "def T_9_4_3_c.Spec (d : Design) : Prop :=\n  WithCircuitP d fun c => ∀ x ∈ switchesOf c .inertiaSwitch, x.latching = some true",
     "startLine": 396
    },
@@ -6056,26 +6056,26 @@
     ],
     "doc": "",
     "endLine": 400,
-    "file": "ChassisProofs/Rules/Shutdown.lean",
+    "file": "FsaeProofs/Rules/Shutdown.lean",
     "kind": "theorem",
     "line": 399,
-    "name": "Chassis.T_9_4_3_c.decides",
+    "name": "Fsae.T_9_4_3_c.decides",
     "startLine": 399
    },
    "via": null
   },
   {
-   "check": "Chassis.T_5_5_1",
+   "check": "Fsae.T_5_5_1",
    "id": "T.5.5.1",
    "reading": "",
    "spec": {
     "axioms": [],
     "doc": "",
     "endLine": 185,
-    "file": "ChassisProofs/Rules/Fluids.lean",
+    "file": "FsaeProofs/Rules/Fluids.lean",
     "kind": "def",
     "line": 185,
-    "name": "Chassis.T_5_5_1.Spec",
+    "name": "Fsae.T_5_5_1.Spec",
     "source": "def T_5_5_1.Spec (_ : Design) : Prop := True",
     "startLine": 185
    },
@@ -6084,26 +6084,26 @@
     "axioms": [],
     "doc": "",
     "endLine": 191,
-    "file": "ChassisProofs/Rules/Fluids.lean",
+    "file": "FsaeProofs/Rules/Fluids.lean",
     "kind": "theorem",
     "line": 191,
-    "name": "Chassis.T_5_5_1.decides",
+    "name": "Fsae.T_5_5_1.decides",
     "startLine": 191
    },
    "via": null
   },
   {
-   "check": "Chassis.T_5_5_2",
+   "check": "Fsae.T_5_5_2",
    "id": "T.5.5.2",
    "reading": "",
    "spec": {
     "axioms": [],
     "doc": "",
     "endLine": 186,
-    "file": "ChassisProofs/Rules/Fluids.lean",
+    "file": "FsaeProofs/Rules/Fluids.lean",
     "kind": "def",
     "line": 186,
-    "name": "Chassis.T_5_5_2.Spec",
+    "name": "Fsae.T_5_5_2.Spec",
     "source": "def T_5_5_2.Spec (_ : Design) : Prop := True",
     "startLine": 186
    },
@@ -6112,26 +6112,26 @@
     "axioms": [],
     "doc": "",
     "endLine": 192,
-    "file": "ChassisProofs/Rules/Fluids.lean",
+    "file": "FsaeProofs/Rules/Fluids.lean",
     "kind": "theorem",
     "line": 192,
-    "name": "Chassis.T_5_5_2.decides",
+    "name": "Fsae.T_5_5_2.decides",
     "startLine": 192
    },
    "via": null
   },
   {
-   "check": "Chassis.T_5_5_3",
+   "check": "Fsae.T_5_5_3",
    "id": "T.5.5.3",
    "reading": "",
    "spec": {
     "axioms": [],
     "doc": "",
     "endLine": 187,
-    "file": "ChassisProofs/Rules/Fluids.lean",
+    "file": "FsaeProofs/Rules/Fluids.lean",
     "kind": "def",
     "line": 187,
-    "name": "Chassis.T_5_5_3.Spec",
+    "name": "Fsae.T_5_5_3.Spec",
     "source": "def T_5_5_3.Spec (_ : Design) : Prop := True",
     "startLine": 187
    },
@@ -6140,16 +6140,16 @@
     "axioms": [],
     "doc": "",
     "endLine": 193,
-    "file": "ChassisProofs/Rules/Fluids.lean",
+    "file": "FsaeProofs/Rules/Fluids.lean",
     "kind": "theorem",
     "line": 193,
-    "name": "Chassis.T_5_5_3.decides",
+    "name": "Fsae.T_5_5_3.decides",
     "startLine": 193
    },
    "via": null
   },
   {
-   "check": "Chassis.T_5_5_4",
+   "check": "Fsae.T_5_5_4",
    "id": "T.5.5.4",
    "reading": "",
    "spec": {
@@ -6160,10 +6160,10 @@
     ],
     "doc": "",
     "endLine": 36,
-    "file": "ChassisProofs/Rules/Fluids.lean",
+    "file": "FsaeProofs/Rules/Fluids.lean",
     "kind": "def",
     "line": 34,
-    "name": "Chassis.T_5_5_4.Spec",
+    "name": "Fsae.T_5_5_4.Spec",
     "source": "def T_5_5_4.Spec (d : Design) : Prop :=\n  (∃ p ∈ listPairs (drainHoles d), SetP p ∧ AtLowestP d p.1 ∧ AtLowestP d p.2) ∧\n    ∃ p ∈ listPairs (drainHoles d), SetP p ∧ BehindDriverP d p.1 ∧ BehindDriverP d p.2",
     "startLine": 34
    },
@@ -6176,26 +6176,26 @@
     ],
     "doc": "",
     "endLine": 72,
-    "file": "ChassisProofs/Rules/Fluids.lean",
+    "file": "FsaeProofs/Rules/Fluids.lean",
     "kind": "theorem",
     "line": 69,
-    "name": "Chassis.T_5_5_4.decides",
+    "name": "Fsae.T_5_5_4.decides",
     "startLine": 69
    },
    "via": null
   },
   {
-   "check": "Chassis.T_5_5_5",
+   "check": "Fsae.T_5_5_5",
    "id": "T.5.5.5",
    "reading": "",
    "spec": {
     "axioms": [],
     "doc": "",
     "endLine": 188,
-    "file": "ChassisProofs/Rules/Fluids.lean",
+    "file": "FsaeProofs/Rules/Fluids.lean",
     "kind": "def",
     "line": 188,
-    "name": "Chassis.T_5_5_5.Spec",
+    "name": "Fsae.T_5_5_5.Spec",
     "source": "def T_5_5_5.Spec (_ : Design) : Prop := True",
     "startLine": 188
    },
@@ -6204,26 +6204,26 @@
     "axioms": [],
     "doc": "",
     "endLine": 194,
-    "file": "ChassisProofs/Rules/Fluids.lean",
+    "file": "FsaeProofs/Rules/Fluids.lean",
     "kind": "theorem",
     "line": 194,
-    "name": "Chassis.T_5_5_5.decides",
+    "name": "Fsae.T_5_5_5.decides",
     "startLine": 194
    },
    "via": null
   },
   {
-   "check": "Chassis.T_5_6_1",
+   "check": "Fsae.T_5_6_1",
    "id": "T.5.6.1",
    "reading": "",
    "spec": {
     "axioms": [],
     "doc": "",
     "endLine": 82,
-    "file": "ChassisProofs/Rules/Fluids.lean",
+    "file": "FsaeProofs/Rules/Fluids.lean",
     "kind": "def",
     "line": 80,
-    "name": "Chassis.T_5_6_1.Spec",
+    "name": "Fsae.T_5_6_1.Spec",
     "source": "def T_5_6_1.Spec (d : Design) : Prop :=\n  ((hasRole d .coolant = true → cansFor d [.coolant] ≠ []) ∧ (hasRole d .engine = true → cansFor d [.engineOil] ≠ [])) ∧\n    ∀ p ∈ listPairs (cans d), ¬ OverlapP p.1 p.2",
     "startLine": 80
    },
@@ -6235,26 +6235,26 @@
     ],
     "doc": "",
     "endLine": 104,
-    "file": "ChassisProofs/Rules/Fluids.lean",
+    "file": "FsaeProofs/Rules/Fluids.lean",
     "kind": "theorem",
     "line": 84,
-    "name": "Chassis.T_5_6_1.decides",
+    "name": "Fsae.T_5_6_1.decides",
     "startLine": 84
    },
    "via": null
   },
   {
-   "check": "Chassis.T_5_6_2_a",
+   "check": "Fsae.T_5_6_2_a",
    "id": "T.5.6.2.a",
    "reading": "",
    "spec": {
     "axioms": [],
     "doc": "",
     "endLine": 189,
-    "file": "ChassisProofs/Rules/Fluids.lean",
+    "file": "FsaeProofs/Rules/Fluids.lean",
     "kind": "def",
     "line": 189,
-    "name": "Chassis.T_5_6_2_a.Spec",
+    "name": "Fsae.T_5_6_2_a.Spec",
     "source": "def T_5_6_2_a.Spec (_ : Design) : Prop := True",
     "startLine": 189
    },
@@ -6263,26 +6263,26 @@
     "axioms": [],
     "doc": "",
     "endLine": 195,
-    "file": "ChassisProofs/Rules/Fluids.lean",
+    "file": "FsaeProofs/Rules/Fluids.lean",
     "kind": "theorem",
     "line": 195,
-    "name": "Chassis.T_5_6_2_a.decides",
+    "name": "Fsae.T_5_6_2_a.decides",
     "startLine": 195
    },
    "via": null
   },
   {
-   "check": "Chassis.T_5_6_2_b",
+   "check": "Fsae.T_5_6_2_b",
    "id": "T.5.6.2.b",
    "reading": "",
    "spec": {
     "axioms": [],
     "doc": "",
     "endLine": 127,
-    "file": "ChassisProofs/Rules/Fluids.lean",
+    "file": "FsaeProofs/Rules/Fluids.lean",
     "kind": "def",
     "line": 127,
-    "name": "Chassis.T_5_6_2_b.Spec",
+    "name": "Fsae.T_5_6_2_b.Spec",
     "source": "def T_5_6_2_b.Spec (d : Design) : Prop := ∀ p ∈ cans d, PlaceP d p",
     "startLine": 127
    },
@@ -6295,26 +6295,26 @@
     ],
     "doc": "",
     "endLine": 130,
-    "file": "ChassisProofs/Rules/Fluids.lean",
+    "file": "FsaeProofs/Rules/Fluids.lean",
     "kind": "theorem",
     "line": 129,
-    "name": "Chassis.T_5_6_2_b.decides",
+    "name": "Fsae.T_5_6_2_b.decides",
     "startLine": 129
    },
    "via": null
   },
   {
-   "check": "Chassis.T_5_6_2_c",
+   "check": "Fsae.T_5_6_2_c",
    "id": "T.5.6.2.c",
    "reading": "",
    "spec": {
     "axioms": [],
     "doc": "",
     "endLine": 190,
-    "file": "ChassisProofs/Rules/Fluids.lean",
+    "file": "FsaeProofs/Rules/Fluids.lean",
     "kind": "def",
     "line": 190,
-    "name": "Chassis.T_5_6_2_c.Spec",
+    "name": "Fsae.T_5_6_2_c.Spec",
     "source": "def T_5_6_2_c.Spec (_ : Design) : Prop := True",
     "startLine": 190
    },
@@ -6323,16 +6323,16 @@
     "axioms": [],
     "doc": "",
     "endLine": 196,
-    "file": "ChassisProofs/Rules/Fluids.lean",
+    "file": "FsaeProofs/Rules/Fluids.lean",
     "kind": "theorem",
     "line": 196,
-    "name": "Chassis.T_5_6_2_c.decides",
+    "name": "Fsae.T_5_6_2_c.decides",
     "startLine": 196
    },
    "via": null
   },
   {
-   "check": "Chassis.T_5_6_3",
+   "check": "Fsae.T_5_6_3",
    "id": "T.5.6.3",
    "reading": "",
    "spec": {
@@ -6343,10 +6343,10 @@
     ],
     "doc": "",
     "endLine": 146,
-    "file": "ChassisProofs/Rules/Fluids.lean",
+    "file": "FsaeProofs/Rules/Fluids.lean",
     "kind": "def",
     "line": 146,
-    "name": "Chassis.T_5_6_3.Spec",
+    "name": "Fsae.T_5_6_3.Spec",
     "source": "def T_5_6_3.Spec (d : Design) : Prop := ∀ p ∈ cansFor d [.coolant, .engineOil], CapP (9 / 10) p",
     "startLine": 146
    },
@@ -6359,16 +6359,16 @@
     ],
     "doc": "",
     "endLine": 150,
-    "file": "ChassisProofs/Rules/Fluids.lean",
+    "file": "FsaeProofs/Rules/Fluids.lean",
     "kind": "theorem",
     "line": 149,
-    "name": "Chassis.T_5_6_3.decides",
+    "name": "Fsae.T_5_6_3.decides",
     "startLine": 149
    },
    "via": null
   },
   {
-   "check": "Chassis.T_5_6_4",
+   "check": "Fsae.T_5_6_4",
    "id": "T.5.6.4",
    "reading": "",
    "spec": {
@@ -6379,10 +6379,10 @@
     ],
     "doc": "",
     "endLine": 147,
-    "file": "ChassisProofs/Rules/Fluids.lean",
+    "file": "FsaeProofs/Rules/Fluids.lean",
     "kind": "def",
     "line": 147,
-    "name": "Chassis.T_5_6_4.Spec",
+    "name": "Fsae.T_5_6_4.Spec",
     "source": "def T_5_6_4.Spec (d : Design) : Prop := ∀ p ∈ cansFor d [.differential, .gearbox], CapP (1 / 2) p",
     "startLine": 147
    },
@@ -6395,16 +6395,16 @@
     ],
     "doc": "",
     "endLine": 152,
-    "file": "ChassisProofs/Rules/Fluids.lean",
+    "file": "FsaeProofs/Rules/Fluids.lean",
     "kind": "theorem",
     "line": 151,
-    "name": "Chassis.T_5_6_4.decides",
+    "name": "Fsae.T_5_6_4.decides",
     "startLine": 151
    },
    "via": null
   },
   {
-   "check": "Chassis.T_5_6_5",
+   "check": "Fsae.T_5_6_5",
    "id": "T.5.6.5",
    "reading": "",
    "spec": {
@@ -6414,10 +6414,10 @@
     ],
     "doc": "",
     "endLine": 178,
-    "file": "ChassisProofs/Rules/Fluids.lean",
+    "file": "FsaeProofs/Rules/Fluids.lean",
     "kind": "def",
     "line": 178,
-    "name": "Chassis.T_5_6_5.Spec",
+    "name": "Fsae.T_5_6_5.Spec",
     "source": "def T_5_6_5.Spec (d : Design) : Prop := ∀ p ∈ cansFor d [.coolant], VentP d p",
     "startLine": 178
    },
@@ -6430,16 +6430,16 @@
     ],
     "doc": "",
     "endLine": 181,
-    "file": "ChassisProofs/Rules/Fluids.lean",
+    "file": "FsaeProofs/Rules/Fluids.lean",
     "kind": "theorem",
     "line": 180,
-    "name": "Chassis.T_5_6_5.decides",
+    "name": "Fsae.T_5_6_5.decides",
     "startLine": 180
    },
    "via": null
   },
   {
-   "check": "Chassis.IC_7_1_1",
+   "check": "Fsae.IC_7_1_1",
    "id": "IC.7.1.1",
    "reading": "",
    "spec": {
@@ -6450,10 +6450,10 @@
     ],
     "doc": "",
     "endLine": 35,
-    "file": "ChassisProofs/Rules/Exhaust.lean",
+    "file": "FsaeProofs/Rules/Exhaust.lean",
     "kind": "def",
     "line": 35,
-    "name": "Chassis.IC_7_1_1.Spec",
+    "name": "Fsae.IC_7_1_1.Spec",
     "source": "def IC_7_1_1.Spec (d : Design) : Prop := exhausts d ≠ [] ∧ ∀ e ∈ exhausts d, ∀ p ∈ d.parts, SepP e p",
     "startLine": 35
    },
@@ -6466,16 +6466,16 @@
     ],
     "doc": "",
     "endLine": 44,
-    "file": "ChassisProofs/Rules/Exhaust.lean",
+    "file": "FsaeProofs/Rules/Exhaust.lean",
     "kind": "theorem",
     "line": 37,
-    "name": "Chassis.IC_7_1_1.decides",
+    "name": "Fsae.IC_7_1_1.decides",
     "startLine": 37
    },
    "via": null
   },
   {
-   "check": "Chassis.T_1_6_3",
+   "check": "Fsae.T_1_6_3",
    "id": "T.1.6.3",
    "reading": "",
    "spec": {
@@ -6486,10 +6486,10 @@
     ],
     "doc": "",
     "endLine": 49,
-    "file": "ChassisProofs/Rules/Exhaust.lean",
+    "file": "FsaeProofs/Rules/Exhaust.lean",
     "kind": "def",
     "line": 48,
-    "name": "Chassis.T_1_6_3.Spec",
+    "name": "Fsae.T_1_6_3.Spec",
     "source": "def T_1_6_3.Spec (d : Design) : Prop :=\n  d.parts.filter contactPlace ≠ [] ∧ ∀ pr ∈ heatPairs d, 625 ≤ boxGap2 pr.1 pr.2",
     "startLine": 48
    },
@@ -6502,16 +6502,16 @@
     ],
     "doc": "",
     "endLine": 58,
-    "file": "ChassisProofs/Rules/Exhaust.lean",
+    "file": "FsaeProofs/Rules/Exhaust.lean",
     "kind": "theorem",
     "line": 51,
-    "name": "Chassis.T_1_6_3.decides",
+    "name": "Fsae.T_1_6_3.decides",
     "startLine": 51
    },
    "via": null
   },
   {
-   "check": "Chassis.IC_7_2_3",
+   "check": "Fsae.IC_7_2_3",
    "id": "IC.7.2.3",
    "reading": "",
    "spec": {
@@ -6521,10 +6521,10 @@
     ],
     "doc": "",
     "endLine": 63,
-    "file": "ChassisProofs/Rules/Exhaust.lean",
+    "file": "FsaeProofs/Rules/Exhaust.lean",
     "kind": "def",
     "line": 62,
-    "name": "Chassis.IC_7_2_3.Spec",
+    "name": "Fsae.IC_7_2_3.Spec",
     "source": "def IC_7_2_3.Spec (d : Design) : Prop :=\n  exhausts d ≠ [] ∧ mainHoopNodes d ≠ [] ∧ ∀ p ∈ exhausts d, ∀ n ∈ mainHoopNodes d, p.max.x ≤ n.x",
     "startLine": 62
    },
@@ -6537,26 +6537,26 @@
     ],
     "doc": "",
     "endLine": 76,
-    "file": "ChassisProofs/Rules/Exhaust.lean",
+    "file": "FsaeProofs/Rules/Exhaust.lean",
     "kind": "theorem",
     "line": 65,
-    "name": "Chassis.IC_7_2_3.decides",
+    "name": "Fsae.IC_7_2_3.decides",
     "startLine": 65
    },
    "via": null
   },
   {
-   "check": "Chassis.T_1_6_1",
+   "check": "Fsae.T_1_6_1",
    "id": "T.1.6.1",
    "reading": "",
    "spec": {
     "axioms": [],
     "doc": "",
     "endLine": 80,
-    "file": "ChassisProofs/Rules/Exhaust.lean",
+    "file": "FsaeProofs/Rules/Exhaust.lean",
     "kind": "def",
     "line": 80,
-    "name": "Chassis.T_1_6_1.Spec",
+    "name": "Fsae.T_1_6_1.Spec",
     "source": "def T_1_6_1.Spec (_ : Design) : Prop := True",
     "startLine": 80
    },
@@ -6565,26 +6565,26 @@
     "axioms": [],
     "doc": "",
     "endLine": 85,
-    "file": "ChassisProofs/Rules/Exhaust.lean",
+    "file": "FsaeProofs/Rules/Exhaust.lean",
     "kind": "theorem",
     "line": 85,
-    "name": "Chassis.T_1_6_1.decides",
+    "name": "Fsae.T_1_6_1.decides",
     "startLine": 85
    },
    "via": null
   },
   {
-   "check": "Chassis.IC_7_2_1",
+   "check": "Fsae.IC_7_2_1",
    "id": "IC.7.2.1",
    "reading": "",
    "spec": {
     "axioms": [],
     "doc": "",
     "endLine": 81,
-    "file": "ChassisProofs/Rules/Exhaust.lean",
+    "file": "FsaeProofs/Rules/Exhaust.lean",
     "kind": "def",
     "line": 81,
-    "name": "Chassis.IC_7_2_1.Spec",
+    "name": "Fsae.IC_7_2_1.Spec",
     "source": "def IC_7_2_1.Spec (_ : Design) : Prop := True",
     "startLine": 81
    },
@@ -6593,26 +6593,26 @@
     "axioms": [],
     "doc": "",
     "endLine": 86,
-    "file": "ChassisProofs/Rules/Exhaust.lean",
+    "file": "FsaeProofs/Rules/Exhaust.lean",
     "kind": "theorem",
     "line": 86,
-    "name": "Chassis.IC_7_2_1.decides",
+    "name": "Fsae.IC_7_2_1.decides",
     "startLine": 86
    },
    "via": null
   },
   {
-   "check": "Chassis.IC_7_2_4",
+   "check": "Fsae.IC_7_2_4",
    "id": "IC.7.2.4",
    "reading": "",
    "spec": {
     "axioms": [],
     "doc": "",
     "endLine": 82,
-    "file": "ChassisProofs/Rules/Exhaust.lean",
+    "file": "FsaeProofs/Rules/Exhaust.lean",
     "kind": "def",
     "line": 82,
-    "name": "Chassis.IC_7_2_4.Spec",
+    "name": "Fsae.IC_7_2_4.Spec",
     "source": "def IC_7_2_4.Spec (_ : Design) : Prop := True",
     "startLine": 82
    },
@@ -6621,26 +6621,26 @@
     "axioms": [],
     "doc": "",
     "endLine": 87,
-    "file": "ChassisProofs/Rules/Exhaust.lean",
+    "file": "FsaeProofs/Rules/Exhaust.lean",
     "kind": "theorem",
     "line": 87,
-    "name": "Chassis.IC_7_2_4.decides",
+    "name": "Fsae.IC_7_2_4.decides",
     "startLine": 87
    },
    "via": null
   },
   {
-   "check": "Chassis.IC_7_3_2",
+   "check": "Fsae.IC_7_3_2",
    "id": "IC.7.3.2",
    "reading": "",
    "spec": {
     "axioms": [],
     "doc": "",
     "endLine": 83,
-    "file": "ChassisProofs/Rules/Exhaust.lean",
+    "file": "FsaeProofs/Rules/Exhaust.lean",
     "kind": "def",
     "line": 83,
-    "name": "Chassis.IC_7_3_2.Spec",
+    "name": "Fsae.IC_7_3_2.Spec",
     "source": "def IC_7_3_2.Spec (_ : Design) : Prop := True",
     "startLine": 83
    },
@@ -6649,26 +6649,26 @@
     "axioms": [],
     "doc": "",
     "endLine": 88,
-    "file": "ChassisProofs/Rules/Exhaust.lean",
+    "file": "FsaeProofs/Rules/Exhaust.lean",
     "kind": "theorem",
     "line": 88,
-    "name": "Chassis.IC_7_3_2.decides",
+    "name": "Fsae.IC_7_3_2.decides",
     "startLine": 88
    },
    "via": null
   },
   {
-   "check": "Chassis.IC_7_4",
+   "check": "Fsae.IC_7_4",
    "id": "IC.7.4",
    "reading": "",
    "spec": {
     "axioms": [],
     "doc": "",
     "endLine": 84,
-    "file": "ChassisProofs/Rules/Exhaust.lean",
+    "file": "FsaeProofs/Rules/Exhaust.lean",
     "kind": "def",
     "line": 84,
-    "name": "Chassis.IC_7_4.Spec",
+    "name": "Fsae.IC_7_4.Spec",
     "source": "def IC_7_4.Spec (_ : Design) : Prop := True",
     "startLine": 84
    },
@@ -6677,10 +6677,10 @@
     "axioms": [],
     "doc": "",
     "endLine": 89,
-    "file": "ChassisProofs/Rules/Exhaust.lean",
+    "file": "FsaeProofs/Rules/Exhaust.lean",
     "kind": "theorem",
     "line": 89,
-    "name": "Chassis.IC_7_4.decides",
+    "name": "Fsae.IC_7_4.decides",
     "startLine": 89
    },
    "via": null
@@ -6688,5 +6688,5 @@
  ],
  "lean": "4.35.0",
  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
- "sourceDigest": "34ffbb1da72730b7acaacc1f1d2294bbbd50a11a7f4eb29988c592aaeb07e9ab"
+ "sourceDigest": "de43d9bb34c58330804c4540fc7adb18c28ebedbd1597fe2b5ecb774478b94df"
 }

@@ -148,7 +148,7 @@ warnings = export_design(design, r"<path>/design.json", strict=True)
 
 - On any problem, `ExportError.problems` lists every issue and nothing is written.
 - The exporter re-reads its own output and checks it again before returning.
-- Then run `lake exe chassis-parse design.json` for Lean's verdict.
+- Then run `lake exe fsae-parse design.json` for Lean's verdict.
 - `python -m fsae_export.validate design.json [--strict]` runs the Python mirror of Lean's checks plus the joint checks on any file.
 
 ## 7. Check the rules
@@ -159,7 +159,7 @@ result = check_rules(design)        # exports, runs the Lean checker, writes the
 print(result.text())
 ```
 
-`check_rules` exports the design the same way as section 6, runs `chassis-check` on that exact file, and returns a `CheckResult`. Every verdict comes from the Lean checker, and each one is proved correct against a formal reading of the rule.
+`check_rules` exports the design the same way as section 6, runs `fsae-check` on that exact file, and returns a `CheckResult`. Every verdict comes from the Lean checker, and each one is proved correct against a formal reading of the rule.
 
 **What `result.text()` gives you**, problems first:
 - a summary line, e.g. `FSAE rule check: 1 rule(s) FAIL. Formalised rules: 1 FAIL, 1 warning (should), 45 pass`;
@@ -193,7 +193,7 @@ print(result.text())
 
 **Options**: `strict=True` (no input assumptions), `export_strict=True` (export warnings stop the check), `certificates=[...]` (as for export), `out_dir=...` (default `<temp>/fsae_check/<document>`), `audit=False`.
 
-**Setup**: the checker must be built once with `lake build chassis-check` in the repository. If it is missing, `check_rules` raises `CheckerError` saying so. If the checker or the proof manifest is out of date with the sources, `result.warnings` says what to run.
+**Setup**: the checker must be built once with `lake build fsae-check` in the repository. If it is missing, `check_rules` raises `CheckerError` saying so. If the checker or the proof manifest is out of date with the sources, `result.warnings` says what to run.
 
 **Without Fusion**, on any design.json:
 

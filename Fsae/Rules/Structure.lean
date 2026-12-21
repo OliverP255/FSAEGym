@@ -1,10 +1,10 @@
-import Chassis.Rules.Frame
+import Fsae.Rules.Frame
 
 /-!
 # Batch D: which tubes exist and how they join
 -/
 
-namespace Chassis
+namespace Fsae
 
 def sideF (sd : Side) (v : Tri) (detail : String) : Finding :=
   { subject := s!"{sd.toString} side", verdict := v, detail := detail }
@@ -267,4 +267,4 @@ def F_5_10_1_a : CheckEntry where
   explain d := (d.withRole .headRestraintProtection).map fun m =>
     { subject := m.id, verdict := hrpTri d m, detail := "ends at the brace nodes" }
 
-end Chassis
+end Fsae

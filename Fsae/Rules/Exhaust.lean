@@ -1,4 +1,4 @@
-import Chassis.Rules.Fluids
+import Fsae.Rules.Fluids
 
 /-!
 # Exhaust protection (IC.7) and thermal protection (T.1.6)
@@ -10,7 +10,7 @@ contact". Radiation shielding (T.1.6.3.c) and material thicknesses are not in
 the format and need evidence.
 -/
 
-namespace Chassis
+namespace Fsae
 
 /-- The gap between two closed intervals (0 when they meet). -/
 def ivGap (lo hi lo' hi' : Rat) : Rat := max 0 (max (lo' - hi) (lo - hi'))
@@ -117,4 +117,4 @@ def IC_7_2_4 : CheckEntry := evidenceEntry "IC.7.2.4" "no fibrous or absorbent w
 def IC_7_3_2 : CheckEntry := evidenceEntry "IC.7.3.2" "manually adjustable tuning devices need tools: evidence"
 def IC_7_4 : CheckEntry := evidenceEntry "IC.7.4" "no breather to the exhaust, no vacuum device on it: evidence"
 
-end Chassis
+end Fsae

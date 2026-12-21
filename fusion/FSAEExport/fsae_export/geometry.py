@@ -1,7 +1,7 @@
 """Exact vector geometry over Fractions.
 
-Mirrors ``Chassis/Vec3.lean`` and the tangent definitions in
-``Chassis/WellFormed.lean`` formula for formula, so the exporter's checks and
+Mirrors ``Fsae/Vec3.lean`` and the tangent definitions in
+``Fsae/WellFormed.lean`` formula for formula, so the exporter's checks and
 Lean's checks give the same answer on the same numbers.
 """
 

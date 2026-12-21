@@ -1,4 +1,4 @@
-import ChassisProofs.Rules.Common
+import FsaeProofs.Rules.Common
 
 /-!
 # Layout rules: statements and proofs
@@ -11,7 +11,7 @@ below show that this is the same thing. The other rules compare a few
 coordinates and are stated directly.
 -/
 
-namespace Chassis
+namespace Fsae
 
 /-! ## Intervals -/
 
@@ -308,4 +308,4 @@ theorem T_9_3_1_c.decides (d : Design) : Decides (T_9_3_1_c.decide d) (T_9_3_1_c
   · exact Decides.unknown _
   · exact Decides.ofBoolDecide
 
-end Chassis
+end Fsae

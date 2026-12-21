@@ -1,8 +1,8 @@
-import ChassisProofs.Rules.Steering
+import FsaeProofs.Rules.Steering
 
 /-! # IC.2.4.1–3 intake restrictor and IC.3.1.1 throttle: statements and proofs -/
 
-namespace Chassis
+namespace Fsae
 
 /-- `a` is strictly upstream of `b` by the declared flow orders. -/
 def Upstream (a b : Part) : Prop := ∃ x y, a.flowOrder = some x ∧ b.flowOrder = some y ∧ x < y
@@ -98,4 +98,4 @@ theorem IC_3_1_1.decides (d : Design) : Decides (IC_3_1_1.decide d) (IC_3_1_1.Sp
     unfold throttleOK IC_3_1_1.Spec
     cases boosted d <;> simp [List.isEmpty_iff]
 
-end Chassis
+end Fsae

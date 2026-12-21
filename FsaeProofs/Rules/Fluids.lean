@@ -1,10 +1,10 @@
-import ChassisProofs.Rules.Shutdown
+import FsaeProofs.Rules.Shutdown
 
 /-!
 # Drain holes (T.5.5.4) and catch cans (T.5.6): statements and proofs
 -/
 
-namespace Chassis
+namespace Fsae
 
 /-! ## T.5.5.4 -/
 
@@ -195,4 +195,4 @@ theorem T_5_5_5.decides (d : Design) : Decides (T_5_5_5.decide d) (T_5_5_5.Spec 
 theorem T_5_6_2_a.decides (d : Design) : Decides (T_5_6_2_a.decide d) (T_5_6_2_a.Spec d) := Decides.unknown _
 theorem T_5_6_2_c.decides (d : Design) : Decides (T_5_6_2_c.decide d) (T_5_6_2_c.Spec d) := Decides.unknown _
 
-end Chassis
+end Fsae

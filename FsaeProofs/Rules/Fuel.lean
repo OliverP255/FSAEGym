@@ -1,8 +1,8 @@
-import ChassisProofs.Rules.Brakes
+import FsaeProofs.Rules.Brakes
 
 /-! # F.9 and IC.5.4: statements and proofs -/
 
-namespace Chassis
+namespace Fsae
 
 def F_9_1_2.Spec (d : Design) : Prop :=
   structural d ≠ [] → ∀ p ∈ fuelParts d, bottomR d (structural d) ≤ (p.min.z : ℝ)
@@ -188,4 +188,4 @@ theorem IC_5_4_3.decides (d : Design) : Decides (IC_5_4_3.decide d) (IC_5_4_3.Sp
       simp only [List.any_eq_true, sightOK, decide_eq_true_eq]
       exact ⟨fun h _ => h, fun h => h hne⟩
 
-end Chassis
+end Fsae

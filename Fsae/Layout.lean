@@ -1,10 +1,10 @@
-import Chassis.Parse
-import Chassis.Report
-import Chassis.Rules.Ground
-import Chassis.Rules.Aero
-import Chassis.Rules.Shutdown
-import Chassis.Rules.Fluids
-import Chassis.Rules.Exhaust
+import Fsae.Parse
+import Fsae.Report
+import Fsae.Rules.Ground
+import Fsae.Rules.Aero
+import Fsae.Rules.Shutdown
+import Fsae.Rules.Fluids
+import Fsae.Rules.Exhaust
 
 /-!
 # Car layout: `layout.json` → `Design`, and the rules checked on it
@@ -15,7 +15,7 @@ driver template, components as boxes and a few points. It has no frame, so it
 becomes a `Design` with no nodes or members, and only the rules in
 `layoutChecks` are reported; every frame rule waits for the frame.
 
-The parser is strict in the same way as `Chassis/Parse.lean`: unknown keys,
+The parser is strict in the same way as `Fsae/Parse.lean`: unknown keys,
 missing keys, wrong types and unknown enum strings are errors, and numbers are
 exact rationals. Rules read a part only through its `role` and typed fields
 (`material`, `construction`, `kind`, `covers`), never through its name.
@@ -25,9 +25,9 @@ Wheels in a layout are steered straight: each axle direction is y.
 
 open Lean
 
-namespace Chassis.Layout
+namespace Fsae.Layout
 
-open Chassis.Parse
+open Fsae.Parse
 
 def formatName : String := "fsae-car-layout"
 def formatVersion : Nat := 1
@@ -414,13 +414,13 @@ def parseCircuitText (text : String) : Except (List String) Circuit := do
   | .ok c => pure c
   | .error e => throw [e]
 
-end Chassis.Layout
+end Fsae.Layout
 
-namespace Chassis
+namespace Fsae
 
 /-! ## The layout's checks and catalogue -/
 
-/-- Every check `layout-check` runs. Each has a proof (`ChassisProofs/Verified.lean`,
+/-- Every check `layout-check` runs. Each has a proof (`FsaeProofs/Verified.lean`,
 `layout_checks_verified`). V.1.2 and V.1.3.2 are the frame checker's own checks. -/
 def layoutChecks : List CheckEntry := [
   V_1_2_side, V_1_2_axle, V_1_3_2, V_1_1_c,
@@ -681,7 +681,7 @@ def mergeFrame (frame layout : Design) : Design :=
 /-- A layout run, with or without a frame. F.8.5.7.a depends on
 A-PLATE-ON-BULKHEAD when the design has no Front Bulkhead (`--strict` reports it
 undetermined instead). With a frame, the frame's input assumptions
-(A-FRONT-PLANE, A-LATERAL-PLANE) apply as in `chassis-check`. -/
+(A-FRONT-PLANE, A-LATERAL-PLANE) apply as in `fsae-check`. -/
 def evaluateLayout (d : Design) (strict : Bool) (frame : Bool := false) : Run :=
   let checks := if frame then layoutFrameChecks else layoutChecks
   let ids := layoutIds checks
@@ -710,4 +710,4 @@ def evaluateLayout (d : Design) (strict : Bool) (frame : Bool := false) : Run :=
         else { r with assumptions := r.assumptions ++ [plateOnBulkheadId], asExported := some .undetermined },
       notes := [(plateOnBulkheadId, plateOnBulkheadStatement)] }
 
-end Chassis
+end Fsae

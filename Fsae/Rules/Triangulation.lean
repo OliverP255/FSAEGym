@@ -1,4 +1,4 @@
-import Chassis.Rules.Structure
+import Fsae.Rules.Structure
 
 /-!
 # Triangulation (F.1.17): F.6.4.6.b, F.6.2.3.d, F.6.6.2, F.5.6.2, F.5.6.3, F.5.9.3
@@ -13,7 +13,7 @@ the middle of a triangle's side (within `onTol` of it in side view) is a
 straight-through node, not a corner. Only passes are claimed.
 -/
 
-namespace Chassis
+namespace Fsae
 
 /-! ## Joined points and triangles -/
 
@@ -546,4 +546,4 @@ def F_5_7_8 : CheckEntry where
         detail := if hoopConvex d m then "the front view centreline turns one way only, within a half turn: convex"
           else "the front view centreline is not shown to turn one way only within a half turn" }
 
-end Chassis
+end Fsae

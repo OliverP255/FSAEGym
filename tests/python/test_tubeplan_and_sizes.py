@@ -153,7 +153,7 @@ def test_explicit_section_passes_through():
 
 
 def test_role_rows_match_lean():
-    src = open(os.path.join(ROOT, "Chassis", "Design.lean"), encoding="utf-8").read()
+    src = open(os.path.join(ROOT, "Fsae", "Design.lean"), encoding="utf-8").read()
     body = src.split("def Role.f321Row")[1].split("\ndef ")[0]
     lean = {}
     for m in re.finditer(r"\| \.(\w+) => (some '(\w)'|none)", body):

@@ -1,4 +1,4 @@
-import ChassisProofs.Rules.Envelope
+import FsaeProofs.Rules.Envelope
 
 /-!
 # T.1.5.1: statement and proof
@@ -10,7 +10,7 @@ Only passes are claimed: a seat failing (a) is reported undetermined, because
 (b), a side impact size tube under the seat, is not formalised.
 -/
 
-namespace Chassis
+namespace Fsae
 
 /-- The solid points of `m` that lie over the seat in side view. -/
 def UnderSet (d : Design) (seat : Part) (m : Member) : Set RV :=
@@ -306,4 +306,4 @@ theorem T_1_5_1.decides (d : Design) : Decides (T_1_5_1.decide d) (T_1_5_1.Spec 
   · exact Decides.unknown _
   · exact Decides.ofYes fun h seat hs => seatTri_yes d seat (Tri.all_yes h seat hs)
 
-end Chassis
+end Fsae
