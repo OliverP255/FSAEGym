@@ -150,17 +150,18 @@ F.5.6.4 to F.5.6.6 refer to the 95th percentile male template. The design may in
 
 ## 10. Out of scope (for now)
 
-- **Not yet formalised** (32 rule entries). Most need a model of triangulation or of "supported" (F.5.2.3, F.5.6.2, F.5.6.3, F.6.2.3.a–d, F.6.3.3's triangulated-node branch, F.6.5.2). The rest are vehicle-level dimensions (V.1.1, V.1.3.1, V.1.4.1, V.1.4.3). The catalogue in `Fsae/Catalogue.lean` gives the reason for each.
-- **Needs evidence** (76 rule entries): welding and joining, material properties and certificates, structural equivalency, inspection holes, and everything about components that are not frame tubes.
+- **Not yet formalised in the frame report** (12 rule entries): F.5.2.4 (several tubes in place of a bend), F.5.10.1.c and F.5.10.2 (head restraint mounting, not in the design format), F.6.3.3.a–b, and the vehicle-level dimensions V.1.1.a–c, V.1.3.1 and V.1.4. `layout-check` decides V.1.1.a–c, V.1.4.1 and V.1.4.2 from the whole car (section 11). The catalogue in `Fsae/Catalogue.lean` gives the reason for each.
+- **Needs evidence** (76 frame entries): welding and joining, material properties and certificates, structural equivalency, inspection holes, and everything about components that are not frame tubes.
 - **Known formalisation limits**, all reported as undetermined:
   - F.5.6.4.a–c with a leaning Main Hoop or Front Hoop;
-  - side-view angles of bends not in a plane containing y;
-  - F.6.3.3 when a brace ends at a triangulated node rather than the bulkhead.
+  - side-view angles of bends not in a plane containing y.
 - **Certificates** are parsed and validated, but no rule reads them yet.
 - **Car layout**: section 11. It covers only the rules listed there.
-- **Rule scope**: F.3, F.5, F.6 and V.1 of the Formula SAE Rules 2027 (v1.0), 198 entries, taken from `rules/chassis-requirements.md`. Every entry appears in every report, with a status.
+- **Rule scope**: `fsae-check` covers F.3, F.5, F.6 and V.1 of the Formula SAE Rules 2027 (v1.0), 198 entries; `layout-check` covers 120 more entries across the car. Both take their rule text from `rules/fsae-2027-design-rules.md`. Every entry appears in every report, with a status.
 
 ## 11. The car layout, before the frame exists
+
+This section describes the layout model and the first layout rules in detail. [rules-covered.md](rules-covered.md) lists every rule the two checkers decide, with its reading, generated from the reports.
 
 `layout-check` (`MainLayout.lean`, `Fsae/Layout.lean`) reads a car layout such as `examples/car-layout/layout.json`: wheels, the 95th percentile template's side-view centres, components as axis-aligned boxes, and points. It becomes a `Design` with no nodes or members. Only `layoutChecks` run, and each has a proof. `layout_checks_verified` (by `rfl`) ties them to `layoutVerified`, and V.1.2 and V.1.3.2 are the frame checker's own checks. Rules read a box or point only through its `role` and typed fields (`material`, `construction`, `kind`, `covers`), never its name. Rules that need the frame are listed as waiting for it, with what they need.
 

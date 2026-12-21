@@ -1,103 +1,135 @@
-# FSAE rules checker
+# FSAE-Gym: formally verified Formula SAE design rules
 
-A Formula SAE car, designed in Fusion (by a person or an AI agent), is checked against the rules. The checker covers the tube frame and the rest of the car in the design files: layout, aero, brakes, steering, fluids, and the shutdown circuit. Every verdict is proved correct in Lean.
+FSAE-Gym checks a Formula SAE car design against the Formula SAE Rules 2027 (v1.0), and
+every verdict it gives is proved correct in Lean. It comes with a **reference car**, designed
+by an AI agent against the same checks, that passes every rule the checkers decide. The
+FSAE-Gym benchmark tasks (judge a rule, repair a faulty car, design part of a car) are built
+from this checker and this car.
+
+- **Live demo:** <https://oliverp255.github.io/FSAEGym-demo/>, a replay of Claude Code designing
+  parts of the car with the checker in the loop.
+- **Benchmark tasks, grader and demo source:** [FSAEGym-demo](https://github.com/OliverP255/FSAEGym-demo).
 
 ```
-Fusion model ──fsae_export──► design.json ──fsae-check (Lean)──► report ──► text, JSON, audit page
+CAD model ──export──► design.json + layout.json ──fsae-check / layout-check (Lean)──► report
+                                                         │
+                                       every verdict backed by a proof in FsaeProofs/
 ```
 
-- **Rules covered**: the chassis rules of the Formula SAE Rules 2027 (v1.0): sections F.3, F.5, F.6 and V.1, 198 entries. 47 of them are checked from the geometry, through 51 formal readings.
-- **Rules not covered**: the rest are listed in every report as "needs evidence" (welding, materials, analysis, parts not in the model) or "not yet formalised", each with the reason.
-- **What a verdict means**: a `pass` is a proof that the rule's formal reading holds for the exact geometry in the file, and a `fail` is a proof that it does not. `undetermined` is never a pass.
-- **Where to start**: [docs/formal-model.md](docs/formal-model.md) says precisely what is proved, what is assumed and what is out of scope.
+## What a verdict means
+
+Each rule is read as a precise statement about the design (a *reading*). For each reading
+there is an executable **check**, computed with exact rational arithmetic, and a **statement**
+over the real numbers. A Lean proof shows the check decides the statement:
+
+- **pass** is a proof that the reading holds for the exact geometry in the file;
+- **fail** is a proof that it does not;
+- **undetermined** promises nothing and is never counted as a pass.
+
+Rules the geometry cannot settle (welding, certificates, material tests) are reported as
+**needs evidence**, each with the reason. [docs/formal-model.md](docs/formal-model.md) states
+exactly what is proved, what is assumed and what is out of scope.
+
+## Coverage
+
+| | |
+|---|---|
+| rule ids with a proved check | **173**: F 69, T 58, IC 29, V 11, VE 6 |
+| proved checks | **186** (one rule id can have several readings) |
+| `fsae-check`, the tube frame | 198 rule entries from F.3, F.5, F.6 and V.1 |
+| `layout-check`, the whole car | 120 rule entries: layout, cockpit, aero, bodywork, brakes, steering, fuel, cooling, exhaust, intake, shutdown circuit |
+| escape hatches | none: no `sorry`, no custom axioms, no `native_decide` (`tools/check_proofs.sh`) |
+
+Every rule in scope appears in every report with a status, so nothing is silently skipped. [docs/rules-covered.md](docs/rules-covered.md) lists each covered rule with its reading.
+
+## The reference car
+
+An internal-combustion car for a USD 20,000 budget: a 48-tube 4130 steel frame, a layout of
+62 components and 17 points, a low-voltage shutdown circuit, suspension hard points, and a
+45-line parts list totalling USD 19,984.52. Its results:
+
+| checker | pass | fail | needs evidence |
+|---|---|---|---|
+| `fsae-check examples/car-frame/design.json` | 60 | 0 | 76 |
+| `layout-check` with frame, suspension and circuit | 93 | 0 | 27 |
+
+[examples/README.md](examples/README.md) walks through the car's files in the order they
+were designed.
 
 ## Quick start
 
-```
-lake build                                                        # checker, parser, proofs' runtime side
-lake exe fsae-check examples/sample-frame.json                # text report; --json, --all, --strict
-lake exe layout-check examples/car-layout/layout.json            # car layout rules before the frame exists
-lake exe layout-check examples/car-layout/layout.json --frame design.json   # with the frame: bulkhead, helmet rules
-PYTHONPATH=fusion/FSAEExport python3 -m fsae_export.check examples/sample-frame.json --audit audit.html
+Needs [elan](https://lean-lang.org/install/), which installs the Lean version pinned in `lean-toolchain`, and Python 3 with `pytest` and `jsonschema` for the tests.
+
+```bash
+lake build                                                   # checkers and #guard tests (no Mathlib)
+lake exe fsae-check examples/car-frame/design.json           # the reference frame; --json, --all, --strict
+lake exe layout-check examples/car-layout/layout.json \
+  --frame examples/car-frame/design.json \
+  --suspension examples/car-frame/suspension.json \
+  --circuit examples/electrical/circuit.json                 # the whole car
 ```
 
-In Fusion, build the frame with `fsae_export.drawing` and check it with `fsae_export.check.check_rules(design)`. People can run `fusion/FSAECheck` instead. See [docs/fusion-tagging.md](docs/fusion-tagging.md).
-
-## Layout
+## Repository layout
 
 | path | what |
 |---|---|
-| `Fsae/` | the executable checker (the whole car, not only the frame), exact over ℚ, no Mathlib |
-| `Fsae/Design.lean`, `Parse.lean`, `StrictJson.lean`, `WellFormed.lean` | data model, strict JSON reader, well-formedness gate |
-| `Fsae/Exact/` | exact geometry and rational interval enclosures |
-| `Fsae/Rules/` | one check per rule reading: frame, layout, aero, brakes, steering, fluids, shutdown |
-| `Fsae/Catalogue.lean` | every rule entry in scope, with its status and the checks for it |
-| `Fsae/Idealise.lean` | input assumptions A-FRONT-PLANE and A-LATERAL-PLANE |
-| `Fsae/Report.lean`, `MainCheck.lean` | `fsae-check`: text and JSON (format 2) reports |
-| `Fsae/Layout.lean`, `Fsae/Rules/Layout.lean`, `MainLayout.lean` | `layout-check`: the car layout (`examples/car-layout/`), its rules and A-PLATE-ON-BULKHEAD |
-| `FsaeProofs/` | the proofs (Mathlib): the real-number model (`Real/`), interval bridges (`Bridge/`), each rule's `Spec` and proof (`Rules/`), `Verified.lean`, `Idealise.lean` |
-| `FsaeProofs/manifest.json` | generated: every check's spec, theorem, location and axioms (cited by the audit page) |
-| `fusion/FSAEExport/fsae_export/` | Python, Fusion-free core: `drawing`, `tagging`, the exporter, `validate` (mirror of the Lean gate), `check` (`check_rules`), `audit` (HTML page) |
-| `fusion/FSAEExport/`, `FSAECheck/`, `FSAESelfTest/` | Fusion scripts: export, check the rules, self-test in real Fusion |
-| `tools/` | proof hygiene (`check_proofs.sh`), manifest generator, rule text generator |
-| `rules/chassis-requirements.md` | the rule text, verbatim with rule numbers (`chassis-rules.html` is the same as a page) |
-| `docs/` | `formal-model.md` (what is proved), `design-json.md` (file format), `fusion-tagging.md` (building and checking in Fusion) |
-| `schema/design.schema.json` | JSON Schema for design.json (Lean is the authority) |
-| `examples/sample-frame.json` | a 27-member sample frame (the reference frame for the rule tests is built by `tests/python/refframe.py`) |
+| `Fsae/` | the executable checker: data model, strict JSON reader, well-formedness gate, exact geometry over ℚ. No Mathlib. |
+| `Fsae/Rules/` | one module per topic: frame structure, sizes, triangulation, cockpit templates, harness, brakes, steering, fuel, fluids, exhaust, intake, aero, bodywork, shutdown, ... |
+| `Fsae/Catalogue.lean` | every rule entry in scope, with its status and the checks that decide it |
+| `Fsae/RuleText.lean` | the rule text, generated from `rules/` |
+| `FsaeProofs/` | the proofs (with Mathlib): the real-number model (`Real/`), interval bridges (`Bridge/`), each reading's statement and proof (`Rules/`), and `Verified.lean`, which ties the checks that run to the proved ones |
+| `FsaeProofs/manifest.json` | generated: every check's statement, theorem, source location and axioms |
+| `MainCheck.lean`, `MainLayout.lean`, `Main.lean` | the `fsae-check`, `layout-check` and `fsae-parse` executables |
+| `FsaeTest/` | `#guard` tests run by `lake build` |
+| `fusion/` | Autodesk Fusion integration: the exporter (`FSAEExport/fsae_export`, Python, Fusion-free core), and scripts to check rules and self-test inside Fusion |
+| `examples/` | the reference car, and a small sample frame |
+| `inputs/` | the design brief: supplier catalogue, design estimates and event data the reference car was designed from |
+| `rules/` | the design rules extracted from the rulebook, verbatim with rule numbers: `fsae-2027-design-rules.md` (source for `Fsae/RuleText.lean`) and the same as a page |
+| `schema/` | JSON Schema for `design.json` (the Lean parser is the authority) |
+| `docs/` | the formal model, every rule covered (generated), the file formats, and building a car in Fusion |
 | `tests/python/` | pytest suite, with a stand-in Fusion API (`fake_adsk`) |
+| `tools/` | proof hygiene, and generators for the proof manifest, the rule text and the rule index |
 
 ## Build and test
 
-```
-lake build                            # Fsae, fsae-parse, fsae-check, layout-check, #guard tests
-lake build FsaeProofs              # every proof (needs Mathlib; slow the first time)
-bash tools/check_proofs.sh            # no sorry/axioms; standard axioms only; manifest up to date
-python3 tools/gen_proof_manifest.py   # after changing any Lean source
-python3 -m pytest                     # 719 tests; needs pytest and jsonschema
+```bash
+lake build                            # checkers, parser, #guard tests
+lake build FsaeProofs                 # every proof (downloads Mathlib; slow the first time)
+bash tools/check_proofs.sh            # no sorry or custom axioms; manifest up to date
+python3 tools/gen_proof_manifest.py   # regenerate the manifest after changing any Lean source
+python3 tools/gen_rule_index.py       # regenerate docs/rules-covered.md
+python3 -m pytest                     # 901 tests; needs pytest and jsonschema
 ```
 
 ## What is proved, tested and trusted
 
-The details are in [docs/formal-model.md](docs/formal-model.md).
+**Proved in Lean** (only the axioms `propext`, `Classical.choice`, `Quot.sound`):
 
-**Proved in Lean** (no `sorry`; only `propext`, `Classical.choice`, `Quot.sound`):
-
-- **Each check is correct.** Every check decides its reading's statement over the real numbers: `yes` implies it, `no` refutes it.
-- **Only proved checks run.** `all_checks_verified` (by `rfl`) shows the checks `fsae-check` runs are exactly the proved ones.
+- **Each check is correct.** Every check decides its reading's statement over the real numbers.
+- **Only proved checks run.** `all_checks_verified`, `layout_checks_verified` and
+  `layout_frame_checks_verified` (each by `rfl`) show the checks the executables run are
+  exactly the proved ones.
 - **The gate is exact.** `diagnose_eq_nil_iff`: a design is accepted exactly when it is well-formed.
-- **Input assumptions are bounded.** Each moves points by at most 10⁻⁹ mm and nothing else (`frontSnap_close`, `lateralSnap_close`, `idealise_close`). A result that depends on one is marked, with its as-exported status.
+- **Input assumptions are bounded.** Each moves points by at most 10⁻⁹ mm (`idealise_close`).
+  A result that depends on one is marked as such.
 
-**Tested** (`python3 -m pytest`, 719 tests):
+**Tested** (`python3 -m pytest`, 901 tests):
 
-- **Rules**:
-  - mutants of the reference frame, each changing exactly the rules it names;
-  - both sides of each limit (0.01–0.02 mm either side for lengths, 1° for angles);
-  - margins whose sign agrees with the verdict;
-  - the agent's hand-computed margins, which agree with the checker to 10⁻⁶ mm.
-- **Exporter**: round trips through the stand-in Fusion API, read exactly by Lean; determinism; every tagging mistake gives a clear error.
-- **Lean gate vs Python mirror**: hand-made and randomly corrupted designs get the same verdict from both.
-- **Drawing helpers**: every placement path, under each behaviour real Fusion might show.
-- **check_rules and the audit page**: provenance and stale-checker warnings, and the page itself.
+- rule checks: mutants of a reference frame, each breaking exactly the rules it names, and
+  both sides of every limit;
+- the exporter: round trips through the stand-in Fusion API, determinism, and a clear error
+  for every tagging mistake;
+- the Lean gate against its Python mirror, on hand-made and randomly corrupted designs.
 
 **Trusted, not proved:**
 
-- Fusion's API, checked by `fusion/FSAESelfTest` in real Fusion;
+- that each reading fairly states its rule (every report prints the reading in plain words);
 - Lean's kernel, compiler and JSON parser, and Mathlib;
-- that each formal reading fairly reads the rule text. Readings are stated in plain words in every report;
+- Fusion's API (`fusion/FSAESelfTest` checks it in real Fusion);
 - that the design file is the car.
 
 ## Status
 
-Done:
-
-- the export pipeline;
-- proofs for all 51 readings;
-- the input assumptions;
-- `check_rules`, the audit page and the proof manifest;
-- the driver template rules (F.5.6.4.a–c, F.5.6.5).
-
-Next:
-
-- triangulation, so that F.5.2.3, F.5.6.2, F.5.6.3, F.6.2.3 and F.6.5.2 can be formalised;
-- leaning hoops for F.5.6.4;
-- rules that read certificates.
+The checkers cover the rules a CAD model can settle across sections F, T, IC, V and VE.
+Next: the 12 frame entries not yet formalised, rules that read certificates, and the
+FSAE-Gym benchmark harness.
