@@ -1,6 +1,7 @@
 """Package layout for the USD 20,000 car (mm; x forward, y left, z up, z = 0 ground; main hoop at x = 0).
 
-    python3 examples/car-layout/layout.py          # writes layout.json, prints overlaps
+    python3 examples/car-layout/layout.py          # writes the starting layout over layout.json
+                                                   # (the car's layout.json is the Fusion export)
     In Fusion (MCP):  import layout; layout.build()  # draws every item as a named, tagged body
                       layout.export()                # reads the bodies back into layout.json
 
