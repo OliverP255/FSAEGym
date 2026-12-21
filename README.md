@@ -133,3 +133,9 @@ python3 -m pytest                     # 901 tests; needs pytest and jsonschema
 The checkers cover the rules a CAD model can settle across sections F, T, IC, V and VE.
 Next: the rest of the 2027 rulebook, starting with the 12 frame entries not yet formalised
 and the rules that read certificates.
+
+## Licence
+
+The code and documentation are released under the [MIT licence](LICENSE). The rule text quoted
+from the Formula SAE Rules 2027 (in `rules/` and `Fsae/RuleText.lean`, and shorter quotations
+elsewhere) is © 2026 SAE International and is not covered by the MIT licence.
