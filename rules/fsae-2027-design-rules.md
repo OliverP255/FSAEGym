@@ -1,4 +1,4 @@
-Chassis Design Requirements
+Formula SAE Rules 2027: Chassis Design Requirements
 
 Compiled from the Formula SAE Rules 2027, Version 1.0 (1 September 2026). Rule text is quoted verbatim and every requirement keeps its rule number from the source, so each line can be traced back to the rulebook.
 

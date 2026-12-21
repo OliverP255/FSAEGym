@@ -538,7 +538,7 @@ def test_unknown_option_is_a_usage_error(checker):
 
 def test_report_covers_every_rule_in_scope(base):
     from_text = []
-    with open(os.path.join(ROOT, "rules", "chassis-requirements.md"), encoding="utf-8") as f:
+    with open(os.path.join(ROOT, "rules", "fsae-2027-design-rules.md"), encoding="utf-8") as f:
         import re
         for line in f:
             m = re.match(r"^(?:#{1,3}\s+)?\*\*((?:F\.[356]|V\.1)\.[\w.]+)", line.strip())
