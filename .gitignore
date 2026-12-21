@@ -1,7 +1,18 @@
+# build and tool output
 .lake/
 __pycache__/
 *.pyc
 .pytest_cache/
-# unrelated local tooling with credentials
+.DS_Store
+
+# local tooling, not part of the project
 litellm/
 .claude/
+
+# working files of the design agent
+design/
+
+# third-party material that is not redistributed:
+# manufacturer CAD (inputs/cad/SOURCES.md) and the SAE rulebook PDF (download it from fsaeonline.com)
+inputs/cad/
+inputs/rules/
