@@ -91,6 +91,26 @@ def test_untagged_member_attribute_only():
     assert "neither fsae.member nor fsae.ref" in problems(fb)
 
 
+def test_layout_bodies_are_left_to_the_layout_export():
+    fb = base()
+    body = fusion.BRepBody()
+    fb.sketches[0].curves.append(body)
+    for k, v in dict(layout="box", role="pedalBox", note="pedals").items():
+        body.attributes.add("fsae", k, v)
+    tag([line(fb, (0, 0, 0), (500, 0, 0))])
+    text, _ = export_text(fusion_adapter.collect(fb.design), exported_at=STAMP)
+    assert '"members"' in text and "pedalBox" not in text
+
+
+def test_layout_tag_does_not_hide_a_member_tag():
+    fb = base()
+    body = fusion.BRepBody()
+    fb.sketches[0].curves.append(body)
+    tag([body], layout="box")
+    tag([line(fb, (0, 0, 0), (500, 0, 0))], member="T2")
+    assert "tagged fsae.member but it is a adsk::fusion::BRepBody" in problems(fb)
+
+
 def test_tagged_body_instead_of_curve():
     fb = base()
     body = fusion.BRepBody()

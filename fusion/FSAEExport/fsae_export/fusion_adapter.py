@@ -81,7 +81,7 @@ def read_entity(entity, attrs: Dict[str, str], root) -> RawEntity:
 
 
 def collect(design) -> RawDesign:
-    """Gather every entity carrying `fsae` attributes, plus design-level attributes."""
+    """Gather every entity carrying `fsae` attributes (except layout bodies), plus design-level attributes."""
     root = design.rootComponent
     by_token: Dict[str, Tuple[object, Dict[str, str]]] = {}
     orphans: List[str] = []
@@ -95,7 +95,11 @@ def collect(design) -> RawDesign:
         token = parent.entityToken
         by_token.setdefault(token, (parent, {}))[1][attr.name] = attr.value
     design_attrs = {a.name: a.value for a in design.attributes.itemsByGroup(C.GROUP)}
-    entities = [read_entity(ent, attrs, root) for ent, attrs in by_token.values()]
+    # Component layout bodies (tag fsae.layout) belong to layout_export, so the frame and the
+    # layout can share one document. An entity that also carries fsae.member or fsae.ref is
+    # still read, so a mixed-up tag is reported rather than skipped.
+    entities = [read_entity(ent, attrs, root) for ent, attrs in by_token.values()
+                if "layout" not in attrs or "member" in attrs or "ref" in attrs]
     try:
         document = design.parentDocument.name
     except Exception:
