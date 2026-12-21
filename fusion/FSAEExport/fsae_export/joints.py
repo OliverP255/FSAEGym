@@ -22,7 +22,7 @@ from typing import Dict, List, Optional, Tuple
 
 from . import contract as C
 from . import geometry as G
-from .model import Design, Member, Segment
+from .model import Design, Member
 
 
 @dataclass

@@ -1,15 +1,16 @@
+"""Every export, the sample and the reference design match `schema/design.schema.json`,
+and the Fusion self-test runs end to end on the `adsk` stand-in."""
+
 import json
 import os
 import subprocess
 import sys
-from decimal import Decimal
 
 import jsonschema
 import pytest
 
 import framegen
 from helpers import export
-from jsontext import load
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SCHEMA = json.load(open(os.path.join(ROOT, "schema", "design.schema.json")))

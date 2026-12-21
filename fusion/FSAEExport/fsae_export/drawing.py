@@ -39,7 +39,7 @@ import adsk.fusion  # type: ignore
 
 from . import contract as C
 from . import tagging
-from .tubeplan import Arc, DrawError, Line, TubePlan, in_plane_axis, plan_circle, plan_tube
+from .tubeplan import Arc, DrawError, TubePlan, in_plane_axis, plan_circle, plan_tube
 
 CM_PER_MM = 0.1
 VERIFY_TOL_MM = 1e-5

@@ -1,7 +1,6 @@
 """draw_tube / draw_steering_wheel / draw_wheel against the stand-in Fusion API,
 under each placement behaviour real Fusion might show."""
 
-import importlib.util
 import json
 import math
 import os

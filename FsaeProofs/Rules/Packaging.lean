@@ -1,7 +1,9 @@
 import FsaeProofs.Rules.Cockpit
 
 /-!
-# T.1.8, T.2.8, T.5.2, IC.2.2, IC.9.4.2, V.3.1.1: statements and proofs
+# Packaging: firewall, head restraint, chain guard, air intake height, wheel travel
+
+T.1.8, T.2.8, T.5.2, IC.2.2, IC.9.4.2 and V.3.1.1: statements and proofs.
 
 T.1.8 is stated over ℝ: every fore-aft line of sight from the driver region to a
 hazardous part, through their yz overlap, meets a firewall panel's box. Only
@@ -10,25 +12,6 @@ The others compare dimensions of tagged boxes with the rule's numbers.
 -/
 
 namespace Fsae
-
-/-- `if P then yes else if Q then no else unknown` decides `P` when `Q` rules `P` out. -/
-theorem Decides.tri3 {P Q : Prop} [Decidable P] [Decidable Q] (hq : Q → ¬P) :
-    Decides (if decide P then Tri.yes else if decide Q then Tri.no else Tri.unknown) P := by
-  by_cases hp : P
-  · simp only [decide_eq_true hp, ↓reduceIte]; exact ⟨fun _ => hp, (fun e => nomatch e)⟩
-  · by_cases hqq : Q
-    · simp only [decide_eq_false hp, decide_eq_true hqq, Bool.false_eq_true, ↓reduceIte]
-      exact ⟨(fun e => nomatch e), fun _ => hp⟩
-    · simp only [decide_eq_false hp, decide_eq_false hqq, Bool.false_eq_true, ↓reduceIte]
-      exact Decides.unknown _
-
-theorem Decides.yesOr {P : Prop} [Decidable P] :
-    Decides (if decide P then Tri.yes else Tri.unknown) P := by
-  by_cases hp : P
-  · simp only [decide_eq_true hp, ↓reduceIte]; exact ⟨fun _ => hp, (fun e => nomatch e)⟩
-  · simp only [decide_eq_false hp, Bool.false_eq_true, ↓reduceIte]; exact Decides.unknown _
-
-theorem onlyYes_eq_yes {t : Tri} (h : t.onlyYes = .yes) : t = .yes := by cases t <;> simp_all [Tri.onlyYes]
 
 /-! ## V.3.1.1 -/
 

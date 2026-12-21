@@ -1,3 +1,6 @@
+"""Shared pytest setup: puts the exporter, the `adsk` stand-in and the test helpers on the
+import path, and provides the `lean` fixture that runs the Lean parser on a design text."""
+
 import os
 import subprocess
 import sys

@@ -9,7 +9,6 @@ E-STEER 28 deg: maximum road wheel steer. Full lock is checked for the tyre's pl
 against the frame tubes and the layout's parts (V.3.2.4.a; the stops are on the rack, V.3.2.4.b).
 Left side shown; the right mirrors. Every offset is ESTIMATE (no rack or upright CAD in inputs/).
 """
-import json
 import math
 import os
 import sys

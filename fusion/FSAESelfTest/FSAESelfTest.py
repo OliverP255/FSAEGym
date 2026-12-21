@@ -45,7 +45,7 @@ TOL = 1e-6  # mm; Fusion computes fillet tangent points in floating point
 
 
 def build(app):
-    doc = app.documents.add(adsk.core.DocumentTypes.FusionDesignDocumentType)
+    app.documents.add(adsk.core.DocumentTypes.FusionDesignDocumentType)
     design = adsk.fusion.Design.cast(app.activeProduct)
     root = design.rootComponent
     P = adsk.core.Point3D.create

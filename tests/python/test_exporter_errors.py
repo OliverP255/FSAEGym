@@ -4,7 +4,7 @@ message that says what to fix. Nothing is written when any problem exists."""
 import pytest
 
 import framegen
-from adsk import core, fusion
+from adsk import fusion
 from fsae_export import fusion_adapter, tagging
 from fsae_export.core import ExportError, export_text
 from helpers import STAMP

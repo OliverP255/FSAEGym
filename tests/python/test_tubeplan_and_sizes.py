@@ -8,7 +8,7 @@ from decimal import Decimal, getcontext
 import pytest
 
 from fsae_export import contract as C
-from fsae_export.tubeplan import Arc, DrawError, Line, plan_circle, plan_tube
+from fsae_export.tubeplan import DrawError, Line, plan_circle, plan_tube
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 

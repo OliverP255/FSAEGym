@@ -7,7 +7,6 @@ centimetres (with the float noise of the mm -> cm conversion), carrying the
 attributes build() writes (layout.body_tags()).
 """
 
-import copy
 import importlib.util
 import json
 import os

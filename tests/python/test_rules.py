@@ -6,7 +6,6 @@ names the rules that must change verdict; every other rule must keep the
 reference frame's verdict.
 """
 
-import importlib.util
 import json
 import math
 import os

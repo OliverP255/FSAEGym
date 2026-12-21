@@ -36,3 +36,11 @@ import Fsae.Rules.Aero
 import Fsae.Rules.Shutdown
 import Fsae.Rules.Fluids
 import Fsae.Rules.Exhaust
+
+/-!
+# Fsae: the checker
+
+What runs: the strict JSON parsers for the frame (`design.json`) and the car layout
+(`layout.json`), exact geometry over ℚ, every rule check, the rule catalogue with the
+verbatim rule text, and the report. No Mathlib. `FsaeProofs` proves each check right.
+-/

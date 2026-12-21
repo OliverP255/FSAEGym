@@ -1,3 +1,6 @@
+"""Unit conversion and decimal formatting: centimetres from Fusion become exact millimetre
+decimals, and malformed numbers are rejected."""
+
 import math
 import random
 from decimal import Decimal

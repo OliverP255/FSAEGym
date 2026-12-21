@@ -47,6 +47,27 @@ theorem Decides.onlyYes {t : Tri} {P : Prop} (h : Decides t P) : Decides t.onlyY
   | no => exact Decides.unknown P
   | unknown => exact Decides.unknown P
 
+/-- `if P then yes else if Q then no else unknown` decides `P` when `Q` rules `P` out. -/
+theorem Decides.tri3 {P Q : Prop} [Decidable P] [Decidable Q] (hq : Q → ¬P) :
+    Decides (if decide P then Tri.yes else if decide Q then Tri.no else Tri.unknown) P := by
+  by_cases hp : P
+  · simp only [decide_eq_true hp, ↓reduceIte]; exact ⟨fun _ => hp, (fun e => nomatch e)⟩
+  · by_cases hqq : Q
+    · simp only [decide_eq_false hp, decide_eq_true hqq, Bool.false_eq_true, ↓reduceIte]
+      exact ⟨(fun e => nomatch e), fun _ => hp⟩
+    · simp only [decide_eq_false hp, decide_eq_false hqq, Bool.false_eq_true, ↓reduceIte]
+      exact Decides.unknown _
+
+/-- `if P then yes else unknown` decides `P`: only passes are claimed. -/
+theorem Decides.yesOr {P : Prop} [Decidable P] :
+    Decides (if decide P then Tri.yes else Tri.unknown) P := by
+  by_cases hp : P
+  · simp only [decide_eq_true hp, ↓reduceIte]; exact ⟨fun _ => hp, (fun e => nomatch e)⟩
+  · simp only [decide_eq_false hp, Bool.false_eq_true, ↓reduceIte]; exact Decides.unknown _
+
+/-- A check made `onlyYes` that answers `yes` answered `yes` before. -/
+theorem onlyYes_eq_yes {t : Tri} (h : t.onlyYes = .yes) : t = .yes := by cases t <;> simp_all [Tri.onlyYes]
+
 /-- On side `sd` as a real statement. -/
 def Side.hasP (sd : Side) (p : Vec3) : Prop := sd.has p = true
 

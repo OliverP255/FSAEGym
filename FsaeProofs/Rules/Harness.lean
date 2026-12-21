@@ -1,4 +1,4 @@
-import FsaeProofs.Rules.NewChecks
+import FsaeProofs.Rules.Packaging
 import FsaeProofs.Bridge.Angle
 
 /-!

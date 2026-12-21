@@ -87,7 +87,6 @@ class FrameBuilder:
             return reverse[i] if i < len(reverse) else False
 
         start = self.point(sk, tuple(vertices[0]))
-        start_mm = tuple(vertices[0])
         for i in range(1, len(vertices) - 1):
             a, p, b = tuple(vertices[i - 1]), tuple(vertices[i]), tuple(vertices[i + 1])
             d1, d2 = unit(sub(a, p)), unit(sub(b, p))
@@ -96,7 +95,7 @@ class FrameBuilder:
                 end = self.point(sk, p)
                 curves.append(self._line(sk, start, end, rev(k)))
                 k += 1
-                start, start_mm = end, p
+                start = end
                 continue
             half = math.acos(max(-1.0, min(1.0, c))) / 2  # half the angle between the legs
             t = radius / math.tan(half)
@@ -110,7 +109,7 @@ class FrameBuilder:
             k += 1
             curves.append(self._arc(sk, centre, n, p1, p2, sweep, rev(k)))
             k += 1
-            start, start_mm = p2, t2
+            start = p2
         end = self.point(sk, tuple(vertices[-1]))
         curves.append(self._line(sk, start, end, rev(k)))
         tagging.tag_member(curves, member, role, material, shape, od, wall)

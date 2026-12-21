@@ -1,7 +1,6 @@
 """F.6.2.3.a-c (Front Bulkhead supports), F.6.3.5, F.6.5.2 and F.5.2.3 on the
 reference frame and variants that move one support member or bend one tube."""
 
-import pytest
 
 import refframe
 from test_rules import checker, rule, statuses  # noqa: F401  (fixture)

@@ -14,7 +14,6 @@ pushrods, rockers and toe links are not placed yet.
 
 No rule here is checked: V.3.1.1 (50 mm usable travel) and V.3.2 are not formalised.
 """
-import json
 import math
 import os
 import sys

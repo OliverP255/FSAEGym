@@ -16,7 +16,7 @@ import FsaeProofs.Rules.LayoutFrame
 import FsaeProofs.Rules.Cockpit
 import FsaeProofs.Rules.Envelope
 import FsaeProofs.Rules.Seat
-import FsaeProofs.Rules.NewChecks
+import FsaeProofs.Rules.Packaging
 import FsaeProofs.Rules.Harness
 import FsaeProofs.Rules.Brakes
 import FsaeProofs.Rules.Fuel
@@ -35,3 +35,11 @@ import FsaeProofs.Rules.Fluids
 import FsaeProofs.Rules.Exhaust
 import FsaeProofs.Idealise
 import FsaeProofs.Verified
+
+/-!
+# FsaeProofs: every check decides its rule
+
+For each check in `Fsae`, the rule as a statement over ℝ (`Spec`) and a proof that the
+check decides it (`Decides`): `yes` implies the statement, `no` its negation.
+`FsaeProofs.Verified` ties the proved list to the lists the commands run, by `rfl`.
+-/

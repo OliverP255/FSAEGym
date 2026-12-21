@@ -2,7 +2,7 @@ import Fsae
 import Fsae.Layout
 
 /-!
-`layout-check FILE [--frame DESIGN] [--suspension SUSP] [--json] [--all] [--strict]`
+`layout-check FILE [--frame DESIGN] [--suspension SUSP] [--circuit CIRCUIT] [--json] [--all] [--strict]`
 
 Parses a car layout (`layout.json`, format `fsae-car-layout`) and reports the
 rules that can be checked before the frame exists (`Fsae.layoutChecks`),

@@ -3443,13 +3443,13 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 138,
-    "file": "FsaeProofs/Rules/NewChecks.lean",
+    "endLine": 121,
+    "file": "FsaeProofs/Rules/Packaging.lean",
     "kind": "def",
-    "line": 135,
+    "line": 118,
     "name": "Fsae.T_1_8.Spec",
     "source": "def T_1_8.Spec (d : Design) : Prop :=\n  match driverRegion d with\n  | none => True\n  | some dr => ∀ h ∈ d.parts.filter (fun p => hazardousRoles.contains p.role), BlockedP d dr h",
-    "startLine": 135
+    "startLine": 118
    },
    "specArgs": "",
    "theorem": {
@@ -3459,12 +3459,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 202,
-    "file": "FsaeProofs/Rules/NewChecks.lean",
+    "endLine": 185,
+    "file": "FsaeProofs/Rules/Packaging.lean",
     "kind": "theorem",
-    "line": 184,
+    "line": 167,
     "name": "Fsae.T_1_8.decides",
-    "startLine": 184
+    "startLine": 167
    },
    "via": null
   },
@@ -3479,13 +3479,13 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 76,
-    "file": "FsaeProofs/Rules/NewChecks.lean",
+    "endLine": 59,
+    "file": "FsaeProofs/Rules/Packaging.lean",
     "kind": "def",
-    "line": 73,
+    "line": 56,
     "name": "Fsae.T_2_8.Spec",
     "source": "def T_2_8.Spec (d : Design) : Prop :=\n  match d.driverTemplate with\n  | none => True\n  | some tmpl => ∀ hr ∈ partsWith d .headRestraint, HeadRestraintP tmpl hr",
-    "startLine": 73
+    "startLine": 56
    },
    "specArgs": "",
    "theorem": {
@@ -3495,12 +3495,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 90,
-    "file": "FsaeProofs/Rules/NewChecks.lean",
+    "endLine": 73,
+    "file": "FsaeProofs/Rules/Packaging.lean",
     "kind": "theorem",
-    "line": 78,
+    "line": 61,
     "name": "Fsae.T_2_8.decides",
-    "startLine": 78
+    "startLine": 61
    },
    "via": null
   },
@@ -3515,13 +3515,13 @@
      "propext"
     ],
     "doc": "The guard covers the chain from sprocket to sprocket (T.5.2.2.b), reaches no higher\nthan the lowest sprocket point at its bottom (T.5.2.2.c), is at least three chain widths\nwide (T.5.2.7.b) and is centred on the chain plane (T.5.2.7.c).",
-    "endLine": 107,
-    "file": "FsaeProofs/Rules/NewChecks.lean",
+    "endLine": 90,
+    "file": "FsaeProofs/Rules/Packaging.lean",
     "kind": "def",
-    "line": 104,
+    "line": 87,
     "name": "Fsae.T_5_2.Spec",
     "source": "/-- The guard covers the chain from sprocket to sprocket (T.5.2.2.b), reaches no higher\nthan the lowest sprocket point at its bottom (T.5.2.2.c), is at least three chain widths\nwide (T.5.2.7.b) and is centred on the chain plane (T.5.2.7.c). -/\ndef T_5_2.Spec (d : Design) : Prop :=\n  match d.chain with\n  | none => True\n  | some ch => ∀ g ∈ partsWith d .chainGuard, ChainGuardP ch g",
-    "startLine": 101
+    "startLine": 84
    },
    "specArgs": "",
    "theorem": {
@@ -3531,12 +3531,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 123,
-    "file": "FsaeProofs/Rules/NewChecks.lean",
+    "endLine": 106,
+    "file": "FsaeProofs/Rules/Packaging.lean",
     "kind": "theorem",
-    "line": 109,
+    "line": 92,
     "name": "Fsae.T_5_2.decides",
-    "startLine": 109
+    "startLine": 92
    },
    "via": null
   },
@@ -3550,13 +3550,13 @@
      "propext"
     ],
     "doc": "Every intake part is entirely at or above 350 mm, so IC.2.2.2's shielding does not apply.",
-    "endLine": 47,
-    "file": "FsaeProofs/Rules/NewChecks.lean",
+    "endLine": 30,
+    "file": "FsaeProofs/Rules/Packaging.lean",
     "kind": "def",
-    "line": 47,
+    "line": 30,
     "name": "Fsae.IC_2_2_2.Spec",
     "source": "/-- Every intake part is entirely at or above 350 mm, so IC.2.2.2's shielding does not apply. -/\ndef IC_2_2_2.Spec (d : Design) : Prop := ∀ p ∈ partsWith d .airIntake, p.min.z ≥ (350 : ℚ)",
-    "startLine": 46
+    "startLine": 29
    },
    "specArgs": "",
    "theorem": {
@@ -3566,12 +3566,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 54,
-    "file": "FsaeProofs/Rules/NewChecks.lean",
+    "endLine": 37,
+    "file": "FsaeProofs/Rules/Packaging.lean",
     "kind": "theorem",
-    "line": 49,
+    "line": 32,
     "name": "Fsae.IC_2_2_2.decides",
-    "startLine": 49
+    "startLine": 32
    },
    "via": null
   },
@@ -3582,13 +3582,13 @@
    "spec": {
     "axioms": [],
     "doc": "",
-    "endLine": 58,
-    "file": "FsaeProofs/Rules/NewChecks.lean",
+    "endLine": 41,
+    "file": "FsaeProofs/Rules/Packaging.lean",
     "kind": "def",
-    "line": 58,
+    "line": 41,
     "name": "Fsae.IC_9_4_2.Spec",
     "source": "def IC_9_4_2.Spec (_ : Design) : Prop := True",
-    "startLine": 58
+    "startLine": 41
    },
    "specArgs": "",
    "theorem": {
@@ -3598,12 +3598,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 60,
-    "file": "FsaeProofs/Rules/NewChecks.lean",
+    "endLine": 43,
+    "file": "FsaeProofs/Rules/Packaging.lean",
     "kind": "theorem",
-    "line": 60,
+    "line": 43,
     "name": "Fsae.IC_9_4_2.decides",
-    "startLine": 60
+    "startLine": 43
    },
    "via": null
   },
@@ -3618,13 +3618,13 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 35,
-    "file": "FsaeProofs/Rules/NewChecks.lean",
+    "endLine": 18,
+    "file": "FsaeProofs/Rules/Packaging.lean",
     "kind": "def",
-    "line": 35,
+    "line": 18,
     "name": "Fsae.V_3_1_1.Spec",
     "source": "def V_3_1_1.Spec (d : Design) : Prop := ∀ wt ∈ d.wheelTravel, wt.bump - wt.droop ≥ 50",
-    "startLine": 35
+    "startLine": 18
    },
    "specArgs": "",
    "theorem": {
@@ -3634,12 +3634,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 42,
-    "file": "FsaeProofs/Rules/NewChecks.lean",
+    "endLine": 25,
+    "file": "FsaeProofs/Rules/Packaging.lean",
     "kind": "theorem",
-    "line": 37,
+    "line": 20,
     "name": "Fsae.V_3_1_1.decides",
-    "startLine": 37
+    "startLine": 20
    },
    "via": null
   },
@@ -6688,5 +6688,5 @@
  ],
  "lean": "4.35.0",
  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
- "sourceDigest": "a8df5addeaa4c35e0b40f7484e7d0eafa8687565bdd3614820585a8dff8840bc"
+ "sourceDigest": "0fdccd998ba42a159264f6f9c58f0c652b714f70275b79fa8afc03c65ab267dc"
 }

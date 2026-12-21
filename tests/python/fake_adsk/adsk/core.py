@@ -1,3 +1,6 @@
+"""Stand-in for `adsk.core`: points, vectors, matrices, attributes and the application
+object, with switches (`BEHAVIOUR`) for where real Fusion's behaviour is uncertain."""
+
 import itertools
 import math
 
