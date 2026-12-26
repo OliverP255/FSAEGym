@@ -10,16 +10,16 @@ A Formula SAE 2027 internal-combustion car for a USD 20,000 parts budget. This p
 
 | | value | from |
 |---|---|---|
-| parts cost | USD 19,989.98 of 20,000, with USD 1,816 of contingency unspent | `parts-selection/` |
-| mass without driver | 240.5 kg (target 230) | `car-frame/mass.py` |
-| with a 95 kg driver | 335.5 kg, 52.1% on the rear axle, CG 325 mm high | `car-frame/mass.py` |
+| parts cost | USD 19,993.86 of 20,000, with USD 1,816 of contingency unspent | `parts-selection/` |
+| mass without driver | 240.9 kg (target 230) | `car-frame/mass.py` |
+| with a 95 kg driver | 335.9 kg, 52.1% on the rear axle, CG 326 mm high | `car-frame/mass.py` |
 | wheelbase, track | 1840 mm; 1160 mm front, 1120 mm rear | `car-layout/` |
 | frame | 55 steel tubes, 32.6 kg, about 1150 N m/deg in torsion | `car-frame/` |
 | engine | Honda CBR600RR, 599 cc, 20 mm restrictor, chain drive to a TRE MK2 Quaife ATB differential | `parts-selection/`, `car-layout/` |
 
 ## Systems
 
-**Frame.** 25.4 mm steel tube in three walls: 2.413 mm hoops and shoulder harness bar, 1.651 mm bulkhead and side impact, 1.245 mm elsewhere. The Anti Intrusion Plate is 2 mm steel, welded; the standard honeycomb attenuator is bonded to it, with a bulkhead diagonal.
+**Frame.** 25.4 mm steel tube in three walls: 2.413 mm hoops, shoulder harness bar and head restraint struts, 1.651 mm bulkhead and side impact, 1.245 mm elsewhere. The Anti Intrusion Plate is 2 mm steel, welded; the standard honeycomb attenuator is bonded to it, with a bulkhead diagonal.
 
 **Suspension.** Double wishbones with pushrods and rockers, 56 mm of wheel travel. Roll centres 37 mm front and 69 mm rear. The dampers' 550 lb/in springs at a 0.5 motion ratio give 23 to 24 N/mm at the wheel and 2.9 Hz. All links are 5/8 x 0.049 in tube with 3/8 in rod ends in double shear; the lowest safety factor is 3.4, with loads 1.3 times the 1.4 g and 3 g bump cases (`car-systems/link_loads.py`).
 

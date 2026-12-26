@@ -5,7 +5,8 @@
 layout-check follows fore-aft lines only. Here random straight lines join points on the driver (below 100 mm above the
 helmet's bottom, T.1.8.2) to points on the surface of each
 listed part, and on the fuel, coolant and vent lines of car-systems/systems.json; a line is blocked by a firewall or floor box.
-It is a sampling check, not a proof. The driver is boxes round the 95th percentile template, 400 mm wide (ESTIMATE).
+It is a sampling check, not a proof. The driver is drawn round the 95th percentile template: trunk and legs 400 mm wide,
+shoulders and arms 520 mm, helmet 300 mm (ESTIMATE).
 """
 import json
 import os
@@ -36,8 +37,13 @@ def main():
     torso = np.c_[hx + t * (sx - hx), t * 0, hz + t * (sz - hz)] + rng.uniform((-100, -200, -100), (100, 200, 100), (N, 3))
     neck = np.c_[sx + t * (dx - sx), t * 0, sz + t * (top - sz)] + rng.uniform((-100, -150, 0), (100, 150, 0), (N, 3))
     legs = np.c_[hx + t * 915, t * 0, hz + t * 40] + rng.uniform((-50, -200, -60), (0, 200, 200), (N, 3))
-    driver = np.vstack([torso, neck, legs])
-    driver = driver[(driver[:, 2] <= top) & (driver[:, 2] >= 50) & (driver[:, 0] > 177)]   # ahead of the seat back firewall
+    (wx, _, wz) = lay["points"]["steering wheel centre"]["at"]
+    arms = np.c_[sx + t * (wx - sx), t * 0, sz + t * (wz - sz)] + rng.uniform((-60, -260, -130), (60, 260, 80), (N, 3))
+    helmet = np.array([dx, 0.0, dz]) + rng.uniform((-150, -150, -150), (150, 150, 150), (N, 3))
+    helmet = helmet[(helmet[:, 0] - dx) ** 2 + (helmet[:, 2] - dz) ** 2 <= 150 ** 2]
+    driver = np.vstack([torso, neck, legs, arms, helmet])
+    # in the compartment: ahead of the seat back firewall, or above the shelf behind it; inside the frame's width
+    driver = driver[(driver[:, 2] <= top) & (driver[:, 2] >= 50) & ((driver[:, 0] > 177) | (driver[:, 2] > 412))]
     walls = [(np.array(b["min"], float), np.array(b["max"], float)) for b in lay["boxes"].values() if b["role"] in ("firewall", "floorCloseout")]
     parts = {}
     for name, b in lay["boxes"].items():

@@ -455,7 +455,7 @@
    "max": [
     -20,
     290,
-    850
+    691
    ],
    "role": "firewall",
    "note": "1.0 mm aluminium (ESTIMATE; T.1.8.3, T.1.8.4 if the battery is lithium); behind the Main Hoop: engine, oil, coolant and the intake fuel rail; top from the T.1.8.2 sight lines; bottom edge sealed to the floor closeout"
@@ -1195,6 +1195,34 @@
    "material": "aluminum",
    "construction": "solid",
    "note": "1.0 mm aluminium (ESTIMATE; T.1.8.3, T.1.8.4 if the battery is lithium); below the filler neck run, just above the upper side impact tube"
+  },
+  "firewall upper return": {
+   "min": [
+    -49,
+    -290,
+    690
+   ],
+   "max": [
+    -21,
+    330,
+    691
+   ],
+   "role": "firewall",
+   "note": "1.0 mm aluminium (ESTIMATE; T.1.8.3, T.1.8.4 if the battery is lithium); steps the firewall back below the shoulder harness bar, over the engine bay and behind the wing"
+  },
+  "firewall upper": {
+   "min": [
+    -49,
+    -290,
+    691
+   ],
+   "max": [
+    -48,
+    330,
+    810
+   ],
+   "role": "firewall",
+   "note": "1.0 mm aluminium (ESTIMATE; T.1.8.3, T.1.8.4 if the battery is lithium); top strip, set back so that it is more than 25 mm from the head restraint and its struts (T.2.8.4); top from the T.1.8.2 sight lines"
   }
  },
  "points": {

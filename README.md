@@ -47,8 +47,8 @@ Every rule in scope appears in every report with a status, so nothing is silentl
 ## The reference car
 
 An internal-combustion car for a USD 20,000 budget: a 55-tube steel frame, a layout of
-77 components and 17 points, a low-voltage shutdown circuit, suspension, lines, wiring and fasteners, and a
-47-line parts list totalling USD 19,989.98. Its results:
+79 components and 17 points, a low-voltage shutdown circuit, suspension, lines, wiring and fasteners, and a
+47-line parts list totalling USD 19,993.86. Its results:
 
 | checker | pass | fail | needs evidence |
 |---|---|---|---|

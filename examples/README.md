@@ -11,7 +11,7 @@ The folders follow the order the car was designed in:
 
 | step | folder | what | checked by |
 |---|---|---|---|
-| 1 | [`parts-selection/`](parts-selection/) | check every catalogue part against the rules about parts, then choose a tier per category to fit the budget (`usd-20000/parts_list.csv`, USD 19,989.98) | `check_parts.py` |
+| 1 | [`parts-selection/`](parts-selection/) | check every catalogue part against the rules about parts, then choose a tier per category to fit the budget (`usd-20000/parts_list.csv`, USD 19,993.86) | `check_parts.py` |
 | 2 | [`car-layout/`](car-layout/) | place the wheels, driver template and every component as a tagged box or point, in Fusion (`layout.json`) | `layout-check` |
 | 3 | [`car-frame/`](car-frame/) | the 4130 tube frame drawn around the layout (`design.json`), suspension, steering, brakes and mass | `fsae-check`, `layout-check --frame --suspension` |
 | 4 | [`electrical/`](electrical/) | the low-voltage shutdown circuit as a netlist (`circuit.json`) | `layout-check --circuit` |

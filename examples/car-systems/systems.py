@@ -236,7 +236,7 @@ def specs():
                      antiSubmarineTube="ASB_X", antiSubmarineBeltCanTouchGround=False, touchesSeatOrStructure=False, seatOpeningsRolled=True, webbingWidthMm=76.0),
         headRestraint=dict(foam="CONFOR CF45", foamThicknessMm=50.0, widthMm=200.0, heightMm=300.0, nearVertical=True, helmetGapMm=12.6, contactToEdgeMm=90.0,
                            coverInspectionHoleMm=20.0, itemsAttached=False, clearanceToItemsMm=30.0, attachments=["top", "bottom"],
-                           lateralLoadEccentricityMm=90.0, struts=dict(count=2, members=["HRS_L", "HRS_R"], odMm=25.4, wallMm=1.651, spanMm=524.6, y=[150.0, -150.0], fromZ=732.7, toZ=1257.3, material="4130 steel"),
+                           lateralLoadEccentricityMm=90.0, struts=dict(count=2, members=["HRS_L", "HRS_R"], odMm=25.4, wallMm=2.413, spanMm=524.6, y=[150.0, -150.0], fromZ=732.7, toZ=1257.3, material="4130 steel"),
                            plate=dict(material="6061-T6", thicknessMm=3.0, spanMm=300.0, heightMm=300.0),
                            designLoadRearwardN=900.0, designLoadLateralN=300.0),
         rollBarPadding=dict(specification="SFI 45.1", thicknessMm=13.0, covers=["MH", "MHB_L", "MHB_R", "head restraint struts"]),
