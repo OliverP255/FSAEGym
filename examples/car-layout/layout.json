@@ -25,7 +25,7 @@
   },
   "RL": {
    "center": [
-    -730,
+    -680,
     560,
     205.5
    ],
@@ -34,7 +34,7 @@
   },
   "RR": {
    "center": [
-    -730,
+    -680,
     -560,
     205.5
    ],
@@ -45,17 +45,17 @@
  "boxes": {
   "engine CBR600RR": {
    "min": [
-    -580,
-    -215,
-    90
+    -549,
+    -243,
+    60
    ],
    "max": [
-    -150,
-    215,
-    640
+    -60,
+    219,
+    535
    ],
    "role": "engine",
-   "note": "engines.csv size 430 x 430 x 550 (estimate there); position: layout choice, 150 mm behind the Main Hoop to leave room for the forward-facing exhaust headers; sump z 90 ESTIMATE"
+   "note": "envelope of the CBR600RR solid model (inputs/cad/engine_cbr600rr) without its airbox and throttle bodies, stock sump cut flat to z 60 (modified sump, parts list). GrabCAD community model, not the bought unit: measure before manufacture. Cylinder centreline y 0, crankshaft (-325, z 231)"
   },
   "fuel tank": {
    "min": [
@@ -102,17 +102,17 @@
   },
   "differential TRE MK2": {
    "min": [
-    -810,
+    -760,
     -90,
     125.5
    ],
    "max": [
-    -650,
-    90,
+    -600,
+    78,
     285.5
    ],
    "role": "other",
-   "note": "ESTIMATE 160 mm housing on the rear axle"
+   "note": "ESTIMATE 160 mm housing on the rear axle; covers the Quaife ATB model body (156 mm flange, inputs/cad/differential_quaife); sprocket flange on the chain plane y 109, inside the chain guard"
   },
   "seat Kirkey 16": {
    "min": [
@@ -190,12 +190,12 @@
   },
   "exhaust silencer (right)": {
    "min": [
-    -750,
+    -700,
     -410,
     300
    ],
    "max": [
-    -410,
+    -360,
     -310,
     420
    ],
@@ -235,31 +235,31 @@
   "master cylinder (front brakes)": {
    "min": [
     1480,
-    15,
-    200
+    12.75,
+    181.9
    ],
    "max": [
     1610,
-    55,
-    240
+    57.25,
+    258.1
    ],
    "role": "brakeMasterCylinder",
-   "note": "Wilwood compact remote 0.625 in (components.csv); size ESTIMATE 130 x 40 x 40; ahead of the pedals, 30 mm clear",
+   "note": "Wilwood compact remote 0.625 in (components.csv); 44.5 x 76.2 mm flange, 85.3 mm body from the Wilwood 260-10371 model (inputs/cad/master_cylinder), pushrod cut to 45 mm; ahead of the pedals, 30 mm clear",
    "circuit": "front"
   },
   "master cylinder (rear brakes)": {
    "min": [
     1480,
-    -55,
-    200
+    -57.25,
+    181.9
    ],
    "max": [
     1610,
-    -15,
-    240
+    -12.75,
+    258.1
    ],
    "role": "brakeMasterCylinder",
-   "note": "Wilwood compact remote 0.625 in (components.csv); size ESTIMATE 130 x 40 x 40; ahead of the pedals, 30 mm clear",
+   "note": "Wilwood compact remote 0.625 in (components.csv); 44.5 x 76.2 mm flange, 85.3 mm body from the Wilwood 260-10371 model (inputs/cad/master_cylinder), pushrod cut to 45 mm; ahead of the pedals, 30 mm clear",
    "circuit": "rear"
   },
   "brake fluid reservoir (front)": {
@@ -294,26 +294,26 @@
   },
   "damper RL": {
    "min": [
-    -655,
+    -609.35,
     33.5,
-    423.650301
+    419.300301
    ],
    "max": [
-    -605,
+    -550.65,
     255,
-    473.650301
+    478.000301
    ],
    "role": "other",
-   "note": "DNM 200 mm coil-over (components.csv); rear; motion ratio 0.93; size ESTIMATE"
+   "note": "DNM Burner RCP-2S 200 mm coil-over (components.csv); rear, motion ratio 0.93; body envelope 58.7 mm diameter from the 210 mm model (inputs/cad/damper_dnm_rcp2s); reservoir is its own box"
   },
   "rocker RL": {
    "min": [
-    -642,
+    -592,
     218,
     363
    ],
    "max": [
-    -618,
+    -568,
     281.645819,
     460.650301
    ],
@@ -322,26 +322,26 @@
   },
   "damper RR": {
    "min": [
-    -655,
+    -609.35,
     -255,
-    423.650301
+    419.300301
    ],
    "max": [
-    -605,
+    -550.65,
     -33.5,
-    473.650301
+    478.000301
    ],
    "role": "other",
-   "note": "DNM 200 mm coil-over (components.csv); rear; motion ratio 0.93; size ESTIMATE"
+   "note": "DNM Burner RCP-2S 200 mm coil-over (components.csv); rear, motion ratio 0.93; body envelope 58.7 mm diameter from the 210 mm model (inputs/cad/damper_dnm_rcp2s); reservoir is its own box"
   },
   "rocker RR": {
    "min": [
-    -642,
+    -592,
     -281.645819,
     363
    ],
    "max": [
-    -618,
+    -568,
     -218,
     460.650301
    ],
@@ -351,16 +351,16 @@
   "damper FL": {
    "min": [
     988.5,
-    257.086662,
-    391.8919
+    252.736662,
+    387.5419
    ],
    "max": [
     1210,
-    307.086662,
-    441.8919
+    311.436662,
+    446.2419
    ],
    "role": "other",
-   "note": "DNM 200 mm coil-over (components.csv); front, fore-aft above the bulkhead upper support; motion ratio 0.94; size ESTIMATE"
+   "note": "DNM Burner RCP-2S 200 mm coil-over (components.csv); front, motion ratio 0.94; body envelope 58.7 mm diameter from the 210 mm model (inputs/cad/damper_dnm_rcp2s); reservoir is its own box"
   },
   "rocker FL": {
    "min": [
@@ -379,16 +379,16 @@
   "damper FR": {
    "min": [
     988.5,
-    -307.086662,
-    391.8919
+    -311.436662,
+    387.5419
    ],
    "max": [
     1210,
-    -257.086662,
-    441.8919
+    -252.736662,
+    446.2419
    ],
    "role": "other",
-   "note": "DNM 200 mm coil-over (components.csv); front, fore-aft above the bulkhead upper support; motion ratio 0.94; size ESTIMATE"
+   "note": "DNM Burner RCP-2S 200 mm coil-over (components.csv); front, motion ratio 0.94; body envelope 58.7 mm diameter from the 210 mm model (inputs/cad/damper_dnm_rcp2s); reservoir is its own box"
   },
   "rocker FR": {
    "min": [
@@ -476,19 +476,19 @@
   },
   "chain guard": {
    "min": [
-    -840,
-    95,
-    95
+    -799,
+    79,
+    87
    ],
    "max": [
-    -485,
-    155,
-    316
+    -393,
+    139,
+    324
    ],
    "role": "chainGuard",
    "material": "steel",
    "construction": "solid",
-   "note": "2.66 mm steel (T.5.2.7.a), 60 mm wide >= 3 x the 520 chain (ESTIMATE 17 mm), centred on the chain plane y 125; drive (ESTIMATE 14T) to driven (ESTIMATE 40T) sprocket, ends below the sprockets (T.5.2.2.c); envelope"
+   "note": "2.66 mm steel (T.5.2.7.a), 60 mm wide >= 3 x the 520 chain (ESTIMATE 17 mm), centred on the chain plane y 109; drive (ESTIMATE 14T) to driven (ESTIMATE 40T) sprocket, about 9 mm clear of the chain, ends below the sprockets (T.5.2.2.c), closed underneath where the engine lies below it (T.5.2.2.d); envelope: only the box, not the curved guard, crosses the engine mount tube EMR_X"
   },
   "head restraint": {
    "min": [
@@ -602,12 +602,12 @@
   },
   "jacking point": {
    "min": [
-    -882.7,
+    -832.7,
     -255,
     97.3
    ],
    "max": [
-    -857.3,
+    -807.3,
     255,
     122.7
    ],
@@ -682,17 +682,17 @@
   },
   "runners": {
    "min": [
-    -410,
+    -290,
     -150,
-    640
+    440
    ],
    "max": [
-    -230,
+    -215,
     150,
     680
    ],
    "role": "airIntake",
-   "note": "ESTIMATE size; CBR600RR intake over the cam cover, four runners from the plenum to the head ports",
+   "note": "ESTIMATE size; four runners from the plenum down to the head intake ports of the engine model (x -250, z 445)",
    "intakeComponent": "runner",
    "flowOrder": 5
   },
@@ -914,14 +914,14 @@
   },
   "catch can differential": {
    "min": [
-    -645,
+    -595,
     160,
-    100
+    125
    ],
    "max": [
-    -585,
+    -535,
     220,
-    260
+    285
    ],
    "role": "catchCan",
    "note": "ESTIMATE size; rectangular aluminium can, 1.5 mm walls, rigidly bracketed (T.5.6.2.c evidence); differential vent, beside the chain guard; inner 57 x 57 x 157 mm; differential oil 0.25 L ESTIMATE",
@@ -945,44 +945,201 @@
   },
   "exhaust headers": {
    "min": [
-    -150,
-    -150,
-    150
+    -190,
+    -138,
+    85
    ],
    "max": [
-    -46,
-    150,
-    520
+    -75,
+    138,
+    335
    ],
    "role": "exhaust",
-   "note": "ESTIMATE envelope; four 32 mm primaries from the head front, down the engine front to the collector; 25 mm air gap to the Main Hoop firewall, which is the 0.4 mm+ metal shield to the fuel bay (IC.7.1.1 via T.1.6.3)",
+   "note": "ESTIMATE envelope; four 32 mm primaries from the ports under the forward-leaning head, down the front of the block to the collector; 54 mm air gap to the Main Hoop firewall, which is the 0.4 mm+ metal shield to the fuel bay (IC.7.1.1 via T.1.6.3)",
    "component": "header"
   },
   "exhaust collector and link pipe": {
    "min": [
-    -430,
-    -310,
-    255
+    -392,
+    -245,
+    85
    ],
    "max": [
     -150,
-    -215,
-    310
+    -190,
+    140
    ],
    "role": "exhaust",
-   "note": "ESTIMATE envelope; 4-2-1 collector and 51 mm link pipe along the right of the engine, between the rear brace supports, into the silencer",
+   "note": "ESTIMATE envelope; 4-2-1 collector low along the right of the sump, under the clutch cover",
    "component": "collector"
+  },
+  "damper reservoir RL": {
+   "min": [
+    -597,
+    100,
+    478
+   ],
+   "max": [
+    -563,
+    171,
+    529
+   ],
+   "role": "other",
+   "note": "piggyback reservoir, above the damper body; size from the RCP-2S model"
+  },
+  "damper reservoir FL": {
+   "min": [
+    1060,
+    265,
+    336
+   ],
+   "max": [
+    1131,
+    299,
+    387
+   ],
+   "role": "other",
+   "note": "piggyback reservoir, under the damper body at its frame end, clear of the rocker; size from the RCP-2S model"
+  },
+  "damper reservoir RR": {
+   "min": [
+    -597,
+    -171,
+    478
+   ],
+   "max": [
+    -563,
+    -100,
+    529
+   ],
+   "role": "other",
+   "note": "piggyback reservoir, above the damper body; size from the RCP-2S model"
+  },
+  "damper reservoir FR": {
+   "min": [
+    1060,
+    -299,
+    336
+   ],
+   "max": [
+    1131,
+    -265,
+    387
+   ],
+   "role": "other",
+   "note": "piggyback reservoir, under the damper body at its frame end, clear of the rocker; size from the RCP-2S model"
+  },
+  "exhaust link pipe (lateral)": {
+   "min": [
+    -392,
+    -335,
+    106
+   ],
+   "max": [
+    -347,
+    -245,
+    151
+   ],
+   "role": "exhaust",
+   "note": "ESTIMATE; 44.5 mm pipe out through the engine bay side, between the lower rail and the cross brace",
+   "component": "other"
+  },
+  "exhaust link pipe (riser)": {
+   "min": [
+    -392,
+    -400,
+    106
+   ],
+   "max": [
+    -347,
+    -335,
+    300
+   ],
+   "role": "exhaust",
+   "note": "ESTIMATE; 44.5 mm pipe up into the underside of the silencer",
+   "component": "other"
+  },
+  "engine mount front L": {
+   "min": [
+    -213,
+    164,
+    250
+   ],
+   "max": [
+    -173,
+    281,
+    292
+   ],
+   "role": "other",
+   "note": "ESTIMATE 3 mm steel box bracket, cross brace EMF_L to the block front hanger of the engine model at (-197, 164.5, 276); bolted"
+  },
+  "engine mount front R": {
+   "min": [
+    -209,
+    -281,
+    247
+   ],
+   "max": [
+    -169,
+    -164,
+    289
+   ],
+   "role": "other",
+   "note": "ESTIMATE 3 mm steel box bracket, cross brace EMF_R to the block front hanger of the engine model at (-189, -164, 269); bolted"
+  },
+  "engine mount rear lower": {
+   "min": [
+    -560,
+    -77,
+    95
+   ],
+   "max": [
+    -478,
+    55,
+    167
+   ],
+   "role": "other",
+   "note": "ESTIMATE 3 mm steel tab pair on tube EMR_X to the lower rear cross bolt boss of the engine model at (-494, z 151)"
+  },
+  "engine mount rear upper": {
+   "min": [
+    -580,
+    -86,
+    337
+   ],
+   "max": [
+    -502,
+    65,
+    418
+   ],
+   "role": "other",
+   "note": "ESTIMATE 3 mm steel tab pair on tube RDX to the upper rear cross bolt boss of the engine model at (-516, z 408)"
+  },
+  "exhaust headers (merge)": {
+   "min": [
+    -190,
+    -190,
+    85
+   ],
+   "max": [
+    -150,
+    -138,
+    140
+   ],
+   "role": "exhaust",
+   "note": "ESTIMATE; primaries turning from the block front into the collector",
+   "component": "header"
   }
  },
  "points": {
   "engine output sprocket": {
    "at": [
-    -530,
-    125,
-    230
+    -447,
+    109,
+    254.5
    ],
    "role": "other",
-   "note": "ESTIMATE (no engine CAD in inputs); chain plane y 125, in line with the diff sprocket"
+   "note": "from the engine model (inputs/cad/engine_cbr600rr); chain plane y 109, in line with the diff sprocket"
   },
   "primary master switch": {
    "at": [
@@ -1085,7 +1242,7 @@
   },
   "exhaust outlet": {
    "at": [
-    -755,
+    -705,
     -360,
     360
    ],

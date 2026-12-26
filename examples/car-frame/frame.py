@@ -30,20 +30,21 @@ WALL = {"A": 2.413, "B": 1.651, "C": 1.245}   # tubes.csv: 0.095, 0.065, 0.049 i
 R_TUBE = OD / 2
 
 P = dict(
-    MH_W=305.0,        # Main Hoop half width (centreline): engine 430 wide fits inside (F.5.8.4 needs 380 inside)
+    MH_W=305.0,        # Main Hoop half width (centreline): engine 462 wide fits inside (F.5.8.4 needs 380 inside)
     FH_W=255.0,        # Front Hoop half width at its base
     Z_BASE=62.7,       # Lower Side Impact centreline: bottom at E-RH 50 (V.1.4.2), top at 75.4 = seat bottom (T.1.5.1.a)
     Z_USIM=355.0,      # Upper Side Impact centreline: top edge 367.7, inside 340..395 (F.6.4.4.b)
     Z_MH_TOP=1270.0,   # Main Hoop top centreline: helmet about 65 mm under the hoop line (F.5.6.4.a, 50 min)
     MHB_Z=1160.0,      # Main Hoop Brace attachment: 122.7 below the top surface (F.5.9.4, 160 max), on the straight below the bend
-    X_REAR=-870.0,     # rear brace node: 47 mm behind the differential (ESTIMATE housing); rear package 110 mm back for the exhaust headers
+    X_REAR=-820.0,     # rear brace node: 47 mm behind the differential (ESTIMATE housing)
     Z_REAR=330.0,      # rear brace node: the rear upper wishbone pick-ups sit on MHBS_U, above the half shafts
     Z_REAR_LOW=110.0,  # rear lower rail end: carries the rear lower wishbone pick-ups, under the differential
     Z_FSU=220.0,       # front upper wishbone rail: Front Hoop leg to the bulkhead support diagonal (roll centre, E-RCF)
     X_SID_LO=300.0,    # side impact diagonal, lower end on the lower side impact member
     X_SID_UP=600.0,    # side impact diagonal, upper end on the upper side impact member
     X_ASB=560.0,       # anti-submarine belt cross tube under the seat: belts straight down from the groin (T.2.7.2.a)
-    X_RDX=-630.0,      # rear damper cross tube on the brace upper supports: the rear rocker plane, above the differential
+    X_RDX=-580.0,      # rear damper cross tube on the brace upper supports: the rear rocker plane; 19 mm behind the engine model; carries the upper rear engine mount
+    X_EMR=-560.0,      # rear engine mount cross tube on the lower rails, at the front pick-ups of the rear lower wishbones (axle +120)
     X_FH=900.0,        # Front Hoop: 94 mm ahead of the steering wheel rim front (F.5.7.5, 250 max)
     Z_FH_TOP=700.0,    # Front Hoop top centreline: top 712.7, above the wheel rim top 646.9 (F.5.7.4)
     FHB_BEND=(0.0, 1.0),    # Front Hoop Brace end on the hoop's top bend, (cos, sin) from the bend centre: its upper end node, 12.7 below the top surface (F.6.3.4, 50 max)
@@ -70,6 +71,10 @@ def members(p=P):
 
     def M(mid, role, size, pts, fillets=None):
         out.append((mid, role, size, [tuple(float(c) for c in q) for q in pts], fillets))
+
+    def on(a, b, x):    # point of the line a-b at fore-aft x
+        t = (x - a[0]) / (b[0] - a[0])
+        return tuple(a[k] + t * (b[k] - a[k]) for k in range(3))
 
     def hw(x):          # side impact half width: Main Hoop to Front Hoop, linear
         return p["MH_W"] + (p["FH_W"] - p["MH_W"]) * x / p["X_FH"]
@@ -109,6 +114,14 @@ def members(p=P):
         rear_low = (p["X_REAR"], s * rw, p["Z_REAR_LOW"])
         M(f"RL_{sfx}", "structural", "C", [S(0, zb), rear_low])           # rear lower rail
         M(f"RV_{sfx}", "structural", "C", [rear_low, rear])                # rear upright
+        # engine bay cross brace: Main Hoop / upper side impact node, over the brace lower support, to the rear mount
+        # cross tube's node on the lower rail. It passes the front engine hanger (x -190, z 270) within 5 mm of its height
+        up, lo = S(0, zu), on(S(0, zb), rear_low, p["X_EMR"])
+        a, b = rear, S(0, zb)                                              # MHBS_L, crossed in side view
+        ku, kl = (lo[2] - up[2]) / (lo[0] - up[0]), (b[2] - a[2]) / (b[0] - a[0])
+        cross = on(a, b, (b[2] - up[2]) / (ku - kl))
+        M(f"EMF_{sfx}", "structural", "C", [up, cross])
+        M(f"EMA_{sfx}", "structural", "C", [cross, lo])
         fb_top = S(xf, ft, w)
         c, sn = p["FHB_BEND"]
         r = p["FH_FILLET"]
@@ -129,6 +142,7 @@ def members(p=P):
         t = (x - a[0]) / (b[0] - a[0])
         return tuple(a[k] + t * (b[k] - a[k]) for k in range(3))
     M("RDX", "structural", "C", [at_x("MHBS_U_R", p["X_RDX"]), at_x("MHBS_U_L", p["X_RDX"])])
+    M("EMR_X", "structural", "C", [at_x("RL_R", p["X_EMR"]), at_x("RL_L", p["X_EMR"])])    # rear lower engine mount
     M("ASB_X", "harnessAttachment", "B", [at_x("SIL_R", p["X_ASB"]), at_x("SIL_L", p["X_ASB"])])
     return out
 

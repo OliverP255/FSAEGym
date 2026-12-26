@@ -14,7 +14,7 @@
     543.748866
    ],
    "maxSteerLeftDeg": 28,
-   "maxSteerRightDeg": 24.685995,
+   "maxSteerRightDeg": 24.561895,
    "kingpinLower": [
     1160,
     535,
@@ -32,7 +32,7 @@
    ],
    "tieRodOuter": [
     1090,
-    515.185185,
+    514.646739,
     243
    ],
    "steeringStops": "rack",
@@ -48,7 +48,7 @@
     1168.748866,
     -543.748866
    ],
-   "maxSteerLeftDeg": 24.685995,
+   "maxSteerLeftDeg": 24.561895,
    "maxSteerRightDeg": 28,
    "kingpinLower": [
     1160,
@@ -67,7 +67,7 @@
    ],
    "tieRodOuter": [
     1090,
-    -515.185185,
+    -514.646739,
     243
    ],
    "steeringStops": "rack",
@@ -89,23 +89,23 @@
   }
  },
  "chain": {
-  "planeY": 125,
+  "planeY": 109,
   "widthMm": 17,
   "drive": {
    "center": [
-    -530,
-    125,
-    230
+    -447,
+    109,
+    254.5
    ],
-   "radius": 35.670801
+   "radius": 43.670801
   },
   "driven": {
    "center": [
-    -730,
-    125,
+    -680,
+    109,
     205.5
    ],
-   "radius": 101.167365
+   "radius": 109.167365
   }
  }
 }

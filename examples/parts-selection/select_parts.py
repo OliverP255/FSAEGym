@@ -76,6 +76,9 @@ UPGRADES = [
 # Categories not listed (safety equipment: every option is a rated item, so a dearer one does not
 # make the car safer or faster) are upgraded last, only with budget that is left over.
 
+# Parts the car is already drawn and checked around: leftover budget does not swap them.
+HELD = {"seat"}    # Kirkey 16 series: the layout's seat and its height over the side impact tube (T.1.5.1.a)
+
 # Short names for categories whose names in components.csv are long.
 ALIASES = {
     "brake plumbing and pads": "brake pads, lines, fittings, bias bar",
@@ -202,7 +205,7 @@ def select(budget):
     grouped = {c for cs in GROUPS.values() for c in cs}
     rest = [(c, t, "remaining budget") for t in ("medium", "high")
             for c in [n for n, _, _ in UPGRADES] + sorted(cat.options, key=str.lower)
-            if c != FREIGHT and c not in grouped - set(GROUPS) and (c, t) not in listed]
+            if c != FREIGHT and c not in HELD and c not in grouped - set(GROUPS) and (c, t) not in listed]
     seen = set()
     for name, tier, why in UPGRADES + rest:
         key = (GROUPS.get(name) and name) or ALIASES.get(name, name), tier

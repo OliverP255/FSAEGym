@@ -30,6 +30,7 @@ Columns shared by the supplier files (`engines`, `wheels_tyres`, `tubes`, `compo
 - All prices checked 2026-11-26 or 27. Engines are used; other parts new unless the item says used.
 - `meets_sizes` (`tubes.csv`): the F.3.4.1 sizes the tube meets.
 
-Not held: engine CAD and mount positions, tyre test data, US shipping quotes.
+Engine, damper, differential, master cylinder and tyre CAD: community models in `cad/` (untracked, sources in `cad/SOURCES.md`); the engine mounts there are not measured on the bought unit.
+Not held: tyre test data, US shipping quotes.
 
 Dates are YYYY-MM-DD. Blank means unknown. No personal contact details or account numbers.

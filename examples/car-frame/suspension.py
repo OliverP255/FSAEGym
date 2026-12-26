@@ -170,7 +170,7 @@ DAMPER_STATIC = DAMPER_LONG - DAMPER_STROKE / 2
 MR_TARGET = 0.9      # damper / wheel: 56 mm of wheel travel uses 50 of the 57 mm stroke
 ROCKERS = {   # A: pushrod bracket on the lower arm; P: rocker pivot; rp: pushrod arm; ddir: damper from rocker to its mount
     "front": dict(A=(1160.0, 495.0, 112.0), P=(1185.0, 245.0, 470.0), rp=55.0, ddir=(-1.0, 0.0, 0.0)),  # 27 mm above FBS_U
-    "rear": dict(A=(-716.0, 480.0, 115.0), P=(-630.0, 230.0, 375.0), rp=-55.0, ddir=(0.0, -1.0, 0.0),
+    "rear": dict(A=(-666.0, 480.0, 115.0), P=(-580.0, 230.0, 375.0), rp=-55.0, ddir=(0.0, -1.0, 0.0),
                  axis=(1.0, 0.0, 0.0)),    # A ahead of the half shaft; damper arm up, above the differential
 }
 

@@ -26,6 +26,7 @@ def num(v):
 
 CHAIN_PITCH = 15.875             # 520 chain, 5/8 in pitch
 CHAIN_WIDTH = 17.0               # ESTIMATE overall width of a 520 chain
+CHAIN_HALF_HEIGHT = 8.0          # ESTIMATE half the plate height of a 520 chain: pitch line to the chain's outer edge
 STEERING_STOPS = "rack"         # stop collars on the rack bar, set at the full-lock rack travel (steering.py)
 FREE_PLAY_DEG = 3.0              # ESTIMATE design free play at the wheel: rack backlash + two u-joints (V.3.2.5 limit 7)
 TEETH = {"drive": 14, "driven": 40}   # ESTIMATE sprockets (gear ratio not in inputs/)
@@ -36,13 +37,13 @@ def pitch_radius(teeth):
 
 
 def chain():
-    """Chain record: plane y, width, and both sprockets' centres and pitch radii."""
+    """Chain record: plane y, width, and both sprockets' centres and radii to the outer edge of the chain."""
     drive = S.LAY["points"]["engine output sprocket"]["at"]
     rl = S.LAY["wheels"]["RL"]["center"]
     plane = drive[1]
     return {"planeY": num(plane), "widthMm": num(CHAIN_WIDTH),
-            "drive": {"center": [num(c) for c in drive], "radius": num(pitch_radius(TEETH["drive"]))},
-            "driven": {"center": [num(rl[0]), num(plane), num(rl[2])], "radius": num(pitch_radius(TEETH["driven"]))}}
+            "drive": {"center": [num(c) for c in drive], "radius": num(pitch_radius(TEETH["drive"]) + CHAIN_HALF_HEIGHT)},
+            "driven": {"center": [num(rl[0]), num(plane), num(rl[2])], "radius": num(pitch_radius(TEETH["driven"]) + CHAIN_HALF_HEIGHT)}}
 
 
 def corners():

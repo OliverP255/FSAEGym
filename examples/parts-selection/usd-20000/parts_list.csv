@@ -15,7 +15,7 @@ exhaust and muffler,low,Exhaust and silencer (low),1,180.0,180.0,6.0
 "fasteners, tabs, bearings, consumables",low,Hardware and welding consumables (low),1,450.0,450.0,6.0
 fire extinguishers and kill switches,low,Extinguishers and master switches (low),1,180.0,180.0,2.0
 "firewall, floor, seat mounts, shields",low,Closeout panels (low),1,120.0,120.0,6.0
-fuel pump,low,Walbro fuel pump (low),1,77.99,77.99,0.8
+fuel pump,medium,Walbro fuel pump (medium),1,134.99,134.99,0.8
 "fuel tank, lines, regulator",low,Tank and plumbing (low),1,150.0,150.0,3.0
 harness,low,RaceQuip SFI 16.1 6-point camlock harness,1,219.95,219.95,2.2
 helmet,low,Zamp RZ-18H SA2020,2,300.0,600.0,
@@ -33,10 +33,10 @@ spares and contingency,medium,Spares and contingency (medium),1,2000.0,2000.0,
 spring,low,Spring included with damper (coil or air),4,0.0,0.0,
 sprockets and chain,low,520 chain and sprocket set (low),1,90.0,90.0,2.5
 steering rack,low,Go-kart rack and pinion,1,129.95,129.95,1.5
-"steering wheel, column, u-joints, quick release",medium,Steering column package (medium),1,150.0,150.0,2.0
+"steering wheel, column, u-joints, quick release",low,Steering column package (low),1,60.0,60.0,2.0
 tooling and jig materials,low,Chassis jig and tooling consumables (low),1,200.0,200.0,
-tubes,low,1020 DOM 1 in x 0.049 in (19.8 m),1,214.43,214.43,11.3
-tubes,low,1020 DOM 1 in x 0.065 in (16.3 m),1,224.12,224.12,12.1
+tubes,low,1020 DOM 1 in x 0.049 in (21.7 m),1,235.01,235.01,12.4
+tubes,low,1020 DOM 1 in x 0.065 in (16.2 m),1,222.75,222.75,12.0
 tubes,low,4130 1 in x 0.095 in (R1X095-41) (6.8 m),1,104.86,104.86,7.2
 tyre,medium,Hoosier FSAE 16.0x7.5-10 R20 (43075R20),4,320.0,1280.0,14.4
 upright,low,Fabricated steel upright (materials),4,60.0,240.0,8.0
