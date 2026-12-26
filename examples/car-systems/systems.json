@@ -2575,6 +2575,10 @@
   "lateralLoadEccentricityMm": 90.0,
   "struts": {
    "count": 2,
+   "members": [
+    "HRS_L",
+    "HRS_R"
+   ],
    "odMm": 25.4,
    "wallMm": 1.651,
    "spanMm": 524.6,
