@@ -96,6 +96,10 @@ def driver_cg():
 DRIVER = (95.0, driver_cg())   # E-DRV-LM; CG ESTIMATE (segments)
 FUEL = (5.9, box("fuel tank"))   # ESTIMATE full tank: 7.9 L inside the 125 x 300 x 222 box x 0.745 kg/L
 ROCKER_KG = 0.3                   # ESTIMATE each: plate rocker
+# The parts list's 6.0 kg closeout line holds the firewall and floor panels alone (5.9 kg from the drawn boxes: 1.0 and
+# 1.2 mm aluminium). What else its name covers is added here, both ESTIMATE.
+ALSO = [("chain shield", 1.3, box("chain guard")),            # 2.66 mm steel, 60 mm wide, about 1 m round the chain
+        ("seat mounts", 0.5, (380.0, 0.0, 76.0))]             # four brackets on the lower tubes
 
 
 def frame_items():
@@ -137,6 +141,7 @@ def items():
     out.append(("fuel", *FUEL))
     for c in ("FL", "FR", "RL", "RR"):     # not in the parts list: ESTIMATE
         out.append((f"rocker {c}", ROCKER_KG, box(f"rocker {c}")))
+    out += ALSO
     return out
 
 

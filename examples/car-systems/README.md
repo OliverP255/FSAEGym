@@ -17,7 +17,7 @@ Units are mm, N, MPa, kg, L, V, A and degrees, with the layout's axes (x forward
 
 ## Format
 
-- `lines[]`: `id`, `system` (`brakeFront`, `brakeRear`, `fuelSupply`, `fuelReturn`, `fuelVent`, `coolant`, `coolantVent`, `oilVent`, `throttleCable`, `clutchCable`), `odMm`, `idMm`, `construction`, `fittings`, `clamps`, `path` (centreline points, straight between them), `grommets` (firewall box and the point where the line passes it), `checkValve`, `exitsOutsideBodywork`.
+- `lines[]`: `id`, `system` (`brakeFront`, `brakeRear`, `fuelSupply`, `fuelReturn`, `fuelVent`, `coolant`, `coolantVent`, `oilVent`, `throttleCable`, `clutchCable`, `wiring`), `odMm`, `idMm`, `construction`, `fittings`, `clamps`, `path` (centreline points, straight between them), `grommets` (firewall box and the point where the line passes it), `checkValve`, `exitsOutsideBodywork`.
 - `links[]`: `from`, `to` (joint centres), tube size, `compressionN` and `tensionN` (worst load cases of `link_loads.py`), `bucklingN`, `yieldN`, `ends` (joint, thread, static load, single or double shear, jam nut).
 - `fasteners[]`: one row per group of critical fasteners: `use`, `count`, `diameterMm`, `gradeStandard` and `grade`, `head`, `countersunk`, `locking`, `threadsBeyondNut`, `maxTemperatureC`, `shear`.
 - `brackets[]`: plates, thickness, hole, edge distance, weld base, material strength and required load.

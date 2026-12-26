@@ -964,8 +964,8 @@
    "odMm": 15.875,
    "wallMm": 1.245,
    "material": "4130 steel",
-   "compressionN": 1162,
-   "tensionN": 5100,
+   "compressionN": 1164,
+   "tensionN": 5112,
    "bucklingN": 26174,
    "yieldN": 17453,
    "ends": [
@@ -1001,8 +1001,8 @@
    "odMm": 15.875,
    "wallMm": 1.245,
    "material": "4130 steel",
-   "compressionN": 3930,
-   "tensionN": 2191,
+   "compressionN": 3936,
+   "tensionN": 2195,
    "bucklingN": 35375,
    "yieldN": 17453,
    "ends": [
@@ -1038,8 +1038,8 @@
    "odMm": 15.875,
    "wallMm": 1.245,
    "material": "4130 steel",
-   "compressionN": 1235,
-   "tensionN": 711,
+   "compressionN": 1238,
+   "tensionN": 712,
    "bucklingN": 34689,
    "yieldN": 17453,
    "ends": [
@@ -1075,8 +1075,8 @@
    "odMm": 15.875,
    "wallMm": 1.245,
    "material": "4130 steel",
-   "compressionN": 385,
-   "tensionN": 2267,
+   "compressionN": 386,
+   "tensionN": 2270,
    "bucklingN": 36302,
    "yieldN": 17453,
    "ends": [
@@ -1112,7 +1112,7 @@
    "odMm": 15.875,
    "wallMm": 1.245,
    "material": "4130 steel",
-   "compressionN": 3968,
+   "compressionN": 3976,
    "tensionN": 0,
    "bucklingN": 15665,
    "yieldN": 17453,
@@ -1149,7 +1149,7 @@
    "odMm": 15.875,
    "wallMm": 1.245,
    "material": "4130 steel",
-   "compressionN": 1412,
+   "compressionN": 1414,
    "tensionN": 215,
    "bucklingN": 29304,
    "yieldN": 17453,
@@ -1186,8 +1186,8 @@
    "odMm": 15.875,
    "wallMm": 1.245,
    "material": "4130 steel",
-   "compressionN": 1162,
-   "tensionN": 5100,
+   "compressionN": 1164,
+   "tensionN": 5112,
    "bucklingN": 26174,
    "yieldN": 17453,
    "ends": [
@@ -1223,8 +1223,8 @@
    "odMm": 15.875,
    "wallMm": 1.245,
    "material": "4130 steel",
-   "compressionN": 3930,
-   "tensionN": 2191,
+   "compressionN": 3936,
+   "tensionN": 2195,
    "bucklingN": 35375,
    "yieldN": 17453,
    "ends": [
@@ -1260,8 +1260,8 @@
    "odMm": 15.875,
    "wallMm": 1.245,
    "material": "4130 steel",
-   "compressionN": 1235,
-   "tensionN": 711,
+   "compressionN": 1238,
+   "tensionN": 712,
    "bucklingN": 34689,
    "yieldN": 17453,
    "ends": [
@@ -1297,8 +1297,8 @@
    "odMm": 15.875,
    "wallMm": 1.245,
    "material": "4130 steel",
-   "compressionN": 385,
-   "tensionN": 2267,
+   "compressionN": 386,
+   "tensionN": 2270,
    "bucklingN": 36302,
    "yieldN": 17453,
    "ends": [
@@ -1334,7 +1334,7 @@
    "odMm": 15.875,
    "wallMm": 1.245,
    "material": "4130 steel",
-   "compressionN": 3968,
+   "compressionN": 3976,
    "tensionN": 0,
    "bucklingN": 15665,
    "yieldN": 17453,
@@ -1371,7 +1371,7 @@
    "odMm": 15.875,
    "wallMm": 1.245,
    "material": "4130 steel",
-   "compressionN": 1412,
+   "compressionN": 1414,
    "tensionN": 215,
    "bucklingN": 29304,
    "yieldN": 17453,
@@ -1408,8 +1408,8 @@
    "odMm": 15.875,
    "wallMm": 1.245,
    "material": "4130 steel",
-   "compressionN": 2846,
-   "tensionN": 2853,
+   "compressionN": 2865,
+   "tensionN": 2877,
    "bucklingN": 40785,
    "yieldN": 17453,
    "ends": [
@@ -1445,8 +1445,8 @@
    "odMm": 15.875,
    "wallMm": 1.245,
    "material": "4130 steel",
-   "compressionN": 3209,
-   "tensionN": 4051,
+   "compressionN": 3236,
+   "tensionN": 4077,
    "bucklingN": 37946,
    "yieldN": 17453,
    "ends": [
@@ -1482,8 +1482,8 @@
    "odMm": 15.875,
    "wallMm": 1.245,
    "material": "4130 steel",
-   "compressionN": 406,
-   "tensionN": 715,
+   "compressionN": 409,
+   "tensionN": 719,
    "bucklingN": 46587,
    "yieldN": 17453,
    "ends": [
@@ -1519,8 +1519,8 @@
    "odMm": 15.875,
    "wallMm": 1.245,
    "material": "4130 steel",
-   "compressionN": 1640,
-   "tensionN": 1094,
+   "compressionN": 1651,
+   "tensionN": 1104,
    "bucklingN": 47740,
    "yieldN": 17453,
    "ends": [
@@ -1556,7 +1556,7 @@
    "odMm": 15.875,
    "wallMm": 1.245,
    "material": "4130 steel",
-   "compressionN": 4369,
+   "compressionN": 4406,
    "tensionN": 0,
    "bucklingN": 19259,
    "yieldN": 17453,
@@ -1593,8 +1593,8 @@
    "odMm": 15.875,
    "wallMm": 1.245,
    "material": "4130 steel",
-   "compressionN": 608,
-   "tensionN": 1028,
+   "compressionN": 613,
+   "tensionN": 1035,
    "bucklingN": 57060,
    "yieldN": 17453,
    "ends": [
@@ -1630,8 +1630,8 @@
    "odMm": 15.875,
    "wallMm": 1.245,
    "material": "4130 steel",
-   "compressionN": 2846,
-   "tensionN": 2853,
+   "compressionN": 2865,
+   "tensionN": 2877,
    "bucklingN": 40785,
    "yieldN": 17453,
    "ends": [
@@ -1667,8 +1667,8 @@
    "odMm": 15.875,
    "wallMm": 1.245,
    "material": "4130 steel",
-   "compressionN": 3209,
-   "tensionN": 4051,
+   "compressionN": 3236,
+   "tensionN": 4077,
    "bucklingN": 37946,
    "yieldN": 17453,
    "ends": [
@@ -1704,8 +1704,8 @@
    "odMm": 15.875,
    "wallMm": 1.245,
    "material": "4130 steel",
-   "compressionN": 406,
-   "tensionN": 715,
+   "compressionN": 409,
+   "tensionN": 719,
    "bucklingN": 46587,
    "yieldN": 17453,
    "ends": [
@@ -1741,8 +1741,8 @@
    "odMm": 15.875,
    "wallMm": 1.245,
    "material": "4130 steel",
-   "compressionN": 1640,
-   "tensionN": 1094,
+   "compressionN": 1651,
+   "tensionN": 1104,
    "bucklingN": 47740,
    "yieldN": 17453,
    "ends": [
@@ -1778,7 +1778,7 @@
    "odMm": 15.875,
    "wallMm": 1.245,
    "material": "4130 steel",
-   "compressionN": 4369,
+   "compressionN": 4406,
    "tensionN": 0,
    "bucklingN": 19259,
    "yieldN": 17453,
@@ -1815,8 +1815,8 @@
    "odMm": 15.875,
    "wallMm": 1.245,
    "material": "4130 steel",
-   "compressionN": 608,
-   "tensionN": 1028,
+   "compressionN": 613,
+   "tensionN": 1035,
    "bucklingN": 57060,
    "yieldN": 17453,
    "ends": [
@@ -2309,7 +2309,7 @@
     "reservoir": "brake fluid reservoir (front)",
     "masterCylinder": "master cylinder (front brakes)",
     "masterCylinderBoreMm": 15.875,
-    "balanceShare": 0.729
+    "balanceShare": 0.727
    },
    {
     "id": "rear",
@@ -2321,7 +2321,7 @@
     "reservoir": "brake fluid reservoir (rear)",
     "masterCylinder": "master cylinder (rear brakes)",
     "masterCylinderBoreMm": 15.875,
-    "balanceShare": 0.271
+    "balanceShare": 0.273
    }
   ],
   "caliper": {
@@ -2342,9 +2342,9 @@
    "frictionCoefficient": 1.4
   },
   "car": {
-   "massKg": 333.7,
-   "cgHeightMm": 326.2,
-   "rearWeightFraction": 0.5194,
+   "massKg": 335.5,
+   "cgHeightMm": 325.4,
+   "rearWeightFraction": 0.5209,
    "wheelbaseMm": 1840
   },
   "pedal": {
@@ -2420,9 +2420,9 @@
     "preloadMm": 0.0,
     "motionRatio": 0.49,
     "wheelRateNPerMm": 23.13,
-    "axleMassWithDriverKg": 160.4,
+    "axleMassWithDriverKg": 160.7,
     "unsprungPerCornerKg": 13.0,
-    "sagMm": 28.5,
+    "sagMm": 28.6,
     "bumpMm": 28.0,
     "rideHz": 2.95
    },
@@ -2432,11 +2432,11 @@
     "preloadMm": 0.0,
     "motionRatio": 0.5,
     "wheelRateNPerMm": 24.08,
-    "axleMassWithDriverKg": 173.3,
+    "axleMassWithDriverKg": 174.8,
     "unsprungPerCornerKg": 13.0,
-    "sagMm": 30.0,
+    "sagMm": 30.3,
     "bumpMm": 28.0,
-    "rideHz": 2.88
+    "rideHz": 2.86
    }
   ]
  },

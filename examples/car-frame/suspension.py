@@ -10,9 +10,10 @@ The targets are inputs/estimates_design.csv: E-RCF 35, E-RCR 55 (roll centre hei
 E-CASTER 5, E-TRAVEL 28 (bump and rebound each). Static camber (E-CAMBF, E-CAMBR) is set by the
 upright, not the pick-ups. The kinematics are a front-view (2D) estimate: each arm swings in the
 plane of its axis' projection; good to about a degree, not a substitute for a 3D solver. Dampers,
-pushrods, rockers and toe links are not placed yet.
+pushrods and rockers are placed below, with the spring's sag; steering.py has the toe links.
 
-No rule here is checked: V.3.1.1 (50 mm usable travel) and V.3.2 are not formalised.
+layout-check reads the travel (V.3.1.1) from suspension.json, written by suspension_json.py. The droop
+also needs the spring to sag that far with the driver seated, which that check does not see yet.
 """
 import math
 import os

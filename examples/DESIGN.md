@@ -11,8 +11,8 @@ A Formula SAE 2027 internal-combustion car for a USD 20,000 parts budget. This p
 | | value | from |
 |---|---|---|
 | parts cost | USD 19,989.98 of 20,000, with USD 1,816 of contingency unspent | `parts-selection/` |
-| mass without driver | 238.7 kg (target 230) | `car-frame/mass.py` |
-| with a 95 kg driver | 333.7 kg, 51.9% on the rear axle, CG 326 mm high | `car-frame/mass.py` |
+| mass without driver | 240.5 kg (target 230) | `car-frame/mass.py` |
+| with a 95 kg driver | 335.5 kg, 52.1% on the rear axle, CG 325 mm high | `car-frame/mass.py` |
 | wheelbase, track | 1840 mm; 1160 mm front, 1120 mm rear | `car-layout/` |
 | frame | 55 steel tubes, 32.6 kg, about 1150 N m/deg in torsion | `car-frame/` |
 | engine | Honda CBR600RR, 599 cc, 20 mm restrictor, chain drive to a TRE MK2 Quaife ATB differential | `parts-selection/`, `car-layout/` |
@@ -25,7 +25,7 @@ A Formula SAE 2027 internal-combustion car for a USD 20,000 parts budget. This p
 
 **Steering.** Go-kart rack behind the front axle, 28 degrees of lock at the inner wheel, 0.3 degrees of bump steer over the full travel.
 
-**Brakes.** Two circuits from two 0.625 in master cylinders through a balance bar, four Wilwood GP200 calipers on 178 mm rotors. All four wheels lock at 1.4 g with 442 N on the pedal and 73% front bias. A 2000 N pedal load gives 89 MPa in the pedal and 30 MPa in the front lines.
+**Brakes.** Two circuits from two 0.625 in master cylinders through a balance bar, four Wilwood GP200 calipers on 178 mm rotors. All four wheels lock at 1.4 g with 445 N on the pedal and 73% front bias. A 2000 N pedal load gives 89 MPa in the pedal and 30 MPa in the front lines.
 
 **Fuel, intake, exhaust.** An 8 L tank between the Main Hoop and the seat back firewall. Cable throttle, 20 mm restrictor and a 3 L plenum over the cam cover. The exhaust runs low on the right to a silencer above the rear suspension, with the outlet 25 mm behind the rear axle and 500 mm high.
 
