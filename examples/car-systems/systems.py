@@ -59,14 +59,14 @@ def lines():
         add(f"brake rear {n} hose", "brakeRear", 6.5, 3.2, **flex, path=[(-640, 235 * s, z), (-605, 370 * s, 190), (-600, 485 * s, 215)])
     an6 = dict(construction="metalBraidedHose", fittings="threaded", basis="AN-6 stainless braided fuel hose, reusable threaded ends")
     add("fuel pickup", "fuelSupply", 14.0, 8.7, path=[(80, 150, 135), (80, 160, 140)], **an6)
-    add("fuel return from regulator", "fuelReturn", 14.0, 8.7, path=[(60, 170, 172), (60, 150, 300)], **an6)
-    add("fuel supply to rail", "fuelSupply", 14.0, 8.7, **an6, path=[
-        (60, 195, 180), (40, 195, 285), (-22, 195, 300), (-42, 195, 330), (-42, 195, 600), (-200, 160, 600), (-212, 135, 505)],
-        grommets=[{"firewall": "firewall main hoop", "at": [-20.5, 195, 299.6]}])
+    add("fuel return from regulator", "fuelReturn", 14.0, 8.7, path=[(20, 175, 150), (10, 175, 165), (10, 175, 300), (10, 140, 300), (20, 140, 300)], **an6)
+    add("fuel supply to rail", "fuelSupply", 14.0, 8.7, **an6, path=[   # behind the ECU; above the side impact tubes before it leaves the bay (F.9.1.1.a)
+        (20, 205, 150), (10, 205, 165), (10, 205, 383), (-22, 205, 383), (-42, 205, 395), (-42, 205, 600), (-200, 160, 600), (-212, 135, 505)],
+        grommets=[{"firewall": "firewall main hoop", "at": [-20.5, 205, 383]}])
     add("fuel tank vent", "fuelVent", 11.0, 6.0, construction="metalBraidedHose", fittings="threaded", checkValve=True,
-        exitsOutsideBodywork=True, basis="roll-over check valve at the tank top; down inside the fuel bay, hidden from the driver, and out through the floor",
-        path=[(40, 120, 342), (40, 120, 355), (167.5, 205, 355), (167.5, 205, 44)],
-        grommets=[{"firewall": "floor closeout (fuel bay)", "at": [167.5, 205, 49.4]}])
+        exitsOutsideBodywork=True, basis="roll-over check valve at the tank top; behind the Main Hoop firewall, over the radiator, out of the side pod's outer face",
+        path=[(40, 120, 342), (40, 120, 388), (40, 240, 388), (-38, 240, 388), (-38, 240, 510), (-38, 300, 510), (-200, 460, 510), (-200, 460, 480)],
+        grommets=[{"firewall": "firewall main hoop", "at": [-20.5, 240, 388]}])
     hose = dict(construction="reinforcedRubberHose", fittings="beadedTube", clamps="constantTension", basis="32 mm OD coolant hose")
     add("coolant top hose", "coolant", 32.0, 25.0, path=[(-200, 335, 455), (-200, 200, 440)], **hose)
     add("coolant bottom hose", "coolant", 32.0, 25.0, path=[(-200, 335, 197), (-240, 236, 197), (-300, 222, 200)], **hose)
@@ -162,12 +162,12 @@ def fasteners():
 def brackets():
     return [
         dict(id="lap belt tabs", use="lapBelt", count=2, beltsPerBracket=1, shear="double", platesPerBracket=2, thicknessMm=4.0, holeMm=10.2,
-             edgeDistanceMm=16.0, widthMm=32.0, baseMm=32.0, armMm=15.3, material="4130 steel", yieldWeldedMPa=180.0, ultimateWeldedMPa=300.0, attachment="welded", weldedBothSides=True, requiredLoadN=15000.0,
+             edgeDistanceMm=21.0, widthMm=42.0, baseMm=42.0, armMm=15.3, material="4130 steel", yieldWeldedMPa=180.0, ultimateWeldedMPa=300.0, attachment="welded", weldedBothSides=True, requiredLoadN=15000.0,
              edgesRadiused=True, alignedWithBelt=True,
              at=[[400, 263.0, 82.4], [400, -263.0, 82.4]], onMember=["SIL_L", "SIL_R"],
              basis="two 4 mm plates per belt welded to the lower side impact tube, pointing along the belt; hole 28 mm from the tube axis"),
         dict(id="brake pedal pivot lugs", use="brakePedal", count=1, shear="double", platesPerBracket=2, thicknessMm=5.0, holeMm=10.2,
-             edgeDistanceMm=16.0, widthMm=32.0, baseMm=40.0, material="steel", attachment="welded", weldedBothSides=True),
+             edgeDistanceMm=21.0, widthMm=42.0, baseMm=42.0, material="steel", attachment="welded", weldedBothSides=True),
         dict(id="suspension pick-up tabs", use="suspension", count=24, shear="double", platesPerBracket=2, thicknessMm=3.0, holeMm=9.6,
              edgeDistanceMm=15.0, widthMm=30.0, baseMm=30.0, material="steel", attachment="welded", weldedBothSides=True),
     ]

@@ -325,13 +325,28 @@
    "construction": "metalBraidedHose",
    "path": [
     [
-     60.0,
-     170.0,
-     172.0
+     20.0,
+     175.0,
+     150.0
     ],
     [
-     60.0,
-     150.0,
+     10.0,
+     175.0,
+     165.0
+    ],
+    [
+     10.0,
+     175.0,
+     300.0
+    ],
+    [
+     10.0,
+     140.0,
+     300.0
+    ],
+    [
+     20.0,
+     140.0,
      300.0
     ]
    ],
@@ -347,28 +362,33 @@
    "construction": "metalBraidedHose",
    "path": [
     [
-     60.0,
-     195.0,
-     180.0
+     20.0,
+     205.0,
+     150.0
     ],
     [
-     40.0,
-     195.0,
-     285.0
+     10.0,
+     205.0,
+     165.0
+    ],
+    [
+     10.0,
+     205.0,
+     383.0
     ],
     [
      -22.0,
-     195.0,
-     300.0
+     205.0,
+     383.0
     ],
     [
      -42.0,
-     195.0,
-     330.0
+     205.0,
+     395.0
     ],
     [
      -42.0,
-     195.0,
+     205.0,
      600.0
     ],
     [
@@ -390,8 +410,8 @@
      "firewall": "firewall main hoop",
      "at": [
       -20.5,
-      195,
-      299.6
+      205,
+      383
      ]
     }
    ]
@@ -411,31 +431,51 @@
     [
      40.0,
      120.0,
-     355.0
+     388.0
     ],
     [
-     167.5,
-     205.0,
-     355.0
+     40.0,
+     240.0,
+     388.0
     ],
     [
-     167.5,
-     205.0,
-     44.0
+     -38.0,
+     240.0,
+     388.0
+    ],
+    [
+     -38.0,
+     240.0,
+     510.0
+    ],
+    [
+     -38.0,
+     300.0,
+     510.0
+    ],
+    [
+     -200.0,
+     460.0,
+     510.0
+    ],
+    [
+     -200.0,
+     460.0,
+     480.0
     ]
    ],
    "securedToVehicle": true,
    "fittings": "threaded",
    "checkValve": true,
    "exitsOutsideBodywork": true,
-   "basis": "roll-over check valve at the tank top; down inside the fuel bay, hidden from the driver, and out through the floor",
+   "basis": "roll-over check valve at the tank top; behind the Main Hoop firewall, over the radiator, out of the side pod's outer face",
    "grommets": [
     {
-     "firewall": "floor closeout (fuel bay)",
+     "firewall": "firewall main hoop",
      "at": [
-      167.5,
-      205,
-      49.4
+      -20.5,
+      240,
+      388
      ]
     }
    ]
@@ -1408,7 +1448,7 @@
    "odMm": 15.875,
    "wallMm": 1.245,
    "material": "4130 steel",
-   "compressionN": 2865,
+   "compressionN": 2864,
    "tensionN": 2877,
    "bucklingN": 40785,
    "yieldN": 17453,
@@ -1630,7 +1670,7 @@
    "odMm": 15.875,
    "wallMm": 1.245,
    "material": "4130 steel",
-   "compressionN": 2865,
+   "compressionN": 2864,
    "tensionN": 2877,
    "bucklingN": 40785,
    "yieldN": 17453,
@@ -2234,9 +2274,9 @@
    "platesPerBracket": 2,
    "thicknessMm": 4.0,
    "holeMm": 10.2,
-   "edgeDistanceMm": 16.0,
-   "widthMm": 32.0,
-   "baseMm": 32.0,
+   "edgeDistanceMm": 21.0,
+   "widthMm": 42.0,
+   "baseMm": 42.0,
    "armMm": 15.3,
    "material": "4130 steel",
    "yieldWeldedMPa": 180.0,
@@ -2272,9 +2312,9 @@
    "platesPerBracket": 2,
    "thicknessMm": 5.0,
    "holeMm": 10.2,
-   "edgeDistanceMm": 16.0,
-   "widthMm": 32.0,
-   "baseMm": 40.0,
+   "edgeDistanceMm": 21.0,
+   "widthMm": 42.0,
+   "baseMm": 42.0,
    "material": "steel",
    "attachment": "welded",
    "weldedBothSides": true
