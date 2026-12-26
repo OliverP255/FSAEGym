@@ -143,6 +143,8 @@ def members(p=P):
         return tuple(a[k] + t * (b[k] - a[k]) for k in range(3))
     M("RDX", "structural", "C", [at_x("MHBS_U_R", p["X_RDX"]), at_x("MHBS_U_L", p["X_RDX"])])
     M("EMR_X", "structural", "C", [at_x("RL_R", p["X_EMR"]), at_x("RL_L", p["X_EMR"])])    # rear lower engine mount
+    for sfx, y in (("L", 150.0), ("R", -150.0)):                               # head restraint struts (T.2.8.5): carry its backing plate
+        M(f"HRS_{sfx}", "structural", "B", [(0, y, p["Z_SHB"]), (0, y, zt)])
     M("ASB_X", "harnessAttachment", "B", [at_x("SIL_R", p["X_ASB"]), at_x("SIL_L", p["X_ASB"])])
     return out
 

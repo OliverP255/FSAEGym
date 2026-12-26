@@ -191,16 +191,16 @@
   "exhaust silencer (right)": {
    "min": [
     -700,
-    -410,
-    300
+    -440,
+    440
    ],
    "max": [
     -360,
-    -310,
-    420
+    -340,
+    560
    ],
    "role": "exhaust",
-   "note": "ESTIMATE; right side, outboard of the rear frame",
+   "note": "ESTIMATE; right side, outboard of the rear frame, above the rear pushrod and upper wishbone with 28 mm clearance over the wheel travel",
    "component": "silencer"
   },
   "ECU": {
@@ -294,112 +294,112 @@
   },
   "damper RL": {
    "min": [
-    -609.35,
-    33.5,
-    419.300301
+    -609.4,
+    14.2,
+    423.8
    ],
    "max": [
-    -550.65,
-    255,
-    478.000301
+    -550.6,
+    250,
+    482.5
    ],
    "role": "other",
-   "note": "DNM Burner RCP-2S 200 mm coil-over (components.csv); rear, motion ratio 0.93; body envelope 58.7 mm diameter from the 210 mm model (inputs/cad/damper_dnm_rcp2s); reservoir is its own box"
+   "note": "DNM Burner RCP-2S 200 mm coil-over, 550 lb/in spring (components.csv); rear, motion ratio 0.50; body envelope 58.7 mm diameter from the 210 mm model (inputs/cad/damper_dnm_rcp2s); reservoir is its own box"
   },
   "rocker RL": {
    "min": [
     -592,
-    218,
-    363
+    213,
+    383
    ],
    "max": [
     -568,
-    281.645819,
-    460.650301
+    299.8,
+    465.1
    ],
    "role": "other",
    "note": "ESTIMATE plate rocker envelope; pivot on a tab on the frame"
   },
   "damper RR": {
    "min": [
-    -609.35,
-    -255,
-    419.300301
+    -609.4,
+    -250,
+    423.8
    ],
    "max": [
-    -550.65,
-    -33.5,
-    478.000301
+    -550.6,
+    -14.2,
+    482.5
    ],
    "role": "other",
-   "note": "DNM Burner RCP-2S 200 mm coil-over (components.csv); rear, motion ratio 0.93; body envelope 58.7 mm diameter from the 210 mm model (inputs/cad/damper_dnm_rcp2s); reservoir is its own box"
+   "note": "DNM Burner RCP-2S 200 mm coil-over, 550 lb/in spring (components.csv); rear, motion ratio 0.50; body envelope 58.7 mm diameter from the 210 mm model (inputs/cad/damper_dnm_rcp2s); reservoir is its own box"
   },
   "rocker RR": {
    "min": [
     -592,
-    -281.645819,
-    363
+    -299.8,
+    383
    ],
    "max": [
     -568,
-    -218,
-    460.650301
+    -213,
+    465.1
    ],
    "role": "other",
    "note": "ESTIMATE plate rocker envelope; pivot on a tab on the frame"
   },
   "damper FL": {
    "min": [
-    988.5,
-    252.736662,
-    387.5419
+    974,
+    236,
+    411.5
    ],
    "max": [
     1210,
-    311.436662,
-    446.2419
+    294.7,
+    470.2
    ],
    "role": "other",
-   "note": "DNM Burner RCP-2S 200 mm coil-over (components.csv); front, motion ratio 0.94; body envelope 58.7 mm diameter from the 210 mm model (inputs/cad/damper_dnm_rcp2s); reservoir is its own box"
+   "note": "DNM Burner RCP-2S 200 mm coil-over, 550 lb/in spring (components.csv); front, motion ratio 0.49; body envelope 58.7 mm diameter from the 210 mm model (inputs/cad/damper_dnm_rcp2s); reservoir is its own box"
   },
   "rocker FL": {
    "min": [
-    1118.089924,
-    231.200038,
-    404.8919
+    1118.1,
+    231.2,
+    428.8
    ],
    "max": [
     1197,
-    294.086662,
-    484.577546
+    277.4,
+    484.6
    ],
    "role": "other",
    "note": "ESTIMATE plate rocker envelope; pivot on a bracket from the bulkhead upper support"
   },
   "damper FR": {
    "min": [
-    988.5,
-    -311.436662,
-    387.5419
+    974,
+    -294.7,
+    411.5
    ],
    "max": [
     1210,
-    -252.736662,
-    446.2419
+    -236,
+    470.2
    ],
    "role": "other",
-   "note": "DNM Burner RCP-2S 200 mm coil-over (components.csv); front, motion ratio 0.94; body envelope 58.7 mm diameter from the 210 mm model (inputs/cad/damper_dnm_rcp2s); reservoir is its own box"
+   "note": "DNM Burner RCP-2S 200 mm coil-over, 550 lb/in spring (components.csv); front, motion ratio 0.49; body envelope 58.7 mm diameter from the 210 mm model (inputs/cad/damper_dnm_rcp2s); reservoir is its own box"
   },
   "rocker FR": {
    "min": [
-    1118.089924,
-    -294.086662,
-    404.8919
+    1118.1,
+    -277.4,
+    428.8
    ],
    "max": [
     1197,
-    -231.200038,
-    484.577546
+    -231.2,
+    484.6
    ],
    "role": "other",
    "note": "ESTIMATE plate rocker envelope; pivot on a bracket from the bulkhead upper support"
@@ -422,7 +422,7 @@
    "min": [
     175,
     -282,
-    75
+    50
    ],
    "max": [
     176,
@@ -430,7 +430,7 @@
     410
    ],
    "role": "firewall",
-   "note": "1.0 mm aluminium (ESTIMATE; T.1.8.3, T.1.8.4 if the battery is lithium); ahead of the fuel tank, fuel pump, ECU and battery"
+   "note": "1.0 mm aluminium (ESTIMATE; T.1.8.3, T.1.8.4 if the battery is lithium); ahead of the fuel tank, fuel pump, ECU and battery; bottom edge sealed to the floor closeout"
   },
   "firewall shelf": {
    "min": [
@@ -450,7 +450,7 @@
    "min": [
     -21,
     -290,
-    75
+    50
    ],
    "max": [
     -20,
@@ -458,21 +458,21 @@
     850
    ],
    "role": "firewall",
-   "note": "1.0 mm aluminium (ESTIMATE; T.1.8.3, T.1.8.4 if the battery is lithium); behind the Main Hoop: engine, oil, coolant and the intake fuel rail; top from the T.1.8.2 sight lines"
+   "note": "1.0 mm aluminium (ESTIMATE; T.1.8.3, T.1.8.4 if the battery is lithium); behind the Main Hoop: engine, oil, coolant and the intake fuel rail; top from the T.1.8.2 sight lines; bottom edge sealed to the floor closeout"
   },
   "firewall radiator wing": {
    "min": [
     -21,
-    318,
-    150
+    290,
+    110
    ],
    "max": [
     -20,
     440,
-    560
+    730
    ],
    "role": "firewall",
-   "note": "1.0 mm aluminium (ESTIMATE; T.1.8.3, T.1.8.4 if the battery is lithium); in front of the left radiator, outboard of the Main Hoop"
+   "note": "1.0 mm aluminium (ESTIMATE; T.1.8.3, T.1.8.4 if the battery is lithium); outboard of the Main Hoop firewall, notched round the engine bay tubes; hides the radiator and its hoses from the driver (T.1.8.2)"
   },
   "chain guard": {
    "min": [
@@ -557,18 +557,18 @@
   "firewall filler neck": {
    "min": [
     118,
-    295,
-    369
+    282,
+    368
    ],
    "max": [
     119,
     365,
-    580
+    640
    ],
    "role": "firewall",
    "material": "aluminum",
    "construction": "solid",
-   "note": "1.0 mm aluminium (ESTIMATE); hides the filler neck from the driver (T.1.8.2)"
+   "note": "1.0 mm aluminium (ESTIMATE; T.1.8.3, T.1.8.4 if the battery is lithium); hides the filler neck and its run from the driver (T.1.8.2); sits on the upper side impact tube"
   },
   "nose cone": {
    "min": [
@@ -700,7 +700,7 @@
    "min": [
     0.0,
     320,
-    75
+    50
    ],
    "max": [
     900,
@@ -708,14 +708,14 @@
     368
    ],
    "role": "bodywork",
-   "note": "ESTIMATE size; forward edge radius 40 mm ESTIMATE (T.7.2.4: 38 min); tapered panel outboard of the side impact tubes, drawn as its outer envelope; cockpit opening above z 368",
+   "note": "ESTIMATE size; forward edge radius 40 mm ESTIMATE (T.7.2.4: 38 min); tapered panel outboard of the side impact tubes, drawn as its outer envelope; cockpit opening above z 368; bottom edge on the floor closeout",
    "forwardEdgeRadiusMm": 40
   },
   "front body side L (aft of front axle)": {
    "min": [
     900,
     320,
-    75
+    50
    ],
    "max": [
     1160,
@@ -723,14 +723,14 @@
     715
    ],
    "role": "bodywork",
-   "note": "ESTIMATE size; forward edge radius 40 mm ESTIMATE (T.7.2.4: 38 min); footwell side, Front Hoop to the front axle plane; openings for the wishbones, tie rod and pushrod only (T.7.2.3)",
+   "note": "ESTIMATE size; forward edge radius 40 mm ESTIMATE (T.7.2.4: 38 min); footwell side, Front Hoop to the front axle plane; openings for the wishbones, tie rod and pushrod only (T.7.2.3); bottom edge on the floor closeout",
    "forwardEdgeRadiusMm": 40
   },
   "front body side L (ahead of front axle)": {
    "min": [
     1160,
     320,
-    75
+    50
    ],
    "max": [
     1650,
@@ -738,14 +738,14 @@
     500
    ],
    "role": "bodywork",
-   "note": "ESTIMATE size; forward edge radius 40 mm ESTIMATE (T.7.2.4: 38 min); footwell side ahead of the front axle plane, top at 500 (T.7.7.1.b via T.7.7.2); wishbone openings only",
+   "note": "ESTIMATE size; forward edge radius 40 mm ESTIMATE (T.7.2.4: 38 min); footwell side ahead of the front axle plane, top at 500 (T.7.7.1.b via T.7.7.2); wishbone openings only; bottom edge on the floor closeout",
    "forwardEdgeRadiusMm": 40
   },
   "front body face L": {
    "min": [
     1648,
     177.7,
-    75
+    70
    ],
    "max": [
     1650,
@@ -760,7 +760,7 @@
    "min": [
     0.0,
     -322,
-    75
+    50
    ],
    "max": [
     900,
@@ -768,14 +768,14 @@
     368
    ],
    "role": "bodywork",
-   "note": "ESTIMATE size; forward edge radius 40 mm ESTIMATE (T.7.2.4: 38 min); tapered panel outboard of the side impact tubes, drawn as its outer envelope; cockpit opening above z 368",
+   "note": "ESTIMATE size; forward edge radius 40 mm ESTIMATE (T.7.2.4: 38 min); tapered panel outboard of the side impact tubes, drawn as its outer envelope; cockpit opening above z 368; bottom edge on the floor closeout",
    "forwardEdgeRadiusMm": 40
   },
   "front body side R (aft of front axle)": {
    "min": [
     900,
     -322,
-    75
+    50
    ],
    "max": [
     1160,
@@ -783,14 +783,14 @@
     715
    ],
    "role": "bodywork",
-   "note": "ESTIMATE size; forward edge radius 40 mm ESTIMATE (T.7.2.4: 38 min); footwell side, Front Hoop to the front axle plane; openings for the wishbones, tie rod and pushrod only (T.7.2.3)",
+   "note": "ESTIMATE size; forward edge radius 40 mm ESTIMATE (T.7.2.4: 38 min); footwell side, Front Hoop to the front axle plane; openings for the wishbones, tie rod and pushrod only (T.7.2.3); bottom edge on the floor closeout",
    "forwardEdgeRadiusMm": 40
   },
   "front body side R (ahead of front axle)": {
    "min": [
     1160,
     -322,
-    75
+    50
    ],
    "max": [
     1650,
@@ -798,14 +798,14 @@
     500
    ],
    "role": "bodywork",
-   "note": "ESTIMATE size; forward edge radius 40 mm ESTIMATE (T.7.2.4: 38 min); footwell side ahead of the front axle plane, top at 500 (T.7.7.1.b via T.7.7.2); wishbone openings only",
+   "note": "ESTIMATE size; forward edge radius 40 mm ESTIMATE (T.7.2.4: 38 min); footwell side ahead of the front axle plane, top at 500 (T.7.7.1.b via T.7.7.2); wishbone openings only; bottom edge on the floor closeout",
    "forwardEdgeRadiusMm": 40
   },
   "front body face R": {
    "min": [
     1648,
     -320,
-    75
+    70
    ],
    "max": [
     1650,
@@ -929,19 +929,21 @@
    "capacityL": 0.51,
    "systemFluidL": 0.25
   },
-  "floor pan (fuel bay)": {
+  "floor closeout (fuel bay)": {
    "min": [
-    13,
-    -280,
-    50
+    -21,
+    -322,
+    48.8
    ],
    "max": [
     176,
-    280,
-    52
+    322,
+    50
    ],
-   "role": "other",
-   "note": "ESTIMATE 2 mm aluminium pan between the frame base tubes, underside at the frame bottom z 50, Main Hoop to the seat back firewall; carries the drain holes (T.5.5.4)"
+   "role": "floorCloseout",
+   "material": "aluminum",
+   "construction": "solid",
+   "note": "1.2 mm aluminium (ESTIMATE; T.1.7.3), under the frame base tubes, Main Hoop firewall to the seat back firewall, where it meets the cockpit floor on a common flange (no gap, T.1.7.4); carries the two drain holes (T.5.5.4)"
   },
   "exhaust headers": {
    "min": [
@@ -976,27 +978,27 @@
   "damper reservoir RL": {
    "min": [
     -597,
-    100,
-    478
+    80.8,
+    482.5
    ],
    "max": [
     -563,
-    171,
-    529
+    151.8,
+    533.5
    ],
    "role": "other",
    "note": "piggyback reservoir, above the damper body; size from the RCP-2S model"
   },
   "damper reservoir FL": {
    "min": [
-    1060,
-    265,
-    336
+    1045.5,
+    248.4,
+    360
    ],
    "max": [
-    1131,
-    299,
-    387
+    1116.5,
+    282.4,
+    411
    ],
    "role": "other",
    "note": "piggyback reservoir, under the damper body at its frame end, clear of the rocker; size from the RCP-2S model"
@@ -1004,27 +1006,27 @@
   "damper reservoir RR": {
    "min": [
     -597,
-    -171,
-    478
+    -151.8,
+    482.5
    ],
    "max": [
     -563,
-    -100,
-    529
+    -80.8,
+    533.5
    ],
    "role": "other",
    "note": "piggyback reservoir, above the damper body; size from the RCP-2S model"
   },
   "damper reservoir FR": {
    "min": [
-    1060,
-    -299,
-    336
+    1045.5,
+    -282.4,
+    360
    ],
    "max": [
-    1131,
-    -265,
-    387
+    1116.5,
+    -248.4,
+    411
    ],
    "role": "other",
    "note": "piggyback reservoir, under the damper body at its frame end, clear of the rocker; size from the RCP-2S model"
@@ -1053,7 +1055,7 @@
    "max": [
     -347,
     -335,
-    300
+    440
    ],
    "role": "exhaust",
    "note": "ESTIMATE; 44.5 mm pipe up into the underside of the silencer",
@@ -1129,6 +1131,70 @@
    "role": "exhaust",
    "note": "ESTIMATE; primaries turning from the block front into the collector",
    "component": "header"
+  },
+  "floor closeout (cockpit)": {
+   "min": [
+    176,
+    -322,
+    48.8
+   ],
+   "max": [
+    900,
+    322,
+    50
+   ],
+   "role": "floorCloseout",
+   "material": "aluminum",
+   "construction": "solid",
+   "note": "1.2 mm aluminium (ESTIMATE; T.1.7.3), flat, under the lower side impact tubes, seat back firewall to the Front Hoop; outer edges under the side panels"
+  },
+  "floor closeout (footwell)": {
+   "min": [
+    900,
+    -322,
+    48.8
+   ],
+   "max": [
+    1650,
+    322,
+    70
+   ],
+   "role": "floorCloseout",
+   "material": "aluminum",
+   "construction": "solid",
+   "note": "envelope of a 1.2 mm aluminium panel (ESTIMATE; T.1.7.3) that rises under the lower bulkhead support tubes from z 50 at the Front Hoop to z 70 at the bulkhead, meeting the Anti Intrusion Plate; the foot area"
+  },
+  "firewall filler side": {
+   "min": [
+    13,
+    282,
+    411
+   ],
+   "max": [
+    118,
+    283,
+    640
+   ],
+   "role": "firewall",
+   "material": "aluminum",
+   "construction": "solid",
+   "note": "1.0 mm aluminium (ESTIMATE; T.1.8.3, T.1.8.4 if the battery is lithium); inboard of the filler neck, up from the shelf; the neck stays open outboard and above for the fuel can (IC.5.4.7)"
+  },
+  "firewall filler floor": {
+   "min": [
+    13,
+    282,
+    368
+   ],
+   "max": [
+    118,
+    365,
+    369
+   ],
+   "role": "firewall",
+   "material": "aluminum",
+   "construction": "solid",
+   "note": "1.0 mm aluminium (ESTIMATE; T.1.8.3, T.1.8.4 if the battery is lithium); below the filler neck run, just above the upper side impact tube"
   }
  },
  "points": {
@@ -1202,7 +1268,7 @@
     62.7
    ],
    "role": "antiSubmarineBeltAnchor",
-   "note": "tab on ASB_X; straight down from the groin (T.2.7.2.a), spacing 100"
+   "note": "wrap around ASB_X, the 25.4 x 1.651 tube between the lower side impact tubes (T.2.7.4.c); straight down from the groin (T.2.7.2.a), spacing 100"
   },
   "lap belt anchor R": {
    "at": [
@@ -1229,7 +1295,7 @@
     62.7
    ],
    "role": "antiSubmarineBeltAnchor",
-   "note": "tab on ASB_X; straight down from the groin (T.2.7.2.a), spacing 100"
+   "note": "wrap around ASB_X, the 25.4 x 1.651 tube between the lower side impact tubes (T.2.7.4.c); straight down from the groin (T.2.7.2.a), spacing 100"
   },
   "groin": {
    "at": [
@@ -1243,11 +1309,11 @@
   "exhaust outlet": {
    "at": [
     -705,
-    -360,
-    360
+    -390,
+    500
    ],
    "role": "exhaustOutlet",
-   "note": "rear of the right silencer, pointing rearwards away from the driver (IC.7.2.1); 25 mm behind the rear axle (IC.7.2.2.a max 450), 360 above the ground (b, max 600)"
+   "note": "rear of the right silencer, pointing rearwards away from the driver (IC.7.2.1); 25 mm behind the rear axle (IC.7.2.2.a max 450), 500 above the ground (b, max 600)"
   },
   "brake over travel switch": {
    "at": [
@@ -1269,22 +1335,22 @@
   },
   "drain hole L": {
    "at": [
-    162.5,
+    160,
     100,
-    50
+    48.8
    ],
    "role": "drainHole",
-   "note": "28 mm hole (T.5.5.4 min 25) in the floor pan at the frame bottom, between the fuel tank front (145) and the seat (180)",
+   "note": "28 mm hole (T.5.5.4 min 25) in the fuel bay floor closeout, under the frame bottom; hole x 146..174, between the fuel tank front (145) and the seat back firewall (175)",
    "diameterMm": 28
   },
   "drain hole R": {
    "at": [
-    162.5,
+    160,
     -100,
-    50
+    48.8
    ],
    "role": "drainHole",
-   "note": "28 mm hole (T.5.5.4 min 25) in the floor pan at the frame bottom, between the fuel tank front (145) and the seat (180)",
+   "note": "28 mm hole (T.5.5.4 min 25) in the fuel bay floor closeout, under the frame bottom; hole x 146..174, between the fuel tank front (145) and the seat back firewall (175)",
    "diameterMm": 28
   }
  },

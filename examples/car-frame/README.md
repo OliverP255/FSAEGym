@@ -11,6 +11,7 @@ mm; x forward, y left, z up; ground z = 0; Main Hoop at x = 0.
 | `mass.py` | mass, weight distribution and CG height against E-MASS, E-WDIST, E-CGH |
 | `steering.py` | rack and tie rods, Ackermann, bump steer, full lock (E-STEER 28°) and the tyre's sweep |
 | `brakes.py` | brake sizing: pedal force and balance-bar bias to lock all four wheels (T.3.1.2.c) |
+| `stiffness.py` | torsional stiffness of the frame (beam model) |
 | `suspension_json.py` | writes `suspension.json` (format fsae-suspension) for `layout-check --suspension` |
 
 ## Process
@@ -35,22 +36,25 @@ mm; x forward, y left, z up; ground z = 0; Main Hoop at x = 0.
 
 ## Mounts
 
-Pick-ups and mounts sit on welded tabs on the named tubes. Tab sizes and offsets are ESTIMATE.
+Pick-ups and mounts sit on welded tabs on the named tubes. Tab sizes and offsets are ESTIMATE. Every wishbone pivot is at
+least 28 mm from the nearest tube axis, the room a 3/8 in rod end needs.
 
 | mount | on | where |
 |---|---|---|
-| front wishbones | FBS_L (lower, tab 25 up), FSU (upper) | x 1010 and 1310 / 1010 and 1230 |
-| rear wishbones | RL (lower, tab 35 up), MHBS_U (upper) | x -560 and -800 |
+| front wishbones | FBS_L (lower), FSU (upper); pivots 24 and 28 mm outboard of the tube | x 1060 and 1310 / 1010 and 1230 |
+| rear wishbones | RL (lower, tab 35 up), MHBS_U (upper, 28 mm outboard) | x -560 and -790 / -530 and -800 |
+| rear toe links | bracket from RV | pivot (-790, ±282, 231) (`../car-systems/link_loads.py`) |
 | front rockers | bracket from FBS_U | pivot (1185, ±245, 470) |
-| front dampers | tabs on FBS_U, fore-aft above it (outside the T.1.2 template) | x 988..1210, \|y\| 253..312; reservoirs below |
-| rear rockers | tabs on MHBS_U at the RDX node | pivot (-580, ±230, 375) |
-| rear dampers | centre bracket on RDX | (-580, ±58.5, 449) |
+| front dampers | tabs on FBS_U, fore-aft above it (outside the T.1.2 template) | x 974..1210, \|y\| 236..295; reservoirs below |
+| rear rockers | gusseted tabs on MHBS_U at the RDX node | pivot (-580, ±225, 395) |
+| rear dampers | centre bracket on RDX | (-580, ±39, 453) |
 | engine, front | box brackets on the cross braces EMF | block hangers (-197, 164, 276) and (-189, -164, 269) |
 | engine, rear lower | tabs on EMR_X | cross bolt boss (-494, z 151), y -76..54 |
 | engine, rear upper | tabs on RDX | cross bolt boss (-516, z 408), y -85..64 |
 | differential | carrier plates from REAR_X and REAR_XL | housing x -760..-600 |
 | steering rack | brackets hung from FSU | x 1040..1080, rack ends y ±200 |
-| impact attenuator | bolted through the plate to the Front Bulkhead (F.8.5) | plate x 1650 |
+| impact attenuator | bonded to the Anti Intrusion Plate, which is welded to the Front Bulkhead (F.8.2.3.a, F.8.5.2) | plate x 1650 |
+| head restraint | 3 mm plate on the struts HRS, from the Shoulder Harness Bar to the hoop top (T.2.8.5) | x -19, y ±150 |
 
 The engine positions come from a GrabCAD community model of the CBR600RR (`inputs/cad/SOURCES.md`, not
 redistributed). Its author calls it "2nd generation"; the parts list has the 2013+ engine. Measure the
@@ -60,6 +64,7 @@ by MHBS_L crossed with EMF and EMA, which meet on it.
 ## Not yet done
 
 - Suspension kinematics are a front-view (2D) estimate for camber; motion ratios are 3D.
-- The rear pushrod passes 38.5 mm from the half-shaft axis (ESTIMATE shaft radius 15 mm).
-- The dampers use 145.5..195.7 mm of their 143..200 mm stroke over ±28 mm wheel travel.
-- Brake bias needs 74% front from a balance bar between two 0.625 in master cylinders (ESTIMATE pads, rotors, pedal ratio): near the end of a typical bar's range.
+- The rear pushrod passes 13 mm clear of the half shaft (ESTIMATE shaft radius 15 mm) and 25 mm clear of the upper wishbone at the worst wheel position.
+- Springs are 550 lb/in at a 0.5 motion ratio: 23 to 24 N/mm at the wheel, 28 to 30 mm of sag with the driver, 2.9 Hz. The droop travel depends on that sag, so weigh the car and check it before relying on V.3.1.1.
+- The bare frame's torsional stiffness is about 1150 N m/deg (`stiffness.py`), 2.1 times the car's 540 N m/deg roll stiffness. There is no anti-roll bar.
+- Brake bias needs 73% front from a balance bar between two 0.625 in master cylinders (ESTIMATE pads, rotors, pedal ratio): near the end of a typical bar's range.

@@ -34,15 +34,17 @@ AXLES = {
                   lower_bj=(0.0, 45.0, 100.0), upper_bj=(-193 * T5, 45.0 + 193 * T5, 293.0),
                   # tabs bring both pivots to z 87.7 on the raked support (FBS_L rises 20 mm to the bulkhead);
                   # the rear clevis stands outboard of the tube
-                  lower=(("FBS_L_L", -100.0, 25.0 - 20 * 160 / 737.3), ("FBS_L_L", 150.0, 25.0 - 20 * 410 / 737.3)),
-                  upper=(("FSU_L", -150.0, 0.0), ("FSU_L", 70.0, 0.0)),        # FSU ends at x 1240.6
+                  lower=(("FBS_L_L", -100.0, 26.0 - 20 * 160 / 737.3, 24.0), ("FBS_L_L", 150.0, 26.0 - 20 * 410 / 737.3, 24.0)),
+                  upper=(("FSU_L", -150.0, 7.0, 28.0), ("FSU_L", 70.0, 7.0, 28.0)),        # FSU ends at x 1240.6
                   target=dict(rc=35.0, kpi=5.0, caster=5.0)),
     "rear": dict(x=LAY["wheels"]["RL"]["center"][0], half_track=LAY["wheels"]["RL"]["center"][1],
                  lower_bj=(0.0, 45.0, 105.0), upper_bj=(0.0, 55.0, 302.0),
-                 lower=(("RL_L", 120.0, 35.0), ("RL_L", -120.0, 35.0)),
-                 upper=(("MHBS_U_L", 120.0, 0.0), ("MHBS_U_L", -120.0, 0.0)),
+                 lower=(("RL_L", 120.0, 35.0, 0.0), ("RL_L", -110.0, 35.0, 0.0)),
+                 # the front pick-up is 150 mm ahead of the axle so the pushrod passes behind that leg over the full travel
+                 upper=(("MHBS_U_L", 150.0, -3.8, 28.0), ("MHBS_U_L", -120.0, -3.8, 28.0)),
                  target=dict(rc=55.0, kpi=None, caster=None)),
 }
+ROD_END_ROOM = 27.0   # tube radius 12.7 + rod end eye radius 12.7 (3/8 in, 1 in head) + 1.6 gap; ESTIMATE until bought
 TRAVEL = 28.0       # E-TRAVEL
 
 
@@ -54,13 +56,15 @@ def member_line(mid):
     return pts
 
 
-def on_member(mid, x, tab=0.0):
-    """The pick-up at fore-aft position x on straight member `mid`, `tab` mm above its centreline."""
+def on_member(mid, x, tab=0.0, out=0.0):
+    """The pick-up at fore-aft position x on straight member `mid`, `tab` mm above and `out` mm outboard of its
+    centreline. A 3/8 in rod end in a clevis needs ROD_END_ROOM from the tube axis."""
     a, b = member_line(mid)
     t = (x - a[0]) / (b[0] - a[0])
     if not 0 < t < 1:
         raise ValueError(f"x {x} is off member {mid}")
     p = [a[k] + t * (b[k] - a[k]) for k in range(3)]
+    p[1] += out
     p[2] += tab
     return tuple(p)
 
@@ -72,8 +76,8 @@ def hard_points(name):
     def bj(o):
         return (x0 + o[0], yw - o[1], o[2])
     return {
-        "lower_in": [on_member(m, x0 + dx, tab) for m, dx, tab in ax["lower"]],
-        "upper_in": [on_member(m, x0 + dx, tab) for m, dx, tab in ax["upper"]],
+        "lower_in": [on_member(m, x0 + dx, tab, out) for m, dx, tab, out in ax["lower"]],
+        "upper_in": [on_member(m, x0 + dx, tab, out) for m, dx, tab, out in ax["upper"]],
         "lower_bj": bj(ax["lower_bj"]), "upper_bj": bj(ax["upper_bj"]),
         "wheel": (x0, yw, R_TYRE),
     }
@@ -159,19 +163,36 @@ def report():
     return rows
 
 
+UNSPRUNG = 13.0      # kg per corner: tyre, rim, hub, upright, brake and half the links (parts list, ESTIMATE)
+
+
+def ride(axle_kg):
+    """Per axle: wheel rate N/mm, sag mm with the driver seated, ride frequency Hz, roll stiffness N m/deg."""
+    out = {}
+    for name, m in axle_kg.items():
+        k, sprung = SPRING * MR_TARGET[name] ** 2, m / 2 - UNSPRUNG
+        track = 2 * AXLES[name]["half_track"]
+        out[name] = dict(rate=k, sag=sprung * 9.81 / k, hz=math.sqrt(k * 1000 / sprung) / (2 * math.pi),
+                         roll=k * track ** 2 / 2 / 1000 * math.pi / 180)
+    return out
+
+
 # ------------------------------------------------------------------ pushrods, rockers, dampers
 # Pushrod from a bracket on the lower wishbone up to a rocker on the frame. Front: the damper lies
 # fore-aft along the bulkhead upper support, outside the T.1.2 template (|y| > 175); rear: it runs
 # across the car to a centre bracket on RDX. The rocker axis is square to both the pushrod and the
-# damper. Damper: DNM 200 mm eye to eye, stroke 57 mm (components.csv, estimate there); static at
-# mid stroke. All bracket offsets are ESTIMATE.
+# damper. Damper: DNM 200 mm eye to eye, stroke 57 mm (components.csv, estimate there) with its 550 lb/in
+# spring. The motion ratio follows from the spring: the wheel can only droop as far as the spring sags with the
+# driver seated, so 28 mm of droop needs a wheel rate of about 24 N/mm. All bracket offsets are ESTIMATE.
 DAMPER_LONG, DAMPER_STROKE = 200.0, 57.0
-DAMPER_STATIC = DAMPER_LONG - DAMPER_STROKE / 2
-MR_TARGET = 0.9      # damper / wheel: 56 mm of wheel travel uses 50 of the 57 mm stroke
+SPRING = 550 * 4.44822 / 25.4                    # N/mm
+MR_TARGET = {"front": 0.49, "rear": 0.50}        # damper / wheel
+SAG_TARGET = 28.5                                # mm of wheel travel from full droop to static, driver seated
+DAMPER_STATIC = {k: DAMPER_LONG - SAG_TARGET * v for k, v in MR_TARGET.items()}
 ROCKERS = {   # A: pushrod bracket on the lower arm; P: rocker pivot; rp: pushrod arm; ddir: damper from rocker to its mount
     "front": dict(A=(1160.0, 495.0, 112.0), P=(1185.0, 245.0, 470.0), rp=55.0, ddir=(-1.0, 0.0, 0.0)),  # 27 mm above FBS_U
-    "rear": dict(A=(-666.0, 480.0, 115.0), P=(-580.0, 230.0, 375.0), rp=-55.0, ddir=(0.0, -1.0, 0.0),
-                 axis=(1.0, 0.0, 0.0)),    # A ahead of the half shaft; damper arm up, above the differential
+    "rear": dict(A=(-666.0, 480.0, 115.0), P=(-580.0, 225.0, 395.0), rp=-85.0, ddir=(0.0, -1.0, 0.0),
+                 axis=(1.0, 0.0, 0.0)),    # A ahead of the half shaft; damper arm up, over the upper rear engine mount
 }
 
 
@@ -214,7 +235,7 @@ def damper_geometry(name, rd):
     ax = unit(r.get("axis") or cross(pd, dd))                  # rocker axis
     Rp = tuple(P[k] + r["rp"] * unit(cross(ax, pd))[k] for k in range(3))
     Rd = tuple(P[k] + rd * unit(cross(ax, dd))[k] for k in range(3))
-    D = tuple(Rd[k] + DAMPER_STATIC * dd[k] for k in range(3))
+    D = tuple(Rd[k] + DAMPER_STATIC[name] * dd[k] for k in range(3))
     return h, A, P, Rp, Rd, D, ax
 
 
@@ -243,9 +264,9 @@ def dampers():
             if mr < 0:
                 rd = -rd
                 continue
-            if abs(mr - MR_TARGET) < 1e-4:
+            if abs(mr - MR_TARGET[name]) < 1e-4:
                 break
-            rd *= MR_TARGET / mr
+            rd *= MR_TARGET[name] / mr
         L = damper_lengths(name, rd)
         h, A, P, Rp, Rd, D, rax = damper_geometry(name, rd)
         rows[name] = dict(A=A, P=P, Rp=Rp, Rd=Rd, D=D, rd=rd, lengths=L,
@@ -274,3 +295,8 @@ if __name__ == "__main__":
         print(f"  motion ratio (damper/wheel) bump {r['mr_bump']:.3f}, rebound {r['mr_rebound']:.3f}; damper "
               f"{L[TRAVEL]:.1f}..{L[-TRAVEL]:.1f} mm over +-{TRAVEL:.0f} mm "
               f"(stroke {DAMPER_LONG - DAMPER_STROKE:.0f}..{DAMPER_LONG:.0f}); wheel travel {2 * TRAVEL:.0f} mm (V.3.1.1: 50 min)")
+    import mass
+    total, _, rear = mass.summary(mass.items() + [("driver", *mass.DRIVER)])
+    for name, r in ride({"front": total * (1 - rear), "rear": total * rear}).items():
+        print(f"== {name} spring: wheel rate {r['rate']:.1f} N/mm, sag {r['sag']:.1f} mm with the driver "
+              f"({'gives' if r['sag'] >= TRAVEL else 'LESS THAN'} the {TRAVEL:.0f} mm droop), {r['hz']:.2f} Hz, roll {r['roll']:.0f} N m/deg")

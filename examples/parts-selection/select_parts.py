@@ -79,6 +79,15 @@ UPGRADES = [
 # Parts the car is already drawn and checked around: leftover budget does not swap them.
 HELD = {"seat"}    # Kirkey 16 series: the layout's seat and its height over the side impact tube (T.1.5.1.a)
 
+# Parts the detailed design needs beyond the quantities in inputs/ (examples/car-systems/systems.py). They are paid
+# from the contingency line, so the total does not change. item, qty, USD each, kg each, why
+CONTINGENCY = "spares and contingency"
+FROM_CONTINGENCY = [
+    ("Rod end / spherical bearing, carbon steel 3/8 in (8 more)", 8, 14.47, 0.06,
+     "the design has 32 rod ends and 8 outboard spherical bearings; inputs/ allows for 32"),
+    ("4130 5/8 in x 0.049 in link tube, 8.5 m", 1, 68.00, 3.3, "wishbones, pushrods, tie rods, toe links (7.4 m plus waste); price ESTIMATE"),
+]
+
 # Short names for categories whose names in components.csv are long.
 ALIASES = {
     "brake plumbing and pads": "brake pads, lines, fittings, bias bar",
@@ -240,7 +249,14 @@ def select(budget):
 
 def write(cat, choice, log, budget, out):
     os.makedirs(out, exist_ok=True)
-    lines = [l for c in sorted(choice, key=str.lower) for l in cat.options[c][choice[c]]]
+    lines = [dict(l) for c in sorted(choice, key=str.lower) for l in cat.options[c][choice[c]]]
+    reserve = next(l for l in lines if l["category"] == CONTINGENCY)
+    for item, qty, unit, kg, _ in FROM_CONTINGENCY:
+        lines.append({"category": "design growth", "tier": "from contingency", "item": item, "qty": qty, "unit_usd": unit,
+                      "line_usd": round(qty * unit, 2), "mass_kg": round(qty * kg, 2)})
+    reserve["line_usd"] = reserve["unit_usd"] = round(reserve["line_usd"] - sum(q * u for _, q, u, _, _ in FROM_CONTINGENCY), 2)
+    if reserve["line_usd"] < 0:
+        raise SystemExit("the contingency does not cover the design growth")
     with open(os.path.join(out, "parts_list.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, ["category", "tier", "item", "qty", "unit_usd", "line_usd", "mass_kg"],
                            extrasaction="ignore", lineterminator="\n")
@@ -262,6 +278,9 @@ def write(cat, choice, log, budget, out):
     md += [f"| {s} | {t} | {r} | {d:+,.0f} | {why} |" for s, t, r, d, why in log]
     md += ["", "## Chosen tier per category", "", "| category | tier | USD |", "|---|---|---|"]
     md += [f"| {c} | {choice[c]} | {cat.cost(choice, [c]):,.2f} |" for c in sorted(choice, key=str.lower)]
+    md += ["", "## Paid from the contingency", "", f"USD {reserve['line_usd']:,.2f} of the contingency is left.", "",
+           "| part | qty | USD | reason |", "|---|---|---|---|"]
+    md += [f"| {i} | {q} | {q * u:,.2f} | {why} |" for i, q, u, _, why in FROM_CONTINGENCY]
     md += ["", "## Estimates and assumptions", ""] + [f"- {n}" for n in cat.notes] + [
         "- Freight and tax follows spending: the cheapest allowance at least the low tier's ratio "
         "of freight to parts cost.",
