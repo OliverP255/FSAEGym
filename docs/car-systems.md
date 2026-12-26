@@ -1,6 +1,6 @@
 # Car systems: `systems.json` and `systems-check`
 
-`systems.json` holds what a box cannot: the route and specification of every line, hose, cable and wiring loom, and the car's fasteners, brackets, links, brakes, harness, steering, springs and wheels. `systems-check` reads it together with the layout and the frame.
+`systems.json` holds what a box cannot: the route and specification of every line, hose, cable and wiring loom, and the car's fasteners, brackets, links, brakes, driver equipment, steering, springs, wheels, powertrain, electrical system, identification and safety equipment. `systems-check` reads it together with the layout and the frame.
 
 ```bash
 lake exe systems-check examples/car-systems/systems.json \
@@ -87,6 +87,39 @@ Every key is optional; a missing one leaves its rule undetermined. Other keys in
 | `wheels` | `rimDiameterMm`, `lugsPerWheel`, `lugNutMaterial` (`steel`, `aluminum`, `titanium`, `other`), `customLugBolts` |
 | `tyres` | `wet` (`null` for no wet set, or `{"treadDepthMm": …}`), `dry.modified`, `warmers`, `tractionEnhancers`, `pressureKPa`, `pressureMinKPa`, `pressureMaxKPa` (the maker's range) |
 | `cockpit` | `accelerator`: `returnsToZero`, `positiveStop`, `jammableMechanismCovered`; `movingPartsShielded.shieldsRemovable` |
+
+### Intake, fuel, cooling, exhaust, scatter shield, electrical system, firewall
+
+A key that takes true or false and only repeats its rule can fail the rule; it never passes it. Attachments are `boltedBracket`, `boltedBracketToHead`, `welded`, `hoseClamp`, `plasticTie`, `tieWrap`, `tape`, `safetyWire` or `other`: a bolted bracket passes, `welded` and `other` are undetermined, the rest fail.
+
+| section | keys read |
+|---|---|
+| `throttle` | `body` (`butterfly`, `single butterfly`, `barrel`, `other`), `returnSpringsAtBody`, `tpsUsedAsSpring`, `failsClosed` |
+| `intake` | `aspiration` (`natural`, `turbocharged`, `supercharged`), `manifoldAttachment`, `supportToEngine` and `supportToChassis` (`rigid`, `isolated`, `none`, `other`), `restrictorFixed`, `restrictorInBarrelThrottle`, `breatherRoutedToIntake` |
+| `fuel` | `tank`: `rigid`, `variableCapacity`, `carriesStructuralLoad`, `fillableWithoutMoving`; `filler`: `beadedEnds`, `levelLineBelowTopMm`, `levelLinePermanent`, `visibleWithoutRemovingParts`, `directCanAccess`; `injection`: `pressureBar`, `rail` (`unmodified OEM`, `metal`, `plastic`, `carbonFiber`, `rapidPrototyped`, `other`), `railAttachment` |
+| `cooling` | `coolant` (`plainWater`, `other`), `additives`, `sealed`, `catchCanMaterial` (`steel`, `aluminum`, `titanium`, `other`), `catchCanRetention` |
+| `exhaust` | `wrapped`, `adjustable`, `breatherConnected`, `vacuumDeviceConnected` |
+| `chainGuard` | `material`, `thicknessMm`, `maxGapMm`, `fingerGuardMeshOpeningMm` |
+| `electrical` | `maximumVoltageV`, `onboardStarter`; `battery`: `chemistry` (`leadAcid`, `lithium`, `other`), `wetCell`, `positiveTerminalInsulated`, `maximumDischargeA`, `overcurrentTripA`, `inDriverCompartment`; `masterSwitch`: `type` (`rotary`, `other`), `axis` (`lateral`, `longitudinal`, `vertical`, `other`), `rigidlyMounted`, `onHorizontal`, `onMarked`, `offMarked`, `symbolAdjacent`; `cockpitSwitch`: `symbolAdjacent`, `unobstructed`; `inertiaSwitch`: `resettable`, `rigidlyAttached`, `removableForTest`, `triggerG` (`[from, to]`) |
+| `firewall` | `rigid`, `nonflammable`, `permeable`, `jointsSealed`, `panelOverlapMm`, `sealStressed` |
+
+### Attenuator, frame details, identification, equipment
+
+Standards and flame resistant materials are compared as text with the names the rule lists, for example `Snell SA2020`, `SFI 3.2A/5`, `Nomex`. Any other text is undetermined.
+
+| section | keys read |
+|---|---|
+| `attenuator` | `type` (`standardHoneycomb`, `standardFoam`, `custom`), `attachment` and `plateAttachment` (`welded`, `bolted`, `bonded`, `laminated`, `other`), `bondAreaMm2`, `adhesiveReferenceMPa` (before the 50% reduction of F.5.5.3), `plateWeldLengthMm`, `plateWeldGapMm` (0 if continuous), `objectsForwardOfPlate` |
+| `frameDetails` | `boltedPrimaryJoints`, `openTubeEndsCapped`, `holesAtLeast4mm`, `externalItemsOnMainHoopBraces` |
+| `identification` | `number`: `places`, `heightMm`, `strokeMm`, `spacingMm`, `font`, `numberColour`, `backgroundColour`, `backgroundShape`, `marginMm`, `extraCharacters`, `obscured`; `schoolNameHeightMm`, `schoolNameSides`, `schoolNameHighContrast`, `saeLogo`, `inspectionStickerArea` (`widthMm`, `heightMm`) |
+| `jackingPoint` | `colour` |
+| `pushBar` | `removable`, `people`, `canPull`, `canStop` |
+| `extinguishers` | `count`, `withPushBar`, `inPaddock`, `mountedOnVehicle`, `capacityKg`, `medium` (`dryChemical`, `dryPowder`, `AFFF`, `halon`), `rating`, `gauge` |
+| `camera` | `mounts`, `helmetMounted` |
+| `driverEquipment` | `helmet`: `standard`, `closedFace`, `integralVisor`; `suit`: `standard`, `pieces`, `layers`; `balaclava`, `socks`, `shoes`, `gloves.allLeather`, `armRestraints`, `syntheticUndergarments` |
+| `rollBarPadding` | `specification`, `thicknessMm` |
+
+F.8.5.3.b is calculated as `bondAreaMm2` × `adhesiveReferenceMPa` × 0.5, and the area may be no larger than the rear face of the layout's `impactAttenuator` box. F.8.7.1 also uses the layout: no box but the attenuator and bodywork may reach ahead of the Anti Intrusion Plate.
 
 ## Geometry
 

@@ -234,15 +234,31 @@ Every rule entry below has at least one formal reading with a Lean proof that th
 | VE.2.1.2.h | `layout-check` | the bottom of the Jacking Point tube is at least 75 mm above the ground | pass |
 | VE.2.1.2.i | `layout-check` | pivoting about the front contact line until the Jacking Point tube's bottom is 200 mm above the ground, every rear tyre at full droop stays off the ground | pass |
 
-## Lines and car systems, `systems-check` (120)
+## Lines and car systems, `systems-check` (244)
 
 Read from `systems.json` together with the layout and the frame. A rule listed above too is checked there for the parts drawn as boxes.
 
 | rule | reading | a pass still needs evidence |
 |---|---|---|
+| F.5.3.1 | holesAtLeast4mm is empty: there is no hole for the SES to include; otherwise evidence | no |
+| F.5.3.3 | the open ends of regulated tubing are not declared uncapped (openTubeEndsCapped false) | yes |
 | F.5.4.1 | the Primary Structure has no bolted joint (frameDetails.boltedPrimaryJoints is 0 and no fastener or bracket of use primaryStructure is listed); otherwise removable bolts and nuts need evidence | no |
 | F.5.4.2 | the Primary Structure has no bolted joint, as in F.5.4.1, or every fastener of use primaryStructure meets T.8.2.1 to T.8.2.5 | no |
 | F.5.4.3 | every listed bracket except suspension tabs has e/D of at least 1.5, e from the hole's edge to the nearest free edge (edgeDistanceMm less half the hole) and D the hole's diameter; a smaller ratio fails for use primaryStructure and is undetermined for other uses, which may not be bolted connections in the Primary Structure | no |
+| F.5.5.1 | the adhesive and its strength suit both materials: evidence | yes |
+| F.5.5.2 | adhesive, age, expiry, preparation and equivalency are in the SES: evidence | yes |
+| F.5.11.2 | externalItemsOnMainHoopBraces is empty: no External Item is mounted on the Main Hoop or its braces; otherwise evidence | no |
+| F.5.11.4 | no engine or suspension mount is on the span of the Main Hoop or its braces above other nodes: evidence | yes |
+| F.5.11.5 | externalItemsOnMainHoopBraces is empty: no External Item is mounted on the Main Hoop or its braces; otherwise evidence | no |
+| F.5.11.6 | External Items do not point at the driver: evidence | yes |
+| F.8.2.3 | the Anti Intrusion Plate is welded to the Front Bulkhead (plateAttachment) with welds of at least 25 mm (plateWeldLengthMm) and gaps no longer than the welds (plateWeldGapMm, 0 if continuous); other methods and the SES need evidence | yes |
+| F.8.4.3.a | the bulkhead diagonal's attachments carry 30 kN in any direction: evidence (its geometry is in layout-check) | yes |
+| F.8.5.2 | a standard Impact Attenuator is bonded; any other attachment of one fails, and a custom one needs evidence | no |
+| F.8.5.3.a | the bonding meets F.5.5: evidence | yes |
+| F.8.5.3.b | calculated: bondAreaMm2 (no more than the attenuator box's rear face) x adhesiveReferenceMPa x 0.5 (F.5.5.3) is over 38.5 kN for a Standard Honeycomb attenuator, 95 kN for Standard Foam; the adhesive's value for the two materials needs evidence | yes |
+| F.8.5.3.c | the attenuator is honeycomb, so the rule for foam does not apply; otherwise evidence | no |
+| F.8.5.3.d | only the pre-crushed area of a honeycomb attenuator counts as bonded: evidence | yes |
+| F.8.7.1 | no box but the attenuator and bodywork reaches ahead of the Anti Intrusion Plate, and objectsForwardOfPlate names nothing but nose cone or bodywork, so nothing adds to the attenuator's peak load; otherwise the calculation needs evidence. That the nose is light needs evidence | yes |
 | F.9.1.1.a | every point of every fuel line, vent lines included, below the top of the upper side impact tubes is in the side impact bay (as for the boxes). A line with a path point beside the bay, below the upper tubes and outside every chassis tube, fails; one elsewhere, such as behind the Main Hoop, is undetermined | no |
 | F.9.1.2 | no point of any fuel line, vent lines included, is below the lowest point of the structural tubes' surface (the chassis's lower surface) | no |
 | T.1.3.1 | the driver's hips are completely inside the Major Structure: evidence | yes |
@@ -254,6 +270,11 @@ Read from `systems.json` together with the layout and the frame. A rule listed a
 | T.1.4.3 | every Vehicle Control is worked with the whole driver inside the Side Impact Structure and its side planes: evidence | yes |
 | T.1.6.3 | every coolant line, the coolant catch can's vent hose included, has an air gap of at least 25 mm (T.1.6.3.b; no contact, T.1.6.3.a) to the seat and to every firewall and floor closeout box; radiation shielding (T.1.6.3.c) and other surfaces need evidence | yes |
 | T.1.8.1.a | every engine, fuel system and coolant box, and every fuel, coolant and oil line, is wholly behind the rear face of one firewall box that is behind the seat, at least as wide as it, with its bottom edge on a floor closeout box; otherwise undetermined. That the firewall covers the compartment's full section, and lithium batteries, need evidence | yes |
+| T.1.8.3.a | the firewall is not declared permeable, flexible or flammable | yes |
+| T.1.8.4.a | the battery is lead acid, so the rule for lithium batteries does not apply | no |
+| T.1.8.4.b | the battery is lead acid, so the rule for lithium batteries does not apply | no |
+| T.1.8.6.b | the firewall's panels are not declared without overlap or unsealed (panelOverlapMm 0, jointsSealed false) | yes |
+| T.1.8.6.c | the firewall's seals are not declared stressed | yes |
 | T.1.8.6.d | every straight run of a line that enters a firewall box has a grommet naming that box, at a point within 1 mm of the box and of the line's centreline, and within the line's radius plus 1 mm of that run; lines that are not drawn, and that the grommet seals, need evidence | yes |
 | T.2.2.1 | the harness has 5, 6 or 7 points and its specification is SFI 16.1, SFI 16.5 or FIA 8853/2016 | no |
 | T.2.2.2 | the belts are not declared unlabelled (labelled false) | yes |
@@ -293,6 +314,7 @@ Read from `systems.json` together with the layout and the frame. A rule listed a
 | T.2.8.5 | calculated for the frame members named in headRestraint.struts.members (two or more round steel tubes, the padding between them): 900 N at mid span on one strut, simply supported, gives at most 180 MPa (as-welded yield, F.3.4.1), and 300 N sideways or vertical at the padding face, lateralLoadEccentricityMm in front, loads a strut less. It fails above 300 MPa with built-in ends and the load shared. The padding's plate, its fasteners and the strut welds need evidence | yes |
 | T.2.8.7.a | the foam is CONFOR CF45 or CF45M, or meets SFI 45.2 | no |
 | T.2.8.7.e | the padding has a thin, flexible cover with an inspection hole of about 20 mm, not in the front surface: evidence | yes |
+| T.2.9 | the roll bar padding meets SFI 45.1 or FIA 8857-2001 and is at least 12 mm thick; where the helmet can touch needs evidence | yes |
 | T.3.1.1 | the brakes section lists at least one hydraulic circuit | no |
 | T.3.1.2.a | each of the four wheels is on a listed circuit | no |
 | T.3.1.2.b | the brakes are operated by one pedal (operatedBy is singlePedal) | no |
@@ -313,7 +335,14 @@ Read from `systems.json` together with the layout and the frame. A rule listed a
 | T.3.4.3 | the LEDs are at most 20 mm apart, or have a diffuser | no |
 | T.3.4.4 | a light with a single row of LEDs is at least 150 mm wide | no |
 | T.5.2.2.d | no line (fuel, brake, coolant, oil, cable, wiring) has a point below a chainGuard box's top within the box's plan rectangle; if one has, the shield must cover the chain's bottom, which needs evidence. Lines that are not drawn need evidence | yes |
+| T.5.2.5 | maxGapMm, the widest gap in the scatter shield, is less than 3 | no |
+| T.5.2.7.a | the chain's scatter shield is steel at least 2.66 mm thick | no |
 | T.5.2.9 | every listed scatterShield fastener meets T.8.2.1 to T.8.2.5 and is at least 6 mm in diameter | no |
+| T.5.2.10.c | fingerGuardMeshOpeningMm is less than 12 | no |
+| T.5.4.1 | the coolant is not declared other than plain water, or with additives | yes |
+| T.5.5.1 | the cooling system is not declared unsealed | yes |
+| T.5.6.2.a | the catch cans are steel, aluminum or titanium, which boiling water does not deform; other materials need evidence | no |
+| T.5.6.2.c | the catch cans are held by a bolted bracket (catchCanRetention); ties and tape fail | no |
 | T.5.6.5 | every coolant catch can box has a coolantVent line that starts at it (within half the hose's outer diameter), has an inner diameter of at least 3 mm and ends at or below the chassis's lowest node | no |
 | T.8.2.1 | every listed fastener (each is taken as critical) is SAE grade 5, 5.2, 7, 8 or 8.2, metric class 8.8, 9.8, 10.9 or 12.9, or an AN or MS bolt; a lower grade fails, any other is undetermined | no |
 | T.8.2.2 | every listed fastener has a hex head or a cap head with a hexagonal recess (socketCap) | no |
@@ -323,10 +352,51 @@ Read from `systems.json` together with the layout and the frame. A rule listed a
 | T.8.3.1 | no listed fastener's locking is declared not visible; that it is visible and does not rely on clamping force needs evidence | yes |
 | T.8.3.3 | prevailing torque lock nuts are as new, with a supply of replacements: evidence | yes |
 | T.8.4 | every rod end of every listed link is declared with a jam nut (declared without: fails); the fitted nuts need evidence | yes |
+| T.9.2.2 | overcurrentTripA is at most the battery's maximumDischargeA | no |
+| T.9.2.3 | the battery's hot terminal is not declared bare (positiveTerminalInsulated false) | yes |
+| T.9.2.4 | the battery is not a wet cell, or is not in the driver compartment; otherwise its box needs evidence | no |
+| T.9.2.5 | the battery is lead acid, so the rule for lithium batteries does not apply | no |
+| T.9.2.6 | the battery is lead acid, so the rule for other chemistries does not apply | no |
+| T.9.3.1.d | the master switch is easily operated from outside the vehicle: evidence | yes |
+| T.9.3.2.a | the master switch is of the rotary type | no |
+| T.9.3.2.b | the master switch is not declared loosely mounted (rigidlyMounted false) | yes |
+| T.9.3.2.c | the master switch key's axis is lateral | no |
+| T.9.3.2.d | the ON position is not declared unmarked or other than horizontal | yes |
+| T.9.3.2.e | the OFF position is not declared unmarked | yes |
+| T.9.4.2 | the Inertia Switch is not declared without reset, loosely attached or fixed in place | yes |
+| T.9.4.3.a | the Inertia Switch trips within triggerG, which lies between 8 g and 11 g | no |
+| IC.2.3.1 | the intake manifold is held by a bolted bracket (manifoldAttachment); hose clamps, ties, tape and safety wire fail | no |
+| IC.2.3.2 | every listed intake fastener has a Positive Locking Mechanism (T.8.3), as read for T.8.2.4 | no |
+| IC.2.3.3.a | the intake's support to the engine is rigid (supportToEngine) | no |
+| IC.2.3.3.b | the intake has no support to the Chassis, or an isolated one (supportToChassis); a rigid one fails | no |
+| IC.2.4.4 | the restrictor can be measured at Technical Inspection: evidence | yes |
+| IC.2.4.5 | the restrictor is not declared movable or flexible (restrictorFixed false) | yes |
+| IC.2.4.6 | the throttle body is a butterfly type, so there is no barrel for the restrictor to be part of; restrictorInBarrelThrottle true fails | no |
+| IC.2.5.1 | the engine is naturally aspirated (intake.aspiration), so the rule for turbochargers and superchargers does not apply | no |
+| IC.2.5.2 | the engine is naturally aspirated (intake.aspiration), so the rule for turbochargers and superchargers does not apply | no |
+| IC.2.5.3 | by the layout's flow order, every plenum box is downstream of every throttle body | no |
+| IC.2.5.4 | the engine is naturally aspirated (intake.aspiration), so the rule for turbochargers and superchargers does not apply | no |
+| IC.2.6 | no crankcase or lubrication vent goes to the intake (breatherRoutedToIntake false); otherwise its connection upstream of the restrictor needs evidence | no |
 | IC.3.3.1.a | the throttle cable or rod operates smoothly: evidence | yes |
 | IC.3.3.1.b | the throttle cable or rod cannot bind or stick: evidence | yes |
 | IC.3.3.1.c | the throttle cable is at least 50 mm from every exhaust box; that it is out of the exhaust stream needs evidence | yes |
 | IC.3.3.1.d | the driver's foot cannot bend or kink the throttle cable or rod: evidence | yes |
+| IC.3.3.2 | returnSpringsAtBody is at least 2, not counting a Throttle Position Sensor (tpsUsedAsSpring is not true) | no |
+| IC.3.3.3 | the throttle is not declared able to stay open after a failure (failsClosed false) | yes |
+| IC.5.2.1.a | the tank is not declared to need moving to fill (fillableWithoutMoving false) | yes |
+| IC.5.2.1.b | no air cavity lets the fuel level drop after refueling: evidence | yes |
+| IC.5.2.1.c | spilled fuel cannot reach the driver, exhaust, hot engine parts or ignition: evidence | yes |
+| IC.5.3.1.b | the fuel tank is not declared to carry structural load | yes |
+| IC.5.3.2 | the fuel tank is rigid (tank.rigid true), so the rule for flexible tanks does not apply | no |
+| IC.5.3.4 | the fuel tank is not declared of variable capacity | yes |
+| IC.5.3.5 | the fuel tank can be emptied: evidence | yes |
+| IC.5.4.4.a | a clear filler neck suits long contact with gasoline and ethanol: evidence | yes |
+| IC.5.4.4.b | a clear filler neck is protected from heat sources above 60 °C: evidence | yes |
+| IC.5.4.4.c | a clear filler neck's connections are not declared without beads or ridges (beadedEnds false) | yes |
+| IC.5.4.5 | levelLineBelowTopMm is 12 to 25; levelLinePermanent false fails; the line on the car needs evidence | yes |
+| IC.5.4.6 | the sight tube is not declared hidden (visibleWithoutRemovingParts false) | yes |
+| IC.5.4.7 | the filler opening is not declared out of a gas can's reach (directCanAccess false) | yes |
+| IC.5.4.8 | the fuel cap withstands vibration and the pressures of a rollover: evidence | yes |
 | IC.5.6.1 | the vents do not spill fuel in hard cornering or acceleration: evidence | yes |
 | IC.5.6.2 | every fuel vent line declares checkValve true (false fails); that the valve is fitted and holds when inverted needs evidence | yes |
 | IC.5.6.3 | the last point of every fuel vent line's path is outside the bodywork, sideways: at its x and z a bodywork box lies between the whole hose and the centre plane, and no bodywork box lies level with or outboard of it; any other exit is undetermined | no |
@@ -335,9 +405,20 @@ Read from `systems.json` together with the layout and the frame. A rule listed a
 | IC.5.7.3 | every fuel supply and return line is metal or rubber, not plastic tube | no |
 | IC.5.7.4 | every rubber fuel line, vent lines included, has barbed or beadedTube (annular bulb) fittings (a) and fuelLine clamps: full 360° wrap, nut and bolt, rolled edges (b); lines that are not rubber meet this | no |
 | IC.5.7.5 | no fuel line, vent lines included, has a wormGear clamp; a line without threaded fittings must declare its clamps | no |
+| IC.6.1 | injection.pressureBar is below 10, so the Low Pressure Injection rules apply | no |
 | IC.6.1.1 | every fuel line, vent lines included, is metal braided hose with threaded fittings, reinforced rubber hose declared abrasionProtected, or rigid steel tube | no |
+| IC.6.1.2.b | the fuel rail is an unmodified OEM part or metal; plastic, carbon fiber and rapid prototyped rails fail | no |
+| IC.6.1.2.c | the fuel rail is held by a bolted bracket (railAttachment); hose clamps, ties, tape and safety wire fail | no |
 | IC.6.1.2.d | every listed fuel rail fastener meets T.8.2.1 to T.8.2.5 | no |
 | IC.7.1.1 | every fuel, oil and brake line has an air gap of at least 25 mm (T.1.6.3.b) to every exhaust box; radiation shielding (T.1.6.3.c) needs evidence | yes |
+| IC.7.2.4 | the exhaust is not declared wrapped | yes |
+| IC.7.3.2 | the exhaust has no adjustable device (adjustable false); otherwise that it needs tools is evidence | no |
+| IC.7.4 | no crankcase breather or vacuum device is declared connected to the exhaust | yes |
+| IC.7.5.1 | the car stays below the permitted sound level: evidence from a test | yes |
+| IC.8.1 | the car is not declared without an onboard starter | yes |
+| IC.8.3.1 | maximumVoltageV is at most 60 (T.9.1.2) | no |
+| IC.9.1.3 | the electrical symbol is not declared missing beside a switch (symbolAdjacent false) | yes |
+| IC.9.4.2 | the Cockpit Main Switch is not declared obstructed (unobstructed false) | yes |
 | V.3.1.1 | calculated at each corner: bump travel from ride height, plus the lesser of the droop travel and the static sag, is at least 50 mm. The sag is (axleMassWithDriverKg / 2 - unsprungPerCornerKg) x 9.81 / (springRateNPerMm x motionRatio²) - preloadMm / motionRatio; travel is from suspension.json and ride height from the layout's wheels. The dampers, masses and rates need evidence | yes |
 | V.3.1.3 | the suspension mounting points are not declared hidden (mountingPointsVisible and coversRemovable both false) | yes |
 | V.3.1.4 | every listed suspension fastener meets T.8.2.1 to T.8.2.5 | no |
@@ -360,3 +441,46 @@ Read from `systems.json` together with the layout and the frame. A rule listed a
 | V.4.3.2 | there is no wet set (tyres.wet is null), otherwise how its grooves were made needs evidence; a treadDepthMm below 2.4 fails | no |
 | V.4.3.4 | pressureKPa is between the maker's pressureMinKPa and pressureMaxKPa | no |
 | V.4.3.5 | the tyres are not declared cut or modified, warmed, or treated with a traction enhancer | yes |
+| VE.1.1.1.a | the vehicle number is on the front, left and right (number.places) | no |
+| VE.1.1.1.b | the numbers are at least 150 mm high | no |
+| VE.1.1.1.c | the font is "block sans serif" | no |
+| VE.1.1.1.d | the stroke and the spacing between numbers are at least 18 mm | no |
+| VE.1.1.1.e | the numbers are white on black or black on white | no |
+| VE.1.1.1.f | the background is round, oval, square or rectangular | no |
+| VE.1.1.1.g | the numbers are at least 25 mm from the edge of the background | no |
+| VE.1.1.1.h | the numbers are not declared obscured | yes |
+| VE.1.1.2 | no extra letters or numerals are declared beside the number | yes |
+| VE.1.2.a | the school's name, or a unique, recognized abbreviation, is shown: evidence | yes |
+| VE.1.2.b | the school name is at least 50 mm high on the left and right sides | no |
+| VE.1.2.c | the school name's background is not declared of low contrast | yes |
+| VE.1.3 | the SAE logo is on the front, or on both the left and right sides; that the place is prominent needs evidence | yes |
+| VE.1.4 | the inspection sticker's area is at least 250 mm wide and 200 mm high; its place and clearness need evidence | yes |
+| VE.1.5.1 | the transponder or RFID tag works and is properly mounted: evidence | yes |
+| VE.2.1.1 | the layout has a box tagged jackingPoint (its geometry is in layout-check) | no |
+| VE.2.1.2.a | the Jacking Point supports the car and fits the Quick Jacks: evidence | yes |
+| VE.2.1.2.b | the Jacking Point is visible from 1 m behind the car: evidence | yes |
+| VE.2.1.2.c | the Jacking Point is orange (jackingPoint.colour) | no |
+| VE.2.2.a | the push bar is not declared fixed to the car, or for fewer than two people | yes |
+| VE.2.2.b | the push bar is not declared unable to stop the car or pull it back | yes |
+| VE.2.3.1 | there are at least two fire extinguishers, one in the paddock and one with the push bar; an on board system in place of the second needs evidence | no |
+| VE.2.3.2 | no hand held extinguisher is declared mounted on the vehicle | yes |
+| VE.2.3.3.a | each extinguisher holds at least 0.9 kg | no |
+| VE.2.3.3.b | the medium is dryChemical or dryPowder; AFFF and halon fail | no |
+| VE.2.3.3.c | the extinguishers are not declared without a gauge | yes |
+| VE.2.3.3.d | the rating is one of the minimum ratings named; a larger one needs evidence | no |
+| VE.2.5.1 | camera.mounts is 0: there is no camera mount; otherwise evidence | no |
+| VE.2.5.2 | camera.mounts is 0: there is no camera mount; otherwise evidence | no |
+| VE.2.5.3 | no helmet camera or mount is declared | yes |
+| VE.2.5.4 | camera.mounts is 0: there is no camera mount; otherwise evidence | no |
+| VE.2.5.5 | camera.mounts is 0: there is no camera mount; otherwise evidence | no |
+| VE.3.1.1 | the driver equipment is in good condition and fits: evidence | yes |
+| VE.3.1.3 | no synthetic undergarments are declared | yes |
+| VE.3.2.1 | the helmet is not declared open faced or without its integrated visor | yes |
+| VE.3.2.2 | the helmet's standard is one the rule names, written "Snell SA2020", "SFI 31.1/2015" or "FIA 8860-2010"; a newer FIA issue needs evidence | no |
+| VE.3.3.1 | the suit is one piece, of at least two layers, to an SFI 3.2A or 3.4 rating of 5 or more, or FIA 1986, 8856-2000 or 8856-2018 | no |
+| VE.3.3.3 | the balaclava is of a Flame Resistant Material that VE.3.1.2 names | no |
+| VE.3.3.4 | the socks are of a Flame Resistant Material that VE.3.1.2 names | no |
+| VE.3.3.5 | the shoes meet SFI 3.3, FIA 8856-2000 or FIA 8856-2018 | no |
+| VE.3.3.6 | the gloves are not declared all leather | yes |
+| VE.3.3.7.a | the driver can release the arm restraints and get out unassisted: evidence | yes |
+| VE.3.3.7.b | the arm restraints are certified to SFI 3.3 | no |

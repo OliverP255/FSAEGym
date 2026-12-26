@@ -34,12 +34,12 @@ exactly what is proved, what is assumed and what is out of scope.
 
 | | |
 |---|---|
-| rule ids with a proved check | **250**: F 72, T 112, IC 30, V 30, VE 6 |
-| rule ids that only ask for evidence | **63**: reported in every run, never passed by the checker |
-| proved checks | **273** (one rule id can have several readings) |
+| rule ids with a proved check | **351**: F 81, T 136, IC 61, V 30, VE 43 |
+| rule ids that only ask for evidence | **65**: reported in every run, never passed by the checker |
+| proved checks | **375** (one rule id can have several readings) |
 | `fsae-check`, the tube frame | 198 rule entries from F.3, F.5, F.6 and V.1 |
 | `layout-check`, the whole car | 152 rule entries: layout, cockpit, floor, firewall, aero, bodywork, brakes, steering, fuel, cooling, exhaust, intake, shutdown circuit |
-| `systems-check`, lines, hoses and wiring; fasteners, harness brackets and joints; brakes; harness, head restraint, steering, wheel travel, wheels | 120 rule entries |
+| `systems-check`, lines, fasteners and brackets; brakes; harness, steering, wheels; intake, fuel, exhaust, electrical; attenuator bond, identification, equipment | 244 rule entries |
 | escape hatches | none: no `sorry`, no custom axioms, no `native_decide` (`tools/check_proofs.sh`) |
 
 Every rule in scope appears in every report with a status, so nothing is silently skipped. [docs/rules-covered.md](docs/rules-covered.md) lists each covered rule with its reading.
@@ -47,8 +47,8 @@ Every rule in scope appears in every report with a status, so nothing is silentl
 ## The reference car
 
 An internal-combustion car for a USD 20,000 budget: a 55-tube steel frame, a layout of
-79 components and 17 points, a low-voltage shutdown circuit, suspension, lines, wiring and fasteners, and a
-47-line parts list totalling USD 19,993.86. Its results:
+77 components and 17 points, a low-voltage shutdown circuit, suspension, lines, wiring and fasteners, and a
+47-line parts list totalling USD 19,989.98. Its results:
 
 | checker | pass | fail | needs evidence |
 |---|---|---|---|
@@ -71,7 +71,7 @@ lake exe layout-check examples/car-layout/layout.json \
   --circuit examples/electrical/circuit.json                 # the whole car
 ```
 
-`systems-check` checks lines, wiring, fasteners, brackets, joints, brakes, harness, steering, wheel travel and wheels from a `systems.json`: [docs/car-systems.md](docs/car-systems.md).
+`systems-check` checks lines, wiring, fasteners, brackets, joints, brakes, harness, steering, wheels, powertrain, electrical system, identification and equipment from a `systems.json`: [docs/car-systems.md](docs/car-systems.md).
 
 ## Repository layout
 

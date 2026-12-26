@@ -39,6 +39,8 @@ import FsaeProofs.Rules.Lines
 import FsaeProofs.Rules.Fasteners
 import FsaeProofs.Rules.BrakeSystem
 import FsaeProofs.Rules.DriverSystems
+import FsaeProofs.Rules.PowertrainSystems
+import FsaeProofs.Rules.IdentificationSystems
 import FsaeProofs.Idealise
 import FsaeProofs.Verified
 

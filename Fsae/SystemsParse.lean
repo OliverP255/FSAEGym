@@ -1,5 +1,5 @@
 import Fsae.Layout
-import Fsae.Rules.DriverSystems
+import Fsae.Rules.IdentificationSystems
 
 /-! # Reading `systems.json` (format `fsae-car-systems` v1) and running its checks -/
 
@@ -199,8 +199,8 @@ def restraintFoams : List (String × RestraintFoam) :=
   [("SFI 45.2", .sfi45_2), ("CONFOR CF45", .conforCF45), ("CONFOR CF45M", .conforCF45M), ("other", .other)]
 def steeringActuations : List (String × SteeringActuation) := [("mechanical", .mechanical), ("other", .other)]
 def rimShapes : List (String × RimShape) := [("nearRound", .nearRound), ("nearOval", .nearOval), ("other", .other)]
-def nutMaterials : List (String × NutMaterial) :=
-  [("steel", .steel), ("aluminum", .aluminum), ("titanium", .titanium), ("other", .other)]
+def metals : List (String × Metal) :=
+  [("steel", .steel), ("aluminum", .aluminum), ("aluminium", .aluminum), ("titanium", .titanium), ("other", .other)]
 def axleNames : List (String × Bool) := [("front", true), ("rear", false)]
 
 /-- The keys of a section inside a section. -/
@@ -255,7 +255,7 @@ def parseSpring (path : String) (j : Json) : M AxleSpring := do
 def parseWheelSpec (kvs : List (String × Json)) : M WheelSpec := do
   let p := "wheels"
   return { rimDiameterMm := ← optNum p kvs "rimDiameterMm", lugsPerWheel := ← optNum p kvs "lugsPerWheel",
-           nutMaterial := ← optEnum p kvs "lugNutMaterial" "nut material" nutMaterials, customLugBolts := ← optBool p kvs "customLugBolts" }
+           nutMaterial := ← optEnum p kvs "lugMetal" "nut material" metals, customLugBolts := ← optBool p kvs "customLugBolts" }
 
 def parseTyres (kvs : List (String × Json)) : M TyreSpec := do
   let p := "tyres"
@@ -278,11 +278,152 @@ def parseCockpit (kvs : List (String × Json)) : M CockpitSpec := do
            mechanismCovered := ← optBool s!"{p}.accelerator" a "jammableMechanismCovered",
            shieldsRemovable := ← optBool s!"{p}.movingPartsShielded" s "shieldsRemovable" }
 
+def fixings : List (String × Fixing) :=
+  [("boltedBracket", .boltedBracket), ("boltedBracketToHead", .boltedBracket), ("welded", .welded), ("hoseClamp", .hoseClamp), ("plasticTie", .tie),
+   ("tieWrap", .tie), ("tape", .tape), ("safetyWire", .safetyWire), ("other", .other)]
+def supports : List (String × Support) := [("rigid", .rigid), ("isolated", .isolated), ("none", .none), ("other", .other)]
+def throttleBodies : List (String × ThrottleBody) :=
+  [("single butterfly", .butterfly), ("butterfly", .butterfly), ("barrel", .barrel), ("other", .other)]
+def aspirations : List (String × Aspiration) := [("natural", .natural), ("turbocharged", .forced), ("supercharged", .forced)]
+def railKinds : List (String × RailKind) :=
+  [("unmodified OEM", .unmodifiedOem), ("metal", .metal), ("plastic", .plastic), ("carbonFiber", .carbonFiber),
+   ("rapidPrototyped", .rapidPrototyped), ("other", .other)]
+def coolants : List (String × Coolant) := [("plainWater", .plainWater), ("other", .other)]
+def chemistries : List (String × Chemistry) := [("leadAcid", .leadAcid), ("lithium", .lithium), ("other", .other)]
+def masterTypes : List (String × MasterType) := [("rotary", .rotary), ("other", .other)]
+def keyAxes : List (String × KeyAxis) := [("lateral", .lateral), ("longitudinal", .longitudinal), ("vertical", .vertical), ("other", .other)]
+def systemAttenuators : List (String × AttenuatorKind) :=
+  [("standardHoneycomb", .standardHoneycomb), ("standardFoam", .standardFoam), ("custom", .custom)]
+def plateFixings : List (String × PlateFixing) :=
+  [("welded", .welded), ("bolted", .bolted), ("bonded", .bonded), ("laminated", .laminated), ("other", .other)]
+
+def optText (path : String) (kvs : List (String × Json)) (k : String) : M (Option String) :=
+  match kvs.lookup k with
+  | none | some .null => pure none
+  | some j => some <$> asString s!"{path}.{k}" j
+def optTexts (path : String) (kvs : List (String × Json)) (k : String) : M (Option (List String)) :=
+  match kvs.lookup k with
+  | none => pure none
+  | some j => some <$> strList s!"{path}.{k}" j
+
+def parseIntake (t i : List (String × Json)) : M IntakeSpec := do
+  return { returnSprings := ← optNum "throttle" t "returnSpringsAtBody", tpsAsSpring := ← optBool "throttle" t "tpsUsedAsSpring",
+           failsClosed := ← optBool "throttle" t "failsClosed", body := ← optEnum "throttle" t "body" "throttle body" throttleBodies,
+           aspiration := ← optEnum "intake" i "aspiration" "aspiration" aspirations,
+           manifold := ← optEnum "intake" i "manifoldAttachment" "attachment" fixings,
+           engineSupport := ← optEnum "intake" i "supportToEngine" "support" supports,
+           chassisSupport := ← optEnum "intake" i "supportToChassis" "support" supports,
+           restrictorFixed := ← optBool "intake" i "restrictorFixed", restrictorInBarrel := ← optBool "intake" i "restrictorInBarrelThrottle",
+           breatherToIntake := ← optBool "intake" i "breatherRoutedToIntake" }
+
+def parseFuel (kvs : List (String × Json)) : M FuelSpec := do
+  let t ← nested "fuel" kvs "tank"
+  let f ← nested "fuel" kvs "filler"
+  let i ← nested "fuel" kvs "injection"
+  return { tankRigid := ← optBool "fuel.tank" t "rigid", variableCapacity := ← optBool "fuel.tank" t "variableCapacity",
+           carriesLoad := ← optBool "fuel.tank" t "carriesStructuralLoad", fillable := ← optBool "fuel.tank" t "fillableWithoutMoving",
+           beadedEnds := ← optBool "fuel.filler" f "beadedEnds", levelLineMm := ← optNum "fuel.filler" f "levelLineBelowTopMm",
+           levelLinePermanent := ← optBool "fuel.filler" f "levelLinePermanent",
+           levelVisible := ← optBool "fuel.filler" f "visibleWithoutRemovingParts", canAccess := ← optBool "fuel.filler" f "directCanAccess",
+           pressureBar := ← optNum "fuel.injection" i "pressureBar", rail := ← optEnum "fuel.injection" i "rail" "fuel rail" railKinds,
+           railFixing := ← optEnum "fuel.injection" i "railAttachment" "attachment" fixings }
+
+def parseCooling (kvs : List (String × Json)) : M CoolingSpec := do
+  let p := "cooling"
+  return { coolant := ← optEnum p kvs "coolant" "coolant" coolants, additives := ← optBool p kvs "additives", sealed_ := ← optBool p kvs "sealed",
+           canMaterial := ← optEnum p kvs "catchCanMaterial" "material" metals, canFixing := ← optEnum p kvs "catchCanRetention" "attachment" fixings }
+
+def parseExhaustSpec (kvs : List (String × Json)) : M ExhaustSpec := do
+  let p := "exhaust"
+  return { wrapped := ← optBool p kvs "wrapped", adjustable := ← optBool p kvs "adjustable", breather := ← optBool p kvs "breatherConnected",
+           vacuum := ← optBool p kvs "vacuumDeviceConnected" }
+
+def parseShield (kvs : List (String × Json)) : M ShieldSpec := do
+  let p := "chainGuard"
+  return { material := ← optEnum p kvs "material" "material" metals, thicknessMm := ← optNum p kvs "thicknessMm", gapMm := ← optNum p kvs "maxGapMm",
+           meshMm := ← optNum p kvs "fingerGuardMeshOpeningMm" }
+
+def parseElectrical (kvs : List (String × Json)) : M ElectricalSpec := do
+  let p := "electrical"
+  let b ← nested p kvs "battery"
+  let m ← nested p kvs "masterSwitch"
+  let c ← nested p kvs "cockpitSwitch"
+  let i ← nested p kvs "inertiaSwitch"
+  let trigger ← match i.lookup "triggerG" with
+    | none => pure none
+    | some j => do
+      match ← mapIdx s!"{p}.inertiaSwitch.triggerG" (← asArray s!"{p}.inertiaSwitch.triggerG" j) asRat with
+      | [a, b] => pure (some (a, b))
+      | _ => throw s!"{p}.inertiaSwitch.triggerG: expected [from, to]"
+  return { maximumV := ← optNum p kvs "maximumVoltageV", starter := ← optBool p kvs "onboardStarter",
+           chemistry := ← optEnum s!"{p}.battery" b "chemistry" "battery chemistry" chemistries, wetCell := ← optBool s!"{p}.battery" b "wetCell",
+           terminalInsulated := ← optBool s!"{p}.battery" b "positiveTerminalInsulated",
+           dischargeA := ← optNum s!"{p}.battery" b "maximumDischargeA", tripA := ← optNum s!"{p}.battery" b "overcurrentTripA",
+           inCompartment := ← optBool s!"{p}.battery" b "inDriverCompartment",
+           masterType := ← optEnum s!"{p}.masterSwitch" m "type" "master switch type" masterTypes,
+           masterRigid := ← optBool s!"{p}.masterSwitch" m "rigidlyMounted", masterAxis := ← optEnum s!"{p}.masterSwitch" m "axis" "axis" keyAxes,
+           onHorizontal := ← optBool s!"{p}.masterSwitch" m "onHorizontal", onMarked := ← optBool s!"{p}.masterSwitch" m "onMarked",
+           offMarked := ← optBool s!"{p}.masterSwitch" m "offMarked", masterSymbol := ← optBool s!"{p}.masterSwitch" m "symbolAdjacent",
+           cockpitSymbol := ← optBool s!"{p}.cockpitSwitch" c "symbolAdjacent", cockpitUnobstructed := ← optBool s!"{p}.cockpitSwitch" c "unobstructed",
+           inertiaResettable := ← optBool s!"{p}.inertiaSwitch" i "resettable", inertiaRigid := ← optBool s!"{p}.inertiaSwitch" i "rigidlyAttached",
+           inertiaRemovable := ← optBool s!"{p}.inertiaSwitch" i "removableForTest", triggerG := trigger }
+
+def parseFirewall (kvs : List (String × Json)) : M FirewallSpec := do
+  let p := "firewall"
+  return { rigid := ← optBool p kvs "rigid", nonflammable := ← optBool p kvs "nonflammable", permeable := ← optBool p kvs "permeable",
+           jointsSealed := ← optBool p kvs "jointsSealed", overlapMm := ← optNum p kvs "panelOverlapMm", sealStressed := ← optBool p kvs "sealStressed" }
+
+def parseAttenuator (kvs : List (String × Json)) : M AttenuatorSpec := do
+  let p := "attenuator"
+  return { kind := ← optEnum p kvs "type" "attenuator type" systemAttenuators, fixing := ← optEnum p kvs "attachment" "attachment" plateFixings,
+           bondAreaMm2 := ← optNum p kvs "bondAreaMm2", adhesiveMPa := ← optNum p kvs "adhesiveReferenceMPa",
+           plateFixing := ← optEnum p kvs "plateAttachment" "attachment" plateFixings, weldLengthMm := ← optNum p kvs "plateWeldLengthMm",
+           weldGapMm := ← optNum p kvs "plateWeldGapMm", objectsForward := ← optTexts p kvs "objectsForwardOfPlate" }
+
+def parseIdentity (kvs jack : List (String × Json)) : M IdentitySpec := do
+  let p := "identification"
+  let n ← nested p kvs "number"
+  let q := "identification.number"
+  let s ← nested p kvs "inspectionStickerArea"
+  return { places := ← optTexts q n "places", heightMm := ← optNum q n "heightMm", strokeMm := ← optNum q n "strokeMm", spacingMm := ← optNum q n "spacingMm",
+           font := ← optText q n "font", colour := ← optText q n "numberColour", background := ← optText q n "backgroundColour",
+           shape := ← optText q n "backgroundShape", marginMm := ← optNum q n "marginMm", extraCharacters := ← optBool q n "extraCharacters",
+           obscured := ← optBool q n "obscured", nameHeightMm := ← optNum p kvs "schoolNameHeightMm", nameSides := ← optTexts p kvs "schoolNameSides",
+           nameContrast := ← optBool p kvs "schoolNameHighContrast", logo := ← optTexts p kvs "saeLogo",
+           stickerWidthMm := ← optNum s!"{p}.inspectionStickerArea" s "widthMm", stickerHeightMm := ← optNum s!"{p}.inspectionStickerArea" s "heightMm",
+           jackColour := ← optText "jackingPoint" jack "colour" }
+
+def parseEquipment (kvs : List (String × Json)) : M EquipmentSpec := do
+  let b ← section? kvs "pushBar"
+  let x ← section? kvs "extinguishers"
+  let c ← section? kvs "camera"
+  let d ← section? kvs "driverEquipment"
+  let r ← section? kvs "rollBarPadding"
+  let h ← nested "driverEquipment" d "helmet"
+  let s ← nested "driverEquipment" d "suit"
+  let g ← nested "driverEquipment" d "gloves"
+  return { pushRemovable := ← optBool "pushBar" b "removable", pushPeople := ← optNum "pushBar" b "people", pushPulls := ← optBool "pushBar" b "canPull",
+           pushStops := ← optBool "pushBar" b "canStop", extinguishers := ← optNum "extinguishers" x "count",
+           withPushBar := ← optNum "extinguishers" x "withPushBar", inPaddock := ← optNum "extinguishers" x "inPaddock",
+           onVehicle := ← optBool "extinguishers" x "mountedOnVehicle", capacityKg := ← optNum "extinguishers" x "capacityKg",
+           medium := ← optText "extinguishers" x "medium", rating := ← optText "extinguishers" x "rating", gauge := ← optBool "extinguishers" x "gauge",
+           cameraMounts := ← optNum "camera" c "mounts", helmetCamera := ← optBool "camera" c "helmetMounted",
+           helmet := ← optText "driverEquipment.helmet" h "standard", helmetClosed := ← optBool "driverEquipment.helmet" h "closedFace",
+           helmetVisor := ← optBool "driverEquipment.helmet" h "integralVisor", suit := ← optText "driverEquipment.suit" s "standard",
+           suitPieces := ← optNum "driverEquipment.suit" s "pieces", suitLayers := ← optNum "driverEquipment.suit" s "layers",
+           balaclava := ← optText "driverEquipment" d "balaclava", socks := ← optText "driverEquipment" d "socks", shoes := ← optText "driverEquipment" d "shoes",
+           leatherGloves := ← optBool "driverEquipment.gloves" g "allLeather", armRestraints := ← optText "driverEquipment" d "armRestraints",
+           synthetics := ← optBool "driverEquipment" d "syntheticUndergarments", padding := ← optText "rollBarPadding" r "specification",
+           paddingMm := ← optNum "rollBarPadding" r "thicknessMm" }
+
 /-- Sections that are read. Any other section is named in the output, so that none is silently ignored. -/
-def systemsSections : List String := ["lines", "fasteners", "brackets", "links", "brakes", "harness", "headRestraint", "steering", "wheels", "tyres"]
+def systemsSections : List String := ["lines", "fasteners", "brackets", "links", "brakes", "harness", "headRestraint", "steering", "wheels",
+  "tyres", "throttle", "intake", "fuel", "cooling", "exhaust", "chainGuard", "electrical", "firewall", "attenuator", "identification", "pushBar",
+  "extinguishers", "camera", "driverEquipment", "rollBarPadding"]
 /-- Sections of which only some keys are read. -/
 def partSections : List (String × List String) :=
-  [("frameDetails", ["boltedPrimaryJoints"]), ("cockpit", ["accelerator", "movingPartsShielded.shieldsRemovable"]),
+  [("frameDetails", ["boltedPrimaryJoints", "openTubeEndsCapped", "holesAtLeast4mm", "externalItemsOnMainHoopBraces"]),
+   ("jackingPoint", ["colour"]), ("cockpit", ["accelerator", "movingPartsShielded.shieldsRemovable"]),
    ("suspension", ["springs", "mountingPointsVisible", "coversRemovable"])]
 def systemsHeader : List String := ["format", "formatVersion", "source", "units", "note"]
 
@@ -316,7 +457,16 @@ def parseSystemsJson (j : Json) : M (Systems × List String) := do
             mountingPointsVisible := ← optBool "suspension" susp "mountingPointsVisible",
             coversRemovable := ← optBool "suspension" susp "coversRemovable",
             wheelSpec := ← parseWheelSpec (← section? kvs "wheels"), tyres := ← parseTyres (← section? kvs "tyres"),
-            cockpit := ← parseCockpit (← section? kvs "cockpit") }, unread)
+            cockpit := ← parseCockpit (← section? kvs "cockpit"),
+            intake := ← parseIntake (← section? kvs "throttle") (← section? kvs "intake"), fuel := ← parseFuel (← section? kvs "fuel"),
+            cooling := ← parseCooling (← section? kvs "cooling"), exhaust := ← parseExhaustSpec (← section? kvs "exhaust"),
+            shield := ← parseShield (← section? kvs "chainGuard"), electrical := ← parseElectrical (← section? kvs "electrical"),
+            firewall := ← parseFirewall (← section? kvs "firewall"), attenuator := ← parseAttenuator (← section? kvs "attenuator"),
+            frameDetails := { openEndsCapped := ← optBool "frameDetails" details "openTubeEndsCapped",
+                              holes := ← optTexts "frameDetails" details "holesAtLeast4mm",
+                              externalItems := ← optTexts "frameDetails" details "externalItemsOnMainHoopBraces" },
+            identity := ← parseIdentity (← section? kvs "identification") (← section? kvs "jackingPoint"),
+            equipment := ← parseEquipment kvs }, unread)
 
 def parseSystemsText (text : String) : Except (List String) (Systems × List String) := do
   match StrictJson.scan text with
@@ -371,6 +521,70 @@ def systemsNotes : List (String × String) := [
   ("V.3.2.9", "listed links checked; other steering joints need evidence"),
   ("V.3.3.2", "quick disconnect: needs evidence"), ("V.3.3.3", "use with gloves: needs evidence"),
   ("V.3.3.4", "steering wheel perimeter: needs evidence"), ("V.4.3.5", "tyres as supplied: needs evidence"),
+  ("IC.2.4.4", "needs evidence"),
+  ("IC.2.4.5", "needs evidence"),
+  ("IC.3.3.3", "needs evidence"),
+  ("IC.5.2.1.a", "needs evidence"),
+  ("IC.5.2.1.b", "needs evidence"),
+  ("IC.5.2.1.c", "needs evidence"),
+  ("IC.5.3.1.b", "needs evidence"),
+  ("IC.5.3.4", "needs evidence"),
+  ("IC.5.3.5", "needs evidence"),
+  ("IC.5.4.4.a", "needs evidence"),
+  ("IC.5.4.4.b", "needs evidence"),
+  ("IC.5.4.4.c", "needs evidence"),
+  ("IC.5.4.5", "distance checked; the permanent line on the car needs evidence"),
+  ("IC.5.4.6", "needs evidence"),
+  ("IC.5.4.7", "needs evidence"),
+  ("IC.5.4.8", "needs evidence"),
+  ("IC.7.2.4", "needs evidence"),
+  ("IC.7.4", "needs evidence"),
+  ("IC.7.5.1", "needs evidence"),
+  ("T.5.4.1", "needs evidence"),
+  ("T.5.5.1", "needs evidence"),
+  ("IC.8.1", "needs evidence"),
+  ("IC.9.1.3", "needs evidence"),
+  ("IC.9.4.2", "needs evidence"),
+  ("T.9.2.3", "needs evidence"),
+  ("T.9.3.1.d", "needs evidence"),
+  ("T.9.3.2.b", "needs evidence"),
+  ("T.9.3.2.d", "needs evidence"),
+  ("T.9.3.2.e", "needs evidence"),
+  ("T.9.4.2", "needs evidence"),
+  ("T.1.8.3.a", "needs evidence"),
+  ("T.1.8.6.b", "needs evidence"),
+  ("T.1.8.6.c", "needs evidence"),
+  ("F.8.2.3", "weld lengths checked; the SES needs evidence"),
+  ("F.8.4.3.a", "needs evidence"),
+  ("F.8.5.3.a", "needs evidence"),
+  ("F.8.5.3.b", "bond strength calculated; the adhesive's value and preparation need evidence"),
+  ("F.8.5.3.d", "needs evidence"),
+  ("F.8.7.1", "items ahead of the plate checked; that the nose is light needs evidence"),
+  ("F.5.3.3", "needs evidence"),
+  ("F.5.5.1", "needs evidence"),
+  ("F.5.5.2", "needs evidence"),
+  ("F.5.11.4", "needs evidence"),
+  ("F.5.11.6", "needs evidence"),
+  ("VE.1.1.1.h", "needs evidence"),
+  ("VE.1.1.2", "needs evidence"),
+  ("VE.1.2.a", "needs evidence"),
+  ("VE.1.2.c", "needs evidence"),
+  ("VE.1.3", "places checked; that they are prominent needs evidence"),
+  ("VE.1.4", "size checked; its place on the nose needs evidence"),
+  ("VE.1.5.1", "needs evidence"),
+  ("VE.2.1.2.a", "needs evidence"),
+  ("VE.2.1.2.b", "needs evidence"),
+  ("VE.2.2.a", "needs evidence"),
+  ("VE.2.2.b", "needs evidence"),
+  ("VE.2.3.2", "needs evidence"),
+  ("VE.2.3.3.c", "needs evidence"),
+  ("VE.2.5.3", "needs evidence"),
+  ("T.2.9", "padding checked; where the helmet can touch needs evidence"),
+  ("VE.3.1.1", "needs evidence"),
+  ("VE.3.1.3", "needs evidence"),
+  ("VE.3.2.1", "needs evidence"),
+  ("VE.3.3.6", "needs evidence"),
+  ("VE.3.3.7.a", "needs evidence"),
   ("T.3.1.2.c", "calculated from declared mass and friction; the brake test needs evidence"),
   ("T.3.1.3", "circuits checked; that no single leak affects both needs evidence"),
   ("T.3.1.6", "brake by wire: needs evidence"),
@@ -457,6 +671,113 @@ def systemsTexts : List (String × String) := [
   ("V.4.3.4", "Tire Pressure a. Tire Pressure must be in the range permitted by the manufacturer at all times b. Tire Pressure may be inspected at any time"),
   ("V.4.3.5", "Requirements for All Tires a. Teams must not do any hand cutting, grooving or modification of the tires b. Tire warmers are not permitted c. No traction enhancers may be applied to the tires at any time onsite at the competition"),
   ("V.3.2.9", "Spherical rod ends and spherical bearings in the steering must meet V.3.1.5 above"),
+  ("IC.2.3.1", "The intake manifold must be securely attached to the engine block or cylinder head with brackets and mechanical fasteners. * Hose clamps, plastic ties, or safety wires do not meet this requirement. * The use of rubber bushings or hose is acceptable for creating and sealing air passages, but is not a structural attachment."),
+  ("IC.2.3.3.a", "Intake systems with significant mass or cantilever from the cylinder head must be supported to prevent stress to the intake system. Supports to the engine must be rigid"),
+  ("IC.2.3.3.b", "Intake systems with significant mass or cantilever from the cylinder head must be supported to prevent stress to the intake system. Supports to the Chassis must incorporate some isolation for engine movement and chassis flex"),
+  ("IC.2.4.4", "The restrictor must be located to facilitate measurement during Technical Inspection"),
+  ("IC.2.4.5", "The circular restricting cross section must NOT be movable or flexible in any way"),
+  ("IC.2.4.6", "The restrictor must not be part of the movable portion of a barrel throttle body."),
+  ("IC.2.5.1", "The intake air may be cooled with an intercooler (a charge air cooler). a. It must be located downstream of the throttle body b. Only ambient air may be used to remove heat from the intercooler system c. Air to air and water to air intercoolers are permitted d. The coolant of a water to air intercooler system must meet T.5.4.1"),
+  ("IC.2.5.2", "If pop-off valves, recirculation valves, or heat exchangers (intercoolers) are used, they must be positioned in the intake system as shown in IC.2.4.2.b"),
+  ("IC.2.5.3", "Plenums must not be located anywhere upstream of the throttle body For the purpose of definition, a plenum is any tank or volume that is a significant enlargement of the intake runner system"),
+  ("IC.2.5.4", "The maximum permitted area of the inner diameter of the intake runner system between the restrictor and throttle body is 2825 mm2"),
+  ("IC.2.6", "Connections to Intake Any crankcase or engine lubrication vent lines routed to the intake system must be connected upstream of the intake system restrictor."),
+  ("IC.3.3.2", "The throttle actuation system must use two or more return springs located at the throttle body. Throttle Position Sensors (TPS) are NOT acceptable as return springs"),
+  ("IC.3.3.3", "Failure of any component of the throttle system must not prevent the throttle returning to the closed position."),
+  ("IC.5.2.1.a", "The Fuel System must meet these design criteria: The Fuel Tank is capable of being filled to capacity without manipulating the tank or the vehicle in any manner."),
+  ("IC.5.2.1.b", "The Fuel System must meet these design criteria: During refueling on a level surface, the formation of air cavities or other effects that cause the fuel level observed at the sight tube to drop after movement or operation of the vehicle (other than due to consumption) are prevented."),
+  ("IC.5.2.1.c", "The Fuel System must meet these design criteria: Spillage during refueling cannot contact the driver position, exhaust system, hot engine parts, or the ignition system."),
+  ("IC.5.3.1.b", "Fuel Tanks made of a rigid material must: Not carry any structural loads; from Roll Hoops, suspension, engine or gearbox mounts"),
+  ("IC.5.3.2", "Any Fuel Tank that is made from a flexible material, for example a bladder fuel cell or a bag tank: a. Must be enclosed in a rigid fuel tank container which is securely attached to the vehicle structure b. The Fuel Tank container may be load carrying"),
+  ("IC.5.3.4", "The Fuel Tank, by design, must not have a variable capacity."),
+  ("IC.5.3.5", "The Fuel System must have a provision for emptying the Fuel Tank if required."),
+  ("IC.5.4.4.a", "A clear Fuel Filler Neck tube may be used as a sight tube. The clear tube must: Be compatible for long term contact with gasoline and ethanol"),
+  ("IC.5.4.4.b", "A clear Fuel Filler Neck tube may be used as a sight tube. The clear tube must: Be protected from heat sources >60 deg C"),
+  ("IC.5.4.4.c", "A clear Fuel Filler Neck tube may be used as a sight tube. The clear tube must: Have connections with beads or ridges for retention"),
+  ("IC.5.4.5", "Fuel Level Line - A permanent, non movable fuel level line must be located between 12 mm and 25 mm below the top of the visible portion of the sight tube. This line will be used as the fill line for the Tilt Test, and before and after Endurance to measure the amount of fuel used during the Endurance Event."),
+  ("IC.5.4.6", "The sight tube and fuel level line must be clearly visible to two individuals (one to fill the tank, the other to visually verify fill) without the need of assistance (artificial lighting, magnifiers, etc) or the need to remove any parts (body panels, etc)."),
+  ("IC.5.4.7", "The individual filling the tank must have complete direct access to the filler neck opening with a standard two gallon gas can assembly. The gas can is minimum 25 cm wide x 25 cm deep x 35 cm high, with a 25 cm spout at the top"),
+  ("IC.5.4.8", "The filler neck must have a fuel cap that can withstand severe vibrations or high pressures such as could occur during a vehicle rollover event"),
+  ("IC.6.1", "Low Pressure Injection (LPI) Low Pressure fuel injection systems are those functioning at a pressure below 10 Bar. Most Port Fuel Injected (PFI) fuel systems are low pressure."),
+  ("IC.6.1.2.b", "Fuel rail and mounting requirements: Non OEM fuel rails made from plastic, carbon fiber or rapid prototyping flammable materials are prohibited."),
+  ("IC.6.1.2.c", "Fuel rail and mounting requirements: The fuel rail must be securely attached to the manifold, engine block or cylinder head with brackets and mechanical fasteners. Hose clamps, plastic ties, or safety wires do not meet this requirement."),
+  ("IC.7.2.4", "Fibrous/absorbent material, (such as header wrap), must not be used on the outside of an exhaust manifold or exhaust system."),
+  ("IC.7.3.2", "Manually adjustable tuning devices must require tools to change"),
+  ("IC.7.4", "Connections to Exhaust Crankcase breathers that pass through the oil catch tank(s) to exhaust systems, or vacuum devices that connect directly to the exhaust system, are prohibited."),
+  ("IC.7.5.1", "The vehicle must stay below the permitted sound level at all times IN.12.5"),
+  ("T.5.4.1", "Water cooled engines must use only plain water with no additives of any kind"),
+  ("T.5.5.1", "Any cooling or lubrication system must be sealed to prevent leakage"),
+  ("T.5.6.2.a", "Catch cans must be: Able to hold boiling water without deformation"),
+  ("T.5.6.2.c", "Catch cans must be: Positively retained, using no tie wraps or tape"),
+  ("T.5.2.5", "Scatter shields may have multiple pieces. Any gaps must be small (< 3 mm)"),
+  ("T.5.2.7.a", "Chain Drive - Scatter shields for chains must: Be made of 2.66 mm (0.105 inch) minimum thickness steel (no alternatives are permitted)"),
+  ("T.5.2.10.c", "Finger Guards Mesh or perforated material may be used but must prevent the passage of a 12 mm diameter object through the guard."),
+  ("IC.8.1", "Starter Each vehicle must start the engine using an onboard starter at all times"),
+  ("IC.8.3.1", "Voltage between any two electrical connections must be Low Voltage T.9.1.2"),
+  ("IC.9.1.3", "The international electrical symbol (a red spark on a white edged blue triangle) must be near the Primary Master Switch and the Cockpit Main Switch."),
+  ("IC.9.4.2", "Location – The Cockpit Main Switch must be: a. In easy reach of the driver when in driving position wearing Harness b. Adjacent to the Steering Wheel c. Unobstructed by the Steering Wheel or any other part of the vehicle"),
+  ("T.9.2.2", "All Low Voltage batteries must have Overcurrent Protection that trips at or below the maximum specified discharge current of the cells"),
+  ("T.9.2.3", "The hot (ungrounded) terminal must be insulated"),
+  ("T.9.2.4", "Any wet cell battery located in the driver compartment must be enclosed in a nonconductive marine type container or equivalent"),
+  ("T.9.2.5", "Batteries or battery packs based on lithium chemistry must meet one of the two: a. Have a rigid, sturdy casing made from Nonflammable Material b. A commercially available battery designed as an OEM style replacement"),
+  ("T.9.2.6", "All batteries using chemistries other than lead acid must be presented at Technical Inspection with markings identifying it for comparison to a datasheet or other documentation proving the pack and supporting electronics meet all rules requirements"),
+  ("T.9.3.1.d", "Location Able to be easily operated from outside the vehicle"),
+  ("T.9.3.2.a", "Characteristics Be of the rotary mechanical type"),
+  ("T.9.3.2.b", "Characteristics Be rigidly mounted to the vehicle and must not be removed during maintenance"),
+  ("T.9.3.2.c", "Characteristics Mounted where the rotary axis of the key is near horizontal and across the vehicle"),
+  ("T.9.3.2.d", "Characteristics The ON position must be in the horizontal position and must be marked accordingly"),
+  ("T.9.3.2.e", "Characteristics The OFF position must be clearly marked"),
+  ("T.9.4.2", "The Inertia Switch must be: a. A resettable automotive crash sensor b. Mechanically and rigidly attached to the vehicle c. Removable to test functionality"),
+  ("T.9.4.3.a", "Inertia Switch operation: Must trigger due to a longitudinal impact load which decelerates the vehicle at between 8 g and 11 g depending on the duration of the deceleration"),
+  ("T.1.8.3.a", "Any Firewall must: Be a non permeable surface made from a rigid, Nonflammable Material"),
+  ("T.1.8.4.a", "For EV or if batteries or battery packs with lithium chemistry are used: The Firewall or the part of the Firewall on the side towards the battery and/or Tractive System must be: Made of aluminum. The Firewall layer itself must not be aluminum tape."),
+  ("T.1.8.4.b", "For EV or if batteries or battery packs with lithium chemistry are used: The Firewall or the part of the Firewall on the side towards the battery and/or Tractive System must be: Grounded, refer to EV.7.7 Grounding"),
+  ("T.1.8.6.b", "Sealing Firewalls that have multiple panels must overlap and be sealed at the joints"),
+  ("T.1.8.6.c", "Sealing Sealing between Firewalls must not be a stressed part of the Firewall"),
+  ("VE.1.1.1.a", "The assigned vehicle number must appear on the vehicle as follows: Locations: in three places, on the front of the chassis and the left and right sides"),
+  ("VE.1.1.1.b", "The assigned vehicle number must appear on the vehicle as follows: Height: 150 mm minimum"),
+  ("VE.1.1.1.c", "The assigned vehicle number must appear on the vehicle as follows: Font: Block numbers (sans serif characters without italic, outline, shadow, or cursive numbers)"),
+  ("VE.1.1.1.d", "The assigned vehicle number must appear on the vehicle as follows: Stroke Width and Spacing between numbers: 18 mm minimum"),
+  ("VE.1.1.1.e", "The assigned vehicle number must appear on the vehicle as follows: Color: White numbers on a black background OR black numbers on a white background"),
+  ("VE.1.1.1.f", "The assigned vehicle number must appear on the vehicle as follows: Background: round, oval, square or rectangular"),
+  ("VE.1.1.1.g", "The assigned vehicle number must appear on the vehicle as follows: Spacing: 25 mm minimum between the edge of the numbers and the edge of the background"),
+  ("VE.1.1.1.h", "The assigned vehicle number must appear on the vehicle as follows: The numbers must not be obscured by parts of the vehicle"),
+  ("VE.1.1.2", "Additional letters or numerals must not show before or after the vehicle number"),
+  ("VE.1.2.a", "School Name Each vehicle must clearly display the school name. Abbreviations are permitted if unique and generally recognized"),
+  ("VE.1.2.b", "School Name Each vehicle must clearly display the school name. The name must be in Roman characters minimum 50 mm high on the left and right sides of the vehicle."),
+  ("VE.1.2.c", "School Name Each vehicle must clearly display the school name. The characters must be put on a high contrast background in an easily visible location"),
+  ("VE.1.3", "SAE Logo The SAE International Logo must be displayed on the front and/or the left and right sides of the vehicle in a prominent location"),
+  ("VE.1.4", "Inspection Sticker The vehicle must have space for the Inspection Sticker(s) IN.15.2 that is: * A clear and unobstructed area, minimum 25 cm wide x 20 cm high * Located on the upper front surface of the nose along the vehicle centerline"),
+  ("VE.1.5.1", "Each vehicle must have a functional, properly mounted transponder and/or RFID tag of the specified type(s)"),
+  ("VE.2.1.1", "A Jacking Point must be provided at the rear of the vehicle"),
+  ("VE.2.1.2.a", "The Jacking Point must be: Capable of supporting the vehicle weight and of engaging the Quick Jacks shown on the Event Website"),
+  ("VE.2.1.2.b", "The Jacking Point must be: Visible to a person standing 1 m behind the vehicle"),
+  ("VE.2.1.2.c", "The Jacking Point must be: Color: Orange"),
+  ("VE.2.2.a", "Push Bar Each vehicle must have a removable device which attaches to the rear of the vehicle that: Lets two people, standing erect behind the vehicle, to push the vehicle around the competition site"),
+  ("VE.2.2.b", "Push Bar Each vehicle must have a removable device which attaches to the rear of the vehicle that: Is capable of slowing and stopping the forward motion of the vehicle and pulling it rearwards"),
+  ("VE.2.3.1", "Each team must have two or more fire extinguishers. a. One extinguisher must readily be available in the team’s paddock area b. One extinguisher must accompany the vehicle when moved using the Push Bar A commercially available on board fire system may be used instead of the fire extinguisher that accompanies the vehicle"),
+  ("VE.2.3.2", "Hand held fire extinguishers must NOT be mounted on or in the vehicle"),
+  ("VE.2.3.3.a", "Each fire extinguisher must meet these: Capacity: 0.9 kg (2 lbs)"),
+  ("VE.2.3.3.b", "Each fire extinguisher must meet these: Working Medium: Dry chemical/dry powder. Aqueous Film Forming Foam (AFFF) and Halon extinguishers and systems are prohibited."),
+  ("VE.2.3.3.c", "Each fire extinguisher must meet these: Equipped with a manufacturer installed pressure/charge gauge."),
+  ("VE.2.3.3.d", "Each fire extinguisher must meet these: Minimum acceptable ratings: * USA, Canada & Brazil: 10BC or 1A 10BC * Europe: 34B or 5A 34B * Australia: 20BE or 1A 10BE"),
+  ("VE.2.5.1", "The mounts for video/photographic cameras must be of a safe and secure design."),
+  ("VE.2.5.2", "All camera installations must be approved at Technical Inspection."),
+  ("VE.2.5.3", "Helmet mounted cameras and helmet camera mounts are prohibited."),
+  ("VE.2.5.4", "The body of a camera or recording unit that weighs more than 0.25 kg must be secured at a minimum of two points on different sides of the camera body."),
+  ("VE.2.5.5", "If a tether is used to restrain the camera, the tether length must be limited to prevent contact with the driver."),
+  ("T.2.9", "Roll Bar Padding Any portion of the roll bar, roll bar bracing or Chassis which might be contacted by the driver’s helmet must be covered with a minimum thickness of 12 mm of padding which meets SFI Spec 45.1 or FIA 8857-2001."),
+  ("VE.3.1.1", "Any Driver Equipment: a. Must be in good condition with no tears, rips, open seams, areas of significant wear, abrasions or stains which might compromise performance. b. Must fit properly c. May be inspected at any time"),
+  ("VE.3.1.3", "Synthetic Material – Prohibited Shirts, socks or other undergarments (not to be confused with flame resistant underwear) made from nylon or any other synthetic material which could melt when exposed to high heat are prohibited."),
+  ("VE.3.2.1", "The driver must wear a helmet which: a. Is closed face with an integral, immovable chin guard b. Contains an integrated visor/face shield supplied with the helmet c. Meets an approved standard d. Is properly labeled for that standard"),
+  ("VE.3.2.2", "Acceptable helmet standards are listed below. Any additional approved standards are shown on the Technical Inspection Form or the FAQ on the Event Website a. Snell K2015, K2020, M2015, M2020D, M2020R, M2025D, M2025R, SA2015, SA2020, SA2025 b. SFI Specs 31.1/2015, 41.1/2015 c. FIA Standards FIA 8860-2010 (or newer), FIA 8859-2015 (or newer)"),
+  ("VE.3.3.1", "Driver Suit A one piece suit, made from a minimum of two layers of Flame Resistant Material that covers the body from the neck to the ankles and the wrists. Each suit must meet one or more of these standards and be labeled as such: * SFI 3.2A/5 (or higher ex: /10, /15, /20) * SFI 3.4/5 (or higher ex: /10, /15, /20) * FIA Standard 1986 * FIA Standard 8856-2000 * FIA Standard 8856-2018"),
+  ("VE.3.3.3", "Balaclava A Balaclava (head sock) which covers the driver’s head, hair and neck, made from Flame Resistant Material"),
+  ("VE.3.3.4", "Socks Socks made from Flame Resistant Material that cover the bare skin between the driver’s suit and the Shoes."),
+  ("VE.3.3.5", "Shoes Shoes or boots made from Flame Resistant Material that meet an approved standard and labeled as such: * SFI Spec 3.3 * FIA Standard 8856-2000 * FIA Standard 8856-2018"),
+  ("VE.3.3.6", "Gloves Gloves made from Flame Resistant Material. Gloves of all leather construction or fire retardant gloves constructed using leather palms with no insulating Flame Resistant Material underneath are not acceptable."),
+  ("VE.3.3.7.a", "Arm Restraints Arm restraints must be worn in a way that the driver can release them and exit the vehicle unassisted regardless of the vehicle’s position."),
+  ("VE.3.3.7.b", "Arm Restraints Arm restraints must be commercially manufactured. Arm restraints certified to SFI Spec 3.3 and labeled as such meet this requirement."),
   ("T.3.1.1", "The vehicle must have a Brake System"),
   ("T.3.1.2.a", "The Brake System must: Act on all four wheels"),
   ("T.3.1.2.b", "The Brake System must: Be operated by a single control"),

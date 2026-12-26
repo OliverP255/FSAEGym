@@ -42,6 +42,8 @@ import Fsae.Rules.Lines
 import Fsae.Rules.Fasteners
 import Fsae.Rules.BrakeSystem
 import Fsae.Rules.DriverSystems
+import Fsae.Rules.PowertrainSystems
+import Fsae.Rules.IdentificationSystems
 
 /-!
 # Fsae: the checker

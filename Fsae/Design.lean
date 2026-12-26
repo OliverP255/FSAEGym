@@ -201,10 +201,6 @@ inductive PartConstruction where
   | solid | other
   deriving DecidableEq, Repr, Inhabited
 
-inductive AttenuatorKind where
-  | standardHoneycomb | standardFoam | custom
-  deriving DecidableEq, Repr, Inhabited
-
 /-- An axis-aligned box `min ≤ p ≤ max` (componentwise), mm. -/
 inductive BrakeCircuit where
   | front | rear

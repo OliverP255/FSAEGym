@@ -308,14 +308,14 @@ structure AxleSpring where
   unsprungPerCornerKg : Rat
   deriving DecidableEq, Repr, Inhabited
 
-inductive NutMaterial where
+inductive Metal where
   | steel | aluminum | titanium | other
   deriving DecidableEq, Repr, Inhabited
 
 structure WheelSpec where
   rimDiameterMm : Option Rat := none
   lugsPerWheel : Option Rat := none
-  nutMaterial : Option NutMaterial := none
+  nutMaterial : Option Metal := none
   customLugBolts : Option Bool := none
   deriving DecidableEq, Repr, Inhabited
 
@@ -341,6 +341,202 @@ structure CockpitSpec where
   shieldsRemovable : Option Bool := none
   deriving DecidableEq, Repr, Inhabited
 
+inductive AttenuatorKind where
+  | standardHoneycomb | standardFoam | custom
+  deriving DecidableEq, Repr, Inhabited
+
+/-! ## Powertrain, electrical system and firewall -/
+
+inductive Fixing where
+  | boltedBracket | welded | hoseClamp | tie | tape | safetyWire | other
+  deriving DecidableEq, Repr, Inhabited
+inductive Support where
+  | rigid | isolated | none | other
+  deriving DecidableEq, Repr, Inhabited
+inductive ThrottleBody where
+  | butterfly | barrel | other
+  deriving DecidableEq, Repr, Inhabited
+inductive Aspiration where
+  | natural | forced
+  deriving DecidableEq, Repr, Inhabited
+inductive RailKind where
+  | unmodifiedOem | metal | plastic | carbonFiber | rapidPrototyped | other
+  deriving DecidableEq, Repr, Inhabited
+inductive Coolant where
+  | plainWater | other
+  deriving DecidableEq, Repr, Inhabited
+inductive Chemistry where
+  | leadAcid | lithium | other
+  deriving DecidableEq, Repr, Inhabited
+inductive MasterType where
+  | rotary | other
+  deriving DecidableEq, Repr, Inhabited
+inductive KeyAxis where
+  | lateral | longitudinal | vertical | other
+  deriving DecidableEq, Repr, Inhabited
+
+structure IntakeSpec where
+  returnSprings : Option Rat := none
+  tpsAsSpring : Option Bool := none
+  failsClosed : Option Bool := none
+  body : Option ThrottleBody := none
+  aspiration : Option Aspiration := none
+  manifold : Option Fixing := none
+  engineSupport : Option Support := none
+  chassisSupport : Option Support := none
+  restrictorFixed : Option Bool := none
+  restrictorInBarrel : Option Bool := none
+  breatherToIntake : Option Bool := none
+  deriving DecidableEq, Repr, Inhabited
+
+structure FuelSpec where
+  tankRigid : Option Bool := none
+  variableCapacity : Option Bool := none
+  carriesLoad : Option Bool := none
+  fillable : Option Bool := none
+  beadedEnds : Option Bool := none
+  levelLineMm : Option Rat := none
+  levelLinePermanent : Option Bool := none
+  levelVisible : Option Bool := none
+  canAccess : Option Bool := none
+  pressureBar : Option Rat := none
+  rail : Option RailKind := none
+  railFixing : Option Fixing := none
+  deriving DecidableEq, Repr, Inhabited
+
+structure CoolingSpec where
+  coolant : Option Coolant := none
+  additives : Option Bool := none
+  sealed_ : Option Bool := none
+  canMaterial : Option Metal := none
+  canFixing : Option Fixing := none
+  deriving DecidableEq, Repr, Inhabited
+
+structure ExhaustSpec where
+  wrapped : Option Bool := none
+  adjustable : Option Bool := none
+  breather : Option Bool := none
+  vacuum : Option Bool := none
+  deriving DecidableEq, Repr, Inhabited
+
+structure ShieldSpec where
+  material : Option Metal := none
+  thicknessMm : Option Rat := none
+  gapMm : Option Rat := none
+  meshMm : Option Rat := none
+  deriving DecidableEq, Repr, Inhabited
+
+structure ElectricalSpec where
+  maximumV : Option Rat := none
+  starter : Option Bool := none
+  chemistry : Option Chemistry := none
+  wetCell : Option Bool := none
+  terminalInsulated : Option Bool := none
+  dischargeA : Option Rat := none
+  tripA : Option Rat := none
+  inCompartment : Option Bool := none
+  masterType : Option MasterType := none
+  masterRigid : Option Bool := none
+  masterAxis : Option KeyAxis := none
+  onHorizontal : Option Bool := none
+  onMarked : Option Bool := none
+  offMarked : Option Bool := none
+  masterSymbol : Option Bool := none
+  cockpitSymbol : Option Bool := none
+  cockpitUnobstructed : Option Bool := none
+  inertiaResettable : Option Bool := none
+  inertiaRigid : Option Bool := none
+  inertiaRemovable : Option Bool := none
+  /-- The deceleration at which the Inertia Switch trips, from and to (g). -/
+  triggerG : Option (Rat × Rat) := none
+  deriving DecidableEq, Repr, Inhabited
+
+structure FirewallSpec where
+  rigid : Option Bool := none
+  nonflammable : Option Bool := none
+  permeable : Option Bool := none
+  jointsSealed : Option Bool := none
+  overlapMm : Option Rat := none
+  sealStressed : Option Bool := none
+  deriving DecidableEq, Repr, Inhabited
+
+/-! ## Front structure, identification and equipment -/
+
+inductive PlateFixing where
+  | welded | bolted | bonded | laminated | other
+  deriving DecidableEq, Repr, Inhabited
+
+structure AttenuatorSpec where
+  kind : Option AttenuatorKind := none
+  fixing : Option PlateFixing := none
+  bondAreaMm2 : Option Rat := none
+  /-- The adhesive's reference shear strength, before the 50% reduction of F.5.5.3. -/
+  adhesiveMPa : Option Rat := none
+  plateFixing : Option PlateFixing := none
+  weldLengthMm : Option Rat := none
+  weldGapMm : Option Rat := none
+  objectsForward : Option (List String) := none
+  deriving DecidableEq, Repr, Inhabited
+
+structure FrameSpec where
+  openEndsCapped : Option Bool := none
+  /-- Holes of 4 mm or more in regulated tubing. -/
+  holes : Option (List String) := none
+  externalItems : Option (List String) := none
+  deriving DecidableEq, Repr, Inhabited
+
+structure IdentitySpec where
+  places : Option (List String) := none
+  heightMm : Option Rat := none
+  strokeMm : Option Rat := none
+  spacingMm : Option Rat := none
+  font : Option String := none
+  colour : Option String := none
+  background : Option String := none
+  shape : Option String := none
+  marginMm : Option Rat := none
+  extraCharacters : Option Bool := none
+  obscured : Option Bool := none
+  nameHeightMm : Option Rat := none
+  nameSides : Option (List String) := none
+  nameContrast : Option Bool := none
+  logo : Option (List String) := none
+  stickerWidthMm : Option Rat := none
+  stickerHeightMm : Option Rat := none
+  jackColour : Option String := none
+  deriving DecidableEq, Repr, Inhabited
+
+structure EquipmentSpec where
+  pushRemovable : Option Bool := none
+  pushPeople : Option Rat := none
+  pushPulls : Option Bool := none
+  pushStops : Option Bool := none
+  extinguishers : Option Rat := none
+  withPushBar : Option Rat := none
+  inPaddock : Option Rat := none
+  onVehicle : Option Bool := none
+  capacityKg : Option Rat := none
+  medium : Option String := none
+  rating : Option String := none
+  gauge : Option Bool := none
+  cameraMounts : Option Rat := none
+  helmetCamera : Option Bool := none
+  helmet : Option String := none
+  helmetClosed : Option Bool := none
+  helmetVisor : Option Bool := none
+  suit : Option String := none
+  suitPieces : Option Rat := none
+  suitLayers : Option Rat := none
+  balaclava : Option String := none
+  socks : Option String := none
+  shoes : Option String := none
+  leatherGloves : Option Bool := none
+  armRestraints : Option String := none
+  synthetics : Option Bool := none
+  padding : Option String := none
+  paddingMm : Option Rat := none
+  deriving DecidableEq, Repr, Inhabited
+
 structure Systems where
   lines : List SystemLine := []
   fasteners : List Fastener := []
@@ -361,6 +557,17 @@ structure Systems where
   wheelSpec : WheelSpec := {}
   tyres : TyreSpec := {}
   cockpit : CockpitSpec := {}
+  intake : IntakeSpec := {}
+  fuel : FuelSpec := {}
+  cooling : CoolingSpec := {}
+  exhaust : ExhaustSpec := {}
+  shield : ShieldSpec := {}
+  electrical : ElectricalSpec := {}
+  firewall : FirewallSpec := {}
+  attenuator : AttenuatorSpec := {}
+  frameDetails : FrameSpec := {}
+  identity : IdentitySpec := {}
+  equipment : EquipmentSpec := {}
   deriving DecidableEq, Repr, Inhabited
 
 end Fsae

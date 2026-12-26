@@ -360,7 +360,4 @@ def driverChecks : List CheckEntry := [
   L_V_3_1_1, L_V_3_1_3, L_V_3_2_1, L_V_3_2_2, L_V_3_2_3, L_V_3_2_6, L_V_3_2_7, L_V_3_2_9, L_V_3_2_10, L_V_3_3_2, L_V_3_3_3, L_V_3_3_4,
   L_V_4_1, L_V_4_2_1, L_V_4_2_2, L_V_4_2_3, L_V_4_3_2, L_V_4_3_4, L_V_4_3_5]
 
-/-- Every check `systems-check` runs. Each has a proof (`FsaeProofs/Verified.lean`, `systems_checks_verified`). -/
-def systemsChecks : List CheckEntry := lineChecks ++ fastenerChecks ++ brakeSpecChecks ++ driverChecks
-
 end Fsae

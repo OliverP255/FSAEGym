@@ -112,12 +112,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 53,
+    "endLine": 55,
     "file": "FsaeProofs/Verified.lean",
     "kind": "def",
-    "line": 51,
+    "line": 53,
     "name": "Fsae.roleSizeRule",
-    "startLine": 51
+    "startLine": 53
    }
   },
   {
@@ -197,12 +197,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 53,
+    "endLine": 55,
     "file": "FsaeProofs/Verified.lean",
     "kind": "def",
-    "line": 51,
+    "line": 53,
     "name": "Fsae.roleSizeRule",
-    "startLine": 51
+    "startLine": 53
    }
   },
   {
@@ -282,12 +282,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 53,
+    "endLine": 55,
     "file": "FsaeProofs/Verified.lean",
     "kind": "def",
-    "line": 51,
+    "line": 53,
     "name": "Fsae.roleSizeRule",
-    "startLine": 51
+    "startLine": 53
    }
   },
   {
@@ -331,12 +331,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 53,
+    "endLine": 55,
     "file": "FsaeProofs/Verified.lean",
     "kind": "def",
-    "line": 51,
+    "line": 53,
     "name": "Fsae.roleSizeRule",
-    "startLine": 51
+    "startLine": 53
    }
   },
   {
@@ -380,12 +380,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 53,
+    "endLine": 55,
     "file": "FsaeProofs/Verified.lean",
     "kind": "def",
-    "line": 51,
+    "line": 53,
     "name": "Fsae.roleSizeRule",
-    "startLine": 51
+    "startLine": 53
    }
   },
   {
@@ -429,12 +429,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 53,
+    "endLine": 55,
     "file": "FsaeProofs/Verified.lean",
     "kind": "def",
-    "line": 51,
+    "line": 53,
     "name": "Fsae.roleSizeRule",
-    "startLine": 51
+    "startLine": 53
    }
   },
   {
@@ -514,12 +514,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 53,
+    "endLine": 55,
     "file": "FsaeProofs/Verified.lean",
     "kind": "def",
-    "line": 51,
+    "line": 53,
     "name": "Fsae.roleSizeRule",
-    "startLine": 51
+    "startLine": 53
    }
   },
   {
@@ -2389,12 +2389,12 @@
     "propext"
    ],
    "doc": "The checks with proofs are exactly the checks the command runs, in order.",
-   "endLine": 130,
+   "endLine": 132,
    "file": "FsaeProofs/Verified.lean",
    "kind": "theorem",
-   "line": 130,
+   "line": 132,
    "name": "Fsae.all_checks_verified",
-   "startLine": 129
+   "startLine": 131
   },
   {
    "axioms": [
@@ -2403,12 +2403,12 @@
     "propext"
    ],
    "doc": "The layout checks with proofs are exactly the checks `layout-check` runs, in order.",
-   "endLine": 154,
+   "endLine": 156,
    "file": "FsaeProofs/Verified.lean",
    "kind": "theorem",
-   "line": 154,
+   "line": 156,
    "name": "Fsae.layout_checks_verified",
-   "startLine": 153
+   "startLine": 155
   },
   {
    "axioms": [
@@ -2417,12 +2417,12 @@
     "propext"
    ],
    "doc": "The checks `layout-check --frame` runs are exactly these proved ones, in order.",
-   "endLine": 307,
+   "endLine": 309,
    "file": "FsaeProofs/Verified.lean",
    "kind": "theorem",
-   "line": 307,
+   "line": 309,
    "name": "Fsae.layout_frame_checks_verified",
-   "startLine": 306
+   "startLine": 308
   },
   {
    "axioms": [
@@ -2431,32 +2431,32 @@
     "propext"
    ],
    "doc": "The checks `systems-check` runs are exactly these proved ones, in order.",
-   "endLine": 434,
+   "endLine": 561,
    "file": "FsaeProofs/Verified.lean",
    "kind": "theorem",
-   "line": 434,
+   "line": 561,
    "name": "Fsae.systems_checks_verified",
-   "startLine": 433
+   "startLine": 560
   },
   {
    "axioms": [],
    "doc": "",
-   "endLine": 46,
+   "endLine": 48,
    "file": "FsaeProofs/Verified.lean",
    "kind": "theorem",
-   "line": 45,
+   "line": 47,
    "name": "Fsae.VerifiedRule.sound",
-   "startLine": 45
+   "startLine": 47
   },
   {
    "axioms": [],
    "doc": "",
-   "endLine": 49,
+   "endLine": 51,
    "file": "FsaeProofs/Verified.lean",
    "kind": "theorem",
-   "line": 48,
+   "line": 50,
    "name": "Fsae.VerifiedRule.refute",
-   "startLine": 48
+   "startLine": 50
   },
   {
    "axioms": [
@@ -2563,12 +2563,12 @@
     "propext"
    ],
    "doc": "A pass under the input assumptions: the rule's statement holds for a design\nreached from the exported one by A-FRONT-PLANE, A-LEVEL-TUBE and A-LATERAL-PLANE, each step\nmoving points by at most 10⁻⁹ mm and changing nothing else (`idealise_close`).",
-   "endLine": 449,
+   "endLine": 576,
    "file": "FsaeProofs/Verified.lean",
    "kind": "theorem",
-   "line": 446,
+   "line": 573,
    "name": "Fsae.VerifiedRule.sound_idealised",
-   "startLine": 443
+   "startLine": 570
   },
   {
    "axioms": [
@@ -2577,12 +2577,12 @@
     "propext"
    ],
    "doc": "A fail under the input assumptions: the rule's statement is false for that design.",
-   "endLine": 455,
+   "endLine": 582,
    "file": "FsaeProofs/Verified.lean",
    "kind": "theorem",
-   "line": 452,
+   "line": 579,
    "name": "Fsae.VerifiedRule.refute_idealised",
-   "startLine": 451
+   "startLine": 578
   }
  ],
  "layoutChecks": [
@@ -7654,7 +7654,7 @@
  ],
  "lean": "4.35.0",
  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
- "sourceDigest": "e1be87e1d45cf47a93148545aa1543ee17ce3e3ae510a20b65bc111d62c7d314",
+ "sourceDigest": "94b99aa14e785374a5c64892836a6765de725151e381f86fa673f94bddd676a5",
  "systemsChecks": [
   {
    "check": "Fsae.L_T_1_6_3",
@@ -11433,6 +11433,3705 @@
     "line": 145,
     "name": "Fsae.L_V_4_3_5.decides",
     "startLine": 145
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_IC_2_3_1",
+   "id": "IC.2.3.1",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 12,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 12,
+    "name": "Fsae.L_IC_2_3_1.Spec",
+    "source": "def L_IC_2_3_1.Spec : Design → Prop := fun d => (intakeSpecOf d).manifold = some .boltedBracket",
+    "startLine": 12
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 13,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 13,
+    "name": "Fsae.L_IC_2_3_1.decides",
+    "startLine": 13
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_IC_2_3_2",
+   "id": "IC.2.3.2",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 138,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 138,
+    "name": "Fsae.L_IC_2_3_2.Spec",
+    "source": "def L_IC_2_3_2.Spec (d : Design) : Prop := fastenersFor d [.intake] ≠ [] ∧ ∀ f ∈ fastenersFor d [.intake], LockOk f",
+    "startLine": 138
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 139,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 139,
+    "name": "Fsae.L_IC_2_3_2.decides",
+    "startLine": 139
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_IC_2_3_3_a",
+   "id": "IC.2.3.3.a",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 14,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 14,
+    "name": "Fsae.L_IC_2_3_3_a.Spec",
+    "source": "def L_IC_2_3_3_a.Spec : Design → Prop := fun d => (intakeSpecOf d).engineSupport = some .rigid",
+    "startLine": 14
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 15,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 15,
+    "name": "Fsae.L_IC_2_3_3_a.decides",
+    "startLine": 15
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_IC_2_3_3_b",
+   "id": "IC.2.3.3.b",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 16,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 16,
+    "name": "Fsae.L_IC_2_3_3_b.Spec",
+    "source": "def L_IC_2_3_3_b.Spec : Design → Prop := fun d => (intakeSpecOf d).chassisSupport ∈ [some .none, some .isolated]",
+    "startLine": 16
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 17,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 17,
+    "name": "Fsae.L_IC_2_3_3_b.decides",
+    "startLine": 17
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_IC_2_4_4",
+   "id": "IC.2.4.4",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 18,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 18,
+    "name": "Fsae.L_IC_2_4_4.Spec",
+    "source": "def L_IC_2_4_4.Spec (_ : Design) : Prop := True",
+    "startLine": 18
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 19,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 19,
+    "name": "Fsae.L_IC_2_4_4.decides",
+    "startLine": 19
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_IC_2_4_5",
+   "id": "IC.2.4.5",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 20,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 20,
+    "name": "Fsae.L_IC_2_4_5.Spec",
+    "source": "def L_IC_2_4_5.Spec (d : Design) : Prop := ¬((intakeSpecOf d).restrictorFixed = some false)",
+    "startLine": 20
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 21,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 21,
+    "name": "Fsae.L_IC_2_4_5.decides",
+    "startLine": 21
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_IC_2_4_6",
+   "id": "IC.2.4.6",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 22,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 22,
+    "name": "Fsae.L_IC_2_4_6.Spec",
+    "source": "def L_IC_2_4_6.Spec : Design → Prop := fun d => (intakeSpecOf d).body = some .butterfly ∧ (intakeSpecOf d).restrictorInBarrel ≠ some true",
+    "startLine": 22
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 23,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 23,
+    "name": "Fsae.L_IC_2_4_6.decides",
+    "startLine": 23
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_IC_2_5_1",
+   "id": "IC.2.5.1",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 24,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 24,
+    "name": "Fsae.L_IC_2_5_1.Spec",
+    "source": "def L_IC_2_5_1.Spec : Design → Prop := NaturallyAspirated",
+    "startLine": 24
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 25,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 25,
+    "name": "Fsae.L_IC_2_5_1.decides",
+    "startLine": 25
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_IC_2_5_2",
+   "id": "IC.2.5.2",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 26,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 26,
+    "name": "Fsae.L_IC_2_5_2.Spec",
+    "source": "def L_IC_2_5_2.Spec : Design → Prop := NaturallyAspirated",
+    "startLine": 26
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 27,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 27,
+    "name": "Fsae.L_IC_2_5_2.decides",
+    "startLine": 27
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_IC_2_5_3",
+   "id": "IC.2.5.3",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 28,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 28,
+    "name": "Fsae.L_IC_2_5_3.Spec",
+    "source": "def L_IC_2_5_3.Spec : Design → Prop := PlenumAfter",
+    "startLine": 28
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 29,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 29,
+    "name": "Fsae.L_IC_2_5_3.decides",
+    "startLine": 29
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_IC_2_5_4",
+   "id": "IC.2.5.4",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 30,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 30,
+    "name": "Fsae.L_IC_2_5_4.Spec",
+    "source": "def L_IC_2_5_4.Spec : Design → Prop := NaturallyAspirated",
+    "startLine": 30
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 31,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 31,
+    "name": "Fsae.L_IC_2_5_4.decides",
+    "startLine": 31
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_IC_2_6",
+   "id": "IC.2.6",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 32,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 32,
+    "name": "Fsae.L_IC_2_6.Spec",
+    "source": "def L_IC_2_6.Spec : Design → Prop := fun d => (intakeSpecOf d).breatherToIntake = some false",
+    "startLine": 32
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 33,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 33,
+    "name": "Fsae.L_IC_2_6.decides",
+    "startLine": 33
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_IC_3_3_2",
+   "id": "IC.3.3.2",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 34,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 34,
+    "name": "Fsae.L_IC_3_3_2.Spec",
+    "source": "def L_IC_3_3_2.Spec : Design → Prop := fun d => (Given (intakeSpecOf d).returnSprings fun n => 2 ≤ n) ∧ (intakeSpecOf d).tpsAsSpring ≠ some true",
+    "startLine": 34
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 35,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 35,
+    "name": "Fsae.L_IC_3_3_2.decides",
+    "startLine": 35
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_IC_3_3_3",
+   "id": "IC.3.3.3",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 36,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 36,
+    "name": "Fsae.L_IC_3_3_3.Spec",
+    "source": "def L_IC_3_3_3.Spec (d : Design) : Prop := ¬((intakeSpecOf d).failsClosed = some false)",
+    "startLine": 36
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 37,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 37,
+    "name": "Fsae.L_IC_3_3_3.decides",
+    "startLine": 37
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_IC_5_2_1_a",
+   "id": "IC.5.2.1.a",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 38,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 38,
+    "name": "Fsae.L_IC_5_2_1_a.Spec",
+    "source": "def L_IC_5_2_1_a.Spec (d : Design) : Prop := ¬((fuelSpecOf d).fillable = some false)",
+    "startLine": 38
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 39,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 39,
+    "name": "Fsae.L_IC_5_2_1_a.decides",
+    "startLine": 39
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_IC_5_2_1_b",
+   "id": "IC.5.2.1.b",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 40,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 40,
+    "name": "Fsae.L_IC_5_2_1_b.Spec",
+    "source": "def L_IC_5_2_1_b.Spec (_ : Design) : Prop := True",
+    "startLine": 40
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 41,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 41,
+    "name": "Fsae.L_IC_5_2_1_b.decides",
+    "startLine": 41
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_IC_5_2_1_c",
+   "id": "IC.5.2.1.c",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 42,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 42,
+    "name": "Fsae.L_IC_5_2_1_c.Spec",
+    "source": "def L_IC_5_2_1_c.Spec (_ : Design) : Prop := True",
+    "startLine": 42
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 43,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 43,
+    "name": "Fsae.L_IC_5_2_1_c.decides",
+    "startLine": 43
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_IC_5_3_1_b",
+   "id": "IC.5.3.1.b",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 44,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 44,
+    "name": "Fsae.L_IC_5_3_1_b.Spec",
+    "source": "def L_IC_5_3_1_b.Spec (d : Design) : Prop := ¬((fuelSpecOf d).tankRigid ≠ some false ∧ (fuelSpecOf d).carriesLoad = some true)",
+    "startLine": 44
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 45,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 45,
+    "name": "Fsae.L_IC_5_3_1_b.decides",
+    "startLine": 45
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_IC_5_3_2",
+   "id": "IC.5.3.2",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 46,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 46,
+    "name": "Fsae.L_IC_5_3_2.Spec",
+    "source": "def L_IC_5_3_2.Spec : Design → Prop := fun d => (fuelSpecOf d).tankRigid = some true",
+    "startLine": 46
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 47,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 47,
+    "name": "Fsae.L_IC_5_3_2.decides",
+    "startLine": 47
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_IC_5_3_4",
+   "id": "IC.5.3.4",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 48,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 48,
+    "name": "Fsae.L_IC_5_3_4.Spec",
+    "source": "def L_IC_5_3_4.Spec (d : Design) : Prop := ¬((fuelSpecOf d).variableCapacity = some true)",
+    "startLine": 48
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 49,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 49,
+    "name": "Fsae.L_IC_5_3_4.decides",
+    "startLine": 49
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_IC_5_3_5",
+   "id": "IC.5.3.5",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 50,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 50,
+    "name": "Fsae.L_IC_5_3_5.Spec",
+    "source": "def L_IC_5_3_5.Spec (_ : Design) : Prop := True",
+    "startLine": 50
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 51,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 51,
+    "name": "Fsae.L_IC_5_3_5.decides",
+    "startLine": 51
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_IC_5_4_4_a",
+   "id": "IC.5.4.4.a",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 52,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 52,
+    "name": "Fsae.L_IC_5_4_4_a.Spec",
+    "source": "def L_IC_5_4_4_a.Spec (_ : Design) : Prop := True",
+    "startLine": 52
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 53,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 53,
+    "name": "Fsae.L_IC_5_4_4_a.decides",
+    "startLine": 53
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_IC_5_4_4_b",
+   "id": "IC.5.4.4.b",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 54,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 54,
+    "name": "Fsae.L_IC_5_4_4_b.Spec",
+    "source": "def L_IC_5_4_4_b.Spec (_ : Design) : Prop := True",
+    "startLine": 54
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 55,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 55,
+    "name": "Fsae.L_IC_5_4_4_b.decides",
+    "startLine": 55
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_IC_5_4_4_c",
+   "id": "IC.5.4.4.c",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 56,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 56,
+    "name": "Fsae.L_IC_5_4_4_c.Spec",
+    "source": "def L_IC_5_4_4_c.Spec (d : Design) : Prop := ¬((fuelSpecOf d).beadedEnds = some false)",
+    "startLine": 56
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 57,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 57,
+    "name": "Fsae.L_IC_5_4_4_c.decides",
+    "startLine": 57
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_IC_5_4_5",
+   "id": "IC.5.4.5",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 58,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 58,
+    "name": "Fsae.L_IC_5_4_5.Spec",
+    "source": "def L_IC_5_4_5.Spec : Design → Prop := fun d => (Given (fuelSpecOf d).levelLineMm fun x => 12 ≤ x ∧ x ≤ 25) ∧ (fuelSpecOf d).levelLinePermanent ≠ some false",
+    "startLine": 58
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 59,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 59,
+    "name": "Fsae.L_IC_5_4_5.decides",
+    "startLine": 59
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_IC_5_4_6",
+   "id": "IC.5.4.6",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 60,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 60,
+    "name": "Fsae.L_IC_5_4_6.Spec",
+    "source": "def L_IC_5_4_6.Spec (d : Design) : Prop := ¬((fuelSpecOf d).levelVisible = some false)",
+    "startLine": 60
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 61,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 61,
+    "name": "Fsae.L_IC_5_4_6.decides",
+    "startLine": 61
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_IC_5_4_7",
+   "id": "IC.5.4.7",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 62,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 62,
+    "name": "Fsae.L_IC_5_4_7.Spec",
+    "source": "def L_IC_5_4_7.Spec (d : Design) : Prop := ¬((fuelSpecOf d).canAccess = some false)",
+    "startLine": 62
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 63,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 63,
+    "name": "Fsae.L_IC_5_4_7.decides",
+    "startLine": 63
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_IC_5_4_8",
+   "id": "IC.5.4.8",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 64,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 64,
+    "name": "Fsae.L_IC_5_4_8.Spec",
+    "source": "def L_IC_5_4_8.Spec (_ : Design) : Prop := True",
+    "startLine": 64
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 65,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 65,
+    "name": "Fsae.L_IC_5_4_8.decides",
+    "startLine": 65
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_IC_6_1",
+   "id": "IC.6.1",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 66,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 66,
+    "name": "Fsae.L_IC_6_1.Spec",
+    "source": "def L_IC_6_1.Spec : Design → Prop := fun d => Given (fuelSpecOf d).pressureBar fun p => p < 10",
+    "startLine": 66
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 67,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 67,
+    "name": "Fsae.L_IC_6_1.decides",
+    "startLine": 67
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_IC_6_1_2_b",
+   "id": "IC.6.1.2.b",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 68,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 68,
+    "name": "Fsae.L_IC_6_1_2_b.Spec",
+    "source": "def L_IC_6_1_2_b.Spec : Design → Prop := fun d => (fuelSpecOf d).rail ∈ [some .unmodifiedOem, some .metal]",
+    "startLine": 68
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 69,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 69,
+    "name": "Fsae.L_IC_6_1_2_b.decides",
+    "startLine": 69
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_IC_6_1_2_c",
+   "id": "IC.6.1.2.c",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 70,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 70,
+    "name": "Fsae.L_IC_6_1_2_c.Spec",
+    "source": "def L_IC_6_1_2_c.Spec : Design → Prop := fun d => (fuelSpecOf d).railFixing = some .boltedBracket",
+    "startLine": 70
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 71,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 71,
+    "name": "Fsae.L_IC_6_1_2_c.decides",
+    "startLine": 71
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_IC_7_2_4",
+   "id": "IC.7.2.4",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 72,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 72,
+    "name": "Fsae.L_IC_7_2_4.Spec",
+    "source": "def L_IC_7_2_4.Spec (d : Design) : Prop := ¬((exhaustOf d).wrapped = some true)",
+    "startLine": 72
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 73,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 73,
+    "name": "Fsae.L_IC_7_2_4.decides",
+    "startLine": 73
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_IC_7_3_2",
+   "id": "IC.7.3.2",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 74,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 74,
+    "name": "Fsae.L_IC_7_3_2.Spec",
+    "source": "def L_IC_7_3_2.Spec : Design → Prop := fun d => (exhaustOf d).adjustable = some false",
+    "startLine": 74
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 75,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 75,
+    "name": "Fsae.L_IC_7_3_2.decides",
+    "startLine": 75
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_IC_7_4",
+   "id": "IC.7.4",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 76,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 76,
+    "name": "Fsae.L_IC_7_4.Spec",
+    "source": "def L_IC_7_4.Spec (d : Design) : Prop := ¬((exhaustOf d).breather = some true ∨ (exhaustOf d).vacuum = some true)",
+    "startLine": 76
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 77,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 77,
+    "name": "Fsae.L_IC_7_4.decides",
+    "startLine": 77
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_IC_7_5_1",
+   "id": "IC.7.5.1",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 78,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 78,
+    "name": "Fsae.L_IC_7_5_1.Spec",
+    "source": "def L_IC_7_5_1.Spec (_ : Design) : Prop := True",
+    "startLine": 78
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 79,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 79,
+    "name": "Fsae.L_IC_7_5_1.decides",
+    "startLine": 79
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_5_4_1",
+   "id": "T.5.4.1",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 80,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 80,
+    "name": "Fsae.L_T_5_4_1.Spec",
+    "source": "def L_T_5_4_1.Spec (d : Design) : Prop := ¬((coolingOf d).coolant = some .other ∨ (coolingOf d).additives = some true)",
+    "startLine": 80
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 81,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 81,
+    "name": "Fsae.L_T_5_4_1.decides",
+    "startLine": 81
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_5_5_1",
+   "id": "T.5.5.1",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 82,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 82,
+    "name": "Fsae.L_T_5_5_1.Spec",
+    "source": "def L_T_5_5_1.Spec (d : Design) : Prop := ¬((coolingOf d).sealed_ = some false)",
+    "startLine": 82
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 83,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 83,
+    "name": "Fsae.L_T_5_5_1.decides",
+    "startLine": 83
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_5_6_2_a",
+   "id": "T.5.6.2.a",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 84,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 84,
+    "name": "Fsae.L_T_5_6_2_a.Spec",
+    "source": "def L_T_5_6_2_a.Spec : Design → Prop := fun d => (coolingOf d).canMaterial ∈ [some .steel, some .aluminum, some .titanium]",
+    "startLine": 84
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 85,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 85,
+    "name": "Fsae.L_T_5_6_2_a.decides",
+    "startLine": 85
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_5_6_2_c",
+   "id": "T.5.6.2.c",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 86,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 86,
+    "name": "Fsae.L_T_5_6_2_c.Spec",
+    "source": "def L_T_5_6_2_c.Spec : Design → Prop := fun d => (coolingOf d).canFixing = some .boltedBracket",
+    "startLine": 86
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 87,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 87,
+    "name": "Fsae.L_T_5_6_2_c.decides",
+    "startLine": 87
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_5_2_5",
+   "id": "T.5.2.5",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 88,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 88,
+    "name": "Fsae.L_T_5_2_5.Spec",
+    "source": "def L_T_5_2_5.Spec : Design → Prop := fun d => Given ((shieldOf d).gapMm) fun x => x < 3",
+    "startLine": 88
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 89,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 89,
+    "name": "Fsae.L_T_5_2_5.decides",
+    "startLine": 89
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_5_2_7_a",
+   "id": "T.5.2.7.a",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 90,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 90,
+    "name": "Fsae.L_T_5_2_7_a.Spec",
+    "source": "def L_T_5_2_7_a.Spec : Design → Prop := fun d => (shieldOf d).material = some .steel ∧ Given (shieldOf d).thicknessMm fun t => 133 / 50 ≤ t",
+    "startLine": 90
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 91,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 91,
+    "name": "Fsae.L_T_5_2_7_a.decides",
+    "startLine": 91
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_5_2_10_c",
+   "id": "T.5.2.10.c",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 92,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 92,
+    "name": "Fsae.L_T_5_2_10_c.Spec",
+    "source": "def L_T_5_2_10_c.Spec : Design → Prop := fun d => Given ((shieldOf d).meshMm) fun x => x < 12",
+    "startLine": 92
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 93,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 93,
+    "name": "Fsae.L_T_5_2_10_c.decides",
+    "startLine": 93
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_IC_8_1",
+   "id": "IC.8.1",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 94,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 94,
+    "name": "Fsae.L_IC_8_1.Spec",
+    "source": "def L_IC_8_1.Spec (d : Design) : Prop := ¬((electricOf d).starter = some false)",
+    "startLine": 94
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 95,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 95,
+    "name": "Fsae.L_IC_8_1.decides",
+    "startLine": 95
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_IC_8_3_1",
+   "id": "IC.8.3.1",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 96,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 96,
+    "name": "Fsae.L_IC_8_3_1.Spec",
+    "source": "def L_IC_8_3_1.Spec : Design → Prop := fun d => Given ((electricOf d).maximumV) fun v => v ≤ 60",
+    "startLine": 96
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 97,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 97,
+    "name": "Fsae.L_IC_8_3_1.decides",
+    "startLine": 97
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_IC_9_1_3",
+   "id": "IC.9.1.3",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 98,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 98,
+    "name": "Fsae.L_IC_9_1_3.Spec",
+    "source": "def L_IC_9_1_3.Spec (d : Design) : Prop := ¬((electricOf d).masterSymbol = some false ∨ (electricOf d).cockpitSymbol = some false)",
+    "startLine": 98
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 99,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 99,
+    "name": "Fsae.L_IC_9_1_3.decides",
+    "startLine": 99
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_IC_9_4_2",
+   "id": "IC.9.4.2",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 100,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 100,
+    "name": "Fsae.L_IC_9_4_2.Spec",
+    "source": "def L_IC_9_4_2.Spec (d : Design) : Prop := ¬((electricOf d).cockpitUnobstructed = some false)",
+    "startLine": 100
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 101,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 101,
+    "name": "Fsae.L_IC_9_4_2.decides",
+    "startLine": 101
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_9_2_2",
+   "id": "T.9.2.2",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 102,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 102,
+    "name": "Fsae.L_T_9_2_2.Spec",
+    "source": "def L_T_9_2_2.Spec : Design → Prop := fun d => Given (electricOf d).tripA fun t => Given (electricOf d).dischargeA fun m => t ≤ m",
+    "startLine": 102
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 103,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 103,
+    "name": "Fsae.L_T_9_2_2.decides",
+    "startLine": 103
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_9_2_3",
+   "id": "T.9.2.3",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 104,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 104,
+    "name": "Fsae.L_T_9_2_3.Spec",
+    "source": "def L_T_9_2_3.Spec (d : Design) : Prop := ¬((electricOf d).terminalInsulated = some false)",
+    "startLine": 104
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 105,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 105,
+    "name": "Fsae.L_T_9_2_3.decides",
+    "startLine": 105
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_9_2_4",
+   "id": "T.9.2.4",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 106,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 106,
+    "name": "Fsae.L_T_9_2_4.Spec",
+    "source": "def L_T_9_2_4.Spec : Design → Prop := fun d => (electricOf d).wetCell = some false ∨ (electricOf d).inCompartment = some false",
+    "startLine": 106
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 107,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 107,
+    "name": "Fsae.L_T_9_2_4.decides",
+    "startLine": 107
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_9_2_5",
+   "id": "T.9.2.5",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 108,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 108,
+    "name": "Fsae.L_T_9_2_5.Spec",
+    "source": "def L_T_9_2_5.Spec : Design → Prop := LeadAcid",
+    "startLine": 108
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 109,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 109,
+    "name": "Fsae.L_T_9_2_5.decides",
+    "startLine": 109
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_9_2_6",
+   "id": "T.9.2.6",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 110,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 110,
+    "name": "Fsae.L_T_9_2_6.Spec",
+    "source": "def L_T_9_2_6.Spec : Design → Prop := LeadAcid",
+    "startLine": 110
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 111,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 111,
+    "name": "Fsae.L_T_9_2_6.decides",
+    "startLine": 111
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_9_3_1_d",
+   "id": "T.9.3.1.d",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 112,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 112,
+    "name": "Fsae.L_T_9_3_1_d.Spec",
+    "source": "def L_T_9_3_1_d.Spec (_ : Design) : Prop := True",
+    "startLine": 112
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 113,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 113,
+    "name": "Fsae.L_T_9_3_1_d.decides",
+    "startLine": 113
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_9_3_2_a",
+   "id": "T.9.3.2.a",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 114,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 114,
+    "name": "Fsae.L_T_9_3_2_a.Spec",
+    "source": "def L_T_9_3_2_a.Spec : Design → Prop := fun d => (electricOf d).masterType = some .rotary",
+    "startLine": 114
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 115,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 115,
+    "name": "Fsae.L_T_9_3_2_a.decides",
+    "startLine": 115
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_9_3_2_b",
+   "id": "T.9.3.2.b",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 116,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 116,
+    "name": "Fsae.L_T_9_3_2_b.Spec",
+    "source": "def L_T_9_3_2_b.Spec (d : Design) : Prop := ¬((electricOf d).masterRigid = some false)",
+    "startLine": 116
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 117,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 117,
+    "name": "Fsae.L_T_9_3_2_b.decides",
+    "startLine": 117
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_9_3_2_c",
+   "id": "T.9.3.2.c",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 118,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 118,
+    "name": "Fsae.L_T_9_3_2_c.Spec",
+    "source": "def L_T_9_3_2_c.Spec : Design → Prop := fun d => (electricOf d).masterAxis = some .lateral",
+    "startLine": 118
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 119,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 119,
+    "name": "Fsae.L_T_9_3_2_c.decides",
+    "startLine": 119
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_9_3_2_d",
+   "id": "T.9.3.2.d",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 120,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 120,
+    "name": "Fsae.L_T_9_3_2_d.Spec",
+    "source": "def L_T_9_3_2_d.Spec (d : Design) : Prop := ¬((electricOf d).onHorizontal = some false ∨ (electricOf d).onMarked = some false)",
+    "startLine": 120
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 121,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 121,
+    "name": "Fsae.L_T_9_3_2_d.decides",
+    "startLine": 121
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_9_3_2_e",
+   "id": "T.9.3.2.e",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 122,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 122,
+    "name": "Fsae.L_T_9_3_2_e.Spec",
+    "source": "def L_T_9_3_2_e.Spec (d : Design) : Prop := ¬((electricOf d).offMarked = some false)",
+    "startLine": 122
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 123,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 123,
+    "name": "Fsae.L_T_9_3_2_e.decides",
+    "startLine": 123
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_9_4_2",
+   "id": "T.9.4.2",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 124,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 124,
+    "name": "Fsae.L_T_9_4_2.Spec",
+    "source": "def L_T_9_4_2.Spec (d : Design) : Prop := ¬((electricOf d).inertiaResettable = some false ∨ (electricOf d).inertiaRigid = some false ∨ (electricOf d).inertiaRemovable = some false)",
+    "startLine": 124
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 125,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 125,
+    "name": "Fsae.L_T_9_4_2.decides",
+    "startLine": 125
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_9_4_3_a",
+   "id": "T.9.4.3.a",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 126,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 126,
+    "name": "Fsae.L_T_9_4_3_a.Spec",
+    "source": "def L_T_9_4_3_a.Spec : Design → Prop := fun d => Given (electricOf d).triggerG fun g => 8 ≤ g.1 ∧ g.1 ≤ g.2 ∧ g.2 ≤ 11",
+    "startLine": 126
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 127,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 127,
+    "name": "Fsae.L_T_9_4_3_a.decides",
+    "startLine": 127
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_1_8_3_a",
+   "id": "T.1.8.3.a",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 128,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 128,
+    "name": "Fsae.L_T_1_8_3_a.Spec",
+    "source": "def L_T_1_8_3_a.Spec (d : Design) : Prop := ¬((firewallOf d).permeable = some true ∨ (firewallOf d).rigid = some false ∨ (firewallOf d).nonflammable = some false)",
+    "startLine": 128
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 129,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 129,
+    "name": "Fsae.L_T_1_8_3_a.decides",
+    "startLine": 129
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_1_8_4_a",
+   "id": "T.1.8.4.a",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 130,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 130,
+    "name": "Fsae.L_T_1_8_4_a.Spec",
+    "source": "def L_T_1_8_4_a.Spec : Design → Prop := LeadAcid",
+    "startLine": 130
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 131,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 131,
+    "name": "Fsae.L_T_1_8_4_a.decides",
+    "startLine": 131
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_1_8_4_b",
+   "id": "T.1.8.4.b",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 132,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 132,
+    "name": "Fsae.L_T_1_8_4_b.Spec",
+    "source": "def L_T_1_8_4_b.Spec : Design → Prop := LeadAcid",
+    "startLine": 132
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 133,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 133,
+    "name": "Fsae.L_T_1_8_4_b.decides",
+    "startLine": 133
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_1_8_6_b",
+   "id": "T.1.8.6.b",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 134,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 134,
+    "name": "Fsae.L_T_1_8_6_b.Spec",
+    "source": "def L_T_1_8_6_b.Spec (d : Design) : Prop := ¬((firewallOf d).jointsSealed = some false ∨ Given (firewallOf d).overlapMm fun x => x ≤ 0)",
+    "startLine": 134
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 135,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 135,
+    "name": "Fsae.L_T_1_8_6_b.decides",
+    "startLine": 135
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_1_8_6_c",
+   "id": "T.1.8.6.c",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 136,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "def",
+    "line": 136,
+    "name": "Fsae.L_T_1_8_6_c.Spec",
+    "source": "def L_T_1_8_6_c.Spec (d : Design) : Prop := ¬((firewallOf d).sealStressed = some true)",
+    "startLine": 136
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 137,
+    "file": "FsaeProofs/Rules/PowertrainSystems.lean",
+    "kind": "theorem",
+    "line": 137,
+    "name": "Fsae.L_T_1_8_6_c.decides",
+    "startLine": 137
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_F_8_2_3",
+   "id": "F.8.2.3",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 12,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 12,
+    "name": "Fsae.L_F_8_2_3.Spec",
+    "source": "def L_F_8_2_3.Spec : Design → Prop := fun d => (attenuatorOf d).plateFixing = some .welded ∧ Given (attenuatorOf d).weldLengthMm fun w => 25 ≤ w ∧ Given (attenuatorOf d).weldGapMm fun g => g ≤ w",
+    "startLine": 12
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 13,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 13,
+    "name": "Fsae.L_F_8_2_3.decides",
+    "startLine": 13
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_F_8_4_3_a",
+   "id": "F.8.4.3.a",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 14,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 14,
+    "name": "Fsae.L_F_8_4_3_a.Spec",
+    "source": "def L_F_8_4_3_a.Spec (_ : Design) : Prop := True",
+    "startLine": 14
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 15,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 15,
+    "name": "Fsae.L_F_8_4_3_a.decides",
+    "startLine": 15
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_F_8_5_2",
+   "id": "F.8.5.2",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 16,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 16,
+    "name": "Fsae.L_F_8_5_2.Spec",
+    "source": "def L_F_8_5_2.Spec : Design → Prop := fun d => StandardIA d ∧ (attenuatorOf d).fixing = some .bonded",
+    "startLine": 16
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 17,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 17,
+    "name": "Fsae.L_F_8_5_2.decides",
+    "startLine": 17
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_F_8_5_3_a",
+   "id": "F.8.5.3.a",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 18,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 18,
+    "name": "Fsae.L_F_8_5_3_a.Spec",
+    "source": "def L_F_8_5_3_a.Spec (_ : Design) : Prop := True",
+    "startLine": 18
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 19,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 19,
+    "name": "Fsae.L_F_8_5_3_a.decides",
+    "startLine": 19
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_F_8_5_3_b",
+   "id": "F.8.5.3.b",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 20,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 20,
+    "name": "Fsae.L_F_8_5_3_b.Spec",
+    "source": "def L_F_8_5_3_b.Spec : Design → Prop := BondHolds",
+    "startLine": 20
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 21,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 21,
+    "name": "Fsae.L_F_8_5_3_b.decides",
+    "startLine": 21
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_F_8_5_3_c",
+   "id": "F.8.5.3.c",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 22,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 22,
+    "name": "Fsae.L_F_8_5_3_c.Spec",
+    "source": "def L_F_8_5_3_c.Spec : Design → Prop := fun d => (attenuatorOf d).kind = some .standardHoneycomb",
+    "startLine": 22
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 23,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 23,
+    "name": "Fsae.L_F_8_5_3_c.decides",
+    "startLine": 23
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_F_8_5_3_d",
+   "id": "F.8.5.3.d",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 24,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 24,
+    "name": "Fsae.L_F_8_5_3_d.Spec",
+    "source": "def L_F_8_5_3_d.Spec (_ : Design) : Prop := True",
+    "startLine": 24
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 25,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 25,
+    "name": "Fsae.L_F_8_5_3_d.decides",
+    "startLine": 25
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_F_8_7_1",
+   "id": "F.8.7.1",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 26,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 26,
+    "name": "Fsae.L_F_8_7_1.Spec",
+    "source": "def L_F_8_7_1.Spec : Design → Prop := fun d => partsWith d .antiIntrusionPlate ≠ [] ∧ StandardIA d ∧ aheadOfPlate d = [] ∧ Given (attenuatorOf d).objectsForward fun l => ∀ x ∈ l, x ∈ [\"nose cone\", \"bodywork\"]",
+    "startLine": 26
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 27,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 27,
+    "name": "Fsae.L_F_8_7_1.decides",
+    "startLine": 27
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_F_5_3_1",
+   "id": "F.5.3.1",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 28,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 28,
+    "name": "Fsae.L_F_5_3_1.Spec",
+    "source": "def L_F_5_3_1.Spec : Design → Prop := fun d => (frameOf d).holes = some []",
+    "startLine": 28
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 29,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 29,
+    "name": "Fsae.L_F_5_3_1.decides",
+    "startLine": 29
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_F_5_3_3",
+   "id": "F.5.3.3",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 30,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 30,
+    "name": "Fsae.L_F_5_3_3.Spec",
+    "source": "def L_F_5_3_3.Spec (d : Design) : Prop := ¬((frameOf d).openEndsCapped = some false)",
+    "startLine": 30
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 31,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 31,
+    "name": "Fsae.L_F_5_3_3.decides",
+    "startLine": 31
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_F_5_5_1",
+   "id": "F.5.5.1",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 32,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 32,
+    "name": "Fsae.L_F_5_5_1.Spec",
+    "source": "def L_F_5_5_1.Spec (_ : Design) : Prop := True",
+    "startLine": 32
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 33,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 33,
+    "name": "Fsae.L_F_5_5_1.decides",
+    "startLine": 33
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_F_5_5_2",
+   "id": "F.5.5.2",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 34,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 34,
+    "name": "Fsae.L_F_5_5_2.Spec",
+    "source": "def L_F_5_5_2.Spec (_ : Design) : Prop := True",
+    "startLine": 34
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 35,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 35,
+    "name": "Fsae.L_F_5_5_2.decides",
+    "startLine": 35
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_F_5_11_2",
+   "id": "F.5.11.2",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 36,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 36,
+    "name": "Fsae.L_F_5_11_2.Spec",
+    "source": "def L_F_5_11_2.Spec : Design → Prop := NoExternal",
+    "startLine": 36
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 37,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 37,
+    "name": "Fsae.L_F_5_11_2.decides",
+    "startLine": 37
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_F_5_11_4",
+   "id": "F.5.11.4",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 38,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 38,
+    "name": "Fsae.L_F_5_11_4.Spec",
+    "source": "def L_F_5_11_4.Spec (_ : Design) : Prop := True",
+    "startLine": 38
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 39,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 39,
+    "name": "Fsae.L_F_5_11_4.decides",
+    "startLine": 39
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_F_5_11_5",
+   "id": "F.5.11.5",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 40,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 40,
+    "name": "Fsae.L_F_5_11_5.Spec",
+    "source": "def L_F_5_11_5.Spec : Design → Prop := NoExternal",
+    "startLine": 40
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 41,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 41,
+    "name": "Fsae.L_F_5_11_5.decides",
+    "startLine": 41
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_F_5_11_6",
+   "id": "F.5.11.6",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 42,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 42,
+    "name": "Fsae.L_F_5_11_6.Spec",
+    "source": "def L_F_5_11_6.Spec (_ : Design) : Prop := True",
+    "startLine": 42
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 43,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 43,
+    "name": "Fsae.L_F_5_11_6.decides",
+    "startLine": 43
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_VE_1_1_1_a",
+   "id": "VE.1.1.1.a",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 44,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 44,
+    "name": "Fsae.L_VE_1_1_1_a.Spec",
+    "source": "def L_VE_1_1_1_a.Spec : Design → Prop := fun d => hasAll (identityOf d).places [\"front\", \"left\", \"right\"]",
+    "startLine": 44
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 45,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 45,
+    "name": "Fsae.L_VE_1_1_1_a.decides",
+    "startLine": 45
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_VE_1_1_1_b",
+   "id": "VE.1.1.1.b",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 46,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 46,
+    "name": "Fsae.L_VE_1_1_1_b.Spec",
+    "source": "def L_VE_1_1_1_b.Spec : Design → Prop := fun d => Given ((identityOf d).heightMm) fun x => 150 ≤ x",
+    "startLine": 46
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 47,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 47,
+    "name": "Fsae.L_VE_1_1_1_b.decides",
+    "startLine": 47
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_VE_1_1_1_c",
+   "id": "VE.1.1.1.c",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 48,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 48,
+    "name": "Fsae.L_VE_1_1_1_c.Spec",
+    "source": "def L_VE_1_1_1_c.Spec : Design → Prop := fun d => Given ((identityOf d).font) fun s => s ∈ [\"block sans serif\"]",
+    "startLine": 48
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 49,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 49,
+    "name": "Fsae.L_VE_1_1_1_c.decides",
+    "startLine": 49
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_VE_1_1_1_d",
+   "id": "VE.1.1.1.d",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 50,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 50,
+    "name": "Fsae.L_VE_1_1_1_d.Spec",
+    "source": "def L_VE_1_1_1_d.Spec : Design → Prop := fun d => (Given (identityOf d).strokeMm fun x => 18 ≤ x) ∧ Given (identityOf d).spacingMm fun x => 18 ≤ x",
+    "startLine": 50
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 51,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 51,
+    "name": "Fsae.L_VE_1_1_1_d.decides",
+    "startLine": 51
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_VE_1_1_1_e",
+   "id": "VE.1.1.1.e",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 52,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 52,
+    "name": "Fsae.L_VE_1_1_1_e.Spec",
+    "source": "def L_VE_1_1_1_e.Spec : Design → Prop := TwoTone",
+    "startLine": 52
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 53,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 53,
+    "name": "Fsae.L_VE_1_1_1_e.decides",
+    "startLine": 53
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_VE_1_1_1_f",
+   "id": "VE.1.1.1.f",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 54,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 54,
+    "name": "Fsae.L_VE_1_1_1_f.Spec",
+    "source": "def L_VE_1_1_1_f.Spec : Design → Prop := fun d => Given ((identityOf d).shape) fun s => s ∈ [\"round\", \"oval\", \"square\", \"rectangular\"]",
+    "startLine": 54
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 55,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 55,
+    "name": "Fsae.L_VE_1_1_1_f.decides",
+    "startLine": 55
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_VE_1_1_1_g",
+   "id": "VE.1.1.1.g",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 56,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 56,
+    "name": "Fsae.L_VE_1_1_1_g.Spec",
+    "source": "def L_VE_1_1_1_g.Spec : Design → Prop := fun d => Given ((identityOf d).marginMm) fun x => 25 ≤ x",
+    "startLine": 56
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 57,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 57,
+    "name": "Fsae.L_VE_1_1_1_g.decides",
+    "startLine": 57
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_VE_1_1_1_h",
+   "id": "VE.1.1.1.h",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 58,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 58,
+    "name": "Fsae.L_VE_1_1_1_h.Spec",
+    "source": "def L_VE_1_1_1_h.Spec (d : Design) : Prop := ¬((identityOf d).obscured = some true)",
+    "startLine": 58
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 59,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 59,
+    "name": "Fsae.L_VE_1_1_1_h.decides",
+    "startLine": 59
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_VE_1_1_2",
+   "id": "VE.1.1.2",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 60,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 60,
+    "name": "Fsae.L_VE_1_1_2.Spec",
+    "source": "def L_VE_1_1_2.Spec (d : Design) : Prop := ¬((identityOf d).extraCharacters = some true)",
+    "startLine": 60
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 61,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 61,
+    "name": "Fsae.L_VE_1_1_2.decides",
+    "startLine": 61
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_VE_1_2_a",
+   "id": "VE.1.2.a",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 62,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 62,
+    "name": "Fsae.L_VE_1_2_a.Spec",
+    "source": "def L_VE_1_2_a.Spec (_ : Design) : Prop := True",
+    "startLine": 62
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 63,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 63,
+    "name": "Fsae.L_VE_1_2_a.decides",
+    "startLine": 63
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_VE_1_2_b",
+   "id": "VE.1.2.b",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 64,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 64,
+    "name": "Fsae.L_VE_1_2_b.Spec",
+    "source": "def L_VE_1_2_b.Spec : Design → Prop := fun d => (Given (identityOf d).nameHeightMm fun x => 50 ≤ x) ∧ hasAll (identityOf d).nameSides [\"left\", \"right\"]",
+    "startLine": 64
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 65,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 65,
+    "name": "Fsae.L_VE_1_2_b.decides",
+    "startLine": 65
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_VE_1_2_c",
+   "id": "VE.1.2.c",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 66,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 66,
+    "name": "Fsae.L_VE_1_2_c.Spec",
+    "source": "def L_VE_1_2_c.Spec (d : Design) : Prop := ¬((identityOf d).nameContrast = some false)",
+    "startLine": 66
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 67,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 67,
+    "name": "Fsae.L_VE_1_2_c.decides",
+    "startLine": 67
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_VE_1_3",
+   "id": "VE.1.3",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 68,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 68,
+    "name": "Fsae.L_VE_1_3.Spec",
+    "source": "def L_VE_1_3.Spec : Design → Prop := fun d => hasAll (identityOf d).logo [\"front\"] ∨ hasAll (identityOf d).logo [\"left\", \"right\"]",
+    "startLine": 68
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 69,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 69,
+    "name": "Fsae.L_VE_1_3.decides",
+    "startLine": 69
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_VE_1_4",
+   "id": "VE.1.4",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 70,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 70,
+    "name": "Fsae.L_VE_1_4.Spec",
+    "source": "def L_VE_1_4.Spec : Design → Prop := fun d => (Given (identityOf d).stickerWidthMm fun x => 250 ≤ x) ∧ Given (identityOf d).stickerHeightMm fun x => 200 ≤ x",
+    "startLine": 70
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 71,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 71,
+    "name": "Fsae.L_VE_1_4.decides",
+    "startLine": 71
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_VE_1_5_1",
+   "id": "VE.1.5.1",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 72,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 72,
+    "name": "Fsae.L_VE_1_5_1.Spec",
+    "source": "def L_VE_1_5_1.Spec (_ : Design) : Prop := True",
+    "startLine": 72
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 73,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 73,
+    "name": "Fsae.L_VE_1_5_1.decides",
+    "startLine": 73
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_VE_2_1_1",
+   "id": "VE.2.1.1",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 74,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 74,
+    "name": "Fsae.L_VE_2_1_1.Spec",
+    "source": "def L_VE_2_1_1.Spec : Design → Prop := fun d => partsWith d .jackingPoint ≠ []",
+    "startLine": 74
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 75,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 75,
+    "name": "Fsae.L_VE_2_1_1.decides",
+    "startLine": 75
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_VE_2_1_2_a",
+   "id": "VE.2.1.2.a",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 76,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 76,
+    "name": "Fsae.L_VE_2_1_2_a.Spec",
+    "source": "def L_VE_2_1_2_a.Spec (_ : Design) : Prop := True",
+    "startLine": 76
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 77,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 77,
+    "name": "Fsae.L_VE_2_1_2_a.decides",
+    "startLine": 77
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_VE_2_1_2_b",
+   "id": "VE.2.1.2.b",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 78,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 78,
+    "name": "Fsae.L_VE_2_1_2_b.Spec",
+    "source": "def L_VE_2_1_2_b.Spec (_ : Design) : Prop := True",
+    "startLine": 78
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 79,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 79,
+    "name": "Fsae.L_VE_2_1_2_b.decides",
+    "startLine": 79
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_VE_2_1_2_c",
+   "id": "VE.2.1.2.c",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 80,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 80,
+    "name": "Fsae.L_VE_2_1_2_c.Spec",
+    "source": "def L_VE_2_1_2_c.Spec : Design → Prop := fun d => (identityOf d).jackColour = some \"orange\"",
+    "startLine": 80
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 81,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 81,
+    "name": "Fsae.L_VE_2_1_2_c.decides",
+    "startLine": 81
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_VE_2_2_a",
+   "id": "VE.2.2.a",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 82,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 82,
+    "name": "Fsae.L_VE_2_2_a.Spec",
+    "source": "def L_VE_2_2_a.Spec (d : Design) : Prop := ¬((equipmentOf d).pushRemovable = some false ∨ Given (equipmentOf d).pushPeople fun n => n < 2)",
+    "startLine": 82
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 83,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 83,
+    "name": "Fsae.L_VE_2_2_a.decides",
+    "startLine": 83
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_VE_2_2_b",
+   "id": "VE.2.2.b",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 84,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 84,
+    "name": "Fsae.L_VE_2_2_b.Spec",
+    "source": "def L_VE_2_2_b.Spec (d : Design) : Prop := ¬((equipmentOf d).pushStops = some false ∨ (equipmentOf d).pushPulls = some false)",
+    "startLine": 84
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 85,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 85,
+    "name": "Fsae.L_VE_2_2_b.decides",
+    "startLine": 85
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_VE_2_3_1",
+   "id": "VE.2.3.1",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 86,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 86,
+    "name": "Fsae.L_VE_2_3_1.Spec",
+    "source": "def L_VE_2_3_1.Spec : Design → Prop := fun d => (Given (equipmentOf d).extinguishers fun n => 2 ≤ n) ∧ (Given (equipmentOf d).withPushBar fun n => 1 ≤ n) ∧ Given (equipmentOf d).inPaddock fun n => 1 ≤ n",
+    "startLine": 86
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 87,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 87,
+    "name": "Fsae.L_VE_2_3_1.decides",
+    "startLine": 87
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_VE_2_3_2",
+   "id": "VE.2.3.2",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 88,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 88,
+    "name": "Fsae.L_VE_2_3_2.Spec",
+    "source": "def L_VE_2_3_2.Spec (d : Design) : Prop := ¬((equipmentOf d).onVehicle = some true)",
+    "startLine": 88
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 89,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 89,
+    "name": "Fsae.L_VE_2_3_2.decides",
+    "startLine": 89
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_VE_2_3_3_a",
+   "id": "VE.2.3.3.a",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 90,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 90,
+    "name": "Fsae.L_VE_2_3_3_a.Spec",
+    "source": "def L_VE_2_3_3_a.Spec : Design → Prop := fun d => Given ((equipmentOf d).capacityKg) fun x => 9 / 10 ≤ x",
+    "startLine": 90
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 91,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 91,
+    "name": "Fsae.L_VE_2_3_3_a.decides",
+    "startLine": 91
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_VE_2_3_3_b",
+   "id": "VE.2.3.3.b",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 92,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 92,
+    "name": "Fsae.L_VE_2_3_3_b.Spec",
+    "source": "def L_VE_2_3_3_b.Spec : Design → Prop := fun d => (equipmentOf d).medium ∈ [some \"dryChemical\", some \"dryPowder\"]",
+    "startLine": 92
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 93,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 93,
+    "name": "Fsae.L_VE_2_3_3_b.decides",
+    "startLine": 93
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_VE_2_3_3_c",
+   "id": "VE.2.3.3.c",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 94,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 94,
+    "name": "Fsae.L_VE_2_3_3_c.Spec",
+    "source": "def L_VE_2_3_3_c.Spec (d : Design) : Prop := ¬((equipmentOf d).gauge = some false)",
+    "startLine": 94
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 95,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 95,
+    "name": "Fsae.L_VE_2_3_3_c.decides",
+    "startLine": 95
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_VE_2_3_3_d",
+   "id": "VE.2.3.3.d",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 96,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 96,
+    "name": "Fsae.L_VE_2_3_3_d.Spec",
+    "source": "def L_VE_2_3_3_d.Spec : Design → Prop := fun d => Given ((equipmentOf d).rating) fun s => s ∈ [\"10BC\", \"1A 10BC\", \"34B\", \"5A 34B\", \"20BE\", \"1A 10BE\"]",
+    "startLine": 96
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 97,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 97,
+    "name": "Fsae.L_VE_2_3_3_d.decides",
+    "startLine": 97
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_VE_2_5_1",
+   "id": "VE.2.5.1",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 98,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 98,
+    "name": "Fsae.L_VE_2_5_1.Spec",
+    "source": "def L_VE_2_5_1.Spec : Design → Prop := NoCamera",
+    "startLine": 98
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 99,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 99,
+    "name": "Fsae.L_VE_2_5_1.decides",
+    "startLine": 99
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_VE_2_5_2",
+   "id": "VE.2.5.2",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 100,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 100,
+    "name": "Fsae.L_VE_2_5_2.Spec",
+    "source": "def L_VE_2_5_2.Spec : Design → Prop := NoCamera",
+    "startLine": 100
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 101,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 101,
+    "name": "Fsae.L_VE_2_5_2.decides",
+    "startLine": 101
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_VE_2_5_3",
+   "id": "VE.2.5.3",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 102,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 102,
+    "name": "Fsae.L_VE_2_5_3.Spec",
+    "source": "def L_VE_2_5_3.Spec (d : Design) : Prop := ¬((equipmentOf d).helmetCamera = some true)",
+    "startLine": 102
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 103,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 103,
+    "name": "Fsae.L_VE_2_5_3.decides",
+    "startLine": 103
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_VE_2_5_4",
+   "id": "VE.2.5.4",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 104,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 104,
+    "name": "Fsae.L_VE_2_5_4.Spec",
+    "source": "def L_VE_2_5_4.Spec : Design → Prop := NoCamera",
+    "startLine": 104
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 105,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 105,
+    "name": "Fsae.L_VE_2_5_4.decides",
+    "startLine": 105
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_VE_2_5_5",
+   "id": "VE.2.5.5",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 106,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 106,
+    "name": "Fsae.L_VE_2_5_5.Spec",
+    "source": "def L_VE_2_5_5.Spec : Design → Prop := NoCamera",
+    "startLine": 106
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 107,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 107,
+    "name": "Fsae.L_VE_2_5_5.decides",
+    "startLine": 107
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_2_9",
+   "id": "T.2.9",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 108,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 108,
+    "name": "Fsae.L_T_2_9.Spec",
+    "source": "def L_T_2_9.Spec : Design → Prop := fun d => (Given (equipmentOf d).paddingMm fun x => 12 ≤ x) ∧ (equipmentOf d).padding ∈ [some \"SFI 45.1\", some \"FIA 8857-2001\"]",
+    "startLine": 108
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 109,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 109,
+    "name": "Fsae.L_T_2_9.decides",
+    "startLine": 109
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_VE_3_1_1",
+   "id": "VE.3.1.1",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 110,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 110,
+    "name": "Fsae.L_VE_3_1_1.Spec",
+    "source": "def L_VE_3_1_1.Spec (_ : Design) : Prop := True",
+    "startLine": 110
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 111,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 111,
+    "name": "Fsae.L_VE_3_1_1.decides",
+    "startLine": 111
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_VE_3_1_3",
+   "id": "VE.3.1.3",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 112,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 112,
+    "name": "Fsae.L_VE_3_1_3.Spec",
+    "source": "def L_VE_3_1_3.Spec (d : Design) : Prop := ¬((equipmentOf d).synthetics = some true)",
+    "startLine": 112
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 113,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 113,
+    "name": "Fsae.L_VE_3_1_3.decides",
+    "startLine": 113
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_VE_3_2_1",
+   "id": "VE.3.2.1",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 114,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 114,
+    "name": "Fsae.L_VE_3_2_1.Spec",
+    "source": "def L_VE_3_2_1.Spec (d : Design) : Prop := ¬((equipmentOf d).helmetClosed = some false ∨ (equipmentOf d).helmetVisor = some false)",
+    "startLine": 114
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 115,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 115,
+    "name": "Fsae.L_VE_3_2_1.decides",
+    "startLine": 115
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_VE_3_2_2",
+   "id": "VE.3.2.2",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 116,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 116,
+    "name": "Fsae.L_VE_3_2_2.Spec",
+    "source": "def L_VE_3_2_2.Spec : Design → Prop := fun d => Given ((equipmentOf d).helmet) fun s => s ∈ ([\"K2015\", \"K2020\", \"M2015\", \"M2020D\", \"M2020R\", \"M2025D\", \"M2025R\", \"SA2015\", \"SA2020\", \"SA2025\"].map (\"Snell \" ++ ·) ++ [\"SFI 31.1/2015\", \"SFI 41.1/2015\", \"FIA 8860-2010\", \"FIA 8859-2015\"])",
+    "startLine": 116
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 117,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 117,
+    "name": "Fsae.L_VE_3_2_2.decides",
+    "startLine": 117
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_VE_3_3_1",
+   "id": "VE.3.3.1",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 118,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 118,
+    "name": "Fsae.L_VE_3_3_1.Spec",
+    "source": "def L_VE_3_3_1.Spec : Design → Prop := fun d => (equipmentOf d).suitPieces = some 1 ∧ (Given (equipmentOf d).suitLayers fun n => 2 ≤ n) ∧ Given (equipmentOf d).suit fun s => s ∈ suits",
+    "startLine": 118
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 119,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 119,
+    "name": "Fsae.L_VE_3_3_1.decides",
+    "startLine": 119
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_VE_3_3_3",
+   "id": "VE.3.3.3",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 120,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 120,
+    "name": "Fsae.L_VE_3_3_3.Spec",
+    "source": "def L_VE_3_3_3.Spec : Design → Prop := fun d => Given ((equipmentOf d).balaclava) fun s => s ∈ flameResistant",
+    "startLine": 120
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 121,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 121,
+    "name": "Fsae.L_VE_3_3_3.decides",
+    "startLine": 121
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_VE_3_3_4",
+   "id": "VE.3.3.4",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 122,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 122,
+    "name": "Fsae.L_VE_3_3_4.Spec",
+    "source": "def L_VE_3_3_4.Spec : Design → Prop := fun d => Given ((equipmentOf d).socks) fun s => s ∈ flameResistant",
+    "startLine": 122
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 123,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 123,
+    "name": "Fsae.L_VE_3_3_4.decides",
+    "startLine": 123
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_VE_3_3_5",
+   "id": "VE.3.3.5",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 124,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 124,
+    "name": "Fsae.L_VE_3_3_5.Spec",
+    "source": "def L_VE_3_3_5.Spec : Design → Prop := fun d => Given ((equipmentOf d).shoes) fun s => s ∈ [\"SFI 3.3\", \"FIA 8856-2000\", \"FIA 8856-2018\"]",
+    "startLine": 124
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 125,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 125,
+    "name": "Fsae.L_VE_3_3_5.decides",
+    "startLine": 125
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_VE_3_3_6",
+   "id": "VE.3.3.6",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 126,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 126,
+    "name": "Fsae.L_VE_3_3_6.Spec",
+    "source": "def L_VE_3_3_6.Spec (d : Design) : Prop := ¬((equipmentOf d).leatherGloves = some true)",
+    "startLine": 126
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 127,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 127,
+    "name": "Fsae.L_VE_3_3_6.decides",
+    "startLine": 127
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_VE_3_3_7_a",
+   "id": "VE.3.3.7.a",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 128,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 128,
+    "name": "Fsae.L_VE_3_3_7_a.Spec",
+    "source": "def L_VE_3_3_7_a.Spec (_ : Design) : Prop := True",
+    "startLine": 128
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 129,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 129,
+    "name": "Fsae.L_VE_3_3_7_a.decides",
+    "startLine": 129
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_VE_3_3_7_b",
+   "id": "VE.3.3.7.b",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 130,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "def",
+    "line": 130,
+    "name": "Fsae.L_VE_3_3_7_b.Spec",
+    "source": "def L_VE_3_3_7_b.Spec : Design → Prop := fun d => Given ((equipmentOf d).armRestraints) fun s => s ∈ [\"SFI 3.3\"]",
+    "startLine": 130
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 131,
+    "file": "FsaeProofs/Rules/IdentificationSystems.lean",
+    "kind": "theorem",
+    "line": 131,
+    "name": "Fsae.L_VE_3_3_7_b.decides",
+    "startLine": 131
    },
    "via": null
   }

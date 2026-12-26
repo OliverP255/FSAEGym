@@ -653,3 +653,236 @@ def test_bad_driver_sections_are_rejected(check, layout, frame):
                 {"steering": {"wheel": {"quickDisconnect": "yes"}}}):
         code, obj, err = check([], car(layout), frame, bad)
         assert code == 3 and next(iter(bad)) in err
+
+
+# ---- intake, fuel, exhaust, cooling, scatter shield, electrical system, firewall ----
+
+def intake(**kw):
+    return {"intake": kw}
+
+
+def tank(part, **kw):
+    return {"fuel": {part: kw}}
+
+
+def electrical(part=None, **kw):
+    return {"electrical": {part: kw} if part else kw}
+
+
+BATTERY = {"chemistry": "leadAcid", "maximumDischargeA": 130, "overcurrentTripA": 130}
+
+
+@pytest.mark.parametrize("rid, sections, status", [
+    ("IC.2.3.1", intake(manifoldAttachment="boltedBracketToHead"), "pass"),
+    ("IC.2.3.1", intake(manifoldAttachment="hoseClamp"), "fail"),
+    ("IC.2.3.1", intake(manifoldAttachment="welded"), "undetermined"),
+    ("IC.2.3.1", {}, "undetermined"),
+    ("IC.2.3.2", {"fasteners": [bolt("intake")]}, "pass"),
+    ("IC.2.3.2", {"fasteners": [bolt("intake", locking="none")]}, "fail"),
+    ("IC.2.3.2", {"fasteners": [bolt()]}, "undetermined"),                    # no intake fastener listed
+    ("IC.2.3.3.a", intake(supportToEngine="isolated"), "fail"),
+    ("IC.2.3.3.b", intake(supportToChassis="rigid"), "fail"),
+    ("IC.2.3.3.b", intake(supportToChassis="isolated"), "pass"),
+    ("IC.2.4.5", intake(restrictorFixed=True), "needs_evidence"),
+    ("IC.2.4.5", intake(restrictorFixed=False), "fail"),
+    ("IC.2.4.6", {"throttle": {"body": "single butterfly"}}, "pass"),
+    ("IC.2.4.6", {"throttle": {"body": "barrel"}}, "undetermined"),
+    ("IC.2.4.6", {"throttle": {"body": "butterfly"}, **intake(restrictorInBarrelThrottle=True)}, "fail"),
+    ("IC.2.5.1", intake(aspiration="natural"), "pass"),
+    ("IC.2.5.4", intake(aspiration="turbocharged"), "undetermined"),
+    ("IC.2.6", intake(breatherRoutedToIntake=False), "pass"),
+    ("IC.2.6", intake(breatherRoutedToIntake=True), "undetermined"),
+    ("IC.3.3.2", {"throttle": {"returnSpringsAtBody": 2, "tpsUsedAsSpring": False}}, "pass"),
+    ("IC.3.3.2", {"throttle": {"returnSpringsAtBody": 1}}, "fail"),
+    ("IC.3.3.2", {"throttle": {"returnSpringsAtBody": 2, "tpsUsedAsSpring": True}}, "fail"),
+    ("IC.3.3.3", {"throttle": {"failsClosed": True}}, "needs_evidence"),
+    ("IC.3.3.3", {"throttle": {"failsClosed": False}}, "fail"),
+    ("IC.5.2.1.a", tank("tank", fillableWithoutMoving=False), "fail"),
+    ("IC.5.3.1.b", tank("tank", rigid=True, carriesStructuralLoad=True), "fail"),
+    ("IC.5.3.1.b", tank("tank", rigid=False, carriesStructuralLoad=True), "needs_evidence"),
+    ("IC.5.3.2", tank("tank", rigid=True), "pass"),
+    ("IC.5.3.2", tank("tank", rigid=False), "undetermined"),
+    ("IC.5.3.4", tank("tank", variableCapacity=True), "fail"),
+    ("IC.5.4.4.c", tank("filler", beadedEnds=False), "fail"),
+    ("IC.5.4.5", tank("filler", levelLineBelowTopMm=12), "needs_evidence"),
+    ("IC.5.4.5", tank("filler", levelLineBelowTopMm=11.9), "fail"),
+    ("IC.5.4.5", tank("filler", levelLineBelowTopMm=25.1), "fail"),
+    ("IC.5.4.5", tank("filler", levelLineBelowTopMm=18, levelLinePermanent=False), "fail"),
+    ("IC.5.4.6", tank("filler", visibleWithoutRemovingParts=False), "fail"),
+    ("IC.5.4.7", tank("filler", directCanAccess=False), "fail"),
+    ("IC.6.1", tank("injection", pressureBar=9.9), "pass"),
+    ("IC.6.1", tank("injection", pressureBar=10), "undetermined"),
+    ("IC.6.1.2.b", tank("injection", rail="metal"), "pass"),
+    ("IC.6.1.2.b", tank("injection", rail="rapidPrototyped"), "fail"),
+    ("IC.6.1.2.c", tank("injection", railAttachment="plasticTie"), "fail"),
+    ("IC.7.2.4", {"exhaust": {"wrapped": True}}, "fail"),
+    ("IC.7.3.2", {"exhaust": {"adjustable": False}}, "pass"),
+    ("IC.7.3.2", {"exhaust": {"adjustable": True}}, "undetermined"),
+    ("IC.7.4", {"exhaust": {"breatherConnected": False, "vacuumDeviceConnected": True}}, "fail"),
+    ("T.5.4.1", {"cooling": {"coolant": "plainWater", "additives": True}}, "fail"),
+    ("T.5.4.1", {"cooling": {"coolant": "plainWater", "additives": False}}, "needs_evidence"),
+    ("T.5.5.1", {"cooling": {"sealed": False}}, "fail"),
+    ("T.5.6.2.a", {"cooling": {"catchCanMaterial": "aluminium"}}, "pass"),
+    ("T.5.6.2.a", {"cooling": {}}, "undetermined"),
+    ("T.5.6.2.c", {"cooling": {"catchCanRetention": "tape"}}, "fail"),
+    ("T.5.2.5", {"chainGuard": {"maxGapMm": 2.99}}, "pass"),
+    ("T.5.2.5", {"chainGuard": {"maxGapMm": 3}}, "fail"),
+    ("T.5.2.7.a", {"chainGuard": {"material": "steel", "thicknessMm": 2.66}}, "pass"),
+    ("T.5.2.7.a", {"chainGuard": {"material": "steel", "thicknessMm": 2.65}}, "fail"),
+    ("T.5.2.7.a", {"chainGuard": {"material": "aluminum", "thicknessMm": 6}}, "fail"),
+    ("T.5.2.10.c", {"chainGuard": {"fingerGuardMeshOpeningMm": 12}}, "fail"),
+    ("IC.8.1", electrical(onboardStarter=False), "fail"),
+    ("IC.8.3.1", electrical(maximumVoltageV=60), "pass"),
+    ("IC.8.3.1", electrical(maximumVoltageV=60.1), "fail"),
+    ("IC.9.1.3", electrical("cockpitSwitch", symbolAdjacent=False), "fail"),
+    ("IC.9.4.2", electrical("cockpitSwitch", unobstructed=False), "fail"),
+    ("T.9.2.2", electrical("battery", **BATTERY), "pass"),
+    ("T.9.2.2", electrical("battery", **{**BATTERY, "overcurrentTripA": 131}), "fail"),
+    ("T.9.2.2", electrical("battery", overcurrentTripA=100), "undetermined"),
+    ("T.9.2.3", electrical("battery", positiveTerminalInsulated=False), "fail"),
+    ("T.9.2.4", electrical("battery", wetCell=True, inDriverCompartment=False), "pass"),
+    ("T.9.2.4", electrical("battery", wetCell=True, inDriverCompartment=True), "undetermined"),
+    ("T.9.2.5", electrical("battery", **BATTERY), "pass"),
+    ("T.9.2.6", electrical("battery", chemistry="lithium"), "undetermined"),
+    ("T.1.8.4.a", electrical("battery", chemistry="lithium"), "undetermined"),
+    ("T.9.3.2.a", electrical("masterSwitch", type="other"), "fail"),
+    ("T.9.3.2.b", electrical("masterSwitch", rigidlyMounted=False), "fail"),
+    ("T.9.3.2.c", electrical("masterSwitch", axis="lateral"), "pass"),
+    ("T.9.3.2.c", electrical("masterSwitch", axis="longitudinal"), "fail"),
+    ("T.9.3.2.d", electrical("masterSwitch", onHorizontal=True, onMarked=False), "fail"),
+    ("T.9.3.2.e", electrical("masterSwitch", offMarked=False), "fail"),
+    ("T.9.4.2", electrical("inertiaSwitch", resettable=True, rigidlyAttached=True, removableForTest=False), "fail"),
+    ("T.9.4.3.a", electrical("inertiaSwitch", triggerG=[8, 11]), "pass"),
+    ("T.9.4.3.a", electrical("inertiaSwitch", triggerG=[7.9, 11]), "fail"),
+    ("T.9.4.3.a", electrical("inertiaSwitch", triggerG=[8, 11.1]), "fail"),
+    ("T.9.4.3.a", electrical("inertiaSwitch", triggerG=[11, 8]), "fail"),
+    ("T.1.8.3.a", {"firewall": {"rigid": True, "nonflammable": True, "permeable": True}}, "fail"),
+    ("T.1.8.6.b", {"firewall": {"jointsSealed": True, "panelOverlapMm": 0}}, "fail"),
+    ("T.1.8.6.b", {"firewall": {"jointsSealed": True, "panelOverlapMm": 15}}, "needs_evidence"),
+    ("T.1.8.6.c", {"firewall": {"sealStressed": True}}, "fail"),
+])
+def test_powertrain_sections(check, layout, frame, rid, sections, status):
+    assert driver(check, layout, frame, rid, **sections)[0] == status
+
+
+def test_plenum_order(check, layout, frame):
+    """IC.2.5.3 on boxes: the plenum is downstream of the throttle body, upstream of it, or undeclared."""
+    def part(name, x, component, order):
+        b = {"min": [x, 0, 400], "max": [x + 40, 40, 440], "role": "airIntake", "intakeComponent": component, "flowOrder": order}
+        return {name: {k: v for k, v in b.items() if v is not None}}
+    for throttle, plenum, want in ((1, 3, "yes"), (3, 1, "no"), (2, 2, "unknown"), (1, None, "unknown")):
+        boxes = {**part("throttle", -400, "throttleBody", throttle), **part("plenum", -300, "plenum", plenum)}
+        code, obj, err = check([], car(layout, **boxes), frame)
+        if obj is None:                                                       # equal or missing orders may be rejected outright
+            assert want == "unknown" and "flowOrder" in err
+        else:
+            assert set(verdicts(obj, "IC.2.5.3").values()) == {want}
+
+
+# ---- attenuator, frame details, identification, equipment ----
+
+def number(**kw):
+    return {"identification": {"number": kw}}
+
+
+def attenuator_car(layout, half_width, height):
+    """The car with its attenuator's rear face set to 2 * half_width by height."""
+    lay = car(layout)
+    box = next(b for b in lay["boxes"].values() if b["role"] == "impactAttenuator")
+    box["min"][1], box["max"][1], box["max"][2] = -half_width, half_width, box["min"][2] + height
+    return lay
+
+
+BOND = {"type": "standardHoneycomb", "attachment": "bonded", "bondAreaMm2": 7701, "adhesiveReferenceMPa": 10}
+
+
+@pytest.mark.parametrize("rid, sections, status", [
+    ("F.8.2.3", {"attenuator": {"plateAttachment": "welded", "plateWeldLengthMm": 25, "plateWeldGapMm": 25}}, "needs_evidence"),
+    ("F.8.2.3", {"attenuator": {"plateAttachment": "welded", "plateWeldLengthMm": 24.9, "plateWeldGapMm": 20}}, "fail"),
+    ("F.8.2.3", {"attenuator": {"plateAttachment": "welded", "plateWeldLengthMm": 25, "plateWeldGapMm": 25.1}}, "fail"),
+    ("F.8.5.2", {"attenuator": BOND}, "pass"),
+    ("F.8.5.2", {"attenuator": {**BOND, "attachment": "bolted"}}, "fail"),
+    ("F.8.5.2", {"attenuator": {"type": "custom", "attachment": "bolted"}}, "undetermined"),
+    ("F.8.5.3.b", {"attenuator": BOND}, "needs_evidence"),                    # 38,505 N against 38,500
+    ("F.8.5.3.b", {"attenuator": {**BOND, "bondAreaMm2": 7700}}, "fail"),     # 38,500 is not over
+    ("F.8.5.3.b", {"attenuator": {**BOND, "type": "standardFoam"}}, "fail"),
+    ("F.8.5.3.c", {"attenuator": {"type": "standardFoam"}}, "undetermined"),
+    ("F.5.3.1", {"frameDetails": {"holesAtLeast4mm": []}}, "pass"),
+    ("F.5.3.1", {"frameDetails": {"holesAtLeast4mm": ["inspection hole"]}}, "undetermined"),
+    ("F.5.3.3", {"frameDetails": {"openTubeEndsCapped": False}}, "fail"),
+    ("F.5.11.2", {"frameDetails": {"externalItemsOnMainHoopBraces": []}}, "pass"),
+    ("F.5.11.5", {"frameDetails": {"externalItemsOnMainHoopBraces": ["camera"]}}, "undetermined"),
+    ("VE.1.1.1.a", number(places=["left", "right", "front"]), "pass"),
+    ("VE.1.1.1.a", number(places=["front", "left"]), "fail"),
+    ("VE.1.1.1.b", number(heightMm=149.9), "fail"),
+    ("VE.1.1.1.c", number(font="serif"), "undetermined"),
+    ("VE.1.1.1.d", number(strokeMm=18, spacingMm=17.9), "fail"),
+    ("VE.1.1.1.d", number(strokeMm=18, spacingMm=18), "pass"),
+    ("VE.1.1.1.e", number(numberColour="black", backgroundColour="white"), "pass"),
+    ("VE.1.1.1.e", number(numberColour="red", backgroundColour="white"), "fail"),
+    ("VE.1.1.1.e", number(numberColour="white"), "undetermined"),
+    ("VE.1.1.1.f", number(backgroundShape="star"), "undetermined"),
+    ("VE.1.1.1.g", number(marginMm=24), "fail"),
+    ("VE.1.1.1.h", number(obscured=True), "fail"),
+    ("VE.1.1.2", number(extraCharacters=True), "fail"),
+    ("VE.1.2.b", {"identification": {"schoolNameHeightMm": 50, "schoolNameSides": ["left", "right"]}}, "pass"),
+    ("VE.1.2.b", {"identification": {"schoolNameHeightMm": 50, "schoolNameSides": ["left"]}}, "fail"),
+    ("VE.1.2.c", {"identification": {"schoolNameHighContrast": False}}, "fail"),
+    ("VE.1.3", {"identification": {"saeLogo": ["front"]}}, "needs_evidence"),
+    ("VE.1.3", {"identification": {"saeLogo": ["left"]}}, "fail"),
+    ("VE.1.4", {"identification": {"inspectionStickerArea": {"widthMm": 250, "heightMm": 199}}}, "fail"),
+    ("VE.2.1.2.c", {"jackingPoint": {"colour": "orange"}}, "pass"),
+    ("VE.2.1.2.c", {"jackingPoint": {"colour": "red"}}, "fail"),
+    ("VE.2.2.a", {"pushBar": {"removable": True, "people": 1}}, "fail"),
+    ("VE.2.2.b", {"pushBar": {"canPull": False}}, "fail"),
+    ("VE.2.3.1", {"extinguishers": {"count": 2, "withPushBar": 1, "inPaddock": 1}}, "pass"),
+    ("VE.2.3.1", {"extinguishers": {"count": 2, "withPushBar": 2, "inPaddock": 0}}, "undetermined"),
+    ("VE.2.3.1", {"extinguishers": {"count": 1, "inPaddock": 1}}, "undetermined"),   # an on board system may stand in
+    ("VE.2.3.1", {"extinguishers": {"count": 0}}, "fail"),
+    ("VE.2.3.2", {"extinguishers": {"mountedOnVehicle": True}}, "fail"),
+    ("VE.2.3.3.a", {"extinguishers": {"capacityKg": 0.89}}, "fail"),
+    ("VE.2.3.3.b", {"extinguishers": {"medium": "halon"}}, "fail"),
+    ("VE.2.3.3.b", {"extinguishers": {"medium": "carbonDioxide"}}, "undetermined"),
+    ("VE.2.3.3.c", {"extinguishers": {"gauge": False}}, "fail"),
+    ("VE.2.3.3.d", {"extinguishers": {"rating": "34B"}}, "pass"),
+    ("VE.2.3.3.d", {"extinguishers": {"rating": "5BC"}}, "undetermined"),
+    ("VE.2.5.1", {"camera": {"mounts": 0}}, "pass"),
+    ("VE.2.5.4", {"camera": {"mounts": 1}}, "undetermined"),
+    ("VE.2.5.3", {"camera": {"helmetMounted": True}}, "fail"),
+    ("T.2.9", {"rollBarPadding": {"specification": "SFI 45.1", "thicknessMm": 12}}, "needs_evidence"),
+    ("T.2.9", {"rollBarPadding": {"specification": "SFI 45.1", "thicknessMm": 11.9}}, "fail"),
+    ("T.2.9", {"rollBarPadding": {"specification": "foam", "thicknessMm": 25}}, "needs_evidence"),
+    ("VE.3.1.3", {"driverEquipment": {"syntheticUndergarments": True}}, "fail"),
+    ("VE.3.2.1", {"driverEquipment": {"helmet": {"closedFace": False}}}, "fail"),
+    ("VE.3.2.2", {"driverEquipment": {"helmet": {"standard": "Snell M2025R"}}}, "pass"),
+    ("VE.3.2.2", {"driverEquipment": {"helmet": {"standard": "Snell M2010"}}}, "undetermined"),
+    ("VE.3.3.1", {"driverEquipment": {"suit": {"standard": "SFI 3.2A/5", "pieces": 1, "layers": 2}}}, "pass"),
+    ("VE.3.3.1", {"driverEquipment": {"suit": {"standard": "SFI 3.2A/1", "pieces": 1, "layers": 2}}}, "undetermined"),
+    ("VE.3.3.1", {"driverEquipment": {"suit": {"standard": "SFI 3.2A/5", "pieces": 2, "layers": 2}}}, "fail"),
+    ("VE.3.3.3", {"driverEquipment": {"balaclava": "Nomex"}}, "pass"),
+    ("VE.3.3.4", {"driverEquipment": {"socks": "cotton"}}, "undetermined"),
+    ("VE.3.3.5", {"driverEquipment": {"shoes": "SFI 3.3"}}, "pass"),
+    ("VE.3.3.6", {"driverEquipment": {"gloves": {"allLeather": True}}}, "fail"),
+    ("VE.3.3.7.b", {"driverEquipment": {"armRestraints": "SFI 3.3"}}, "pass"),
+])
+def test_identification_sections(check, layout, frame, rid, sections, status):
+    if rid == "F.8.5.3.b":                                                   # the bond must fit the attenuator box's rear face
+        got, obj, err = check([], attenuator_car(layout, 100, 100), frame, sections)
+        assert obj is not None, err
+        assert rule(obj, rid)["status"] == status
+        return
+    assert driver(check, layout, frame, rid, **sections)[0] == status
+
+
+def test_bond_larger_than_the_attenuator(check, layout, frame):
+    code, obj, err = check([], attenuator_car(layout, 40, 80), frame, {"attenuator": BOND})      # 6400 mm²
+    assert obj is not None, err
+    assert set(verdicts(obj, "F.8.5.3.b").values()) == {"unknown"}
+
+
+def test_bad_powertrain_sections_are_rejected(check, layout, frame):
+    for bad in ({"electrical": {"inertiaSwitch": {"triggerG": [8]}}}, {"intake": {"manifoldAttachment": "glue"}},
+                {"fuel": {"tank": {"rigid": "yes"}}}, {"attenuator": {"type": "crumple"}}, {"identification": {"saeLogo": "front"}},
+                {"driverEquipment": {"helmet": {"standard": 2020}}}):
+        code, obj, err = check([], car(layout), frame, bad)
+        assert code == 3 and next(iter(bad)) in err, (bad, err)
