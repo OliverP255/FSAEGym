@@ -157,7 +157,7 @@ F.5.6.4 to F.5.6.6 refer to the 95th percentile male template. The design may in
   - side-view angles of bends not in a plane containing y.
 - **Certificates** are parsed and validated, but no rule reads them yet.
 - **Car layout**: section 11. It covers only the rules listed there.
-- **Rule scope**: `fsae-check` covers F.3, F.5, F.6 and V.1 of the Formula SAE Rules 2027 (v1.0), 198 entries; `layout-check` covers 152 more entries across the car. `systems-check` covers lines, fasteners, brackets and joints, 50 entries ([car-systems.md](car-systems.md)). All take their rule text from `rules/fsae-2027-design-rules.md`. Every entry appears in every report, with a status.
+- **Rule scope**: `fsae-check` covers F.3, F.5, F.6 and V.1 of the Formula SAE Rules 2027 (v1.0), 198 entries; `layout-check` covers 152 more entries across the car. `systems-check` covers lines, fasteners, brackets, joints and brakes, 66 entries ([car-systems.md](car-systems.md)). All take their rule text from `rules/fsae-2027-design-rules.md`. Every entry appears in every report, with a status.
 
 ## 11. The car layout, before the frame exists
 

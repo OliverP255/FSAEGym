@@ -76,10 +76,6 @@ structure Node where
   pos : Vec3
   deriving DecidableEq, Repr, Inhabited
 
-inductive WheelPosition where
-  | FL | FR | RL | RR
-  deriving DecidableEq, Repr, Inhabited
-
 /-- A tyre, modelled as its outer circle in the wheel's centre plane. -/
 structure Wheel where
   position : WheelPosition

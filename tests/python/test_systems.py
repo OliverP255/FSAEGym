@@ -196,8 +196,8 @@ def test_lines_below_the_chain(check, layout, frame, path, verdict):
 
 def test_unread_sections_are_named_and_bad_lines_rejected(check, layout, frame):
     ln = line("fuelSupply", PATH)
-    code, obj, err = check([ln], car(layout), frame, {"brakes": {}})
-    assert obj is not None and "brakes" in err
+    code, obj, err = check([ln], car(layout), frame, {"paint": {}})
+    assert obj is not None and "paint" in err
     for bad in (dict(ln, path=[[0, 0, 0]]), dict(ln, idMm=11), dict(ln, construction="rubber"), dict(ln, colour="red")):
         code, obj, err = check([bad], car(layout), frame)
         assert code == 3 and obj is None
@@ -358,3 +358,115 @@ def test_bad_rows_are_rejected(check, layout, frame):
                          ("brackets", tab(thicknessMm=-1)), ("links", link("hydraulic"))):
         code, obj, err = check([], car(layout), frame, {section: [row]})
         assert code == 3 and obj is None and section in err
+
+
+# ---- brakes ----
+
+def brakes(**kw):
+    """Hand calculation, driver 500 N: pushrod 2000 N. Front 0.7: 1400 N x (30/15)^2 x 2 pads x 0.45 x 80 mm = 403.2 N m a
+    caliper. Tyre friction 1.5, height 300, wheelbase 1550: transfer 0.29032 of the weight (300 kg: 2943 N). A front wheel at
+    1.5 locks at 1.5 x 2943 x (0.5 + 0.29032) / 2 x 200 mm = 348.9 N m; a rear one, 172.8 N m a caliper, at 92.6 N m."""
+    pedal = {"material": "steel", "construction": "fabricated", "padToPivotMm": 200, "pushrodToPivotMm": 50, "driverForceN": 500,
+             "plates": 2, "plateThicknessMm": 5, "plateDepthMm": 45, **kw.pop("pedal", {})}
+    light = {"colour": "red", "background": "black", "shape": "rectangular", "shiningAreaCm2": 15, "widthMm": 150, "heightMm": 30,
+             "ledSpacingMm": 20, "diffuser": False, "ledRows": 1, **kw.pop("light", {})}
+    circuits = [{"id": c, "wheels": w, "reservoir": f"{c} reservoir", "masterCylinder": f"{c} cylinder",
+                 "masterCylinderBoreMm": 15, "balanceShare": s, **kw.pop(c, {})}
+                for c, w, s in (("front", ["FL", "FR"], 0.7), ("rear", ["RL", "RR"], 0.3))]
+    b = {"operatedBy": "singlePedal", "brakeByWire": False, "circuits": circuits,
+         "caliper": {"pistonDiameterMm": 30, "pistonsPerPad": 1, "padsPerCaliper": 2, "padFriction": 0.45},
+         "rotor": {"effectiveRadiusMm": 80}, "tyre": {"radiusMm": 200, "frictionCoefficient": 1.5},
+         "car": {"massKg": 300, "cgHeightMm": 300, "rearWeightFraction": 0.5, "wheelbaseMm": 1550},
+         "pedal": pedal, "lineBurstMPa": 80, "hoseBurstMPa": 80, "light": light}
+    for k, v in kw.items():
+        b[k] = {**b[k], **v} if isinstance(v, dict) else v
+    return b
+
+
+@pytest.fixture(scope="session")
+def brake_car(check, layout, frame):
+    """The reference frame's own wheels set the tyre radius and wheelbase; the cylinders are added to the layout."""
+    lay = car(layout)
+    lay["boxes"].update({f"{c} {n}": {"min": [1000, y, 300], "max": [1050, y + 40, 350], "role": r}
+                         for c, y in (("front", 0), ("rear", 60))
+                         for n, r in (("cylinder", "brakeMasterCylinder"), ("reservoir", "brakeReservoir"))})
+    wheels = {w["position"]: w for w in frame["wheels"]} if isinstance(frame["wheels"], list) else frame["wheels"]
+    wb = wheels["FL"]["center"]["x"] - wheels["RL"]["center"]["x"] if isinstance(wheels["FL"]["center"], dict) \
+        else wheels["FL"]["center"][0] - wheels["RL"]["center"][0]
+    radius = wheels["FL"].get("radius", wheels["FL"].get("radiusMm"))
+
+    def go(rid, scale=1.0, **kw):
+        b = brakes(**kw)
+        if "tyre" not in kw:
+            b["tyre"]["radiusMm"] = radius
+        if "car" not in kw:
+            b["car"].update(wheelbaseMm=wb, cgHeightMm=300 * wb / 1550)       # same load transfer as the hand calculation
+        b["pedal"]["driverForceN"] *= scale * radius / 200                    # same margin as the hand calculation
+        code, obj, err = check([], lay, frame, {"brakes": b})
+        assert obj is not None, err
+        return rule(obj, rid)["status"], verdicts(obj, rid)
+    return go
+
+
+def test_locking(brake_car):
+    """The front is the tighter axle: 403.2 / 348.9 = 1.1556."""
+    assert brake_car("T.3.1.2.c")[0] == "needs_evidence"
+    assert brake_car("T.3.1.2.c")[1] == {"locking": "yes"}
+    assert brake_car("T.3.1.2.c", scale=1 / 1.155)[1] == {"locking": "yes"}
+    assert brake_car("T.3.1.2.c", scale=1 / 1.156)[1] == {"locking": "no"}
+    assert brake_car("T.3.1.2.c", front={"balanceShare": 0.89}, rear={"balanceShare": 0.11})[1] == {"locking": "no"}    # rear short
+    assert brake_car("T.3.1.2.c", tyre={"radiusMm": 150})[1] == {"locking": "unknown"}                                 # not the layout's
+
+
+@pytest.mark.parametrize("rid, kw, want", [
+    ("T.3.1.1", {}, "pass"),
+    ("T.3.1.1", {"circuits": []}, "fail"),
+    ("T.3.1.2.a", {}, "pass"),
+    ("T.3.1.2.a", {"rear": {"wheels": ["RL"]}}, "fail"),
+    ("T.3.1.2.b", {}, "pass"),
+    ("T.3.1.2.b", {"operatedBy": "other"}, "undetermined"),
+    ("T.3.1.3", {}, "needs_evidence"),
+    ("T.3.1.3", {"rear": {"masterCylinder": "front cylinder"}}, "fail"),
+    ("T.3.1.3", {"rear": {"wheels": ["RL"]}}, "fail"),                       # losing the front leaves one wheel
+    ("T.3.1.4", {}, "pass"),
+    ("T.3.1.4", {"rear": {"reservoir": "front reservoir"}}, "undetermined"),
+    ("T.3.1.4", {"rear": {"reservoir": "no such box"}}, "undetermined"),
+    ("T.3.1.6", {}, "needs_evidence"),
+    ("T.3.1.6", {"brakeByWire": True}, "fail"),
+    ("T.3.2.1", {}, "pass"),
+    ("T.3.2.1", {"pedal": {"construction": "cast"}}, "fail"),
+    ("T.3.2.1", {"pedal": {"material": "titanium"}}, "fail"),                # fabricated titanium
+    ("T.3.2.1", {"pedal": {"material": "titanium", "construction": "machined"}}, "pass"),
+    ("T.3.2.2", {"hoseBurstMPa": 20}, "fail"),                               # 5600 N on a 15 mm bore: 31.7 MPa
+    ("T.3.4.2.a", {}, "pass"),
+    ("T.3.4.2.a", {"light": {"background": "red"}}, "fail"),
+    ("T.3.4.2.b", {}, "pass"),
+    ("T.3.4.2.b", {"light": {"shiningAreaCm2": 14.9}}, "fail"),
+    ("T.3.4.2.b", {"light": {"shiningAreaCm2": 46}}, "undetermined"),        # the outline is 45 cm2
+    ("T.3.4.3", {}, "pass"),
+    ("T.3.4.3", {"light": {"ledSpacingMm": 20.1}}, "fail"),
+    ("T.3.4.3", {"light": {"ledSpacingMm": 30, "diffuser": True}}, "pass"),
+    ("T.3.4.4", {}, "pass"),
+    ("T.3.4.4", {"light": {"widthMm": 149}}, "fail"),
+    ("T.3.4.4", {"light": {"widthMm": 100, "ledRows": 2}}, "pass"),
+])
+def test_brake_specification(brake_car, rid, kw, want):
+    assert brake_car(rid, **kw)[0] == want
+
+
+@pytest.mark.parametrize("pedal, verdict", [
+    ({}, "yes"),                                                             # 2000 x 150 x 6 / (2 x 5 x 45^2) = 88.9 MPa
+    ({"plateDepthMm": 31.7}, "yes"),                                         # 179.1 MPa, welded steel 180
+    ({"plateDepthMm": 31.6}, "unknown"),                                     # 180.3 MPa
+    ({"plateDepthMm": 31.6, "yieldMPa": 305}, "yes"),
+    ({"material": "aluminum"}, "unknown"),                                   # no yield given
+])
+def test_pedal_at_2000_newtons(brake_car, pedal, verdict):
+    assert brake_car("T.3.2.2", pedal=pedal)[1] == {"2000 N on the pedal": verdict}
+
+
+def test_bad_brakes_are_rejected(check, layout, frame):
+    for kw in ({"front": {"balanceShare": 0.8}}, {"pedal": {"pushrodToPivotMm": 200}}, {"rear": {"id": "front"}},
+               {"front": {"wheels": ["XL"]}}):
+        code, obj, err = check([], car(layout), frame, {"brakes": brakes(**kw)})
+        assert code == 3 and "brakes" in err

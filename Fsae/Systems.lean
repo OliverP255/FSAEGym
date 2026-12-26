@@ -9,6 +9,10 @@ outer diameter. Rules read the typed fields, never an `id` or a free text field.
 
 namespace Fsae
 
+inductive WheelPosition where
+  | FL | FR | RL | RR
+  deriving DecidableEq, Repr, Inhabited
+
 inductive LineSystem where
   | brakeFront | brakeRear | fuelSupply | fuelReturn | fuelVent | coolant | coolantVent | oilVent
   | throttleCable | clutchCable | wiring
@@ -149,6 +153,83 @@ inductive BeltAttachment where
   | boltToTab | boltThroughInsert | clipToEye | wrapAroundBar | wrapAroundTube | other
   deriving DecidableEq, Repr, Inhabited
 
+/-- One hydraulic circuit. `reservoir` and `masterCylinder` name boxes of the layout. -/
+structure HydraulicCircuit where
+  id : String
+  wheels : List WheelPosition
+  reservoir : String
+  masterCylinder : String
+  boreMm : Rat
+  /-- Share of the pushrod force that the balance bar gives this circuit. -/
+  balanceShare : Rat
+  deriving DecidableEq, Repr, Inhabited
+
+inductive BrakeControl where
+  | singlePedal | other
+  deriving DecidableEq, Repr, Inhabited
+
+inductive PedalMaterial where
+  | steel | aluminum | titanium | other
+  deriving DecidableEq, Repr, Inhabited
+
+inductive PedalConstruction where
+  | fabricated | machined | cast | other
+  deriving DecidableEq, Repr, Inhabited
+
+/-- The pivot is at one end, the pad at the other, the pushrod between. -/
+structure BrakePedal where
+  material : PedalMaterial
+  construction : PedalConstruction
+  padToPivotMm : Rat
+  pushrodToPivotMm : Rat
+  driverForceN : Rat
+  plates : Rat
+  plateThicknessMm : Rat
+  plateDepthMm : Rat
+  yieldMPa : Option Rat := none
+  deriving DecidableEq, Repr, Inhabited
+
+inductive LightColour where
+  | red | black | other
+  deriving DecidableEq, Repr, Inhabited
+
+inductive LightShape where
+  | rectangular | triangular | round | other
+  deriving DecidableEq, Repr, Inhabited
+
+structure BrakeLight where
+  colour : LightColour
+  background : LightColour
+  shape : LightShape
+  shiningAreaCm2 : Rat
+  widthMm : Rat
+  heightMm : Rat
+  ledSpacingMm : Option Rat := none
+  diffuser : Option Bool := none
+  ledRows : Option Rat := none
+  deriving DecidableEq, Repr, Inhabited
+
+structure BrakeSpec where
+  operatedBy : BrakeControl
+  byWire : Option Bool := none
+  circuits : List HydraulicCircuit
+  pistonDiameterMm : Rat
+  pistonsPerPad : Rat
+  padsPerCaliper : Rat
+  padFriction : Rat
+  effectiveRadiusMm : Rat
+  tyreRadiusMm : Rat
+  tyreFriction : Rat
+  massKg : Rat
+  cgHeightMm : Rat
+  rearWeightFraction : Rat
+  wheelbaseMm : Rat
+  pedal : BrakePedal
+  lineBurstMPa : Rat
+  hoseBurstMPa : Rat
+  light : Option BrakeLight := none
+  deriving DecidableEq, Repr, Inhabited
+
 structure Systems where
   lines : List SystemLine := []
   fasteners : List Fastener := []
@@ -159,6 +240,7 @@ structure Systems where
   antiSubmarineAttachment : Option BeltAttachment := none
   /-- Bolted joints in the Primary Structure. -/
   boltedPrimaryJoints : Option Rat := none
+  brakes : Option BrakeSpec := none
   deriving DecidableEq, Repr, Inhabited
 
 end Fsae

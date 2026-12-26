@@ -1,6 +1,6 @@
 # Car systems: `systems.json` and `systems-check`
 
-`systems.json` holds what a box cannot: the route and specification of every line, hose, cable and wiring loom, and the car's fasteners, brackets and links. `systems-check` reads it together with the layout and the frame.
+`systems.json` holds what a box cannot: the route and specification of every line, hose, cable and wiring loom, and the car's fasteners, brackets, links and brakes. `systems-check` reads it together with the layout and the frame.
 
 ```bash
 lake exe systems-check examples/car-systems/systems.json \
@@ -56,6 +56,23 @@ Every row of `fasteners[]` is a group of equal fasteners and is taken as critica
 | `beltsPerBracket`, `yieldWeldedMPa`, `ultimateWeldedMPa`, `weldedBothSides` (optional) | read for harness brackets |
 
 `links[]` are read for `id`, `system` (a use), `from`, `to` and `ends[]`: `joint` (`rodEnd`, `sphericalBearing`, `clevis`, `welded`, `other`), `mounting` (`doubleShear`, `singleShear`, `other`), `jamNut`, `captureOdMm`, `housingIdMm`. Two sections are read in part: `harness` (`lapAttachment`, `shoulderAttachment`, `antiSubmarineAttachment`: `boltToTab`, `boltThroughInsert`, `clipToEye`, `wrapAroundBar`, `wrapAroundTube`, `other`) and `frameDetails` (`boltedPrimaryJoints`, a number).
+
+### Brakes
+
+`brakes` is one object. Every number must be positive, and the `balanceShare` values may add up to at most 1.
+
+| key | |
+|---|---|
+| `operatedBy`, `brakeByWire` | `singlePedal` or `other`; true or false |
+| `circuits[]` | `id`, `wheels` (`FL`, `FR`, `RL`, `RR`), `reservoir` and `masterCylinder` (names of layout boxes with roles `brakeReservoir` and `brakeMasterCylinder`), `masterCylinderBoreMm`, `balanceShare` (this circuit's part of the pushrod force) |
+| `caliper` | `pistonDiameterMm`, `pistonsPerPad`, `padsPerCaliper`, `padFriction` |
+| `rotor`, `tyre` | `effectiveRadiusMm`; `radiusMm`, `frictionCoefficient` |
+| `car` | `massKg` with the driver, `cgHeightMm`, `rearWeightFraction`, `wheelbaseMm` |
+| `pedal` | `material` (`steel`, `aluminum`, `titanium`, `other`), `construction` (`fabricated`, `machined`, `cast`, `other`), `padToPivotMm`, `pushrodToPivotMm`, `driverForceN`, `plates`, `plateThicknessMm`, `plateDepthMm`, `yieldMPa` (optional) |
+| `lineBurstMPa`, `hoseBurstMPa` | burst pressures |
+| `light` (optional) | `colour`, `background` (`red`, `black`, `other`), `shape` (`rectangular`, `triangular`, `round`, `other`), `shiningAreaCm2`, `widthMm`, `heightMm`, `ledSpacingMm`, `diffuser`, `ledRows` |
+
+T.3.1.2.c is recomputed from these. With all four tyres at the friction limit μ, the front axle carries the static load plus μ h / L of the weight; a wheel locks when its caliper torque reaches μ × its load × the tyre's radius. `lockLoad_sum` in `FsaeProofs/Rules/BrakeSystem.lean` proves that the four loads add up to the weight.
 
 ## Geometry
 

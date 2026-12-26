@@ -19,6 +19,7 @@ import FsaeProofs.Rules.Drivetrain
 import FsaeProofs.Rules.Floor
 import FsaeProofs.Rules.Lines
 import FsaeProofs.Rules.Fasteners
+import FsaeProofs.Rules.BrakeSystem
 import FsaeProofs.Idealise
 
 /-!
@@ -355,7 +356,23 @@ def systemsVerified : List VerifiedRule := [
   ⟨L_T_2_7_5, L_T_2_7_5.Spec, L_T_2_7_5.decides⟩,
   ⟨L_F_5_4_1, L_F_5_4_1.Spec, L_F_5_4_1.decides⟩,
   ⟨L_F_5_4_2, L_F_5_4_2.Spec, L_F_5_4_2.decides⟩,
-  ⟨L_F_5_4_3, L_F_5_4_3.Spec, L_F_5_4_3.decides⟩
+  ⟨L_F_5_4_3, L_F_5_4_3.Spec, L_F_5_4_3.decides⟩,
+  ⟨L_T_3_1_1, L_T_3_1_1.Spec, L_T_3_1_1.decides⟩,
+  ⟨L_T_3_1_2_a, L_T_3_1_2_a.Spec, L_T_3_1_2_a.decides⟩,
+  ⟨L_T_3_1_2_b, L_T_3_1_2_b.Spec, L_T_3_1_2_b.decides⟩,
+  ⟨L_T_3_1_2_c, L_T_3_1_2_c.Spec, L_T_3_1_2_c.decides⟩,
+  ⟨L_T_3_1_3, L_T_3_1_3.Spec, L_T_3_1_3.decides⟩,
+  ⟨L_T_3_1_4, L_T_3_1_4.Spec, L_T_3_1_4.decides⟩,
+  ⟨L_T_3_1_6, L_T_3_1_6.Spec, L_T_3_1_6.decides⟩,
+  ⟨L_T_3_2_1, L_T_3_2_1.Spec, L_T_3_2_1.decides⟩,
+  ⟨L_T_3_2_2, L_T_3_2_2.Spec, L_T_3_2_2.decides⟩,
+  ⟨L_T_3_2_3, L_T_3_2_3.Spec, L_T_3_2_3.decides⟩,
+  ⟨L_T_3_3_1, L_T_3_3_1.Spec, L_T_3_3_1.decides⟩,
+  ⟨L_T_3_4_1, L_T_3_4_1.Spec, L_T_3_4_1.decides⟩,
+  ⟨L_T_3_4_2_a, L_T_3_4_2_a.Spec, L_T_3_4_2_a.decides⟩,
+  ⟨L_T_3_4_2_b, L_T_3_4_2_b.Spec, L_T_3_4_2_b.decides⟩,
+  ⟨L_T_3_4_3, L_T_3_4_3.Spec, L_T_3_4_3.decides⟩,
+  ⟨L_T_3_4_4, L_T_3_4_4.Spec, L_T_3_4_4.decides⟩
 ]
 
 /-- The checks `systems-check` runs are exactly these proved ones, in order. -/

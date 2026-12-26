@@ -234,7 +234,7 @@ Every rule entry below has at least one formal reading with a Lean proof that th
 | VE.2.1.2.h | `layout-check` | the bottom of the Jacking Point tube is at least 75 mm above the ground | pass |
 | VE.2.1.2.i | `layout-check` | pivoting about the front contact line until the Jacking Point tube's bottom is 200 mm above the ground, every rear tyre at full droop stays off the ground | pass |
 
-## Lines and car systems, `systems-check` (50)
+## Lines and car systems, `systems-check` (66)
 
 Read from `systems.json` together with the layout and the frame. A rule listed above too is checked there for the parts drawn as boxes.
 
@@ -258,9 +258,25 @@ Read from `systems.json` together with the layout and the frame. A rule listed a
 | T.2.5.8 | every listed Lap Belt bolt meets T.8.2.1 to T.8.2.5 and is at least 3/8 inch (9.525 mm) in diameter, or at least manufacturerDiameterMm where that is given; a belt that wraps around a tube or bar has no bolt | no |
 | T.2.6.4 | every listed Shoulder Belt bolt meets T.8.2.1 to T.8.2.5 and is at least 3/8 inch (9.525 mm) in diameter, or at least manufacturerDiameterMm where that is given; a belt that wraps around a tube or bar has no bolt | no |
 | T.2.7.5 | every listed Anti-Submarine Belt bolt meets T.8.2.1 to T.8.2.5 and is at least 5/16 inch (7.9375 mm) in diameter, or at least manufacturerDiameterMm where that is given; a belt that wraps around a tube or bar has no bolt | no |
+| T.3.1.1 | the brakes section lists at least one hydraulic circuit | no |
+| T.3.1.2.a | each of the four wheels is on a listed circuit | no |
+| T.3.1.2.b | the brakes are operated by one pedal (operatedBy is singlePedal) | no |
+| T.3.1.2.c | calculated: with pedal.driverForceN (at most 2000 N) on the pedal, each wheel's caliper torque is at least the torque that locks it when all four tyres are at frictionCoefficient, the load shifted forward by friction x cgHeightMm / wheelbaseMm; tyre radius and wheelbase agree with the layout within 1 mm, otherwise undetermined. The declared mass, friction and force, and the brake test, need evidence | yes |
+| T.3.1.3 | there are two circuits, their masterCylinder names are different boxes tagged brakeMasterCylinder, and without either circuit at least two wheels are still braked | yes |
+| T.3.1.4 | the circuits' reservoir names are different boxes tagged brakeReservoir; a shared reservoir is undetermined, as an OEM style reservoir may serve both | no |
+| T.3.1.6 | brakeByWire is not declared true; that the pedal acts hydraulically throughout needs evidence | yes |
 | T.3.1.7 | every brake line is steel tube, stainless braided PTFE hose or metal braided hose; plastic tube fails | no |
 | T.3.1.9 | no point of any brake line, the hoses to the wheels included, is below the lowest point of the structural tubes' surface (the chassis's lower surface) | no |
 | T.3.1.10 | every listed brake system fastener (use brake or brakePedal) meets T.8.2.1 to T.8.2.5 | no |
+| T.3.2.1 | the pedal is fabricated from steel or aluminum, or machined from steel, aluminum or titanium | no |
+| T.3.2.2 | calculated with 2000 N on the pad: the pedal's bending stress at the pushrod (plates of plateThicknessMm x plateDepthMm, pivot at one end) is at most yieldMPa, or 180 MPa for steel when that is not given (F.3.4.1, welded), and each circuit's pressure is below lineBurstMPa and hoseBurstMPa. It fails if a line bursts. The pivot, balance bar, master cylinders, pedal box, mounting and adjustment need evidence | yes |
+| T.3.2.3 | failure of parts that carry no load does not interfere with the pedal or brakes: evidence | yes |
+| T.3.3.1 | a Brake Over Travel Switch that more than the usual pedal travel operates: evidence (its type, reset and circuit are in layout-check) | yes |
+| T.3.4.1 | the Brake Light is clearly visible from the rear in very bright sunlight: evidence | yes |
+| T.3.4.2.a | the light's colour is red and its background black | no |
+| T.3.4.2.b | the light is rectangular, triangular or round, and shines over at least 15 cm², no more than its outline holds | no |
+| T.3.4.3 | the LEDs are at most 20 mm apart, or have a diffuser | no |
+| T.3.4.4 | a light with a single row of LEDs is at least 150 mm wide | no |
 | T.5.2.2.d | no line (fuel, brake, coolant, oil, cable, wiring) has a point below a chainGuard box's top within the box's plan rectangle; if one has, the shield must cover the chain's bottom, which needs evidence. Lines that are not drawn need evidence | yes |
 | T.5.2.9 | every listed scatterShield fastener meets T.8.2.1 to T.8.2.5 and is at least 6 mm in diameter | no |
 | T.5.6.5 | every coolant catch can box has a coolantVent line that starts at it (within half the hose's outer diameter), has an inner diameter of at least 3 mm and ends at or below the chassis's lowest node | no |

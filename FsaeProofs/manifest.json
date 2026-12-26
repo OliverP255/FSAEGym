@@ -112,12 +112,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 51,
+    "endLine": 52,
     "file": "FsaeProofs/Verified.lean",
     "kind": "def",
-    "line": 49,
+    "line": 50,
     "name": "Fsae.roleSizeRule",
-    "startLine": 49
+    "startLine": 50
    }
   },
   {
@@ -197,12 +197,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 51,
+    "endLine": 52,
     "file": "FsaeProofs/Verified.lean",
     "kind": "def",
-    "line": 49,
+    "line": 50,
     "name": "Fsae.roleSizeRule",
-    "startLine": 49
+    "startLine": 50
    }
   },
   {
@@ -282,12 +282,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 51,
+    "endLine": 52,
     "file": "FsaeProofs/Verified.lean",
     "kind": "def",
-    "line": 49,
+    "line": 50,
     "name": "Fsae.roleSizeRule",
-    "startLine": 49
+    "startLine": 50
    }
   },
   {
@@ -331,12 +331,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 51,
+    "endLine": 52,
     "file": "FsaeProofs/Verified.lean",
     "kind": "def",
-    "line": 49,
+    "line": 50,
     "name": "Fsae.roleSizeRule",
-    "startLine": 49
+    "startLine": 50
    }
   },
   {
@@ -380,12 +380,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 51,
+    "endLine": 52,
     "file": "FsaeProofs/Verified.lean",
     "kind": "def",
-    "line": 49,
+    "line": 50,
     "name": "Fsae.roleSizeRule",
-    "startLine": 49
+    "startLine": 50
    }
   },
   {
@@ -429,12 +429,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 51,
+    "endLine": 52,
     "file": "FsaeProofs/Verified.lean",
     "kind": "def",
-    "line": 49,
+    "line": 50,
     "name": "Fsae.roleSizeRule",
-    "startLine": 49
+    "startLine": 50
    }
   },
   {
@@ -514,12 +514,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 51,
+    "endLine": 52,
     "file": "FsaeProofs/Verified.lean",
     "kind": "def",
-    "line": 49,
+    "line": 50,
     "name": "Fsae.roleSizeRule",
-    "startLine": 49
+    "startLine": 50
    }
   },
   {
@@ -2389,12 +2389,12 @@
     "propext"
    ],
    "doc": "The checks with proofs are exactly the checks the command runs, in order.",
-   "endLine": 128,
+   "endLine": 129,
    "file": "FsaeProofs/Verified.lean",
    "kind": "theorem",
-   "line": 128,
+   "line": 129,
    "name": "Fsae.all_checks_verified",
-   "startLine": 127
+   "startLine": 128
   },
   {
    "axioms": [
@@ -2403,12 +2403,12 @@
     "propext"
    ],
    "doc": "The layout checks with proofs are exactly the checks `layout-check` runs, in order.",
-   "endLine": 152,
+   "endLine": 153,
    "file": "FsaeProofs/Verified.lean",
    "kind": "theorem",
-   "line": 152,
+   "line": 153,
    "name": "Fsae.layout_checks_verified",
-   "startLine": 151
+   "startLine": 152
   },
   {
    "axioms": [
@@ -2417,12 +2417,12 @@
     "propext"
    ],
    "doc": "The checks `layout-check --frame` runs are exactly these proved ones, in order.",
-   "endLine": 305,
+   "endLine": 306,
    "file": "FsaeProofs/Verified.lean",
    "kind": "theorem",
-   "line": 305,
+   "line": 306,
    "name": "Fsae.layout_frame_checks_verified",
-   "startLine": 304
+   "startLine": 305
   },
   {
    "axioms": [
@@ -2431,32 +2431,32 @@
     "propext"
    ],
    "doc": "The checks `systems-check` runs are exactly these proved ones, in order.",
-   "endLine": 362,
+   "endLine": 379,
    "file": "FsaeProofs/Verified.lean",
    "kind": "theorem",
-   "line": 362,
+   "line": 379,
    "name": "Fsae.systems_checks_verified",
-   "startLine": 361
+   "startLine": 378
   },
   {
    "axioms": [],
    "doc": "",
-   "endLine": 44,
+   "endLine": 45,
    "file": "FsaeProofs/Verified.lean",
    "kind": "theorem",
-   "line": 43,
+   "line": 44,
    "name": "Fsae.VerifiedRule.sound",
-   "startLine": 43
+   "startLine": 44
   },
   {
    "axioms": [],
    "doc": "",
-   "endLine": 47,
+   "endLine": 48,
    "file": "FsaeProofs/Verified.lean",
    "kind": "theorem",
-   "line": 46,
+   "line": 47,
    "name": "Fsae.VerifiedRule.refute",
-   "startLine": 46
+   "startLine": 47
   },
   {
    "axioms": [
@@ -2563,12 +2563,12 @@
     "propext"
    ],
    "doc": "A pass under the input assumptions: the rule's statement holds for a design\nreached from the exported one by A-FRONT-PLANE, A-LEVEL-TUBE and A-LATERAL-PLANE, each step\nmoving points by at most 10⁻⁹ mm and changing nothing else (`idealise_close`).",
-   "endLine": 377,
+   "endLine": 394,
    "file": "FsaeProofs/Verified.lean",
    "kind": "theorem",
-   "line": 374,
+   "line": 391,
    "name": "Fsae.VerifiedRule.sound_idealised",
-   "startLine": 371
+   "startLine": 388
   },
   {
    "axioms": [
@@ -2577,12 +2577,12 @@
     "propext"
    ],
    "doc": "A fail under the input assumptions: the rule's statement is false for that design.",
-   "endLine": 383,
+   "endLine": 400,
    "file": "FsaeProofs/Verified.lean",
    "kind": "theorem",
-   "line": 380,
+   "line": 397,
    "name": "Fsae.VerifiedRule.refute_idealised",
-   "startLine": 379
+   "startLine": 396
   }
  ],
  "layoutChecks": [
@@ -7654,7 +7654,7 @@
  ],
  "lean": "4.35.0",
  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
- "sourceDigest": "138aea8380f776a20eb33b21361bd6297a8b3b216809700f634d860bf65eee75",
+ "sourceDigest": "3173cdc3dff495f966e872a19a1913e024c8b80379b387849dd69affbdc79c73",
  "systemsChecks": [
   {
    "check": "Fsae.L_T_1_6_3",
@@ -9306,6 +9306,510 @@
     "line": 162,
     "name": "Fsae.L_F_5_4_3.decides",
     "startLine": 162
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_3_1_1",
+   "id": "T.3.1.1",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 27,
+    "file": "FsaeProofs/Rules/BrakeSystem.lean",
+    "kind": "def",
+    "line": 27,
+    "name": "Fsae.L_T_3_1_1.Spec",
+    "source": "def L_T_3_1_1.Spec : Design → Prop := OnBrakes fun _ b => b.circuits ≠ []",
+    "startLine": 27
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 28,
+    "file": "FsaeProofs/Rules/BrakeSystem.lean",
+    "kind": "theorem",
+    "line": 28,
+    "name": "Fsae.L_T_3_1_1.decides",
+    "startLine": 28
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_3_1_2_a",
+   "id": "T.3.1.2.a",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 29,
+    "file": "FsaeProofs/Rules/BrakeSystem.lean",
+    "kind": "def",
+    "line": 29,
+    "name": "Fsae.L_T_3_1_2_a.Spec",
+    "source": "def L_T_3_1_2_a.Spec : Design → Prop := OnBrakes fun _ b => ActsOnAll b",
+    "startLine": 29
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 30,
+    "file": "FsaeProofs/Rules/BrakeSystem.lean",
+    "kind": "theorem",
+    "line": 30,
+    "name": "Fsae.L_T_3_1_2_a.decides",
+    "startLine": 30
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_3_1_2_b",
+   "id": "T.3.1.2.b",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 31,
+    "file": "FsaeProofs/Rules/BrakeSystem.lean",
+    "kind": "def",
+    "line": 31,
+    "name": "Fsae.L_T_3_1_2_b.Spec",
+    "source": "def L_T_3_1_2_b.Spec : Design → Prop := OnBrakes fun _ b => b.operatedBy = .singlePedal",
+    "startLine": 31
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 32,
+    "file": "FsaeProofs/Rules/BrakeSystem.lean",
+    "kind": "theorem",
+    "line": 32,
+    "name": "Fsae.L_T_3_1_2_b.decides",
+    "startLine": 32
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_3_1_2_c",
+   "id": "T.3.1.2.c",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "Locking, for brake data that agree with the layout; with data that disagree nothing is claimed.",
+    "endLine": 41,
+    "file": "FsaeProofs/Rules/BrakeSystem.lean",
+    "kind": "def",
+    "line": 41,
+    "name": "Fsae.L_T_3_1_2_c.Spec",
+    "source": "/-- Locking, for brake data that agree with the layout; with data that disagree nothing is claimed. -/\ndef L_T_3_1_2_c.Spec : Design → Prop := OnBrakes fun d b => AgreesWithLayout d b ∧ Locks b",
+    "startLine": 40
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 42,
+    "file": "FsaeProofs/Rules/BrakeSystem.lean",
+    "kind": "theorem",
+    "line": 42,
+    "name": "Fsae.L_T_3_1_2_c.decides",
+    "startLine": 42
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_3_1_3",
+   "id": "T.3.1.3",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 45,
+    "file": "FsaeProofs/Rules/BrakeSystem.lean",
+    "kind": "def",
+    "line": 44,
+    "name": "Fsae.L_T_3_1_3.Spec",
+    "source": "def L_T_3_1_3.Spec : Design → Prop :=\n  OnBrakes fun d b => Independent b ∧ ∀ c ∈ b.circuits, inLayout d .brakeMasterCylinder c.masterCylinder",
+    "startLine": 44
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 46,
+    "file": "FsaeProofs/Rules/BrakeSystem.lean",
+    "kind": "theorem",
+    "line": 46,
+    "name": "Fsae.L_T_3_1_3.decides",
+    "startLine": 46
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_3_1_4",
+   "id": "T.3.1.4",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 48,
+    "file": "FsaeProofs/Rules/BrakeSystem.lean",
+    "kind": "def",
+    "line": 47,
+    "name": "Fsae.L_T_3_1_4.Spec",
+    "source": "def L_T_3_1_4.Spec : Design → Prop :=\n  OnBrakes fun d b => OwnReservoirs b ∧ ∀ c ∈ b.circuits, inLayout d .brakeReservoir c.reservoir",
+    "startLine": 47
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 49,
+    "file": "FsaeProofs/Rules/BrakeSystem.lean",
+    "kind": "theorem",
+    "line": 49,
+    "name": "Fsae.L_T_3_1_4.decides",
+    "startLine": 49
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_3_1_6",
+   "id": "T.3.1.6",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "Brake by wire is not declared (or no brakes section is given).",
+    "endLine": 52,
+    "file": "FsaeProofs/Rules/BrakeSystem.lean",
+    "kind": "def",
+    "line": 52,
+    "name": "Fsae.L_T_3_1_6.Spec",
+    "source": "/-- Brake by wire is not declared (or no brakes section is given). -/\ndef L_T_3_1_6.Spec (d : Design) : Prop := ∀ b, (sys d).brakes = some b → b.byWire ≠ some true",
+    "startLine": 51
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 66,
+    "file": "FsaeProofs/Rules/BrakeSystem.lean",
+    "kind": "theorem",
+    "line": 53,
+    "name": "Fsae.L_T_3_1_6.decides",
+    "startLine": 53
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_3_2_1",
+   "id": "T.3.2.1",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 68,
+    "file": "FsaeProofs/Rules/BrakeSystem.lean",
+    "kind": "def",
+    "line": 68,
+    "name": "Fsae.L_T_3_2_1.Spec",
+    "source": "def L_T_3_2_1.Spec : Design → Prop := OnBrakes fun _ b => PedalMade b.pedal",
+    "startLine": 68
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 69,
+    "file": "FsaeProofs/Rules/BrakeSystem.lean",
+    "kind": "theorem",
+    "line": 69,
+    "name": "Fsae.L_T_3_2_1.decides",
+    "startLine": 69
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_3_2_2",
+   "id": "T.3.2.2",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 70,
+    "file": "FsaeProofs/Rules/BrakeSystem.lean",
+    "kind": "def",
+    "line": 70,
+    "name": "Fsae.L_T_3_2_2.Spec",
+    "source": "def L_T_3_2_2.Spec : Design → Prop := OnBrakes fun _ b => Holds2000 b",
+    "startLine": 70
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 71,
+    "file": "FsaeProofs/Rules/BrakeSystem.lean",
+    "kind": "theorem",
+    "line": 71,
+    "name": "Fsae.L_T_3_2_2.decides",
+    "startLine": 71
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_3_2_3",
+   "id": "T.3.2.3",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 72,
+    "file": "FsaeProofs/Rules/BrakeSystem.lean",
+    "kind": "def",
+    "line": 72,
+    "name": "Fsae.L_T_3_2_3.Spec",
+    "source": "def L_T_3_2_3.Spec (_ : Design) : Prop := True",
+    "startLine": 72
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 73,
+    "file": "FsaeProofs/Rules/BrakeSystem.lean",
+    "kind": "theorem",
+    "line": 73,
+    "name": "Fsae.L_T_3_2_3.decides",
+    "startLine": 73
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_3_3_1",
+   "id": "T.3.3.1",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 74,
+    "file": "FsaeProofs/Rules/BrakeSystem.lean",
+    "kind": "def",
+    "line": 74,
+    "name": "Fsae.L_T_3_3_1.Spec",
+    "source": "def L_T_3_3_1.Spec (_ : Design) : Prop := True",
+    "startLine": 74
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 75,
+    "file": "FsaeProofs/Rules/BrakeSystem.lean",
+    "kind": "theorem",
+    "line": 75,
+    "name": "Fsae.L_T_3_3_1.decides",
+    "startLine": 75
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_3_4_1",
+   "id": "T.3.4.1",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 76,
+    "file": "FsaeProofs/Rules/BrakeSystem.lean",
+    "kind": "def",
+    "line": 76,
+    "name": "Fsae.L_T_3_4_1.Spec",
+    "source": "def L_T_3_4_1.Spec (_ : Design) : Prop := True",
+    "startLine": 76
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 77,
+    "file": "FsaeProofs/Rules/BrakeSystem.lean",
+    "kind": "theorem",
+    "line": 77,
+    "name": "Fsae.L_T_3_4_1.decides",
+    "startLine": 77
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_3_4_2_a",
+   "id": "T.3.4.2.a",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 92,
+    "file": "FsaeProofs/Rules/BrakeSystem.lean",
+    "kind": "def",
+    "line": 92,
+    "name": "Fsae.L_T_3_4_2_a.Spec",
+    "source": "def L_T_3_4_2_a.Spec : Design → Prop := OnLight LightRed",
+    "startLine": 92
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 93,
+    "file": "FsaeProofs/Rules/BrakeSystem.lean",
+    "kind": "theorem",
+    "line": 93,
+    "name": "Fsae.L_T_3_4_2_a.decides",
+    "startLine": 93
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_3_4_2_b",
+   "id": "T.3.4.2.b",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 94,
+    "file": "FsaeProofs/Rules/BrakeSystem.lean",
+    "kind": "def",
+    "line": 94,
+    "name": "Fsae.L_T_3_4_2_b.Spec",
+    "source": "def L_T_3_4_2_b.Spec : Design → Prop := OnLight LightBig",
+    "startLine": 94
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 95,
+    "file": "FsaeProofs/Rules/BrakeSystem.lean",
+    "kind": "theorem",
+    "line": 95,
+    "name": "Fsae.L_T_3_4_2_b.decides",
+    "startLine": 95
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_3_4_3",
+   "id": "T.3.4.3",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 96,
+    "file": "FsaeProofs/Rules/BrakeSystem.lean",
+    "kind": "def",
+    "line": 96,
+    "name": "Fsae.L_T_3_4_3.Spec",
+    "source": "def L_T_3_4_3.Spec : Design → Prop := OnLight LedsClose",
+    "startLine": 96
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 97,
+    "file": "FsaeProofs/Rules/BrakeSystem.lean",
+    "kind": "theorem",
+    "line": 97,
+    "name": "Fsae.L_T_3_4_3.decides",
+    "startLine": 97
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_3_4_4",
+   "id": "T.3.4.4",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 98,
+    "file": "FsaeProofs/Rules/BrakeSystem.lean",
+    "kind": "def",
+    "line": 98,
+    "name": "Fsae.L_T_3_4_4.Spec",
+    "source": "def L_T_3_4_4.Spec : Design → Prop := OnLight LineLong",
+    "startLine": 98
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 99,
+    "file": "FsaeProofs/Rules/BrakeSystem.lean",
+    "kind": "theorem",
+    "line": 99,
+    "name": "Fsae.L_T_3_4_4.decides",
+    "startLine": 99
    },
    "via": null
   }

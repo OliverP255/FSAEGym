@@ -1,5 +1,5 @@
 import Fsae.Layout
-import Fsae.Rules.Fasteners
+import Fsae.Rules.BrakeSystem
 
 /-! # Reading `systems.json` (format `fsae-car-systems` v1) and running its checks -/
 
@@ -126,6 +126,64 @@ def parseLink (path : String) (j : Json) : M SystemLink := do
            a := ← field path kvs "from" parseVec, b := ← field path kvs "to" parseVec,
            ends := ← mapIdx s!"{path}.ends" (← asArray s!"{path}.ends" (← get path kvs "ends")) parseLinkEnd }
 
+def wheelNames : List (String × WheelPosition) := [("FL", .FL), ("FR", .FR), ("RL", .RL), ("RR", .RR)]
+def brakeControls : List (String × BrakeControl) := [("singlePedal", .singlePedal), ("other", .other)]
+def pedalMaterials : List (String × PedalMaterial) := [("steel", .steel), ("aluminum", .aluminum), ("titanium", .titanium), ("other", .other)]
+def pedalConstructions : List (String × PedalConstruction) :=
+  [("fabricated", .fabricated), ("machined", .machined), ("cast", .cast), ("other", .other)]
+def lightColours : List (String × LightColour) := [("red", .red), ("black", .black), ("other", .other)]
+def lightShapes : List (String × LightShape) :=
+  [("rectangular", .rectangular), ("triangular", .triangular), ("round", .round), ("other", .other)]
+
+def parseCircuitSpec (path : String) (j : Json) : M HydraulicCircuit := do
+  let kvs ← fields path j
+  expectKeys path kvs ["id", "wheels", "reservoir", "masterCylinder", "masterCylinderBoreMm", "balanceShare"] ["axle", "note"]
+  let ws ← mapIdx s!"{path}.wheels" (← asArray s!"{path}.wheels" (← get path kvs "wheels"))
+    fun p x => asEnum p "wheel" (enumOf wheelNames) (wheelNames.map (·.1)) x
+  return { id := ← field path kvs "id" asString, wheels := ws, reservoir := ← field path kvs "reservoir" asString,
+           masterCylinder := ← field path kvs "masterCylinder" asString, boreMm := ← positive path kvs "masterCylinderBoreMm",
+           balanceShare := ← positive path kvs "balanceShare" }
+
+def parsePedal (path : String) (j : Json) : M BrakePedal := do
+  let kvs ← fields path j
+  let r : BrakePedal := {
+    material := ← enumField path kvs "material" pedalMaterials, construction := ← enumField path kvs "construction" pedalConstructions,
+    padToPivotMm := ← positive path kvs "padToPivotMm", pushrodToPivotMm := ← positive path kvs "pushrodToPivotMm",
+    driverForceN := ← positive path kvs "driverForceN", plates := ← positive path kvs "plates",
+    plateThicknessMm := ← positive path kvs "plateThicknessMm", plateDepthMm := ← positive path kvs "plateDepthMm",
+    yieldMPa := ← optNum path kvs "yieldMPa" }
+  unless r.pushrodToPivotMm < r.padToPivotMm do throw s!"{path}: pushrodToPivotMm must be less than padToPivotMm"
+  return r
+
+def parseLight (path : String) (j : Json) : M BrakeLight := do
+  let kvs ← fields path j
+  return { colour := ← enumField path kvs "colour" lightColours, background := ← enumField path kvs "background" lightColours,
+           shape := ← enumField path kvs "shape" lightShapes, shiningAreaCm2 := ← positive path kvs "shiningAreaCm2",
+           widthMm := ← positive path kvs "widthMm", heightMm := ← positive path kvs "heightMm",
+           ledSpacingMm := ← optNum path kvs "ledSpacingMm", diffuser := ← optBool path kvs "diffuser", ledRows := ← optNum path kvs "ledRows" }
+
+def parseBrakes (path : String) (j : Json) : M BrakeSpec := do
+  let kvs ← fields path j
+  let sub (k : String) : M (String × List (String × Json)) := do return (s!"{path}.{k}", ← fields s!"{path}.{k}" (← get path kvs k))
+  let circuits ← mapIdx s!"{path}.circuits" (← asArray s!"{path}.circuits" (← get path kvs "circuits")) parseCircuitSpec
+  unless (circuits.map (·.id)).eraseDups.length == circuits.length do throw s!"{path}.circuits: ids must differ"
+  unless (circuits.map (·.balanceShare)).foldl (· + ·) 0 ≤ 1 do throw s!"{path}.circuits: the balanceShare values add up to more than 1"
+  let (cp, cal) ← sub "caliper"
+  let (rp, rot) ← sub "rotor"
+  let (tp, ty) ← sub "tyre"
+  let (gp, car) ← sub "car"
+  return { operatedBy := ← enumField path kvs "operatedBy" brakeControls, byWire := ← optBool path kvs "brakeByWire", circuits,
+           pistonDiameterMm := ← positive cp cal "pistonDiameterMm", pistonsPerPad := ← positive cp cal "pistonsPerPad",
+           padsPerCaliper := ← positive cp cal "padsPerCaliper", padFriction := ← positive cp cal "padFriction",
+           effectiveRadiusMm := ← positive rp rot "effectiveRadiusMm", tyreRadiusMm := ← positive tp ty "radiusMm",
+           tyreFriction := ← positive tp ty "frictionCoefficient", massKg := ← positive gp car "massKg",
+           cgHeightMm := ← positive gp car "cgHeightMm", rearWeightFraction := ← positive gp car "rearWeightFraction",
+           wheelbaseMm := ← positive gp car "wheelbaseMm", pedal := ← field path kvs "pedal" parsePedal,
+           lineBurstMPa := ← positive path kvs "lineBurstMPa", hoseBurstMPa := ← positive path kvs "hoseBurstMPa",
+           light := ← (match kvs.lookup "light" with
+             | some l => some <$> parseLight s!"{path}.light" l
+             | none => pure none) }
+
 /-- The keys of an optional section. -/
 def section? (kvs : List (String × Json)) (k : String) : M (List (String × Json)) :=
   match kvs.lookup k with
@@ -133,7 +191,7 @@ def section? (kvs : List (String × Json)) (k : String) : M (List (String × Jso
   | some j => fields k j
 
 /-- Sections that are read. Any other section is named in the output, so that none is silently ignored. -/
-def systemsSections : List String := ["lines", "fasteners", "brackets", "links"]
+def systemsSections : List String := ["lines", "fasteners", "brackets", "links", "brakes"]
 /-- Sections of which only some keys are read. -/
 def partSections : List (String × List String) :=
   [("harness", ["lapAttachment", "shoulderAttachment", "antiSubmarineAttachment"]), ("frameDetails", ["boltedPrimaryJoints"])]
@@ -157,7 +215,10 @@ def parseSystemsJson (j : Json) : M (Systems × List String) := do
             lapAttachment := ← optEnum "harness" harness "lapAttachment" "attachment" beltAttachments,
             shoulderAttachment := ← optEnum "harness" harness "shoulderAttachment" "attachment" beltAttachments,
             antiSubmarineAttachment := ← optEnum "harness" harness "antiSubmarineAttachment" "attachment" beltAttachments,
-            boltedPrimaryJoints := ← optNum "frameDetails" details "boltedPrimaryJoints" }, unread)
+            boltedPrimaryJoints := ← optNum "frameDetails" details "boltedPrimaryJoints",
+            brakes := ← (match kvs.lookup "brakes" with
+              | some b => some <$> parseBrakes "brakes" b
+              | none => pure none) }, unread)
 
 def parseSystemsText (text : String) : Except (List String) (Systems × List String) := do
   match StrictJson.scan text with
@@ -191,6 +252,12 @@ def systemsNotes : List (String × String) := [
   ("T.8.4", "jam nuts declared; the fitted nuts need evidence"),
   ("V.3.1.5", "listed links checked; other spherical joints, such as damper eyes, need evidence"),
   ("T.2.4.3.a", "tab strength computed; the weld, the tube wall and the direction of pull need evidence"),
+  ("T.3.1.2.c", "calculated from declared mass and friction; the brake test needs evidence"),
+  ("T.3.1.3", "circuits checked; that no single leak affects both needs evidence"),
+  ("T.3.1.6", "brake by wire: needs evidence"),
+  ("T.3.2.2", "pedal bending and line pressure calculated; pivot, balance bar, cylinders, pedal box and mounting need evidence"),
+  ("T.3.2.3", "failure of parts that carry no load: needs evidence"), ("T.3.3.1", "over travel switch: needs evidence"),
+  ("T.3.4.1", "visibility in sunlight: needs evidence"),
   ("T.2.4.3.c", "abrasion: needs evidence"), ("T.2.4.3.d", "alignment with the belt: needs evidence")]
 
 /-- Rule text for the ids the layout checker does not have (2027 rules, verbatim). -/
@@ -217,6 +284,23 @@ def systemsTexts : List (String × String) := [
     "or reusable); Reinforced rubber hose with some form of abrasion resistant protection"),
   ("T.1.8.1.a", "A Firewall(s) must separate the driver compartment and any portion of the Driver Harness from: All " ++
     "components of the Fuel System, the engine oil, the liquid cooling systems, any lithium batteries"),
+  ("T.3.1.1", "The vehicle must have a Brake System"),
+  ("T.3.1.2.a", "The Brake System must: Act on all four wheels"),
+  ("T.3.1.2.b", "The Brake System must: Be operated by a single control"),
+  ("T.3.1.2.c", "The Brake System must: Be capable of locking all four wheels"),
+  ("T.3.1.6", "“Brake by Wire” systems are prohibited"),
+  ("T.3.2.1", "The Brake Pedal must be one of: Fabricated from steel or aluminum; Machined from steel, aluminum or titanium"),
+  ("T.3.2.2", "The Brake Pedal and associated components design must withstand a minimum force of 2000 N without any failure " ++
+    "of the Brake System, pedal box, chassis mounting, or pedal adjustment"),
+  ("T.3.2.3", "Failure of non-loadbearing components in the Brake System or pedal box must not interfere with Brake Pedal " ++
+    "operation or Brake System function"),
+  ("T.3.3.1", "The vehicle must have a Brake Over Travel Switch (BOTS). Brake pedal travel more than the usual range will " ++
+    "operate the switch."),
+  ("T.3.4.1", "The vehicle must have a Brake Light that is clearly visible from the rear in very bright sunlight."),
+  ("T.3.4.2.a", "The Brake Light must be: Red in color on a Black background"),
+  ("T.3.4.2.b", "The Brake Light must be: Rectangular, triangular or near round shape with a minimum shining surface of 15 cm2"),
+  ("T.3.4.3", "When LED lights are used without a diffuser, they must not be more than 20 mm apart."),
+  ("T.3.4.4", "If a single line of LEDs is used, the minimum length is 150 mm."),
   ("T.8.2.1", "Any Critical Fastener must meet, at minimum, one of these: a. SAE Grade 5 b. Metric Class 8.8 c. AN/MS " ++
     "Specifications d. Equivalent to or better than above, as approved at Technical Inspection"),
   ("T.8.2.2", "All threaded Critical Fasteners must be one of the two: Hex head; Hexagonal recessed drive with cap head " ++

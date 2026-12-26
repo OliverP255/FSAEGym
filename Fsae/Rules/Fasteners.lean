@@ -370,7 +370,4 @@ def fastenerChecks : List CheckEntry := [
   L_T_3_1_10, L_IC_6_1_2_d, S_T_5_2_9, L_T_2_4_3_a, L_T_2_4_3_b, L_T_2_4_3_c, L_T_2_4_3_d, L_T_2_4_4_a, L_T_2_4_4_b,
   L_T_2_4_4_c, L_T_2_5_8, L_T_2_6_4, L_T_2_7_5, L_F_5_4_1, L_F_5_4_2, L_F_5_4_3]
 
-/-- Every check `systems-check` runs. Each has a proof (`FsaeProofs/Verified.lean`, `systems_checks_verified`). -/
-def systemsChecks : List CheckEntry := lineChecks ++ fastenerChecks
-
 end Fsae
