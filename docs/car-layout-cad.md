@@ -68,6 +68,8 @@ lake exe layout-check examples/car-layout/layout.json --frame path/to/design.jso
 ```
 This adds controls below the Front Hoop (T.1.4.4), batteries below the shoulder harness bar (T.9.2.1), the seat on the lowest tube (T.1.5.1), the intake and fuel system in the tyre envelope (IC.1.2), the master switch's distance to the Main Hoop (T.9.3.1.b, reported), pedal clearance to the bulkhead tubes (F.8.6.3.b), the attenuator height (F.8.5.6.a), the bulkhead diagonal (F.8.4.3), the attenuator centred on the real bulkhead (F.8.5.7.a), and the helmet clearance to the hoop lines (F.5.6.4.a–c). The wheels and driver template come from the layout.
 
+**Drivetrain shield (T.5.2).** Pass `--suspension suspension.json` with a `chain`: `planeY`, `widthMm`, and `drive` and `driven`, each with a `center` and a `radius`. The radius is to the outer edge of the chain on the sprocket, not the pitch radius: T.5.2.2.c is measured from the lowest point of the wheel. Tag the shield `chainGuard`, with `material` and `construction`. Each clause has its own entry. A box is the shield's envelope, so its own ends (T.5.2.2.c), thickness (T.5.2.7.a), gaps (T.5.2.5), fasteners (T.5.2.9) and finger guards (T.5.2.10) need evidence. T.5.2.2.d lists every drawn part under the guard that could be a fuel, brake, control, pressurized or electrical component; `other` and `engine` boxes count, because a box does not say what it carries.
+
 **Retag the existing layout once** so these rules can see the parts (Text Commands, as in section 2):
 ```python
 for name, attrs in {"seat Kirkey 16": {"role": "seat"}, "battery": {"role": "lowVoltageBattery"},

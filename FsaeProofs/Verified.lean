@@ -15,6 +15,7 @@ import FsaeProofs.Rules.Aero
 import FsaeProofs.Rules.Shutdown
 import FsaeProofs.Rules.Fluids
 import FsaeProofs.Rules.Exhaust
+import FsaeProofs.Rules.Drivetrain
 import FsaeProofs.Idealise
 
 /-!
@@ -164,7 +165,6 @@ def layoutFrameExtra : List VerifiedRule := [
   ⟨T_9_3_1_b, T_9_3_1_b.Spec, T_9_3_1_b.decides⟩,
   ⟨T_1_8, T_1_8.Spec, T_1_8.decides⟩,
   ⟨T_2_8, T_2_8.Spec, T_2_8.decides⟩,
-  ⟨T_5_2, T_5_2.Spec, T_5_2.decides⟩,
   ⟨IC_2_2_2, IC_2_2_2.Spec, IC_2_2_2.decides⟩,
   ⟨IC_9_4_2, IC_9_4_2.Spec, IC_9_4_2.decides⟩,
   ⟨V_3_1_1, V_3_1_1.Spec, V_3_1_1.decides⟩,
@@ -259,11 +259,31 @@ def layoutFrameExtra : List VerifiedRule := [
   ⟨IC_7_2_1, IC_7_2_1.Spec, IC_7_2_1.decides⟩,
   ⟨IC_7_2_4, IC_7_2_4.Spec, IC_7_2_4.decides⟩,
   ⟨IC_7_3_2, IC_7_3_2.Spec, IC_7_3_2.decides⟩,
-  ⟨IC_7_4, IC_7_4.Spec, IC_7_4.decides⟩
+  ⟨IC_7_4, IC_7_4.Spec, IC_7_4.decides⟩,
+  ⟨T_5_2_1, T_5_2_1.Spec, T_5_2_1.decides⟩,
+  ⟨T_5_2_2_a, T_5_2_2_a.Spec, T_5_2_2_a.decides⟩,
+  ⟨T_5_2_2_b, T_5_2_2_b.Spec, T_5_2_2_b.decides⟩,
+  ⟨T_5_2_2_c, T_5_2_2_c.Spec, T_5_2_2_c.decides⟩,
+  ⟨T_5_2_2_d, T_5_2_2_d.Spec, T_5_2_2_d.decides⟩,
+  ⟨T_5_2_5, T_5_2_5.Spec, T_5_2_5.decides⟩,
+  ⟨T_5_2_7_a, T_5_2_7_a.Spec, T_5_2_7_a.decides⟩,
+  ⟨T_5_2_7_b, T_5_2_7_b.Spec, T_5_2_7_b.decides⟩,
+  ⟨T_5_2_7_c, T_5_2_7_c.Spec, T_5_2_7_c.decides⟩,
+  ⟨T_5_2_7_d, T_5_2_7_d.Spec, T_5_2_7_d.decides⟩,
+  ⟨T_5_2_9, T_5_2_9.Spec, T_5_2_9.decides⟩,
+  ⟨T_5_2_10_a, T_5_2_10_a.Spec, T_5_2_10_a.decides⟩,
+  ⟨T_5_2_10_b, T_5_2_10_b.Spec, T_5_2_10_b.decides⟩,
+  ⟨T_5_2_10_c, T_5_2_10_c.Spec, T_5_2_10_c.decides⟩,
+  ⟨T_3_1_8, T_3_1_8.Spec, T_3_1_8.decides⟩,
+  ⟨IC_2_3_3_a, IC_2_3_3_a.Spec, IC_2_3_3_a.decides⟩,
+  ⟨IC_2_3_3_b, IC_2_3_3_b.Spec, IC_2_3_3_b.decides⟩,
+  ⟨IC_5_3_1_a, IC_5_3_1_a.Spec, IC_5_3_1_a.decides⟩,
+  ⟨IC_5_3_1_b, IC_5_3_1_b.Spec, IC_5_3_1_b.decides⟩
 ]
 
 def layoutFrameVerified : List VerifiedRule := layoutVerified ++ layoutFrameExtra
 
+set_option maxRecDepth 2000 in
 /-- The checks `layout-check --frame` runs are exactly these proved ones, in order. -/
 theorem layout_frame_checks_verified : layoutFrameVerified.map (·.entry) = layoutFrameChecks := rfl
 

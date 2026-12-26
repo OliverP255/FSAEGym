@@ -107,7 +107,8 @@ def test_layout_and_frame_pass(base):
     assert obj["scope"] == "the car layout and frame" and code == 1    # T.5.5.4, below
     assert {k: s[k] for k in FRAME_RULES} == {k: "pass" for k in FRAME_RULES}
     # the reference layout has no firewall, head restraint, chain or wheel-travel data: those wait for it
-    no_data = {"T.1.8", "T.2.8", "T.5.2", "V.3.1.1",
+    no_data = {"T.1.8", "T.2.8", "V.3.1.1",
+               "T.5.2.2.a", "T.5.2.2.b", "T.5.2.7.b", "T.5.2.7.c",
                "T.2.5.4.a", "T.2.5.5", "T.2.6.2", "T.2.6.3.a", "T.2.7.2.a", "T.2.4.1",   # no harness anchors
                "T.3.1.3", "T.3.1.4", "T.2.6.1",
                "F.9.1.1.a", "F.9.1.1.b", "IC.5.4.1", "IC.5.4.2.a", "IC.5.4.2.b", "IC.5.4.3",   # no fuel components
@@ -862,4 +863,93 @@ def test_exhaust_near_undeclared_bodywork_is_not_shown(run, layout, frame):
     boxes["pod"] = pod()
     code, obj, err = run(with_fluids(layout, boxes=boxes), frame)
     found = {f["subject"]: f["verdict"] for rr in rule(obj, "IC.7.1.1")["readings"] for f in rr["findings"]}
-    assert found == {"silencer to pod": "unknown"}
+    assert found["silencer to pod"] == "unknown"
+
+
+def test_exhaust_near_a_part_tagged_other_is_not_shown(run, layout, frame):
+    boxes = exhausts()
+    boxes["ecu"] = {"min": [-700, -300, 300], "max": [-600, -250, 400], "role": "other"}      # 10 mm from the silencer
+    code, obj, err = run(with_fluids(layout, boxes=boxes), frame)
+    found = {f["subject"]: f["verdict"] for rr in rule(obj, "IC.7.1.1")["readings"] for f in rr["findings"]}
+    assert found["silencer to ecu"] == "unknown" and rule(obj, "IC.7.1.1")["status"] == "needs_evidence"
+
+
+# ---------------------------------------------------------------- drivetrain shield (T.5.2)
+# Chain: drive sprocket (-400, z 250) radius 40, driven (-650, z 210) radius 100, so x -750..-360, z 110..310;
+# plane y 900, clear of the reference layout's boxes; width 17 (three widths 51).
+
+CHAIN = {"planeY": 900, "widthMm": 17, "drive": {"center": [-400, 900, 250], "radius": 40},
+         "driven": {"center": [-650, 900, 210], "radius": 100}}
+SHIELD = ("T.5.2.2.a", "T.5.2.2.b", "T.5.2.2.c", "T.5.2.2.d", "T.5.2.7.a", "T.5.2.7.b", "T.5.2.7.c")
+SHIELD_OK = {"T.5.2.2.a": "pass", "T.5.2.2.b": "pass", "T.5.2.2.c": "needs_evidence", "T.5.2.2.d": "needs_evidence",
+             "T.5.2.7.a": "needs_evidence", "T.5.2.7.b": "pass", "T.5.2.7.c": "pass"}
+
+
+def guard(lo=(-760, 870, 100), hi=(-350, 930, 320), **kw):
+    b = {"min": list(lo), "max": list(hi), "role": "chainGuard", "material": "steel", "construction": "solid"}
+    b.update(kw)
+    return {k: v for k, v in b.items() if v is not None}
+
+
+def shield(run, layout, frame, boxes, points=None):
+    lay = copy.deepcopy(layout)
+    lay["boxes"].update(boxes)
+    lay["points"].update(points or {})
+    susp = travel_suspension()
+    susp["chain"] = CHAIN
+    code, obj, err = run_with_suspension(run, lay, frame, susp)
+    assert obj is not None, err
+    return obj
+
+
+@pytest.mark.parametrize("boxes, expect", [
+    ({"g": guard()}, {}),
+    ({"g": guard(construction="other")}, {"T.5.2.2.a": "fail"}),
+    ({"g": guard(construction=None)}, {"T.5.2.2.a": "undetermined"}),
+    ({"g": guard(lo=(-749, 870, 100))}, {"T.5.2.2.b": "fail", "T.5.2.2.c": "fail"}),     # 1 mm short at the rear
+    ({"g": guard(hi=(-361, 930, 320))}, {"T.5.2.2.b": "fail", "T.5.2.2.c": "fail"}),     # 1 mm short at the front
+    ({"g": guard(hi=(-350, 930, 309))}, {"T.5.2.2.b": "fail"}),                          # 1 mm under the chain's top
+    ({"g": guard(lo=(-750, 870, 110), hi=(-360, 930, 310))}, {}),                        # exactly the chain
+    ({"g": guard(lo=(-760, 870, 111))}, {"T.5.2.2.c": "fail"}),
+    ({"g": guard(material="aluminum")}, {"T.5.2.7.a": "fail"}),
+    ({"g": guard(material=None)}, {}),
+    ({"g": guard(lo=(-760, 874.6, 100), hi=(-350, 925.4, 320))}, {"T.5.2.7.b": "fail"}),   # 50.8 wide
+    ({"g": guard(lo=(-760, 874.5, 100), hi=(-350, 925.5, 320))}, {}),                      # 51 wide
+    ({"g": guard(lo=(-760, 868, 100))}, {"T.5.2.7.c": "fail"}),                            # 1 mm off the plane
+    # two pieces that meet cover the chain together: not a failure, not shown
+    ({"rear": guard(hi=(-500, 930, 320)), "front": guard(lo=(-500, 870, 100))}, {"T.5.2.2.b": "undetermined"}),
+    ({}, {k: "undetermined" for k in SHIELD if SHIELD_OK[k] == "pass"}),                   # no guard
+])
+def test_shield(run, layout, frame, boxes, expect):
+    s = statuses(shield(run, layout, frame, boxes))
+    want = dict(SHIELD_OK)
+    want.update(expect)
+    assert {k: s[k] for k in SHIELD} == want
+    assert "T.5.2" not in s
+    assert all(s[k] == "needs_evidence" for k in ("T.5.2.1", "T.5.2.5", "T.5.2.7.d", "T.5.2.9", "T.5.2.10.a",
+                                                  "T.5.2.10.b", "T.5.2.10.c", "T.3.1.8"))
+
+
+def box(role, lo=(-600, 890, 60), hi=(-500, 910, 90)):
+    return {"min": list(lo), "max": list(hi), "role": role}
+
+
+@pytest.mark.parametrize("boxes, points, listed", [
+    ({}, {}, []),
+    ({"pump": box("fuelSystem")}, {}, ["pump"]),
+    ({"unit": box("other")}, {}, ["unit"]),                                                # may be electrical
+    ({"motor": box("engine")}, {}, ["motor"]),
+    ({"silencer": box("exhaust")}, {}, []),
+    ({"pump": box("fuelSystem", lo=(-600, 931, 60), hi=(-500, 950, 90))}, {}, []),         # beside it
+    ({"pump": box("fuelSystem", lo=(-600, 930, 60), hi=(-500, 950, 90))}, {}, ["pump"]),   # touching in plan
+    ({"pump": box("fuelSystem", lo=(-600, 890, 320), hi=(-500, 910, 400))}, {}, []),       # above the guard
+    ({"pump": box("fuelSystem", lo=(-600, 890, 319), hi=(-500, 910, 400))}, {}, ["pump"]),
+    ({}, {"crash": {"at": [-500, 900, 80], "role": "inertiaSwitch"}}, ["crash"]),
+    ({}, {"mark": {"at": [-500, 900, 80], "role": "other"}}, []),
+])
+def test_components_below_the_chain(run, layout, frame, boxes, points, listed):
+    obj = shield(run, layout, frame, {"g": guard(), **boxes}, points)
+    r = rule(obj, "T.5.2.2.d")
+    found = [f["subject"] for rr in r["readings"] for f in rr["findings"] if f["verdict"] == "unknown"]
+    assert r["status"] == "needs_evidence" and found == [f"{n} below g" for n in listed]
+    assert r["readings"][0]["verdict"] == ("unknown" if listed else "yes")

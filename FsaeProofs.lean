@@ -33,6 +33,7 @@ import FsaeProofs.Rules.Aero
 import FsaeProofs.Rules.Shutdown
 import FsaeProofs.Rules.Fluids
 import FsaeProofs.Rules.Exhaust
+import FsaeProofs.Rules.Drivetrain
 import FsaeProofs.Idealise
 import FsaeProofs.Verified
 

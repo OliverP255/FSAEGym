@@ -5,6 +5,7 @@ import Fsae.Rules.Aero
 import Fsae.Rules.Shutdown
 import Fsae.Rules.Fluids
 import Fsae.Rules.Exhaust
+import Fsae.Rules.Drivetrain
 
 /-!
 # Car layout: `layout.json` → `Design`, and the rules checked on it
@@ -434,7 +435,7 @@ def layoutFrameChecks : List CheckEntry := layoutChecks ++ [
   F_8_6_3_b, F_8_5_6_a, F_8_4_3,
   F_5_6_5, F_5_6_4_a, F_5_6_4_b, F_5_6_4_c,
   T_1_4_4, T_9_2_1, T_1_5_1, IC_1_2, T_9_3_1_b,
-  T_1_8, T_2_8, T_5_2, IC_2_2_2, IC_9_4_2, V_3_1_1,
+  T_1_8, T_2_8, IC_2_2_2, IC_9_4_2, V_3_1_1,
   T_2_5_4_a, T_2_5_5, T_2_6_2, T_2_6_3_a, T_2_7_2_a, T_2_4_1,
   T_3_1_9, T_3_1_3, T_3_1_4, T_2_6_1,
   F_9_1_2, F_9_1_1_a, F_9_1_1_b, IC_5_4_1, IC_5_4_2_a, IC_5_4_2_b, IC_5_4_3,
@@ -446,7 +447,9 @@ def layoutFrameChecks : List CheckEntry := layoutChecks ++ [
   IC_9_1_1, IC_9_1_2, IC_9_1_3, IC_9_2_1, IC_9_2_2_a, IC_9_2_2_b, IC_9_3_2_a, IC_9_3_2_b, IC_9_4_1_a, IC_9_4_1_b,
   T_3_3_2_a, T_3_3_2_b, T_3_3_3, T_3_3_4, T_3_3_5, T_9_4_1, T_9_4_2, T_9_4_3_a, T_9_4_3_b, T_9_4_3_c,
   T_5_5_1, T_5_5_2, T_5_5_3, T_5_5_4, T_5_5_5, T_5_6_1, T_5_6_2_a, T_5_6_2_b, T_5_6_2_c, T_5_6_3, T_5_6_4, T_5_6_5,
-  IC_7_1_1, T_1_6_3, IC_7_2_3, T_1_6_1, IC_7_2_1, IC_7_2_4, IC_7_3_2, IC_7_4
+  IC_7_1_1, T_1_6_3, IC_7_2_3, T_1_6_1, IC_7_2_1, IC_7_2_4, IC_7_3_2, IC_7_4,
+  T_5_2_1, T_5_2_2_a, T_5_2_2_b, T_5_2_2_c, T_5_2_2_d, T_5_2_5, T_5_2_7_a, T_5_2_7_b, T_5_2_7_c, T_5_2_7_d,
+  T_5_2_9, T_5_2_10_a, T_5_2_10_b, T_5_2_10_c, T_3_1_8, IC_2_3_3_a, IC_2_3_3_b, IC_5_3_1_a, IC_5_3_1_b
 ]
 
 /-- Rules reported with their findings but decided by evidence, not geometry (a reading that
@@ -473,7 +476,22 @@ def evidenceNotes : List (String × String) := [
   ("T.1.6.3", "air gaps checked; radiation shielding, hoses and other surfaces need evidence"),
   ("T.1.6.1", "surface temperatures: needs evidence"), ("IC.7.2.1", "fume routing: needs evidence"),
   ("IC.7.2.4", "exhaust wrap: needs evidence"), ("IC.7.3.2", "tuning devices: needs evidence"),
-  ("IC.7.4", "exhaust connections: needs evidence")]
+  ("IC.7.4", "exhaust connections: needs evidence"),
+  ("T.5.2.1", "scatter shields on every exposed drivetrain part: needs evidence"),
+  ("T.5.2.2.c", "the boxes reach low enough at both ends; that the shield's own ends do needs its shape as evidence"),
+  ("T.5.2.2.d", "drawn parts checked; undrawn brake lines, hoses and wiring, and anything listed below the guard, need evidence"),
+  ("T.5.2.5", "gaps between shield pieces: needs evidence"),
+  ("T.5.2.7.a", "steel declared; the 2.66 mm thickness needs evidence"),
+  ("T.5.2.7.d", "shield alignment under load: needs evidence"),
+  ("T.5.2.9", "shield fasteners: needs evidence"),
+  ("T.5.2.10.a", "finger guard coverage: needs evidence"),
+  ("T.5.2.10.b", "finger guard material: needs evidence"),
+  ("T.5.2.10.c", "finger guard openings: needs evidence"),
+  ("T.3.1.8", "shielding of the Brake System: needs evidence"),
+  ("IC.2.3.3.a", "intake supports to the engine: needs evidence"),
+  ("IC.2.3.3.b", "intake supports to the Chassis: needs evidence"),
+  ("IC.5.3.1.a", "Fuel Tank mounting: needs evidence"),
+  ("IC.5.3.1.b", "Fuel Tank loads: needs evidence")]
 
 def evidenceOnly : List String := evidenceNotes.map (·.1)
 
@@ -588,9 +606,6 @@ def layoutTexts : List (String × String) := [
     "in direct line of sight with any part given in T.1.8.1 (T.1.8.2)"),
   ("T.2.8", "Head Restraint: within 25 mm of the helmet back (T.2.8.6.a), contact point ≥ 50 mm from every " ++
     "edge (T.2.8.6.b), ≥ 38 mm thick (T.2.8.7.b), ≥ 150 mm wide (T.2.8.7.c), ≥ 280 mm tall (T.2.8.7.d)"),
-  ("T.5.2", "Drivetrain shield: cover chain from drive to driven sprocket (T.5.2.2.b), start and end no " ++
-    "higher than the lowest sprocket point (T.5.2.2.c), 2.66 mm steel min (T.5.2.7.a), width ≥ 3× chain " ++
-    "width (T.5.2.7.b), centred on chain centreline (T.5.2.7.c)"),
   ("IC.2.2", "Any portion of the air intake system that is less than 350 mm above the ground must be " ++
     "shielded from side or rear impacts by structure built per F.6.4"),
   ("IC.9.4.2", "The Cockpit Main Switch must be adjacent to the Steering Wheel"),
@@ -645,7 +660,26 @@ def layoutTexts : List (String × String) := [
   ("IC.7.2.3", "Any exhaust components (headers, mufflers, etc.) that protrude from the side of the body in front of the Main Hoop must be shielded to prevent contact by persons approaching the vehicle or a driver exiting the vehicle"),
   ("IC.7.2.4", "Fibrous/absorbent material, (such as header wrap), must not be used on the outside of an exhaust manifold or exhaust system."),
   ("IC.7.3.2", "Manually adjustable tuning devices must require tools to change"),
-  ("IC.7.4", "Crankcase breathers that pass through the oil catch tank(s) to exhaust systems, or vacuum devices that connect directly to the exhaust system, are prohibited.")
+  ("IC.7.4", "Crankcase breathers that pass through the oil catch tank(s) to exhaust systems, or vacuum devices that connect directly to the exhaust system, are prohibited."),
+  ("T.5.2.1", "Exposed high speed final drivetrain equipment such as Continuously Variable Transmissions (CVTs), sprockets, gears, pulleys, torque converters, clutches, belt drives, clutch drives and electric motors, must be fitted with scatter shields to contain drivetrain parts during radial failure"),
+  ("T.5.2.2.a", "Be made with solid material (not perforated)"),
+  ("T.5.2.2.b", "Cover the chain or belt from the drive sprocket to the driven sprocket/chain wheel/belt or pulley"),
+  ("T.5.2.2.c", "Start and end no higher than parallel to the lowest point of the chain wheel/belt/pulley:"),
+  ("T.5.2.2.d", "Cover the bottom of the chain or belt or rotating component when fuel, brake lines T.3.1.8, control, pressurized, electrical components are located below"),
+  ("T.5.2.5", "Scatter shields may have multiple pieces. Any gaps must be small (< 3 mm)"),
+  ("T.5.2.7.a", "Be made of 2.66 mm (0.105 inch) minimum thickness steel (no alternatives are permitted)"),
+  ("T.5.2.7.b", "Have a minimum width equal to three times the width of the chain"),
+  ("T.5.2.7.c", "Be centered on the center line of the chain"),
+  ("T.5.2.7.d", "Stay aligned with the chain under all conditions"),
+  ("T.5.2.9", "Attachment Fasteners - All fasteners attaching scatter shields and guards must be 6 mm or 1/4” minimum diameter Critical Fasteners, see T.8.2"),
+  ("T.5.2.10.a", "Must cover any drivetrain parts that spin while the vehicle is stationary with the engine running."),
+  ("T.5.2.10.b", "Must be made of material sufficient to resist finger forces."),
+  ("T.5.2.10.c", "Mesh or perforated material may be used but must prevent the passage of a 12 mm diameter object through the guard."),
+  ("T.3.1.8", "The Brake System must be protected with scatter shields from failure of the drive train (see T.5.2) or from minor collisions."),
+  ("IC.2.3.3.a", "Supports to the engine must be rigid"),
+  ("IC.2.3.3.b", "Supports to the Chassis must incorporate some isolation for engine movement and chassis flex"),
+  ("IC.5.3.1.a", "Be securely attached to the vehicle structure. The mounting method must not let chassis flex to load the Fuel Tank."),
+  ("IC.5.3.1.b", "Not carry any structural loads; from Roll Hoops, suspension, engine or gearbox mounts")
 ]
 
 def layoutText (id : String) : String :=

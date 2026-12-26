@@ -11,8 +11,8 @@ namespace Fsae
 
 /-! ## IC.7.1.1 -/
 
-/-- At least 25 mm of air from `e` to `p`, or `p` is neither flammable, thermally sensitive nor possibly composite. -/
-def SepP (e p : Part) : Prop := 625 ≤ boxGap2 e p ∨ (sensitive p = false ∧ maybeComposite p = false)
+/-- At least 25 mm of air from `e` to `p`, or `p` is neither flammable, thermally sensitive nor possibly either. -/
+def SepP (e p : Part) : Prop := 625 ≤ boxGap2 e p ∨ (sensitive p = false ∧ maybeSensitive p = false)
 
 theorem sep_decides (e p : Part) : Decides (sepTri e p) (SepP e p) := by
   unfold sepTri
@@ -27,7 +27,7 @@ theorem sep_decides (e p : Part) : Decides (sepTri e p) (SepP e p) := by
       · exact hg h
       · rw [hs] at h; exact Bool.noConfusion h.1
     · rw [if_neg hs]
-      by_cases hm : maybeComposite p = true
+      by_cases hm : maybeSensitive p = true
       · rw [if_pos hm]; exact Decides.unknown _
       · rw [if_neg hm]
         exact ⟨fun _ => Or.inr ⟨by simpa using hs, by simpa using hm⟩, fun h => nomatch h⟩

@@ -1,9 +1,9 @@
 import FsaeProofs.Rules.Cockpit
 
 /-!
-# Packaging: firewall, head restraint, chain guard, air intake height, wheel travel
+# Packaging: firewall, head restraint, air intake height, wheel travel
 
-T.1.8, T.2.8, T.5.2, IC.2.2, IC.9.4.2 and V.3.1.1: statements and proofs.
+T.1.8, T.2.8, IC.2.2, IC.9.4.2 and V.3.1.1: statements and proofs.
 
 T.1.8 is stated over ℝ: every fore-aft line of sight from the driver region to a
 hazardous part, through their yz overlap, meets a firewall panel's box. Only
@@ -71,39 +71,6 @@ theorem T_2_8.decides (d : Design) : Decides (T_2_8.decide d) (T_2_8.Spec d) := 
         (Decides.and (Decides.tri3 (fun h hp => by rcases h with h | h <;> linarith [hp.1, hp.2]))
           (Decides.and (Decides.tri3 (fun h hp => by linarith))
             (Decides.and (Decides.tri3 (fun h hp => by linarith)) (Decides.tri3 (fun h hp => by linarith)))))
-
-/-! ## T.5.2 -/
-
-def ChainGuardP (ch : ChainData) (g : Part) : Prop :=
-  let xLo := min (ch.drive.center.x - ch.drive.radius) (ch.driven.center.x - ch.driven.radius)
-  let xHi := max (ch.drive.center.x + ch.drive.radius) (ch.driven.center.x + ch.driven.radius)
-  (g.min.x ≤ xLo ∧ xHi ≤ g.max.x) ∧
-  ((g.min.z ≤ min (ch.drive.center.z - ch.drive.radius) (ch.driven.center.z - ch.driven.radius)) ∧
-   ((g.max.y - g.min.y ≥ 3 * ch.widthMm) ∧ ((g.min.y + g.max.y) / 2 == ch.planeY) = true))
-
-/-- The guard covers the chain from sprocket to sprocket (T.5.2.2.b), reaches no higher
-than the lowest sprocket point at its bottom (T.5.2.2.c), is at least three chain widths
-wide (T.5.2.7.b) and is centred on the chain plane (T.5.2.7.c). -/
-def T_5_2.Spec (d : Design) : Prop :=
-  match d.chain with
-  | none => True
-  | some ch => ∀ g ∈ partsWith d .chainGuard, ChainGuardP ch g
-
-theorem T_5_2.decides (d : Design) : Decides (T_5_2.decide d) (T_5_2.Spec d) := by
-  show Decides (chainGuardTri d) _
-  unfold chainGuardTri T_5_2.Spec
-  rcases d.chain with _ | ch
-  · exact Decides.unknown _
-  · dsimp only
-    split
-    · exact Decides.unknown _
-    · refine Decides.all fun g _ => ?_
-      exact Decides.and
-        (Decides.tri3 (fun h hp => by
-          obtain ⟨hle, h⟩ := h
-          rcases h with h | h <;> linarith [hp.1, hp.2]))
-        (Decides.and (Decides.tri3 (fun h hp => by linarith))
-          (Decides.and (Decides.tri3 (fun h hp => by linarith)) Decides.yesOr))
 
 /-! ## T.1.8 -/
 

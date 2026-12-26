@@ -37,13 +37,14 @@ def sensitive (p : Part) : Bool :=
       | some s => oilSystems.contains s
       | none => false)
 
-/-- Bodywork or an aerodynamic device of undeclared or other material: possibly composite. -/
-def maybeComposite (p : Part) : Bool :=
-  (p.role == .bodywork || p.role == .aeroDevice) && p.material != some .composite &&
-    p.material != some .steel && p.material != some .aluminum
+/-- Possibly flammable or sensitive: bodywork or an aerodynamic device of undeclared or other material may be
+composite, and a part tagged `other` may hold oil or be electrical. -/
+def maybeSensitive (p : Part) : Bool :=
+  p.role == .other || ((p.role == .bodywork || p.role == .aeroDevice) && p.material != some .composite &&
+    p.material != some .steel && p.material != some .aluminum)
 
 def sepTri (e p : Part) : Tri :=
-  if gap25 e p then .yes else if sensitive p then .no else if maybeComposite p then .unknown else .yes
+  if gap25 e p then .yes else if sensitive p then .no else if maybeSensitive p then .unknown else .yes
 
 def exhaustSepTri (d : Design) : Tri :=
   if (exhausts d).isEmpty then .unknown
@@ -55,13 +56,13 @@ def IC_7_1_1 : CheckEntry where
   id := "IC.7.1.1"
   statement := "every exhaust box has an air gap of at least 25 mm (T.1.6.3.b; no contact, T.1.6.3.a) to every fuel " ++
     "system part, oil catch can (engine oil, differential, gearbox), battery, brake master cylinder or reservoir, and " ++
-    "part declared composite (bodywork of undeclared material within 25 mm is undetermined); the engine, the " ++
+    "part declared composite (bodywork of undeclared material, or a part tagged other, within 25 mm is undetermined); the engine, the " ++
     "exhaust's mount, is excluded; radiation shielding (T.1.6.3.c) needs evidence"
   decide := exhaustSepTri
   explain d :=
     if (exhausts d).isEmpty then [({ subject := "exhaust", verdict := .unknown, detail := "no exhaust part" } : Finding)]
     else (exhausts d).flatMap fun e =>
-      (d.parts.filter fun p => (sensitive p || maybeComposite p) && !gap25 e p).map fun p =>
+      (d.parts.filter fun p => (sensitive p || maybeSensitive p) && !gap25 e p).map fun p =>
         { subject := s!"{e.name} to {p.name}", verdict := sepTri e p, detail := s!"gap {gapStr e p} mm (at least 25)" }
 
 /-! ## T.1.6.3 heat sources and the places the driver could contact -/

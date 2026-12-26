@@ -112,12 +112,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 47,
+    "endLine": 48,
     "file": "FsaeProofs/Verified.lean",
     "kind": "def",
-    "line": 45,
+    "line": 46,
     "name": "Fsae.roleSizeRule",
-    "startLine": 45
+    "startLine": 46
    }
   },
   {
@@ -197,12 +197,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 47,
+    "endLine": 48,
     "file": "FsaeProofs/Verified.lean",
     "kind": "def",
-    "line": 45,
+    "line": 46,
     "name": "Fsae.roleSizeRule",
-    "startLine": 45
+    "startLine": 46
    }
   },
   {
@@ -282,12 +282,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 47,
+    "endLine": 48,
     "file": "FsaeProofs/Verified.lean",
     "kind": "def",
-    "line": 45,
+    "line": 46,
     "name": "Fsae.roleSizeRule",
-    "startLine": 45
+    "startLine": 46
    }
   },
   {
@@ -331,12 +331,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 47,
+    "endLine": 48,
     "file": "FsaeProofs/Verified.lean",
     "kind": "def",
-    "line": 45,
+    "line": 46,
     "name": "Fsae.roleSizeRule",
-    "startLine": 45
+    "startLine": 46
    }
   },
   {
@@ -380,12 +380,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 47,
+    "endLine": 48,
     "file": "FsaeProofs/Verified.lean",
     "kind": "def",
-    "line": 45,
+    "line": 46,
     "name": "Fsae.roleSizeRule",
-    "startLine": 45
+    "startLine": 46
    }
   },
   {
@@ -429,12 +429,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 47,
+    "endLine": 48,
     "file": "FsaeProofs/Verified.lean",
     "kind": "def",
-    "line": 45,
+    "line": 46,
     "name": "Fsae.roleSizeRule",
-    "startLine": 45
+    "startLine": 46
    }
   },
   {
@@ -514,12 +514,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 47,
+    "endLine": 48,
     "file": "FsaeProofs/Verified.lean",
     "kind": "def",
-    "line": 45,
+    "line": 46,
     "name": "Fsae.roleSizeRule",
-    "startLine": 45
+    "startLine": 46
    }
   },
   {
@@ -2389,12 +2389,12 @@
     "propext"
    ],
    "doc": "The checks with proofs are exactly the checks the command runs, in order.",
-   "endLine": 124,
+   "endLine": 125,
    "file": "FsaeProofs/Verified.lean",
    "kind": "theorem",
-   "line": 124,
+   "line": 125,
    "name": "Fsae.all_checks_verified",
-   "startLine": 123
+   "startLine": 124
   },
   {
    "axioms": [
@@ -2403,12 +2403,12 @@
     "propext"
    ],
    "doc": "The layout checks with proofs are exactly the checks `layout-check` runs, in order.",
-   "endLine": 148,
+   "endLine": 149,
    "file": "FsaeProofs/Verified.lean",
    "kind": "theorem",
-   "line": 148,
+   "line": 149,
    "name": "Fsae.layout_checks_verified",
-   "startLine": 147
+   "startLine": 148
   },
   {
    "axioms": [
@@ -2417,32 +2417,32 @@
     "propext"
    ],
    "doc": "The checks `layout-check --frame` runs are exactly these proved ones, in order.",
-   "endLine": 268,
+   "endLine": 288,
    "file": "FsaeProofs/Verified.lean",
    "kind": "theorem",
-   "line": 268,
+   "line": 288,
    "name": "Fsae.layout_frame_checks_verified",
-   "startLine": 267
+   "startLine": 287
   },
   {
    "axioms": [],
    "doc": "",
-   "endLine": 40,
+   "endLine": 41,
    "file": "FsaeProofs/Verified.lean",
    "kind": "theorem",
-   "line": 39,
+   "line": 40,
    "name": "Fsae.VerifiedRule.sound",
-   "startLine": 39
+   "startLine": 40
   },
   {
    "axioms": [],
    "doc": "",
-   "endLine": 43,
+   "endLine": 44,
    "file": "FsaeProofs/Verified.lean",
    "kind": "theorem",
-   "line": 42,
+   "line": 43,
    "name": "Fsae.VerifiedRule.refute",
-   "startLine": 42
+   "startLine": 43
   },
   {
    "axioms": [
@@ -2549,12 +2549,12 @@
     "propext"
    ],
    "doc": "A pass under the input assumptions: the rule's statement holds for a design\nreached from the exported one by A-FRONT-PLANE, A-LEVEL-TUBE and A-LATERAL-PLANE, each step\nmoving points by at most 10⁻⁹ mm and changing nothing else (`idealise_close`).",
-   "endLine": 283,
+   "endLine": 303,
    "file": "FsaeProofs/Verified.lean",
    "kind": "theorem",
-   "line": 280,
+   "line": 300,
    "name": "Fsae.VerifiedRule.sound_idealised",
-   "startLine": 277
+   "startLine": 297
   },
   {
    "axioms": [
@@ -2563,12 +2563,12 @@
     "propext"
    ],
    "doc": "A fail under the input assumptions: the rule's statement is false for that design.",
-   "endLine": 289,
+   "endLine": 309,
    "file": "FsaeProofs/Verified.lean",
    "kind": "theorem",
-   "line": 286,
+   "line": 306,
    "name": "Fsae.VerifiedRule.refute_idealised",
-   "startLine": 285
+   "startLine": 305
   }
  ],
  "layoutChecks": [
@@ -3443,13 +3443,13 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 121,
+    "endLine": 88,
     "file": "FsaeProofs/Rules/Packaging.lean",
     "kind": "def",
-    "line": 118,
+    "line": 85,
     "name": "Fsae.T_1_8.Spec",
     "source": "def T_1_8.Spec (d : Design) : Prop :=\n  match driverRegion d with\n  | none => True\n  | some dr => ∀ h ∈ d.parts.filter (fun p => hazardousRoles.contains p.role), BlockedP d dr h",
-    "startLine": 118
+    "startLine": 85
    },
    "specArgs": "",
    "theorem": {
@@ -3459,12 +3459,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 185,
+    "endLine": 152,
     "file": "FsaeProofs/Rules/Packaging.lean",
     "kind": "theorem",
-    "line": 167,
+    "line": 134,
     "name": "Fsae.T_1_8.decides",
-    "startLine": 167
+    "startLine": 134
    },
    "via": null
   },
@@ -3501,42 +3501,6 @@
     "line": 61,
     "name": "Fsae.T_2_8.decides",
     "startLine": 61
-   },
-   "via": null
-  },
-  {
-   "check": "Fsae.T_5_2",
-   "id": "T.5.2",
-   "reading": "",
-   "spec": {
-    "axioms": [
-     "Classical.choice",
-     "Quot.sound",
-     "propext"
-    ],
-    "doc": "The guard covers the chain from sprocket to sprocket (T.5.2.2.b), reaches no higher\nthan the lowest sprocket point at its bottom (T.5.2.2.c), is at least three chain widths\nwide (T.5.2.7.b) and is centred on the chain plane (T.5.2.7.c).",
-    "endLine": 90,
-    "file": "FsaeProofs/Rules/Packaging.lean",
-    "kind": "def",
-    "line": 87,
-    "name": "Fsae.T_5_2.Spec",
-    "source": "/-- The guard covers the chain from sprocket to sprocket (T.5.2.2.b), reaches no higher\nthan the lowest sprocket point at its bottom (T.5.2.2.c), is at least three chain widths\nwide (T.5.2.7.b) and is centred on the chain plane (T.5.2.7.c). -/\ndef T_5_2.Spec (d : Design) : Prop :=\n  match d.chain with\n  | none => True\n  | some ch => ∀ g ∈ partsWith d .chainGuard, ChainGuardP ch g",
-    "startLine": 84
-   },
-   "specArgs": "",
-   "theorem": {
-    "axioms": [
-     "Classical.choice",
-     "Quot.sound",
-     "propext"
-    ],
-    "doc": "",
-    "endLine": 106,
-    "file": "FsaeProofs/Rules/Packaging.lean",
-    "kind": "theorem",
-    "line": 92,
-    "name": "Fsae.T_5_2.decides",
-    "startLine": 92
    },
    "via": null
   },
@@ -6684,9 +6648,582 @@
     "startLine": 89
    },
    "via": null
+  },
+  {
+   "check": "Fsae.T_5_2_1",
+   "id": "T.5.2.1",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 163,
+    "file": "FsaeProofs/Rules/Drivetrain.lean",
+    "kind": "def",
+    "line": 163,
+    "name": "Fsae.T_5_2_1.Spec",
+    "source": "def T_5_2_1.Spec (_ : Design) : Prop := True",
+    "startLine": 163
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 164,
+    "file": "FsaeProofs/Rules/Drivetrain.lean",
+    "kind": "theorem",
+    "line": 164,
+    "name": "Fsae.T_5_2_1.decides",
+    "startLine": 164
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.T_5_2_2_a",
+   "id": "T.5.2.2.a",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 30,
+    "file": "FsaeProofs/Rules/Drivetrain.lean",
+    "kind": "def",
+    "line": 30,
+    "name": "Fsae.T_5_2_2_a.Spec",
+    "source": "def T_5_2_2_a.Spec (d : Design) : Prop := OnShield d fun _ gs => ∀ g ∈ gs, g.construction = some .solid",
+    "startLine": 30
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 38,
+    "file": "FsaeProofs/Rules/Drivetrain.lean",
+    "kind": "theorem",
+    "line": 32,
+    "name": "Fsae.T_5_2_2_a.decides",
+    "startLine": 32
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.T_5_2_2_b",
+   "id": "T.5.2.2.b",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 87,
+    "file": "FsaeProofs/Rules/Drivetrain.lean",
+    "kind": "def",
+    "line": 87,
+    "name": "Fsae.T_5_2_2_b.Spec",
+    "source": "def T_5_2_2_b.Spec (d : Design) : Prop := OnShield d CoverP",
+    "startLine": 87
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 90,
+    "file": "FsaeProofs/Rules/Drivetrain.lean",
+    "kind": "theorem",
+    "line": 89,
+    "name": "Fsae.T_5_2_2_b.decides",
+    "startLine": 89
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.T_5_2_2_c",
+   "id": "T.5.2.2.c",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 101,
+    "file": "FsaeProofs/Rules/Drivetrain.lean",
+    "kind": "def",
+    "line": 101,
+    "name": "Fsae.T_5_2_2_c.Spec",
+    "source": "def T_5_2_2_c.Spec (d : Design) : Prop := OnShield d fun c gs => LowAt c gs c.xLo ∧ LowAt c gs c.xHi",
+    "startLine": 101
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 106,
+    "file": "FsaeProofs/Rules/Drivetrain.lean",
+    "kind": "theorem",
+    "line": 103,
+    "name": "Fsae.T_5_2_2_c.decides",
+    "startLine": 103
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.T_5_2_2_d",
+   "id": "T.5.2.2.d",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 119,
+    "file": "FsaeProofs/Rules/Drivetrain.lean",
+    "kind": "def",
+    "line": 117,
+    "name": "Fsae.T_5_2_2_d.Spec",
+    "source": "def T_5_2_2_d.Spec (d : Design) : Prop := OnShield d fun _ gs => ∀ g ∈ gs,\n  (∀ p ∈ d.parts, harmlessBelow p.role = false → ¬UnderShieldP g p) ∧\n    ∀ p ∈ d.points, electricalPoint p.role = true → ¬PointUnderP g p",
+    "startLine": 117
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 144,
+    "file": "FsaeProofs/Rules/Drivetrain.lean",
+    "kind": "theorem",
+    "line": 121,
+    "name": "Fsae.T_5_2_2_d.decides",
+    "startLine": 121
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.T_5_2_5",
+   "id": "T.5.2.5",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 165,
+    "file": "FsaeProofs/Rules/Drivetrain.lean",
+    "kind": "def",
+    "line": 165,
+    "name": "Fsae.T_5_2_5.Spec",
+    "source": "def T_5_2_5.Spec (_ : Design) : Prop := True",
+    "startLine": 165
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 166,
+    "file": "FsaeProofs/Rules/Drivetrain.lean",
+    "kind": "theorem",
+    "line": 166,
+    "name": "Fsae.T_5_2_5.decides",
+    "startLine": 166
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.T_5_2_7_a",
+   "id": "T.5.2.7.a",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 40,
+    "file": "FsaeProofs/Rules/Drivetrain.lean",
+    "kind": "def",
+    "line": 40,
+    "name": "Fsae.T_5_2_7_a.Spec",
+    "source": "def T_5_2_7_a.Spec (d : Design) : Prop := OnShield d fun _ gs => ∀ g ∈ gs, g.material = some .steel",
+    "startLine": 40
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 48,
+    "file": "FsaeProofs/Rules/Drivetrain.lean",
+    "kind": "theorem",
+    "line": 42,
+    "name": "Fsae.T_5_2_7_a.decides",
+    "startLine": 42
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.T_5_2_7_b",
+   "id": "T.5.2.7.b",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 148,
+    "file": "FsaeProofs/Rules/Drivetrain.lean",
+    "kind": "def",
+    "line": 148,
+    "name": "Fsae.T_5_2_7_b.Spec",
+    "source": "def T_5_2_7_b.Spec (d : Design) : Prop := OnShield d fun c gs => ∀ g ∈ gs, 3 * c.widthMm ≤ g.max.y - g.min.y",
+    "startLine": 148
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 151,
+    "file": "FsaeProofs/Rules/Drivetrain.lean",
+    "kind": "theorem",
+    "line": 150,
+    "name": "Fsae.T_5_2_7_b.decides",
+    "startLine": 150
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.T_5_2_7_c",
+   "id": "T.5.2.7.c",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 154,
+    "file": "FsaeProofs/Rules/Drivetrain.lean",
+    "kind": "def",
+    "line": 153,
+    "name": "Fsae.T_5_2_7_c.Spec",
+    "source": "def T_5_2_7_c.Spec (d : Design) : Prop :=\n  OnShield d fun c gs => ∀ g ∈ gs, |(g.min.y + g.max.y) / 2 - c.planeY| ≤ onTol",
+    "startLine": 153
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 159,
+    "file": "FsaeProofs/Rules/Drivetrain.lean",
+    "kind": "theorem",
+    "line": 156,
+    "name": "Fsae.T_5_2_7_c.decides",
+    "startLine": 156
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.T_5_2_7_d",
+   "id": "T.5.2.7.d",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 167,
+    "file": "FsaeProofs/Rules/Drivetrain.lean",
+    "kind": "def",
+    "line": 167,
+    "name": "Fsae.T_5_2_7_d.Spec",
+    "source": "def T_5_2_7_d.Spec (_ : Design) : Prop := True",
+    "startLine": 167
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 168,
+    "file": "FsaeProofs/Rules/Drivetrain.lean",
+    "kind": "theorem",
+    "line": 168,
+    "name": "Fsae.T_5_2_7_d.decides",
+    "startLine": 168
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.T_5_2_9",
+   "id": "T.5.2.9",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 169,
+    "file": "FsaeProofs/Rules/Drivetrain.lean",
+    "kind": "def",
+    "line": 169,
+    "name": "Fsae.T_5_2_9.Spec",
+    "source": "def T_5_2_9.Spec (_ : Design) : Prop := True",
+    "startLine": 169
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 170,
+    "file": "FsaeProofs/Rules/Drivetrain.lean",
+    "kind": "theorem",
+    "line": 170,
+    "name": "Fsae.T_5_2_9.decides",
+    "startLine": 170
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.T_5_2_10_a",
+   "id": "T.5.2.10.a",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 171,
+    "file": "FsaeProofs/Rules/Drivetrain.lean",
+    "kind": "def",
+    "line": 171,
+    "name": "Fsae.T_5_2_10_a.Spec",
+    "source": "def T_5_2_10_a.Spec (_ : Design) : Prop := True",
+    "startLine": 171
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 172,
+    "file": "FsaeProofs/Rules/Drivetrain.lean",
+    "kind": "theorem",
+    "line": 172,
+    "name": "Fsae.T_5_2_10_a.decides",
+    "startLine": 172
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.T_5_2_10_b",
+   "id": "T.5.2.10.b",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 173,
+    "file": "FsaeProofs/Rules/Drivetrain.lean",
+    "kind": "def",
+    "line": 173,
+    "name": "Fsae.T_5_2_10_b.Spec",
+    "source": "def T_5_2_10_b.Spec (_ : Design) : Prop := True",
+    "startLine": 173
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 174,
+    "file": "FsaeProofs/Rules/Drivetrain.lean",
+    "kind": "theorem",
+    "line": 174,
+    "name": "Fsae.T_5_2_10_b.decides",
+    "startLine": 174
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.T_5_2_10_c",
+   "id": "T.5.2.10.c",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 175,
+    "file": "FsaeProofs/Rules/Drivetrain.lean",
+    "kind": "def",
+    "line": 175,
+    "name": "Fsae.T_5_2_10_c.Spec",
+    "source": "def T_5_2_10_c.Spec (_ : Design) : Prop := True",
+    "startLine": 175
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 176,
+    "file": "FsaeProofs/Rules/Drivetrain.lean",
+    "kind": "theorem",
+    "line": 176,
+    "name": "Fsae.T_5_2_10_c.decides",
+    "startLine": 176
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.T_3_1_8",
+   "id": "T.3.1.8",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 177,
+    "file": "FsaeProofs/Rules/Drivetrain.lean",
+    "kind": "def",
+    "line": 177,
+    "name": "Fsae.T_3_1_8.Spec",
+    "source": "def T_3_1_8.Spec (_ : Design) : Prop := True",
+    "startLine": 177
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 178,
+    "file": "FsaeProofs/Rules/Drivetrain.lean",
+    "kind": "theorem",
+    "line": 178,
+    "name": "Fsae.T_3_1_8.decides",
+    "startLine": 178
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.IC_2_3_3_a",
+   "id": "IC.2.3.3.a",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 179,
+    "file": "FsaeProofs/Rules/Drivetrain.lean",
+    "kind": "def",
+    "line": 179,
+    "name": "Fsae.IC_2_3_3_a.Spec",
+    "source": "def IC_2_3_3_a.Spec (_ : Design) : Prop := True",
+    "startLine": 179
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 180,
+    "file": "FsaeProofs/Rules/Drivetrain.lean",
+    "kind": "theorem",
+    "line": 180,
+    "name": "Fsae.IC_2_3_3_a.decides",
+    "startLine": 180
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.IC_2_3_3_b",
+   "id": "IC.2.3.3.b",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 181,
+    "file": "FsaeProofs/Rules/Drivetrain.lean",
+    "kind": "def",
+    "line": 181,
+    "name": "Fsae.IC_2_3_3_b.Spec",
+    "source": "def IC_2_3_3_b.Spec (_ : Design) : Prop := True",
+    "startLine": 181
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 182,
+    "file": "FsaeProofs/Rules/Drivetrain.lean",
+    "kind": "theorem",
+    "line": 182,
+    "name": "Fsae.IC_2_3_3_b.decides",
+    "startLine": 182
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.IC_5_3_1_a",
+   "id": "IC.5.3.1.a",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 183,
+    "file": "FsaeProofs/Rules/Drivetrain.lean",
+    "kind": "def",
+    "line": 183,
+    "name": "Fsae.IC_5_3_1_a.Spec",
+    "source": "def IC_5_3_1_a.Spec (_ : Design) : Prop := True",
+    "startLine": 183
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 184,
+    "file": "FsaeProofs/Rules/Drivetrain.lean",
+    "kind": "theorem",
+    "line": 184,
+    "name": "Fsae.IC_5_3_1_a.decides",
+    "startLine": 184
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.IC_5_3_1_b",
+   "id": "IC.5.3.1.b",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 185,
+    "file": "FsaeProofs/Rules/Drivetrain.lean",
+    "kind": "def",
+    "line": 185,
+    "name": "Fsae.IC_5_3_1_b.Spec",
+    "source": "def IC_5_3_1_b.Spec (_ : Design) : Prop := True",
+    "startLine": 185
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 186,
+    "file": "FsaeProofs/Rules/Drivetrain.lean",
+    "kind": "theorem",
+    "line": 186,
+    "name": "Fsae.IC_5_3_1_b.decides",
+    "startLine": 186
+   },
+   "via": null
   }
  ],
  "lean": "4.35.0",
  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
- "sourceDigest": "0fdccd998ba42a159264f6f9c58f0c652b714f70275b79fa8afc03c65ab267dc"
+ "sourceDigest": "f845b2504a46269e8befe2fa64b5f68f13714789410102aa899b57324b00ca61"
 }
