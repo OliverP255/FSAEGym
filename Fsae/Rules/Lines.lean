@@ -422,8 +422,7 @@ def L_IC_5_7_1 : CheckEntry := evidenceEntry "IC.5.7.1" "fuel lines are securely
 def L_IC_5_7_2 : CheckEntry := evidenceEntry "IC.5.7.2"
   "fuel lines are shielded from rotating equipment failure and collision damage: evidence"
 
-/-- Every check `systems-check` runs. Each has a proof (`FsaeProofs/Verified.lean`, `systems_checks_verified`). -/
-def systemsChecks : List CheckEntry := [
+def lineChecks : List CheckEntry := [
   L_T_1_6_3, L_IC_7_1_1, L_IC_3_3_1_a, L_IC_3_3_1_b, L_IC_3_3_1_c, L_IC_3_3_1_d, L_T_3_1_7, L_T_3_1_9, L_F_9_1_1_a, L_F_9_1_2,
   L_IC_5_6_1, L_IC_5_6_2, L_IC_5_6_3, L_IC_5_7_1, L_IC_5_7_2, L_IC_5_7_3, L_IC_5_7_4, L_IC_5_7_5, L_IC_6_1_1,
   L_T_5_2_2_d, L_T_5_6_5, L_T_1_8_1_a, L_T_1_8_6_d]

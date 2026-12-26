@@ -203,3 +203,158 @@ def test_unread_sections_are_named_and_bad_lines_rejected(check, layout, frame):
         assert code == 3 and obj is None
     code, obj, err = check([ln, ln], car(layout), frame)
     assert code == 3 and "more than once" in err
+
+
+# ---- fasteners, brackets and joints ----
+
+def bolt(use="suspension", **kw):
+    return {"id": f"{use} bolts", "use": use, "count": 4, "diameterMm": 10, "gradeStandard": "metricClass", "grade": "10.9",
+            "head": "hex", "countersunk": False, "locking": "prevailingTorqueNut", "maxTemperatureC": 60,
+            "threadsBeyondNut": 2, **kw}
+
+
+def tab(**kw):
+    """Two 4 mm plates, hole 10, centre to edge 20, width 40: at 180 MPa, tear-out 24 926 N, at the hole 43 200 N."""
+    return {"id": "lap tabs", "use": "lapBelt", "beltsPerBracket": 1, "shear": "double", "platesPerBracket": 2,
+            "thicknessMm": 4, "holeMm": 10, "edgeDistanceMm": 20, "widthMm": 40, "baseMm": 40, "yieldWeldedMPa": 180,
+            "ultimateWeldedMPa": 300, "attachment": "welded", **kw}
+
+
+def link(system="suspension", **kw):
+    end = {"joint": "rodEnd", "mounting": "doubleShear", "jamNut": True, **kw}
+    return {"id": f"{system} link", "system": system, "from": [0, 0, 0], "to": [0, 100, 0], "ends": [end]}
+
+
+@pytest.fixture(scope="session")
+def status(check, layout, frame):
+    def go(rid, **sections):
+        code, obj, err = check([], car(layout), frame, sections)
+        assert obj is not None, err
+        return rule(obj, rid)["status"]
+    return go
+
+
+@pytest.mark.parametrize("rid, changes, want", [
+    ("T.8.2.1", {}, "pass"),
+    ("T.8.2.1", {"grade": "5.8"}, "fail"),
+    ("T.8.2.1", {"grade": "8.8"}, "pass"),
+    ("T.8.2.1", {"gradeStandard": "SAE", "grade": "5"}, "pass"),
+    ("T.8.2.1", {"gradeStandard": "SAE", "grade": "2"}, "fail"),
+    ("T.8.2.1", {"gradeStandard": "SAE", "grade": "8.8"}, "undetermined"),        # not an SAE grade
+    ("T.8.2.1", {"gradeStandard": "AN", "grade": "AN6"}, "pass"),
+    ("T.8.2.2", {"head": "buttonHead"}, "fail"),
+    ("T.8.2.2", {"head": "other"}, "undetermined"),
+    ("T.8.2.3", {"countersunk": True}, "fail"),
+    ("T.8.2.3", {"countersunk": False, "head": "other"}, "undetermined"),         # the field alone does not pass
+    ("T.8.2.4", {"locking": "nylonLockNut", "maxTemperatureC": 80}, "pass"),
+    ("T.8.2.4", {"locking": "nylonLockNut", "maxTemperatureC": 80.1}, "fail"),
+    ("T.8.2.4", {"locking": "nylonLockNut", "maxTemperatureC": None}, "undetermined"),
+    ("T.8.2.4", {"locking": "prevailingTorqueNut", "maxTemperatureC": 81}, "undetermined"),
+    ("T.8.2.4", {"locking": "allMetalLockNut", "maxTemperatureC": 300}, "pass"),
+    ("T.8.2.4", {"locking": "threadLocker"}, "fail"),
+    ("T.8.2.4", {"locking": "none"}, "fail"),
+    ("T.8.2.5", {"threadsBeyondNut": 1.9}, "fail"),
+    ("T.8.2.5", {"threadsBeyondNut": None}, "undetermined"),
+    ("T.8.2.5", {"threadsBeyondNut": None, "locking": "safetyWire"}, "pass"),
+    ("T.8.3.1", {}, "needs_evidence"),
+    ("T.8.3.1", {"lockingVisible": True}, "needs_evidence"),
+    ("T.8.3.1", {"lockingVisible": False}, "fail"),
+    ("V.3.1.4", {}, "pass"),
+    ("V.3.1.4", {"threadsBeyondNut": 1}, "fail"),
+    ("V.3.2.8", {}, "undetermined"),                                              # none of that use
+])
+def test_critical_fasteners(status, rid, changes, want):
+    assert status(rid, fasteners=[bolt(**changes)]) == want
+
+
+@pytest.mark.parametrize("rid, use", [("V.3.2.8", "steering"), ("T.3.1.10", "brake"), ("T.3.1.10", "brakePedal"),
+                                      ("IC.6.1.2.d", "fuelRail"), ("T.5.2.9", "scatterShield"), ("F.5.4.2", "primaryStructure")])
+def test_uses(status, rid, use):
+    assert status(rid, fasteners=[bolt(use)]) == "pass"
+    assert status(rid, fasteners=[bolt(use), bolt(use, id="weak", grade="4.8")]) == "fail"
+
+
+@pytest.mark.parametrize("rid, use, changes, want", [
+    ("T.5.2.9", "scatterShield", {"diameterMm": 6}, "pass"),
+    ("T.5.2.9", "scatterShield", {"diameterMm": 5.9}, "fail"),
+    ("T.2.5.8", "lapBelt", {"diameterMm": 9.525}, "pass"),
+    ("T.2.5.8", "lapBelt", {"diameterMm": 9.5}, "undetermined"),                  # the maker's size may be smaller
+    ("T.2.5.8", "lapBelt", {"diameterMm": 9.5, "manufacturerDiameterMm": 10}, "fail"),
+    ("T.2.5.8", "lapBelt", {"diameterMm": 8, "manufacturerDiameterMm": 8}, "pass"),
+    ("T.2.6.4", "shoulderBelt", {"diameterMm": 9.525}, "pass"),
+    ("T.2.7.5", "antiSubmarineBelt", {"diameterMm": 7.9375}, "pass"),
+    ("T.2.7.5", "antiSubmarineBelt", {"diameterMm": 7.9, "manufacturerDiameterMm": 9}, "fail"),
+])
+def test_bolt_sizes(status, rid, use, changes, want):
+    assert status(rid, fasteners=[bolt(use, **changes)]) == want
+
+
+def test_a_wrapped_belt_has_no_bolt(status):
+    assert status("T.2.7.5", harness={"antiSubmarineAttachment": "wrapAroundTube"}) == "pass"
+    assert status("T.2.7.5", harness={"antiSubmarineAttachment": "boltToTab"}) == "undetermined"
+    assert status("T.2.7.5", harness={"antiSubmarineAttachment": "wrapAroundTube"},
+                  fasteners=[bolt("antiSubmarineBelt", grade="4.8")]) == "fail"
+
+
+@pytest.mark.parametrize("rid, changes, want", [
+    ("T.2.4.3.a", {}, "needs_evidence"),
+    ("T.2.4.3.a", {"beltsPerBracket": 2}, "needs_evidence"),
+    ("T.2.4.3.a", {"beltsPerBracket": None}, "needs_evidence"),
+    ("T.2.4.3.a", {"platesPerBracket": 1, "thicknessMm": 1, "beltsPerBracket": 2}, "fail"),      # 9 000 N at the hole
+    ("T.2.4.3.b", {"thicknessMm": 1.6}, "pass"),
+    ("T.2.4.3.b", {"thicknessMm": 1.59}, "fail"),
+    ("T.2.4.4.a", {}, "pass"),
+    ("T.2.4.4.a", {"attachment": "bolted", "boltCount": 1}, "fail"),
+    ("T.2.4.4.a", {"attachment": "bolted", "boltCount": 2}, "undetermined"),                     # no harnessBracket bolts
+    ("T.2.4.4.b", {"baseMm": 39.9}, "fail"),
+    ("T.2.4.4.c", {"shear": "single", "weldedBothSides": False}, "fail"),
+    ("T.2.4.4.c", {"shear": "single", "weldedBothSides": True}, "undetermined"),
+])
+def test_harness_brackets(status, rid, changes, want):
+    assert status(rid, brackets=[tab(**changes)]) == want
+
+
+@pytest.mark.parametrize("changes, verdict", [
+    ({"widthMm": 23.888}, "unknown"),                            # 180 x 13.888 x 4 x 2 = 19 999 N: under the 30 kN of two belts
+    ({"widthMm": 31}, "unknown"),                                # tear-out 24 926 N
+    ({"widthMm": 31, "edgeDistanceMm": 24}, "yes"),              # 30 240 N at the hole, tear-out 31 573 N
+    ({"widthMm": 22}, "no"),                                     # 28 800 N even at 300 MPa
+])
+def test_tab_strength(check, layout, frame, changes, verdict):
+    _, obj, _ = check([], car(layout), frame, {"brackets": [tab(beltsPerBracket=2, **changes)]})
+    assert verdicts(obj, "T.2.4.3.a") == {"lap tabs": verdict}
+
+
+@pytest.mark.parametrize("use, edge, want", [("primaryStructure", 20, "pass"), ("primaryStructure", 19.9, "fail"),
+                                             ("lapBelt", 19.9, "undetermined"), ("suspension", 12, "pass")])
+def test_edge_distance_ratio(status, use, edge, want):
+    """e is from the hole's edge: 20 - 5 = 15 = 1.5 x 10."""
+    assert status("F.5.4.3", brackets=[tab(use=use, edgeDistanceMm=edge)]) == want
+
+
+def test_no_bolted_joints_in_the_primary_structure(status):
+    assert status("F.5.4.1", frameDetails={"boltedPrimaryJoints": 0}) == "pass"
+    assert status("F.5.4.1", frameDetails={"boltedPrimaryJoints": 0}, fasteners=[bolt("primaryStructure")]) == "undetermined"
+    assert status("F.5.4.1") == "undetermined"
+
+
+@pytest.mark.parametrize("changes, want", [
+    ({}, "needs_evidence"),
+    ({"mounting": "singleShear"}, "needs_evidence"),
+    ({"mounting": "singleShear", "captureOdMm": 20, "housingIdMm": 20}, "fail"),
+    ({"mounting": "singleShear", "captureOdMm": 20.1, "housingIdMm": 20}, "needs_evidence"),
+])
+def test_spherical_joints(status, changes, want):
+    assert status("V.3.1.5", links=[link(), link("steering", **changes)]) == want
+
+
+def test_jam_nuts(status):
+    assert status("T.8.4", links=[link()]) == "needs_evidence"
+    assert status("T.8.4", links=[link(jamNut=False)]) == "fail"
+
+
+def test_bad_rows_are_rejected(check, layout, frame):
+    for section, row in (("fasteners", bolt(diameterMm=0)), ("fasteners", bolt(color="red")), ("fasteners", bolt(locking="glue")),
+                         ("brackets", tab(thicknessMm=-1)), ("links", link("hydraulic"))):
+        code, obj, err = check([], car(layout), frame, {section: [row]})
+        assert code == 3 and obj is None and section in err

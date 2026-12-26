@@ -18,6 +18,7 @@ import FsaeProofs.Rules.Exhaust
 import FsaeProofs.Rules.Drivetrain
 import FsaeProofs.Rules.Floor
 import FsaeProofs.Rules.Lines
+import FsaeProofs.Rules.Fasteners
 import FsaeProofs.Idealise
 
 /-!
@@ -327,7 +328,34 @@ def systemsVerified : List VerifiedRule := [
   ⟨L_T_5_2_2_d, L_T_5_2_2_d.Spec, L_T_5_2_2_d.decides⟩,
   ⟨L_T_5_6_5, L_T_5_6_5.Spec, L_T_5_6_5.decides⟩,
   ⟨L_T_1_8_1_a, L_T_1_8_1_a.Spec, L_T_1_8_1_a.decides⟩,
-  ⟨L_T_1_8_6_d, L_T_1_8_6_d.Spec, L_T_1_8_6_d.decides⟩
+  ⟨L_T_1_8_6_d, L_T_1_8_6_d.Spec, L_T_1_8_6_d.decides⟩,
+  ⟨L_T_8_2_1, L_T_8_2_1.Spec, L_T_8_2_1.decides⟩,
+  ⟨L_T_8_2_2, L_T_8_2_2.Spec, L_T_8_2_2.decides⟩,
+  ⟨L_T_8_2_3, L_T_8_2_3.Spec, L_T_8_2_3.decides⟩,
+  ⟨L_T_8_2_4, L_T_8_2_4.Spec, L_T_8_2_4.decides⟩,
+  ⟨L_T_8_2_5, L_T_8_2_5.Spec, L_T_8_2_5.decides⟩,
+  ⟨L_T_8_3_1, L_T_8_3_1.Spec, L_T_8_3_1.decides⟩,
+  ⟨L_T_8_3_3, L_T_8_3_3.Spec, L_T_8_3_3.decides⟩,
+  ⟨L_T_8_4, L_T_8_4.Spec, L_T_8_4.decides⟩,
+  ⟨L_V_3_1_4, L_V_3_1_4.Spec, L_V_3_1_4.decides⟩,
+  ⟨L_V_3_1_5, L_V_3_1_5.Spec, L_V_3_1_5.decides⟩,
+  ⟨L_V_3_2_8, L_V_3_2_8.Spec, L_V_3_2_8.decides⟩,
+  ⟨L_T_3_1_10, L_T_3_1_10.Spec, L_T_3_1_10.decides⟩,
+  ⟨L_IC_6_1_2_d, L_IC_6_1_2_d.Spec, L_IC_6_1_2_d.decides⟩,
+  ⟨S_T_5_2_9, S_T_5_2_9.Spec, S_T_5_2_9.decides⟩,
+  ⟨L_T_2_4_3_a, L_T_2_4_3_a.Spec, L_T_2_4_3_a.decides⟩,
+  ⟨L_T_2_4_3_b, L_T_2_4_3_b.Spec, L_T_2_4_3_b.decides⟩,
+  ⟨L_T_2_4_3_c, L_T_2_4_3_c.Spec, L_T_2_4_3_c.decides⟩,
+  ⟨L_T_2_4_3_d, L_T_2_4_3_d.Spec, L_T_2_4_3_d.decides⟩,
+  ⟨L_T_2_4_4_a, L_T_2_4_4_a.Spec, L_T_2_4_4_a.decides⟩,
+  ⟨L_T_2_4_4_b, L_T_2_4_4_b.Spec, L_T_2_4_4_b.decides⟩,
+  ⟨L_T_2_4_4_c, L_T_2_4_4_c.Spec, L_T_2_4_4_c.decides⟩,
+  ⟨L_T_2_5_8, L_T_2_5_8.Spec, L_T_2_5_8.decides⟩,
+  ⟨L_T_2_6_4, L_T_2_6_4.Spec, L_T_2_6_4.decides⟩,
+  ⟨L_T_2_7_5, L_T_2_7_5.Spec, L_T_2_7_5.decides⟩,
+  ⟨L_F_5_4_1, L_F_5_4_1.Spec, L_F_5_4_1.decides⟩,
+  ⟨L_F_5_4_2, L_F_5_4_2.Spec, L_F_5_4_2.decides⟩,
+  ⟨L_F_5_4_3, L_F_5_4_3.Spec, L_F_5_4_3.decides⟩
 ]
 
 /-- The checks `systems-check` runs are exactly these proved ones, in order. -/

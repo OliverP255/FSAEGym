@@ -36,6 +36,7 @@ import FsaeProofs.Rules.Exhaust
 import FsaeProofs.Rules.Drivetrain
 import FsaeProofs.Rules.Floor
 import FsaeProofs.Rules.Lines
+import FsaeProofs.Rules.Fasteners
 import FsaeProofs.Idealise
 import FsaeProofs.Verified
 

@@ -234,21 +234,44 @@ Every rule entry below has at least one formal reading with a Lean proof that th
 | VE.2.1.2.h | `layout-check` | the bottom of the Jacking Point tube is at least 75 mm above the ground | pass |
 | VE.2.1.2.i | `layout-check` | pivoting about the front contact line until the Jacking Point tube's bottom is 200 mm above the ground, every rear tyre at full droop stays off the ground | pass |
 
-## Lines and car systems, `systems-check` (23)
+## Lines and car systems, `systems-check` (50)
 
 Read from `systems.json` together with the layout and the frame. A rule listed above too is checked there for the parts drawn as boxes.
 
 | rule | reading | a pass still needs evidence |
 |---|---|---|
+| F.5.4.1 | the Primary Structure has no bolted joint (frameDetails.boltedPrimaryJoints is 0 and no fastener or bracket of use primaryStructure is listed); otherwise removable bolts and nuts need evidence | no |
+| F.5.4.2 | the Primary Structure has no bolted joint, as in F.5.4.1, or every fastener of use primaryStructure meets T.8.2.1 to T.8.2.5 | no |
+| F.5.4.3 | every listed bracket except suspension tabs has e/D of at least 1.5, e from the hole's edge to the nearest free edge (edgeDistanceMm less half the hole) and D the hole's diameter; a smaller ratio fails for use primaryStructure and is undetermined for other uses, which may not be bolted connections in the Primary Structure | no |
 | F.9.1.1.a | every point of every fuel line, vent lines included, below the top of the upper side impact tubes is in the side impact bay (as for the boxes). A line with a path point beside the bay, below the upper tubes and outside every chassis tube, fails; one elsewhere, such as behind the Main Hoop, is undetermined | no |
 | F.9.1.2 | no point of any fuel line, vent lines included, is below the lowest point of the structural tubes' surface (the chassis's lower surface) | no |
 | T.1.6.3 | every coolant line, the coolant catch can's vent hose included, has an air gap of at least 25 mm (T.1.6.3.b; no contact, T.1.6.3.a) to the seat and to every firewall and floor closeout box; radiation shielding (T.1.6.3.c) and other surfaces need evidence | yes |
 | T.1.8.1.a | every engine, fuel system and coolant box, and every fuel, coolant and oil line, is wholly behind the rear face of one firewall box that is behind the seat, at least as wide as it, with its bottom edge on a floor closeout box; otherwise undetermined. That the firewall covers the compartment's full section, and lithium batteries, need evidence | yes |
 | T.1.8.6.d | every straight run of a line that enters a firewall box has a grommet naming that box, at a point within 1 mm of the box and of the line's centreline, and within the line's radius plus 1 mm of that run; lines that are not drawn, and that the grommet seals, need evidence | yes |
+| T.2.4.3.a | every harness bracket holds 15 kN with one belt, 30 kN with two, at the as-welded yield stress: tear-out in double shear on two planes per plate from the hole's edge to the free edge at 0.577 of yield, tension at the hole's section, and tension at the base. It fails if even the ultimate stress with planes from the hole's centre is too low. Belt pull out of the plate's plane, the weld and the tube wall need evidence | yes |
+| T.2.4.3.b | every plate of every harness bracket is at least 1.6 mm thick | no |
+| T.2.4.3.c | harness tabs do not abrade the webbing: evidence | yes |
+| T.2.4.3.d | the tabs' planes are aligned with the belt: evidence | yes |
+| T.2.4.4.a | every harness bracket is welded to the chassis, or bolted with at least two bolts, every fastener of use harnessBracket meeting T.8.2.1 to T.8.2.5 and being at least 6 mm in diameter | no |
+| T.2.4.4.b | every welded harness bracket's base is at least as long as the tab is wide (widthMm, its outer diameter) | no |
+| T.2.4.4.c | every harness bracket is in double shear or bolted to the chassis; a welded single shear tab must have the weld on both sides (declared not: fails), which needs evidence | no |
+| T.2.5.8 | every listed Lap Belt bolt meets T.8.2.1 to T.8.2.5 and is at least 3/8 inch (9.525 mm) in diameter, or at least manufacturerDiameterMm where that is given; a belt that wraps around a tube or bar has no bolt | no |
+| T.2.6.4 | every listed Shoulder Belt bolt meets T.8.2.1 to T.8.2.5 and is at least 3/8 inch (9.525 mm) in diameter, or at least manufacturerDiameterMm where that is given; a belt that wraps around a tube or bar has no bolt | no |
+| T.2.7.5 | every listed Anti-Submarine Belt bolt meets T.8.2.1 to T.8.2.5 and is at least 5/16 inch (7.9375 mm) in diameter, or at least manufacturerDiameterMm where that is given; a belt that wraps around a tube or bar has no bolt | no |
 | T.3.1.7 | every brake line is steel tube, stainless braided PTFE hose or metal braided hose; plastic tube fails | no |
 | T.3.1.9 | no point of any brake line, the hoses to the wheels included, is below the lowest point of the structural tubes' surface (the chassis's lower surface) | no |
+| T.3.1.10 | every listed brake system fastener (use brake or brakePedal) meets T.8.2.1 to T.8.2.5 | no |
 | T.5.2.2.d | no line (fuel, brake, coolant, oil, cable, wiring) has a point below a chainGuard box's top within the box's plan rectangle; if one has, the shield must cover the chain's bottom, which needs evidence. Lines that are not drawn need evidence | yes |
+| T.5.2.9 | every listed scatterShield fastener meets T.8.2.1 to T.8.2.5 and is at least 6 mm in diameter | no |
 | T.5.6.5 | every coolant catch can box has a coolantVent line that starts at it (within half the hose's outer diameter), has an inner diameter of at least 3 mm and ends at or below the chassis's lowest node | no |
+| T.8.2.1 | every listed fastener (each is taken as critical) is SAE grade 5, 5.2, 7, 8 or 8.2, metric class 8.8, 9.8, 10.9 or 12.9, or an AN or MS bolt; a lower grade fails, any other is undetermined | no |
+| T.8.2.2 | every listed fastener has a hex head or a cap head with a hexagonal recess (socketCap) | no |
+| T.8.2.3 | every listed fastener has a hex or cap head and is not declared countersunk | no |
+| T.8.2.4 | every listed fastener is locked by safety wire, cotter pin or an all-metal lock nut, or by a nylon or prevailing torque lock nut at no more than 80 °C (T.8.3.2); a prevailing torque nut above 80 °C is undetermined, as it may have a nylon insert | no |
+| T.8.2.5 | every listed fastener with a lock nut has at least two full threads beyond the nut | no |
+| T.8.3.1 | no listed fastener's locking is declared not visible; that it is visible and does not rely on clamping force needs evidence | yes |
+| T.8.3.3 | prevailing torque lock nuts are as new, with a supply of replacements: evidence | yes |
+| T.8.4 | every rod end of every listed link is declared with a jam nut (declared without: fails); the fitted nuts need evidence | yes |
 | IC.3.3.1.a | the throttle cable or rod operates smoothly: evidence | yes |
 | IC.3.3.1.b | the throttle cable or rod cannot bind or stick: evidence | yes |
 | IC.3.3.1.c | the throttle cable is at least 50 mm from every exhaust box; that it is out of the exhaust stream needs evidence | yes |
@@ -262,4 +285,8 @@ Read from `systems.json` together with the layout and the frame. A rule listed a
 | IC.5.7.4 | every rubber fuel line, vent lines included, has barbed or beadedTube (annular bulb) fittings (a) and fuelLine clamps: full 360° wrap, nut and bolt, rolled edges (b); lines that are not rubber meet this | no |
 | IC.5.7.5 | no fuel line, vent lines included, has a wormGear clamp; a line without threaded fittings must declare its clamps | no |
 | IC.6.1.1 | every fuel line, vent lines included, is metal braided hose with threaded fittings, reinforced rubber hose declared abrasionProtected, or rigid steel tube | no |
+| IC.6.1.2.d | every listed fuel rail fastener meets T.8.2.1 to T.8.2.5 | no |
 | IC.7.1.1 | every fuel, oil and brake line has an air gap of at least 25 mm (T.1.6.3.b) to every exhaust box; radiation shielding (T.1.6.3.c) needs evidence | yes |
+| V.3.1.4 | every listed suspension fastener meets T.8.2.1 to T.8.2.5 | no |
+| V.3.1.5 | every rod end and spherical bearing of the listed suspension and steering links (both must be listed) is in double shear, or captured by a head or washer of larger outside diameter (captureOdMm) than its housing's inside diameter (housingIdMm); joints not listed as link ends, such as damper eyes, need evidence | yes |
+| V.3.2.8 | every listed steering fastener meets T.8.2.1 to T.8.2.5 | no |

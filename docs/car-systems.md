@@ -1,6 +1,6 @@
 # Car systems: `systems.json` and `systems-check`
 
-`systems.json` holds what a box cannot: the route and specification of every line, hose, cable and wiring loom. `systems-check` reads it together with the layout and the frame.
+`systems.json` holds what a box cannot: the route and specification of every line, hose, cable and wiring loom, and the car's fasteners, brackets and links. `systems-check` reads it together with the layout and the frame.
 
 ```bash
 lake exe systems-check examples/car-systems/systems.json \
@@ -29,6 +29,33 @@ Exit codes: 0 no rule fails, 1 a rule fails, 2 a usage or file error, 3 a file w
 | `securedToVehicle`, `exitsOutsideBodywork`, `basis`, `note` (optional) | accepted, not used by any check |
 
 A declared yes/no that only restates its rule never passes the rule: the result stays "needs evidence". Declared false fails.
+
+### Fasteners, brackets, links
+
+Every row of `fasteners[]` is a group of equal fasteners and is taken as critical (T.8.1). Lengths are in millimetres.
+
+| `fasteners[]` key | |
+|---|---|
+| `id`, `count`, `diameterMm` | name, number, nominal diameter |
+| `use` | `suspension`, `steering`, `brake`, `brakePedal`, `lapBelt`, `shoulderBelt`, `antiSubmarineBelt`, `harnessBracket` (bracket to chassis), `seat`, `headRestraint`, `fuelRail`, `intake`, `scatterShield`, `engineMount`, `drivetrain`, `primaryStructure`, `impactAttenuator`, `other` |
+| `gradeStandard`, `grade` | `metricClass` with `"8.8"`, `SAE` with `"5"`, `AN`, `MS`, `other` |
+| `head` | `hex`, `socketCap`, `buttonHead`, `flatHead`, `torx`, `other` |
+| `locking` | `safetyWire`, `cotterPin`, `prevailingTorqueNut`, `nylonLockNut`, `allMetalLockNut`, `lockWasher`, `nylonPatchBolt`, `threadLocker`, `none`, `other` |
+| `countersunk`, `lockingVisible` (optional) | true or false |
+| `maxTemperatureC`, `threadsBeyondNut` (optional) | a number or null |
+| `manufacturerDiameterMm` (optional) | the belt maker's bolt diameter |
+
+| `brackets[]` key | |
+|---|---|
+| `id`, `use` | name; a use from the list above |
+| `platesPerBracket`, `thicknessMm`, `holeMm`, `widthMm` | equal plates, each with one hole |
+| `edgeDistanceMm` | from the hole's **centre** to the nearest free edge. The rule's "e" is from the hole's edge: the check takes off half of `holeMm` |
+| `baseMm` | length of the plate's base on the tube |
+| `shear` | `single` or `double` |
+| `attachment` | `welded`, `bolted`, `other`; bolted brackets need `boltCount` |
+| `beltsPerBracket`, `yieldWeldedMPa`, `ultimateWeldedMPa`, `weldedBothSides` (optional) | read for harness brackets |
+
+`links[]` are read for `id`, `system` (a use), `from`, `to` and `ends[]`: `joint` (`rodEnd`, `sphericalBearing`, `clevis`, `welded`, `other`), `mounting` (`doubleShear`, `singleShear`, `other`), `jamNut`, `captureOdMm`, `housingIdMm`. Two sections are read in part: `harness` (`lapAttachment`, `shoulderAttachment`, `antiSubmarineAttachment`: `boltToTab`, `boltThroughInsert`, `clipToEye`, `wrapAroundBar`, `wrapAroundTube`, `other`) and `frameDetails` (`boltedPrimaryJoints`, a number).
 
 ## Geometry
 

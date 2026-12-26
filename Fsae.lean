@@ -39,6 +39,7 @@ import Fsae.Rules.Exhaust
 import Fsae.Rules.Drivetrain
 import Fsae.Rules.Floor
 import Fsae.Rules.Lines
+import Fsae.Rules.Fasteners
 
 /-!
 # Fsae: the checker

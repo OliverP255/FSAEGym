@@ -1,5 +1,5 @@
 import Fsae.Layout
-import Fsae.Rules.Lines
+import Fsae.Rules.Fasteners
 
 /-! # Reading `systems.json` (format `fsae-car-systems` v1) and running its checks -/
 
@@ -48,8 +48,95 @@ def parseLine (path : String) (j : Json) : M SystemLine := do
            abrasionProtected := ← optBool path kvs "abrasionProtected",
            path := pts, grommets, checkValve := ← optBool path kvs "checkValve" }
 
+def partUses : List (String × PartUse) :=
+  [("suspension", .suspension), ("steering", .steering), ("brake", .brake), ("brakePedal", .brakePedal),
+   ("lapBelt", .lapBelt), ("shoulderBelt", .shoulderBelt), ("antiSubmarineBelt", .antiSubmarineBelt),
+   ("harnessBracket", .harnessBracket), ("seat", .seat), ("headRestraint", .headRestraint), ("fuelRail", .fuelRail),
+   ("intake", .intake), ("scatterShield", .scatterShield), ("engineMount", .engineMount), ("drivetrain", .drivetrain),
+   ("primaryStructure", .primaryStructure), ("impactAttenuator", .impactAttenuator), ("other", .other)]
+def gradeStandards : List (String × GradeStandard) :=
+  [("metricClass", .metricClass), ("SAE", .SAE), ("AN", .AN), ("MS", .MS), ("other", .other)]
+def fastenerHeads : List (String × FastenerHead) :=
+  [("hex", .hex), ("socketCap", .socketCap), ("buttonHead", .buttonHead), ("flatHead", .flatHead), ("torx", .torx), ("other", .other)]
+def fastenerLockings : List (String × FastenerLocking) :=
+  [("safetyWire", .safetyWire), ("cotterPin", .cotterPin), ("prevailingTorqueNut", .prevailingTorqueNut),
+   ("nylonLockNut", .nylonLockNut), ("allMetalLockNut", .allMetalLockNut), ("lockWasher", .lockWasher),
+   ("nylonPatchBolt", .nylonPatchBolt), ("threadLocker", .threadLocker), ("none", .none), ("other", .other)]
+def shearKinds : List (String × ShearKind) := [("single", .single), ("double", .double)]
+def bracketAttachments : List (String × BracketAttachment) := [("welded", .welded), ("bolted", .bolted), ("other", .other)]
+def jointKinds : List (String × JointKind) :=
+  [("rodEnd", .rodEnd), ("sphericalBearing", .sphericalBearing), ("clevis", .clevis), ("welded", .welded), ("other", .other)]
+def jointMountings : List (String × JointMounting) :=
+  [("doubleShear", .doubleShear), ("singleShear", .singleShear), ("other", .other)]
+def beltAttachments : List (String × BeltAttachment) :=
+  [("boltToTab", .boltToTab), ("boltThroughInsert", .boltThroughInsert), ("clipToEye", .clipToEye),
+   ("wrapAroundBar", .wrapAroundBar), ("wrapAroundTube", .wrapAroundTube), ("other", .other)]
+
+def enumField (path : String) (kvs : List (String × Json)) (k : String) (pairs : List (String × α)) : M α :=
+  field path kvs k (asEnum · k (enumOf pairs) (pairs.map (·.1)))
+/-- A number, or none when the key is absent or null. -/
+def optNum (path : String) (kvs : List (String × Json)) (k : String) : M (Option Rat) :=
+  match kvs.lookup k with
+  | none | some .null => pure none
+  | some j => some <$> asRat s!"{path}.{k}" j
+def positive (path : String) (kvs : List (String × Json)) (k : String) : M Rat := do
+  let r ← field path kvs k asRat
+  unless 0 < r do throw s!"{path}.{k}: must be positive"
+  return r
+
+def parseFastener (path : String) (j : Json) : M Fastener := do
+  let kvs ← fields path j
+  expectKeys path kvs ["id", "use", "count", "diameterMm", "gradeStandard", "grade", "head", "locking"]
+    ["countersunk", "lockingVisible", "maxTemperatureC", "threadsBeyondNut", "manufacturerDiameterMm", "lengthMm", "shear",
+     "shouldered", "basis", "note"]
+  return { id := ← field path kvs "id" asString, use := ← enumField path kvs "use" partUses,
+           count := ← positive path kvs "count", diameterMm := ← positive path kvs "diameterMm",
+           standard := ← enumField path kvs "gradeStandard" gradeStandards, grade := ← field path kvs "grade" asString,
+           head := ← enumField path kvs "head" fastenerHeads, countersunk := ← optBool path kvs "countersunk",
+           locking := ← enumField path kvs "locking" fastenerLockings, lockingVisible := ← optBool path kvs "lockingVisible",
+           maxTemperatureC := ← optNum path kvs "maxTemperatureC", threadsBeyondNut := ← optNum path kvs "threadsBeyondNut",
+           manufacturerDiameterMm := ← optNum path kvs "manufacturerDiameterMm" }
+
+def parseBracket (path : String) (j : Json) : M Bracket := do
+  let kvs ← fields path j
+  expectKeys path kvs ["id", "use", "shear", "platesPerBracket", "thicknessMm", "holeMm", "edgeDistanceMm", "widthMm", "baseMm", "attachment"]
+    ["count", "beltsPerBracket", "yieldWeldedMPa", "ultimateWeldedMPa", "weldedBothSides", "boltCount", "armMm", "material",
+     "requiredLoadN", "edgesRadiused", "alignedWithBelt", "at", "onMember", "basis", "note"]
+  return { id := ← field path kvs "id" asString, use := ← enumField path kvs "use" partUses,
+           belts := ← optNum path kvs "beltsPerBracket", shear := ← enumField path kvs "shear" shearKinds,
+           plates := ← positive path kvs "platesPerBracket", thicknessMm := ← positive path kvs "thicknessMm",
+           holeMm := ← positive path kvs "holeMm", edgeDistanceMm := ← positive path kvs "edgeDistanceMm",
+           widthMm := ← positive path kvs "widthMm", baseMm := ← positive path kvs "baseMm",
+           yieldMPa := ← optNum path kvs "yieldWeldedMPa", ultimateMPa := ← optNum path kvs "ultimateWeldedMPa",
+           attachment := ← enumField path kvs "attachment" bracketAttachments,
+           weldedBothSides := ← optBool path kvs "weldedBothSides", boltCount := ← optNum path kvs "boltCount" }
+
+def parseLinkEnd (path : String) (j : Json) : M LinkEnd := do
+  let kvs ← fields path j
+  expectKeys path kvs ["joint", "mounting"] ["threadMm", "staticLoadN", "jamNut", "captureOdMm", "housingIdMm", "note"]
+  return { joint := ← enumField path kvs "joint" jointKinds, mounting := ← enumField path kvs "mounting" jointMountings,
+           jamNut := ← optBool path kvs "jamNut", captureOdMm := ← optNum path kvs "captureOdMm",
+           housingIdMm := ← optNum path kvs "housingIdMm" }
+
+def parseLink (path : String) (j : Json) : M SystemLink := do
+  let kvs ← fields path j
+  expectKeys path kvs ["id", "system", "from", "to", "ends"]
+    ["odMm", "wallMm", "material", "compressionN", "tensionN", "bucklingN", "yieldN", "basis", "note"]
+  return { id := ← field path kvs "id" asString, use := ← enumField path kvs "system" partUses,
+           a := ← field path kvs "from" parseVec, b := ← field path kvs "to" parseVec,
+           ends := ← mapIdx s!"{path}.ends" (← asArray s!"{path}.ends" (← get path kvs "ends")) parseLinkEnd }
+
+/-- The keys of an optional section. -/
+def section? (kvs : List (String × Json)) (k : String) : M (List (String × Json)) :=
+  match kvs.lookup k with
+  | none => pure []
+  | some j => fields k j
+
 /-- Sections that are read. Any other section is named in the output, so that none is silently ignored. -/
-def systemsSections : List String := ["lines"]
+def systemsSections : List String := ["lines", "fasteners", "brackets", "links"]
+/-- Sections of which only some keys are read. -/
+def partSections : List (String × List String) :=
+  [("harness", ["lapAttachment", "shoulderAttachment", "antiSubmarineAttachment"]), ("frameDetails", ["boltedPrimaryJoints"])]
 def systemsHeader : List String := ["format", "formatVersion", "source", "units", "note"]
 
 def parseSystemsJson (j : Json) : M (Systems × List String) := do
@@ -59,8 +146,18 @@ def parseSystemsJson (j : Json) : M (Systems × List String) := do
   let lines ← listOf kvs "lines" parseLine
   if let some dup := (lines.map (·.id)).find? (fun i => ((lines.map (·.id)).filter (· == i)).length > 1) then
     throw s!"lines: id {quote dup} is used more than once"
-  let unread := (kvs.map (·.1)).filter fun k => !systemsSections.contains k && !systemsHeader.contains k
-  return ({ lines }, unread)
+  let harness ← section? kvs "harness"
+  let details ← section? kvs "frameDetails"
+  let unread := ((kvs.map (·.1)).filter fun k => !systemsSections.contains k && !systemsHeader.contains k).map fun k =>
+    match partSections.lookup k with
+    | some ks => s!"{k} (only {", ".intercalate ks} read)"
+    | none => k
+  return ({ lines, fasteners := ← listOf kvs "fasteners" parseFastener, brackets := ← listOf kvs "brackets" parseBracket,
+            links := ← listOf kvs "links" parseLink,
+            lapAttachment := ← optEnum "harness" harness "lapAttachment" "attachment" beltAttachments,
+            shoulderAttachment := ← optEnum "harness" harness "shoulderAttachment" "attachment" beltAttachments,
+            antiSubmarineAttachment := ← optEnum "harness" harness "antiSubmarineAttachment" "attachment" beltAttachments,
+            boltedPrimaryJoints := ← optNum "frameDetails" details "boltedPrimaryJoints" }, unread)
 
 def parseSystemsText (text : String) : Except (List String) (Systems × List String) := do
   match StrictJson.scan text with
@@ -89,7 +186,12 @@ def systemsNotes : List (String × String) := [
   ("IC.5.7.1", "attachment of fuel lines: needs evidence"), ("IC.5.7.2", "shielding of fuel lines: needs evidence"),
   ("T.5.2.2.d", "drawn lines checked; anything listed below the guard, and undrawn lines, need evidence"),
   ("T.1.8.1.a", "drawn parts and lines checked; the firewall's cover of the section and lithium batteries need evidence"),
-  ("T.1.8.6.d", "drawn lines checked; the grommets' sealing and undrawn lines need evidence")]
+  ("T.1.8.6.d", "drawn lines checked; the grommets' sealing and undrawn lines need evidence"),
+  ("T.8.3.1", "visible, positive locking: needs evidence"), ("T.8.3.3", "condition and supply of lock nuts: needs evidence"),
+  ("T.8.4", "jam nuts declared; the fitted nuts need evidence"),
+  ("V.3.1.5", "listed links checked; other spherical joints, such as damper eyes, need evidence"),
+  ("T.2.4.3.a", "tab strength computed; the weld, the tube wall and the direction of pull need evidence"),
+  ("T.2.4.3.c", "abrasion: needs evidence"), ("T.2.4.3.d", "alignment with the belt: needs evidence")]
 
 /-- Rule text for the ids the layout checker does not have (2027 rules, verbatim). -/
 def systemsTexts : List (String × String) := [
@@ -114,7 +216,51 @@ def systemsTexts : List (String × String) := [
   ("IC.6.1.1", "Any Low Pressure flexible fuel lines must be one of: Metal braided hose with threaded fittings (crimped on " ++
     "or reusable); Reinforced rubber hose with some form of abrasion resistant protection"),
   ("T.1.8.1.a", "A Firewall(s) must separate the driver compartment and any portion of the Driver Harness from: All " ++
-    "components of the Fuel System, the engine oil, the liquid cooling systems, any lithium batteries")]
+    "components of the Fuel System, the engine oil, the liquid cooling systems, any lithium batteries"),
+  ("T.8.2.1", "Any Critical Fastener must meet, at minimum, one of these: a. SAE Grade 5 b. Metric Class 8.8 c. AN/MS " ++
+    "Specifications d. Equivalent to or better than above, as approved at Technical Inspection"),
+  ("T.8.2.2", "All threaded Critical Fasteners must be one of the two: Hex head; Hexagonal recessed drive with cap head " ++
+    "(Socket Head Cap Screws or Allen screws/bolts)"),
+  ("T.8.2.3", "Critical Fasteners must not be countersunk types"),
+  ("T.8.2.4", "All Critical Fasteners must be secured from unintentional loosening with Positive Locking Mechanisms see T.8.3"),
+  ("T.8.2.5", "A minimum of two full threads must project from any lock nut"),
+  ("T.8.3.1", "Positive Locking Mechanisms are defined as those which: a. Technical Inspectors / team members can see that " ++
+    "the device/system is in place (visible) b. Do not rely on the clamping force to apply the locking or anti vibration feature"),
+  ("T.8.3.3", "If the Positive Locking Mechanism is by prevailing torque lock nuts: a. Locking fasteners must be in as new " ++
+    "condition b. A supply of replacement fasteners must be presented in Technical Inspection, including any attachment method"),
+  ("T.8.4", "Adjustable tie rod ends must be constrained with a jam nut to prevent loosening"),
+  ("V.3.1.4", "Fasteners in the Suspension system are Critical Fasteners, see T.8.2"),
+  ("V.3.1.5", "All spherical rod ends and spherical bearings on the suspension and steering must be one of: Mounted in " ++
+    "double shear; Captured by having a screw/bolt head or washer with an outside diameter that is larger than spherical " ++
+    "bearing housing inside diameter."),
+  ("V.3.2.8", "Fasteners in the steering system are Critical Fasteners, see T.8.2"),
+  ("T.3.1.10", "Fasteners in the Brake System are Critical Fasteners, see T.8.2"),
+  ("IC.6.1.2.d", "Threaded fasteners used to secure the fuel rail are Critical Fasteners, see T.8.2"),
+  ("T.2.4.3.a", "Each tab, bracket or eye to which any part of the Harness is attached must: Support a minimum load in " ++
+    "pullout and tearout before failure of: If one belt is attached 15 kN; If two belts are attached 30 kN. Bolt tabs are " ++
+    "checked in double tearout"),
+  ("T.2.4.3.b", "Each tab, bracket or eye to which any part of the Harness is attached must: Be 1.6 mm minimum thickness"),
+  ("T.2.4.3.c", "Each tab, bracket or eye to which any part of the Harness is attached must: Not cause abrasion to the belt webbing"),
+  ("T.2.4.3.d", "Each tab, bracket or eye to which any part of the Harness is attached must: Have the planes of the tab " ++
+    "aligned to minimize the angle with the plane of the belt"),
+  ("T.2.4.4.a", "Where brackets are fastened to the chassis, no less than two 6 mm or 1/4” minimum diameter Critical " ++
+    "Fasteners, see T.8.2 or stronger must be used to attach the bracket to the chassis"),
+  ("T.2.4.4.b", "Welded tabs or eyes must have a minimum base dimension of the outer diameter of the tab or eye"),
+  ("T.2.4.4.c", "Where a single shear tab is welded to the chassis, the tab to tube welding must be on the two sides of the " ++
+    "base of the tab"),
+  ("T.2.5.8", "Any bolt used to attach a Lap Belt, directly to the chassis or to an intermediate bracket, is a Critical " ++
+    "Fasteners, see T.8.2, with a minimum diameter that is the smaller of: The bolt diameter specified by the manufacturer; 10 mm or 3/8”"),
+  ("T.2.6.4", "Any bolt used to attach a Shoulder Belt, directly to the chassis or to an intermediate bracket, is a Critical " ++
+    "Fasteners, see T.8.2, with a minimum diameter that is the smaller of: The bolt diameter specified by the manufacturer; 10 mm or 3/8”"),
+  ("T.2.7.5", "Any bolt used to attach an Anti-Submarine Belt, directly to the chassis or to an intermediate bracket, is a " ++
+    "Critical Fasteners, see T.8.2, with a minimum diameter that is the smaller of: The bolt diameter specified by the " ++
+    "manufacturer; 8 mm or 5/16”"),
+  ("F.5.4.1", "Bolted connections in the Primary Structure must use a removable bolt and nut. Bonded fasteners and blind nuts " ++
+    "and bolts do not meet this requirement"),
+  ("F.5.4.2", "Threaded fasteners used in Primary Structure are Critical Fasteners, see T.8.2"),
+  ("F.5.4.3", "Bolted connections in the Primary Structure using tabs or brackets must have an edge distance ratio “e/D” of " ++
+    "1.5 or higher. “D” equals the hole diameter. “e” equals the distance from the edge of the hole to the nearest free edge. " ++
+    "Tabs attaching the Suspension to the Primary Structure are NOT “in the Primary Structure”")]
 
 def evaluateSystemsRule (d : Design) (id : String) : RuleResult :=
   let rs := (systemsChecks.filter (·.id == id)).map fun c => { entry := c, verdict := c.decide d, findings := c.explain d }

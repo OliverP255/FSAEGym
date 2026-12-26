@@ -112,12 +112,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 50,
+    "endLine": 51,
     "file": "FsaeProofs/Verified.lean",
     "kind": "def",
-    "line": 48,
+    "line": 49,
     "name": "Fsae.roleSizeRule",
-    "startLine": 48
+    "startLine": 49
    }
   },
   {
@@ -197,12 +197,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 50,
+    "endLine": 51,
     "file": "FsaeProofs/Verified.lean",
     "kind": "def",
-    "line": 48,
+    "line": 49,
     "name": "Fsae.roleSizeRule",
-    "startLine": 48
+    "startLine": 49
    }
   },
   {
@@ -282,12 +282,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 50,
+    "endLine": 51,
     "file": "FsaeProofs/Verified.lean",
     "kind": "def",
-    "line": 48,
+    "line": 49,
     "name": "Fsae.roleSizeRule",
-    "startLine": 48
+    "startLine": 49
    }
   },
   {
@@ -331,12 +331,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 50,
+    "endLine": 51,
     "file": "FsaeProofs/Verified.lean",
     "kind": "def",
-    "line": 48,
+    "line": 49,
     "name": "Fsae.roleSizeRule",
-    "startLine": 48
+    "startLine": 49
    }
   },
   {
@@ -380,12 +380,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 50,
+    "endLine": 51,
     "file": "FsaeProofs/Verified.lean",
     "kind": "def",
-    "line": 48,
+    "line": 49,
     "name": "Fsae.roleSizeRule",
-    "startLine": 48
+    "startLine": 49
    }
   },
   {
@@ -429,12 +429,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 50,
+    "endLine": 51,
     "file": "FsaeProofs/Verified.lean",
     "kind": "def",
-    "line": 48,
+    "line": 49,
     "name": "Fsae.roleSizeRule",
-    "startLine": 48
+    "startLine": 49
    }
   },
   {
@@ -514,12 +514,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 50,
+    "endLine": 51,
     "file": "FsaeProofs/Verified.lean",
     "kind": "def",
-    "line": 48,
+    "line": 49,
     "name": "Fsae.roleSizeRule",
-    "startLine": 48
+    "startLine": 49
    }
   },
   {
@@ -2389,12 +2389,12 @@
     "propext"
    ],
    "doc": "The checks with proofs are exactly the checks the command runs, in order.",
-   "endLine": 127,
+   "endLine": 128,
    "file": "FsaeProofs/Verified.lean",
    "kind": "theorem",
-   "line": 127,
+   "line": 128,
    "name": "Fsae.all_checks_verified",
-   "startLine": 126
+   "startLine": 127
   },
   {
    "axioms": [
@@ -2403,12 +2403,12 @@
     "propext"
    ],
    "doc": "The layout checks with proofs are exactly the checks `layout-check` runs, in order.",
-   "endLine": 151,
+   "endLine": 152,
    "file": "FsaeProofs/Verified.lean",
    "kind": "theorem",
-   "line": 151,
+   "line": 152,
    "name": "Fsae.layout_checks_verified",
-   "startLine": 150
+   "startLine": 151
   },
   {
    "axioms": [
@@ -2417,12 +2417,12 @@
     "propext"
    ],
    "doc": "The checks `layout-check --frame` runs are exactly these proved ones, in order.",
-   "endLine": 304,
+   "endLine": 305,
    "file": "FsaeProofs/Verified.lean",
    "kind": "theorem",
-   "line": 304,
+   "line": 305,
    "name": "Fsae.layout_frame_checks_verified",
-   "startLine": 303
+   "startLine": 304
   },
   {
    "axioms": [
@@ -2431,32 +2431,32 @@
     "propext"
    ],
    "doc": "The checks `systems-check` runs are exactly these proved ones, in order.",
-   "endLine": 334,
+   "endLine": 362,
    "file": "FsaeProofs/Verified.lean",
    "kind": "theorem",
-   "line": 334,
+   "line": 362,
    "name": "Fsae.systems_checks_verified",
-   "startLine": 333
+   "startLine": 361
   },
   {
    "axioms": [],
    "doc": "",
-   "endLine": 43,
+   "endLine": 44,
    "file": "FsaeProofs/Verified.lean",
    "kind": "theorem",
-   "line": 42,
+   "line": 43,
    "name": "Fsae.VerifiedRule.sound",
-   "startLine": 42
+   "startLine": 43
   },
   {
    "axioms": [],
    "doc": "",
-   "endLine": 46,
+   "endLine": 47,
    "file": "FsaeProofs/Verified.lean",
    "kind": "theorem",
-   "line": 45,
+   "line": 46,
    "name": "Fsae.VerifiedRule.refute",
-   "startLine": 45
+   "startLine": 46
   },
   {
    "axioms": [
@@ -2563,12 +2563,12 @@
     "propext"
    ],
    "doc": "A pass under the input assumptions: the rule's statement holds for a design\nreached from the exported one by A-FRONT-PLANE, A-LEVEL-TUBE and A-LATERAL-PLANE, each step\nmoving points by at most 10⁻⁹ mm and changing nothing else (`idealise_close`).",
-   "endLine": 349,
+   "endLine": 377,
    "file": "FsaeProofs/Verified.lean",
    "kind": "theorem",
-   "line": 346,
+   "line": 374,
    "name": "Fsae.VerifiedRule.sound_idealised",
-   "startLine": 343
+   "startLine": 371
   },
   {
    "axioms": [
@@ -2577,12 +2577,12 @@
     "propext"
    ],
    "doc": "A fail under the input assumptions: the rule's statement is false for that design.",
-   "endLine": 355,
+   "endLine": 383,
    "file": "FsaeProofs/Verified.lean",
    "kind": "theorem",
-   "line": 352,
+   "line": 380,
    "name": "Fsae.VerifiedRule.refute_idealised",
-   "startLine": 351
+   "startLine": 379
   }
  ],
  "layoutChecks": [
@@ -7654,7 +7654,7 @@
  ],
  "lean": "4.35.0",
  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
- "sourceDigest": "9f1835bd57213979f33109b0410260d23f7b15a7729025f33dfdcfaaafddc566",
+ "sourceDigest": "138aea8380f776a20eb33b21361bd6297a8b3b216809700f634d860bf65eee75",
  "systemsChecks": [
   {
    "check": "Fsae.L_T_1_6_3",
@@ -8403,6 +8403,909 @@
     "line": 289,
     "name": "Fsae.L_T_1_8_6_d.decides",
     "startLine": 289
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_8_2_1",
+   "id": "T.8.2.1",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 37,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "def",
+    "line": 37,
+    "name": "Fsae.L_T_8_2_1.Spec",
+    "source": "def L_T_8_2_1.Spec : Design → Prop := EveryFastener GradeOk",
+    "startLine": 37
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 38,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "theorem",
+    "line": 38,
+    "name": "Fsae.L_T_8_2_1.decides",
+    "startLine": 38
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_8_2_2",
+   "id": "T.8.2.2",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 39,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "def",
+    "line": 39,
+    "name": "Fsae.L_T_8_2_2.Spec",
+    "source": "def L_T_8_2_2.Spec : Design → Prop := EveryFastener HeadOk",
+    "startLine": 39
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 40,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "theorem",
+    "line": 40,
+    "name": "Fsae.L_T_8_2_2.decides",
+    "startLine": 40
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_8_2_3",
+   "id": "T.8.2.3",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 41,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "def",
+    "line": 41,
+    "name": "Fsae.L_T_8_2_3.Spec",
+    "source": "def L_T_8_2_3.Spec : Design → Prop := EveryFastener NotCountersunk",
+    "startLine": 41
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 42,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "theorem",
+    "line": 42,
+    "name": "Fsae.L_T_8_2_3.decides",
+    "startLine": 42
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_8_2_4",
+   "id": "T.8.2.4",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 43,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "def",
+    "line": 43,
+    "name": "Fsae.L_T_8_2_4.Spec",
+    "source": "def L_T_8_2_4.Spec : Design → Prop := EveryFastener LockOk",
+    "startLine": 43
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 44,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "theorem",
+    "line": 44,
+    "name": "Fsae.L_T_8_2_4.decides",
+    "startLine": 44
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_8_2_5",
+   "id": "T.8.2.5",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 45,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "def",
+    "line": 45,
+    "name": "Fsae.L_T_8_2_5.Spec",
+    "source": "def L_T_8_2_5.Spec : Design → Prop := EveryFastener ThreadsOk",
+    "startLine": 45
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 46,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "theorem",
+    "line": 46,
+    "name": "Fsae.L_T_8_2_5.decides",
+    "startLine": 46
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_8_3_1",
+   "id": "T.8.3.1",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "No listed fastener's locking is declared not visible.",
+    "endLine": 49,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "def",
+    "line": 49,
+    "name": "Fsae.L_T_8_3_1.Spec",
+    "source": "/-- No listed fastener's locking is declared not visible. -/\ndef L_T_8_3_1.Spec (d : Design) : Prop := ∀ f ∈ (sys d).fasteners, f.lockingVisible ≠ some false",
+    "startLine": 48
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 61,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "theorem",
+    "line": 50,
+    "name": "Fsae.L_T_8_3_1.decides",
+    "startLine": 50
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_8_3_3",
+   "id": "T.8.3.3",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 62,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "def",
+    "line": 62,
+    "name": "Fsae.L_T_8_3_3.Spec",
+    "source": "def L_T_8_3_3.Spec (_ : Design) : Prop := True",
+    "startLine": 62
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 63,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "theorem",
+    "line": 63,
+    "name": "Fsae.L_T_8_3_3.decides",
+    "startLine": 63
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_8_4",
+   "id": "T.8.4",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 176,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "def",
+    "line": 176,
+    "name": "Fsae.L_T_8_4.Spec",
+    "source": "def L_T_8_4.Spec (d : Design) : Prop := rodEnds d ≠ [] ∧ ∀ e ∈ rodEnds d, e.2.jamNut = some true",
+    "startLine": 176
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 178,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "theorem",
+    "line": 177,
+    "name": "Fsae.L_T_8_4.decides",
+    "startLine": 177
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_V_3_1_4",
+   "id": "V.3.1.4",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 72,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "def",
+    "line": 72,
+    "name": "Fsae.L_V_3_1_4.Spec",
+    "source": "def L_V_3_1_4.Spec : Design → Prop := CriticalP [.suspension] 0",
+    "startLine": 72
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 73,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "theorem",
+    "line": 73,
+    "name": "Fsae.L_V_3_1_4.decides",
+    "startLine": 73
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_V_3_1_5",
+   "id": "V.3.1.5",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 172,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "def",
+    "line": 172,
+    "name": "Fsae.L_V_3_1_5.Spec",
+    "source": "def L_V_3_1_5.Spec (d : Design) : Prop := JointsP d .suspension ∧ JointsP d .steering",
+    "startLine": 172
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 174,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "theorem",
+    "line": 173,
+    "name": "Fsae.L_V_3_1_5.decides",
+    "startLine": 173
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_V_3_2_8",
+   "id": "V.3.2.8",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 74,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "def",
+    "line": 74,
+    "name": "Fsae.L_V_3_2_8.Spec",
+    "source": "def L_V_3_2_8.Spec : Design → Prop := CriticalP [.steering] 0",
+    "startLine": 74
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 75,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "theorem",
+    "line": 75,
+    "name": "Fsae.L_V_3_2_8.decides",
+    "startLine": 75
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_3_1_10",
+   "id": "T.3.1.10",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 76,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "def",
+    "line": 76,
+    "name": "Fsae.L_T_3_1_10.Spec",
+    "source": "def L_T_3_1_10.Spec : Design → Prop := CriticalP [.brake, .brakePedal] 0",
+    "startLine": 76
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 77,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "theorem",
+    "line": 77,
+    "name": "Fsae.L_T_3_1_10.decides",
+    "startLine": 77
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_IC_6_1_2_d",
+   "id": "IC.6.1.2.d",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 78,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "def",
+    "line": 78,
+    "name": "Fsae.L_IC_6_1_2_d.Spec",
+    "source": "def L_IC_6_1_2_d.Spec : Design → Prop := CriticalP [.fuelRail] 0",
+    "startLine": 78
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 79,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "theorem",
+    "line": 79,
+    "name": "Fsae.L_IC_6_1_2_d.decides",
+    "startLine": 79
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.S_T_5_2_9",
+   "id": "T.5.2.9",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 80,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "def",
+    "line": 80,
+    "name": "Fsae.S_T_5_2_9.Spec",
+    "source": "def S_T_5_2_9.Spec : Design → Prop := CriticalP [.scatterShield] 6",
+    "startLine": 80
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 81,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "theorem",
+    "line": 81,
+    "name": "Fsae.S_T_5_2_9.decides",
+    "startLine": 81
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_2_4_3_a",
+   "id": "T.2.4.3.a",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 127,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "def",
+    "line": 127,
+    "name": "Fsae.L_T_2_4_3_a.Spec",
+    "source": "def L_T_2_4_3_a.Spec : Design → Prop := BracketsP TabHolds",
+    "startLine": 127
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 128,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "theorem",
+    "line": 128,
+    "name": "Fsae.L_T_2_4_3_a.decides",
+    "startLine": 128
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_2_4_3_b",
+   "id": "T.2.4.3.b",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 129,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "def",
+    "line": 129,
+    "name": "Fsae.L_T_2_4_3_b.Spec",
+    "source": "def L_T_2_4_3_b.Spec : Design → Prop := BracketsP fun b => 8 / 5 ≤ b.thicknessMm",
+    "startLine": 129
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 130,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "theorem",
+    "line": 130,
+    "name": "Fsae.L_T_2_4_3_b.decides",
+    "startLine": 130
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_2_4_3_c",
+   "id": "T.2.4.3.c",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 131,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "def",
+    "line": 131,
+    "name": "Fsae.L_T_2_4_3_c.Spec",
+    "source": "def L_T_2_4_3_c.Spec (_ : Design) : Prop := True",
+    "startLine": 131
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 132,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "theorem",
+    "line": 132,
+    "name": "Fsae.L_T_2_4_3_c.decides",
+    "startLine": 132
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_2_4_3_d",
+   "id": "T.2.4.3.d",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 133,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "def",
+    "line": 133,
+    "name": "Fsae.L_T_2_4_3_d.Spec",
+    "source": "def L_T_2_4_3_d.Spec (_ : Design) : Prop := True",
+    "startLine": 133
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 134,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "theorem",
+    "line": 134,
+    "name": "Fsae.L_T_2_4_3_d.decides",
+    "startLine": 134
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_2_4_4_a",
+   "id": "T.2.4.4.a",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 136,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "def",
+    "line": 135,
+    "name": "Fsae.L_T_2_4_4_a.Spec",
+    "source": "def L_T_2_4_4_a.Spec (d : Design) : Prop :=\n  BracketsP (fun b => b.attachment = .welded ∨ (b.attachment = .bolted ∧ TwoBolts b ∧ BracketBoltsOk d)) d",
+    "startLine": 135
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 137,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "theorem",
+    "line": 137,
+    "name": "Fsae.L_T_2_4_4_a.decides",
+    "startLine": 137
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_2_4_4_b",
+   "id": "T.2.4.4.b",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 139,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "def",
+    "line": 138,
+    "name": "Fsae.L_T_2_4_4_b.Spec",
+    "source": "def L_T_2_4_4_b.Spec : Design → Prop :=\n  BracketsP fun b => b.attachment = .bolted ∨ (b.attachment = .welded ∧ b.widthMm ≤ b.baseMm)",
+    "startLine": 138
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 140,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "theorem",
+    "line": 140,
+    "name": "Fsae.L_T_2_4_4_b.decides",
+    "startLine": 140
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_2_4_4_c",
+   "id": "T.2.4.4.c",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 141,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "def",
+    "line": 141,
+    "name": "Fsae.L_T_2_4_4_c.Spec",
+    "source": "def L_T_2_4_4_c.Spec : Design → Prop := BracketsP fun b => b.shear = .double ∨ b.attachment = .bolted",
+    "startLine": 141
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 142,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "theorem",
+    "line": 142,
+    "name": "Fsae.L_T_2_4_4_c.decides",
+    "startLine": 142
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_2_5_8",
+   "id": "T.2.5.8",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 102,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "def",
+    "line": 102,
+    "name": "Fsae.L_T_2_5_8.Spec",
+    "source": "def L_T_2_5_8.Spec : Design → Prop := BeltBoltP (·.lapAttachment) .lapBelt (381 / 40)",
+    "startLine": 102
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 103,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "theorem",
+    "line": 103,
+    "name": "Fsae.L_T_2_5_8.decides",
+    "startLine": 103
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_2_6_4",
+   "id": "T.2.6.4",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 104,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "def",
+    "line": 104,
+    "name": "Fsae.L_T_2_6_4.Spec",
+    "source": "def L_T_2_6_4.Spec : Design → Prop := BeltBoltP (·.shoulderAttachment) .shoulderBelt (381 / 40)",
+    "startLine": 104
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 105,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "theorem",
+    "line": 105,
+    "name": "Fsae.L_T_2_6_4.decides",
+    "startLine": 105
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_T_2_7_5",
+   "id": "T.2.7.5",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 106,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "def",
+    "line": 106,
+    "name": "Fsae.L_T_2_7_5.Spec",
+    "source": "def L_T_2_7_5.Spec : Design → Prop := BeltBoltP (·.antiSubmarineAttachment) .antiSubmarineBelt (127 / 16)",
+    "startLine": 106
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 107,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "theorem",
+    "line": 107,
+    "name": "Fsae.L_T_2_7_5.decides",
+    "startLine": 107
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_F_5_4_1",
+   "id": "F.5.4.1",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 144,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "def",
+    "line": 144,
+    "name": "Fsae.L_F_5_4_1.Spec",
+    "source": "def L_F_5_4_1.Spec : Design → Prop := NoBoltedJoints",
+    "startLine": 144
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 149,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "theorem",
+    "line": 145,
+    "name": "Fsae.L_F_5_4_1.decides",
+    "startLine": 145
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_F_5_4_2",
+   "id": "F.5.4.2",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 152,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "def",
+    "line": 151,
+    "name": "Fsae.L_F_5_4_2.Spec",
+    "source": "def L_F_5_4_2.Spec (d : Design) : Prop :=\n  NoBoltedJoints d ∨ (fastenersFor d [.primaryStructure] ≠ [] ∧ ∀ f ∈ fastenersFor d [.primaryStructure], CriticalOk f)",
+    "startLine": 151
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 159,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "theorem",
+    "line": 153,
+    "name": "Fsae.L_F_5_4_2.decides",
+    "startLine": 153
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_F_5_4_3",
+   "id": "F.5.4.3",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 161,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "def",
+    "line": 161,
+    "name": "Fsae.L_F_5_4_3.Spec",
+    "source": "def L_F_5_4_3.Spec (d : Design) : Prop := ∀ b ∈ structureBrackets d, EdgeRatioOk b",
+    "startLine": 161
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 167,
+    "file": "FsaeProofs/Rules/Fasteners.lean",
+    "kind": "theorem",
+    "line": 162,
+    "name": "Fsae.L_F_5_4_3.decides",
+    "startLine": 162
    },
    "via": null
   }
