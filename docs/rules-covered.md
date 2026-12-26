@@ -234,7 +234,7 @@ Every rule entry below has at least one formal reading with a Lean proof that th
 | VE.2.1.2.h | `layout-check` | the bottom of the Jacking Point tube is at least 75 mm above the ground | pass |
 | VE.2.1.2.i | `layout-check` | pivoting about the front contact line until the Jacking Point tube's bottom is 200 mm above the ground, every rear tyre at full droop stays off the ground | pass |
 
-## Lines and car systems, `systems-check` (66)
+## Lines and car systems, `systems-check` (120)
 
 Read from `systems.json` together with the layout and the frame. A rule listed above too is checked there for the parts drawn as boxes.
 
@@ -245,9 +245,26 @@ Read from `systems.json` together with the layout and the frame. A rule listed a
 | F.5.4.3 | every listed bracket except suspension tabs has e/D of at least 1.5, e from the hole's edge to the nearest free edge (edgeDistanceMm less half the hole) and D the hole's diameter; a smaller ratio fails for use primaryStructure and is undetermined for other uses, which may not be bolted connections in the Primary Structure | no |
 | F.9.1.1.a | every point of every fuel line, vent lines included, below the top of the upper side impact tubes is in the side impact bay (as for the boxes). A line with a path point beside the bay, below the upper tubes and outside every chassis tube, fails; one elsewhere, such as behind the Main Hoop, is undetermined | no |
 | F.9.1.2 | no point of any fuel line, vent lines included, is below the lowest point of the structural tubes' surface (the chassis's lower surface) | no |
+| T.1.3.1 | the driver's hips are completely inside the Major Structure: evidence | yes |
+| T.1.3.2 | with the feet on the pedals, no part of the feet and legs ahead of the Front Hoop is above or outside the structural tubing: evidence | yes |
+| T.1.3.3 | moving suspension and steering parts and sharp edges between the Front Hoop and 100 mm behind the pedals have solid shields: evidence | yes |
+| T.1.3.4 | the covers over suspension and steering parts are not declared fixed (movingPartsShielded.shieldsRemovable false) | yes |
+| T.1.4.1 | the accelerator is not declared without return to 0% or without a positive stop (returnsToZero or positiveStop false) | yes |
+| T.1.4.2 | a throttle mechanism that could jam is not declared uncovered (jammableMechanismCovered false) | yes |
+| T.1.4.3 | every Vehicle Control is worked with the whole driver inside the Side Impact Structure and its side planes: evidence | yes |
 | T.1.6.3 | every coolant line, the coolant catch can's vent hose included, has an air gap of at least 25 mm (T.1.6.3.b; no contact, T.1.6.3.a) to the seat and to every firewall and floor closeout box; radiation shielding (T.1.6.3.c) and other surfaces need evidence | yes |
 | T.1.8.1.a | every engine, fuel system and coolant box, and every fuel, coolant and oil line, is wholly behind the rear face of one firewall box that is behind the seat, at least as wide as it, with its bottom edge on a floor closeout box; otherwise undetermined. That the firewall covers the compartment's full section, and lithium batteries, need evidence | yes |
 | T.1.8.6.d | every straight run of a line that enters a firewall box has a grommet naming that box, at a point within 1 mm of the box and of the line's centreline, and within the line's radius plus 1 mm of that run; lines that are not drawn, and that the grommet seals, need evidence | yes |
+| T.2.2.1 | the harness has 5, 6 or 7 points and its specification is SFI 16.1, SFI 16.5 or FIA 8853/2016 | no |
+| T.2.2.2 | the belts are not declared unlabelled (labelled false) | yes |
+| T.2.2.3 | expiryYear is 2027 (the competition year) or later | no |
+| T.2.2.4 | the harness is new or like new: evidence | yes |
+| T.2.2.5 | harness hardware is installed and threaded to the maker's instructions: evidence | yes |
+| T.2.2.6 | harness hardware is not declared modified (modified true) | yes |
+| T.2.3.1 | the driver template's back line is at most 30° from vertical (upright, so the rule does not apply), or the harness has 6 or 7 points and its anti-submarine belts have tilt lock adjusters (antiSubmarineAdjuster) or are two sets (antiSubmarineSets) | no |
+| T.2.3.2 | the lap belts have tilt lock adjusters (lapAdjuster is tiltLock) | no |
+| T.2.3.3 | the shoulder belts are separate straps or H type; Y type fails | no |
+| T.2.4.2 | any belt guide or support is material meeting F.3.2.1.j: evidence | yes |
 | T.2.4.3.a | every harness bracket holds 15 kN with one belt, 30 kN with two, at the as-welded yield stress: tear-out in double shear on two planes per plate from the hole's edge to the free edge at 0.577 of yield, tension at the hole's section, and tension at the base. It fails if even the ultimate stress with planes from the hole's centre is too low. Belt pull out of the plate's plane, the weld and the tube wall need evidence | yes |
 | T.2.4.3.b | every plate of every harness bracket is at least 1.6 mm thick | no |
 | T.2.4.3.c | harness tabs do not abrade the webbing: evidence | yes |
@@ -255,9 +272,27 @@ Read from `systems.json` together with the layout and the frame. A rule listed a
 | T.2.4.4.a | every harness bracket is welded to the chassis, or bolted with at least two bolts, every fastener of use harnessBracket meeting T.8.2.1 to T.8.2.5 and being at least 6 mm in diameter | no |
 | T.2.4.4.b | every welded harness bracket's base is at least as long as the tab is wide (widthMm, its outer diameter) | no |
 | T.2.4.4.c | every harness bracket is in double shear or bolted to the chassis; a welded single shear tab must have the weld on both sides (declared not: fails), which needs evidence | no |
+| T.2.4.5 | every belt is bolted to a tab or wrapped around a tube, so no eyebolt or weld eye is used; otherwise evidence | no |
+| T.2.4.6 | every belt is bolted to a tab or wrapped around a tube, so no eyebolt is locked by its belt; otherwise evidence | no |
+| T.2.5.1 | the lap belts pass around the pelvis below the hip bones: evidence | yes |
+| T.2.5.2 | the lap belts are not declared to touch the seat or structure before the driver (touchesSeatOrStructure true) | yes |
+| T.2.5.3 | the seat's belt openings are not declared unrolled (seatOpeningsRolled false) | yes |
+| T.2.5.6 | the lap belts are bolted to a tab, bolted through an insert or clipped to an eye; wrapping fails | no |
+| T.2.5.7 | the lap belts are not declared unable to pivot (lapPivotsFreely false) | yes |
 | T.2.5.8 | every listed Lap Belt bolt meets T.8.2.1 to T.8.2.5 and is at least 3/8 inch (9.525 mm) in diameter, or at least manufacturerDiameterMm where that is given; a belt that wraps around a tube or bar has no bolt | no |
+| T.2.6.3 | the shoulder belts wrap around the bar or bolt through an insert; a tab or an eye needs evidence of its gussets and loading | no |
 | T.2.6.4 | every listed Shoulder Belt bolt meets T.8.2.1 to T.8.2.5 and is at least 3/8 inch (9.525 mm) in diameter, or at least manufacturerDiameterMm where that is given; a belt that wraps around a tube or bar has no bolt | no |
+| T.2.7.1 | the harness has 6 or 7 points, so the 5 point mounting does not apply; otherwise evidence | no |
+| T.2.7.3 | the anti-submarine belts are not declared to touch the seat or structure before the driver (touchesSeatOrStructure true) | yes |
+| T.2.7.4 | the anti-submarine belts are bolted to a tab, bolted through an insert, clipped to an eye, or wrapped around the frame member named antiSubmarineTube, which has role harnessAttachment and ends on two different Lower Side Impact tubes. It fails if they wrap the shoulder bar, or if antiSubmarineBeltCanTouchGround is true; ground contact otherwise needs evidence | yes |
 | T.2.7.5 | every listed Anti-Submarine Belt bolt meets T.8.2.1 to T.8.2.5 and is at least 5/16 inch (7.9375 mm) in diameter, or at least manufacturerDiameterMm where that is given; a belt that wraps around a tube or bar has no bolt | no |
+| T.2.8.1 | the layout has a box tagged headRestraint | no |
+| T.2.8.2 | the Head Restraint is not declared far from vertical (nearVertical false) | yes |
+| T.2.8.3 | every headRestraint box is inside the Rollover Protection Envelope: in side view the convex hull of the hoops and Main Hoop Braces, in front view that of the Main Hoop; outside it is undetermined, as Head Restraint Protection may hold it. The mounting's own parts need evidence | yes |
+| T.2.8.4 | every other box in the layout is more than 25 mm from the headRestraint boxes, and itemsAttached is not true; lines and undrawn items need evidence | yes |
+| T.2.8.5 | calculated for the frame members named in headRestraint.struts.members (two or more round steel tubes, the padding between them): 900 N at mid span on one strut, simply supported, gives at most 180 MPa (as-welded yield, F.3.4.1), and 300 N sideways or vertical at the padding face, lateralLoadEccentricityMm in front, loads a strut less. It fails above 300 MPa with built-in ends and the load shared. The padding's plate, its fasteners and the strut welds need evidence | yes |
+| T.2.8.7.a | the foam is CONFOR CF45 or CF45M, or meets SFI 45.2 | no |
+| T.2.8.7.e | the padding has a thin, flexible cover with an inspection hole of about 20 mm, not in the front surface: evidence | yes |
 | T.3.1.1 | the brakes section lists at least one hydraulic circuit | no |
 | T.3.1.2.a | each of the four wheels is on a listed circuit | no |
 | T.3.1.2.b | the brakes are operated by one pedal (operatedBy is singlePedal) | no |
@@ -303,6 +338,25 @@ Read from `systems.json` together with the layout and the frame. A rule listed a
 | IC.6.1.1 | every fuel line, vent lines included, is metal braided hose with threaded fittings, reinforced rubber hose declared abrasionProtected, or rigid steel tube | no |
 | IC.6.1.2.d | every listed fuel rail fastener meets T.8.2.1 to T.8.2.5 | no |
 | IC.7.1.1 | every fuel, oil and brake line has an air gap of at least 25 mm (T.1.6.3.b) to every exhaust box; radiation shielding (T.1.6.3.c) needs evidence | yes |
+| V.3.1.1 | calculated at each corner: bump travel from ride height, plus the lesser of the droop travel and the static sag, is at least 50 mm. The sag is (axleMassWithDriverKg / 2 - unsprungPerCornerKg) x 9.81 / (springRateNPerMm x motionRatio²) - preloadMm / motionRatio; travel is from suspension.json and ride height from the layout's wheels. The dampers, masses and rates need evidence | yes |
+| V.3.1.3 | the suspension mounting points are not declared hidden (mountingPointsVisible and coversRemovable both false) | yes |
 | V.3.1.4 | every listed suspension fastener meets T.8.2.1 to T.8.2.5 | no |
 | V.3.1.5 | every rod end and spherical bearing of the listed suspension and steering links (both must be listed) is in double shear, or captured by a head or washer of larger outside diameter (captureOdMm) than its housing's inside diameter (housingIdMm); joints not listed as link ends, such as damper eyes, need evidence | yes |
+| V.3.2.1 | the steering is not declared other than mechanical (actuation) | yes |
+| V.3.2.2 | the front wheels are not declared electrically steered | yes |
+| V.3.2.3 | the steering linkage is not declared other than rigid | yes |
+| V.3.2.6 | the steering rack is mechanically attached to the Chassis per F.5.14: evidence | yes |
+| V.3.2.7 | the joints from the Steering Wheel to the rack are not declared bonded or hidden (bondedJoints true, jointsVisible false) | yes |
 | V.3.2.8 | every listed steering fastener meets T.8.2.1 to T.8.2.5 | no |
+| V.3.2.9 | every rod end and spherical bearing of the listed steering links meets V.3.1.5; joints not listed need evidence | yes |
+| V.3.2.10 | the car has no rear wheel steering (rearWheelSteering false); otherwise its stops and 6° limit need evidence | no |
+| V.3.3.2 | the Steering Wheel is not declared without a quick disconnect | yes |
+| V.3.3.3 | the quick disconnect is not declared unusable with gloves | yes |
+| V.3.3.4 | the Steering Wheel's perimeter is not declared concave, broken, or other than near round or near oval | yes |
+| V.4.1 | rimDiameterMm is at least 203.2 | no |
+| V.4.2.1 | each wheel has two or more lug nuts (lugsPerWheel), so there is no single retaining nut; otherwise its retainer needs evidence | no |
+| V.4.2.2 | customLugBolts is false; modified or custom designs need evidence | no |
+| V.4.2.3 | the wheel nuts are steel (lugNutMaterial); aluminum ones need evidence of hard anodizing | no |
+| V.4.3.2 | there is no wet set (tyres.wet is null), otherwise how its grooves were made needs evidence; a treadDepthMm below 2.4 fails | no |
+| V.4.3.4 | pressureKPa is between the maker's pressureMinKPa and pressureMaxKPa | no |
+| V.4.3.5 | the tyres are not declared cut or modified, warmed, or treated with a traction enhancer | yes |

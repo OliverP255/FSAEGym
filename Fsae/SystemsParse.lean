@@ -1,5 +1,5 @@
 import Fsae.Layout
-import Fsae.Rules.BrakeSystem
+import Fsae.Rules.DriverSystems
 
 /-! # Reading `systems.json` (format `fsae-car-systems` v1) and running its checks -/
 
@@ -190,11 +190,100 @@ def section? (kvs : List (String × Json)) (k : String) : M (List (String × Jso
   | none => pure []
   | some j => fields k j
 
+def harnessStandards : List (String × HarnessStandard) :=
+  [("SFI 16.1", .sfi16_1), ("SFI 16.5", .sfi16_5), ("FIA 8853/2016", .fia8853_2016), ("other", .other)]
+def beltAdjusters : List (String × BeltAdjuster) := [("tiltLock", .tiltLock), ("other", .other)]
+def shoulderTypes : List (String × ShoulderType) :=
+  [("separateStraps", .separateStraps), ("hType", .hType), ("yType", .yType), ("other", .other)]
+def restraintFoams : List (String × RestraintFoam) :=
+  [("SFI 45.2", .sfi45_2), ("CONFOR CF45", .conforCF45), ("CONFOR CF45M", .conforCF45M), ("other", .other)]
+def steeringActuations : List (String × SteeringActuation) := [("mechanical", .mechanical), ("other", .other)]
+def rimShapes : List (String × RimShape) := [("nearRound", .nearRound), ("nearOval", .nearOval), ("other", .other)]
+def nutMaterials : List (String × NutMaterial) :=
+  [("steel", .steel), ("aluminum", .aluminum), ("titanium", .titanium), ("other", .other)]
+def axleNames : List (String × Bool) := [("front", true), ("rear", false)]
+
+/-- The keys of a section inside a section. -/
+def nested (path : String) (kvs : List (String × Json)) (k : String) : M (List (String × Json)) :=
+  match kvs.lookup k with
+  | none => pure []
+  | some j => fields s!"{path}.{k}" j
+
+def parseHarness (kvs : List (String × Json)) : M HarnessSpec := do
+  let p := "harness"
+  return { points := ← optNum p kvs "points", standard := ← optEnum p kvs "specification" "harness specification" harnessStandards,
+           labelled := ← optBool p kvs "labelled", expiryYear := ← optNum p kvs "expiryYear", modified := ← optBool p kvs "modified",
+           lapAdjuster := ← optEnum p kvs "lapAdjuster" "adjuster" beltAdjusters,
+           antiSubmarineAdjuster := ← optEnum p kvs "antiSubmarineAdjuster" "adjuster" beltAdjusters,
+           antiSubmarineSets := ← optNum p kvs "antiSubmarineSets",
+           shoulderType := ← optEnum p kvs "shoulderType" "shoulder belt type" shoulderTypes,
+           lapPivotsFreely := ← optBool p kvs "lapPivotsFreely",
+           antiSubmarineTube := ← (match kvs.lookup "antiSubmarineTube" with
+             | some j => some <$> asString s!"{p}.antiSubmarineTube" j
+             | none => pure none),
+           beltCanTouchGround := ← optBool p kvs "antiSubmarineBeltCanTouchGround",
+           touchesSeatOrStructure := ← optBool p kvs "touchesSeatOrStructure", seatOpeningsRolled := ← optBool p kvs "seatOpeningsRolled" }
+
+def parseHeadRestraint (kvs : List (String × Json)) : M HeadRestraintSpec := do
+  let p := "headRestraint"
+  let st ← nested p kvs "struts"
+  return { foam := ← optEnum p kvs "foam" "head restraint foam" restraintFoams, nearVertical := ← optBool p kvs "nearVertical",
+           itemsAttached := ← optBool p kvs "itemsAttached", eccentricityMm := ← optNum p kvs "lateralLoadEccentricityMm",
+           strutMembers := ← (match st.lookup "members" with
+             | some j => strList s!"{p}.struts.members" j
+             | none => pure []) }
+
+def parseSteering (kvs : List (String × Json)) : M SteeringSpec := do
+  let p := "steering"
+  let w ← nested p kvs "wheel"
+  return { actuation := ← optEnum p kvs "actuation" "steering actuation" steeringActuations, electric := ← optBool p kvs "electricallyOperated",
+           rigidLinkage := ← optBool p kvs "rigidLinkage", bondedJoints := ← optBool p kvs "bondedJoints",
+           jointsVisible := ← optBool p kvs "jointsVisible", rearWheelSteering := ← optBool p kvs "rearWheelSteering",
+           quickDisconnect := ← optBool s!"{p}.wheel" w "quickDisconnect", gloves := ← optBool s!"{p}.wheel" w "operableWithGloves",
+           rimShape := ← optEnum s!"{p}.wheel" w "perimeter" "steering wheel shape" rimShapes,
+           concave := ← optBool s!"{p}.wheel" w "concaveSections", continuous := ← optBool s!"{p}.wheel" w "continuousPerimeter" }
+
+def parseSpring (path : String) (j : Json) : M AxleSpring := do
+  let kvs ← fields path j
+  let r : AxleSpring := {
+    front := ← enumField path kvs "axle" axleNames, rateNPerMm := ← positive path kvs "springRateNPerMm",
+    preloadMm := ← field path kvs "preloadMm" asRat, motionRatio := ← positive path kvs "motionRatio",
+    axleMassKg := ← positive path kvs "axleMassWithDriverKg", unsprungPerCornerKg := ← positive path kvs "unsprungPerCornerKg" }
+  unless 0 ≤ r.preloadMm do throw s!"{path}.preloadMm: must not be negative"
+  return r
+
+def parseWheelSpec (kvs : List (String × Json)) : M WheelSpec := do
+  let p := "wheels"
+  return { rimDiameterMm := ← optNum p kvs "rimDiameterMm", lugsPerWheel := ← optNum p kvs "lugsPerWheel",
+           nutMaterial := ← optEnum p kvs "lugNutMaterial" "nut material" nutMaterials, customLugBolts := ← optBool p kvs "customLugBolts" }
+
+def parseTyres (kvs : List (String × Json)) : M TyreSpec := do
+  let p := "tyres"
+  let dry ← nested p kvs "dry"
+  let wet ← match kvs.lookup "wet" with
+    | none => pure none
+    | some .null => pure (some WetTyres.noSet)
+    | some j => do
+      let w ← fields s!"{p}.wet" j
+      pure (some (WetTyres.set (← optNum s!"{p}.wet" w "treadDepthMm")))
+  return { wet, modified := ← optBool s!"{p}.dry" dry "modified", warmers := ← optBool p kvs "warmers",
+           enhancers := ← optBool p kvs "tractionEnhancers", pressureKPa := ← optNum p kvs "pressureKPa",
+           pressureMinKPa := ← optNum p kvs "pressureMinKPa", pressureMaxKPa := ← optNum p kvs "pressureMaxKPa" }
+
+def parseCockpit (kvs : List (String × Json)) : M CockpitSpec := do
+  let p := "cockpit"
+  let a ← nested p kvs "accelerator"
+  let s ← nested p kvs "movingPartsShielded"
+  return { pedalReturns := ← optBool s!"{p}.accelerator" a "returnsToZero", pedalStop := ← optBool s!"{p}.accelerator" a "positiveStop",
+           mechanismCovered := ← optBool s!"{p}.accelerator" a "jammableMechanismCovered",
+           shieldsRemovable := ← optBool s!"{p}.movingPartsShielded" s "shieldsRemovable" }
+
 /-- Sections that are read. Any other section is named in the output, so that none is silently ignored. -/
-def systemsSections : List String := ["lines", "fasteners", "brackets", "links", "brakes"]
+def systemsSections : List String := ["lines", "fasteners", "brackets", "links", "brakes", "harness", "headRestraint", "steering", "wheels", "tyres"]
 /-- Sections of which only some keys are read. -/
 def partSections : List (String × List String) :=
-  [("harness", ["lapAttachment", "shoulderAttachment", "antiSubmarineAttachment"]), ("frameDetails", ["boltedPrimaryJoints"])]
+  [("frameDetails", ["boltedPrimaryJoints"]), ("cockpit", ["accelerator", "movingPartsShielded.shieldsRemovable"]),
+   ("suspension", ["springs", "mountingPointsVisible", "coversRemovable"])]
 def systemsHeader : List String := ["format", "formatVersion", "source", "units", "note"]
 
 def parseSystemsJson (j : Json) : M (Systems × List String) := do
@@ -206,6 +295,9 @@ def parseSystemsJson (j : Json) : M (Systems × List String) := do
     throw s!"lines: id {quote dup} is used more than once"
   let harness ← section? kvs "harness"
   let details ← section? kvs "frameDetails"
+  let susp ← section? kvs "suspension"
+  let springs ← listOf susp "springs" fun p j => parseSpring s!"suspension.{p}" j
+  unless ((springs.map (·.front)).eraseDups).length == springs.length do throw "suspension.springs: give one entry per axle"
   let unread := ((kvs.map (·.1)).filter fun k => !systemsSections.contains k && !systemsHeader.contains k).map fun k =>
     match partSections.lookup k with
     | some ks => s!"{k} (only {", ".intercalate ks} read)"
@@ -218,7 +310,13 @@ def parseSystemsJson (j : Json) : M (Systems × List String) := do
             boltedPrimaryJoints := ← optNum "frameDetails" details "boltedPrimaryJoints",
             brakes := ← (match kvs.lookup "brakes" with
               | some b => some <$> parseBrakes "brakes" b
-              | none => pure none) }, unread)
+              | none => pure none),
+            harness := ← parseHarness harness, headRestraint := ← parseHeadRestraint (← section? kvs "headRestraint"),
+            steering := ← parseSteering (← section? kvs "steering"), springs,
+            mountingPointsVisible := ← optBool "suspension" susp "mountingPointsVisible",
+            coversRemovable := ← optBool "suspension" susp "coversRemovable",
+            wheelSpec := ← parseWheelSpec (← section? kvs "wheels"), tyres := ← parseTyres (← section? kvs "tyres"),
+            cockpit := ← parseCockpit (← section? kvs "cockpit") }, unread)
 
 def parseSystemsText (text : String) : Except (List String) (Systems × List String) := do
   match StrictJson.scan text with
@@ -252,6 +350,27 @@ def systemsNotes : List (String × String) := [
   ("T.8.4", "jam nuts declared; the fitted nuts need evidence"),
   ("V.3.1.5", "listed links checked; other spherical joints, such as damper eyes, need evidence"),
   ("T.2.4.3.a", "tab strength computed; the weld, the tube wall and the direction of pull need evidence"),
+  ("T.1.3.1", "containment of the hips: needs evidence"), ("T.1.3.2", "containment of the feet and legs: needs evidence"),
+  ("T.1.3.3", "shields: needs evidence"), ("T.1.3.4", "removable covers: needs evidence"),
+  ("T.1.4.1", "accelerator pedal return and stop: needs evidence"), ("T.1.4.2", "covered mechanism: needs evidence"),
+  ("T.1.4.3", "driver's arms inside the Side Impact Structure: needs evidence"),
+  ("T.2.2.2", "belt labels: needs evidence"), ("T.2.2.4", "condition of the harness: needs evidence"),
+  ("T.2.2.5", "installation of the harness hardware: needs evidence"), ("T.2.2.6", "unmodified hardware: needs evidence"),
+  ("T.2.4.2", "belt guides: needs evidence"), ("T.2.5.1", "lap belt on the pelvis: needs evidence"),
+  ("T.2.5.2", "straight, clear lap belts: needs evidence"), ("T.2.5.3", "rolled or grommeted openings: needs evidence"),
+  ("T.2.5.7", "free pivoting: needs evidence"), ("T.2.7.3", "straight, clear anti-submarine belts: needs evidence"),
+  ("T.2.7.4", "attachment checked; that a wrapped belt cannot touch the ground needs evidence"),
+  ("T.2.8.2", "near vertical: needs evidence"), ("T.2.8.3", "padding box checked; its mounting needs evidence"),
+  ("T.2.8.4", "drawn boxes checked; lines and undrawn items need evidence"),
+  ("T.2.8.5", "strut bending calculated; the plate, its fasteners and the strut welds need evidence"),
+  ("T.2.8.7.e", "cover and inspection hole: needs evidence"),
+  ("V.3.1.1", "calculated from declared masses, rates and travel; the dampers and the car itself need evidence"),
+  ("V.3.1.3", "visible mounting points: needs evidence"), ("V.3.2.1", "mechanical connection: needs evidence"),
+  ("V.3.2.2", "no electric steering: needs evidence"), ("V.3.2.3", "rigid linkage: needs evidence"),
+  ("V.3.2.6", "steering rack attachment: needs evidence"), ("V.3.2.7", "mechanical, visible joints: needs evidence"),
+  ("V.3.2.9", "listed links checked; other steering joints need evidence"),
+  ("V.3.3.2", "quick disconnect: needs evidence"), ("V.3.3.3", "use with gloves: needs evidence"),
+  ("V.3.3.4", "steering wheel perimeter: needs evidence"), ("V.4.3.5", "tyres as supplied: needs evidence"),
   ("T.3.1.2.c", "calculated from declared mass and friction; the brake test needs evidence"),
   ("T.3.1.3", "circuits checked; that no single leak affects both needs evidence"),
   ("T.3.1.6", "brake by wire: needs evidence"),
@@ -284,6 +403,60 @@ def systemsTexts : List (String × String) := [
     "or reusable); Reinforced rubber hose with some form of abrasion resistant protection"),
   ("T.1.8.1.a", "A Firewall(s) must separate the driver compartment and any portion of the Driver Harness from: All " ++
     "components of the Fuel System, the engine oil, the liquid cooling systems, any lithium batteries"),
+  ("T.1.3.1", "The driver’s hips must be completely contained in the Major Structure of the Chassis"),
+  ("T.1.3.2", "While the driver’s feet are touching the pedals, in side and front views, any part of the driver’s feet and legs ahead of the Front Hoop must not extend above or outside Structural Tubing or Equivalent"),
+  ("T.1.3.3", "All moving suspension and steering components and other sharp edges in the cockpit between the Front Hoop and a vertical plane 100 mm rearward of the pedals must be covered by a shield made of a solid material Moving components include, but are not limited to springs, shock absorbers, rocker arms, anti- roll/sway bars, steering racks and steering column CV joints."),
+  ("T.1.3.4", "Covers over suspension and steering components must be removable to inspect the mounting points"),
+  ("T.1.4.1", "Accelerator Pedal a. An Accelerator Pedal must control the Powertrain output b. Pedal Travel is the percent of travel from a fully released position to a fully applied position. 0% is fully released and 100% is fully applied. c. The Accelerator Pedal must: * Go back to 0% Pedal Travel when not pushed * Have a positive stop to prevent any cable, actuation system or sensor from damage or overstress"),
+  ("T.1.4.2", "Any mechanism in the throttle system that could become jammed must be covered. This is to prevent debris or interference and includes but is not limited to a gear mechanism"),
+  ("T.1.4.3", "All Vehicle Controls (steering, gear change, Cockpit Main Switch / Cockpit Shutdown Button) must be operated without any part of the driver, including hands, arms or elbows, being outside of: a. The Side Impact Structure defined in F.6.4 / F.7.5 b. Two longitudinal vertical planes parallel to the centerline of the chassis touching the uppermost member of the Side Impact Structure"),
+  ("T.2.2.1", "The vehicle must use a 5, 6 or 7 Point Harness meeting one or more of the three: a. SFI Specification 16.1 b. SFI Specification 16.5 c. FIA specification 8853/2016"),
+  ("T.2.2.2", "The belts must have the original manufacturers labels showing the specification and expiration date"),
+  ("T.2.2.3", "The Harness must be in or before the year of expiration shown on the labels. Harnesses expiring on or before Dec 31 of the calendar year of the competition are permitted."),
+  ("T.2.2.4", "The Harness must be in new or like new condition, with no signs of wear, cuts, chaffing or other issues"),
+  ("T.2.2.5", "All Harness hardware must be installed and threaded in accordance with manufacturer’s instructions"),
+  ("T.2.2.6", "All Harness hardware must be used as received from the manufacturer. No modification (including drilling, cutting, grinding, etc) is permitted."),
+  ("T.2.3.1", "Vehicles with a Reclined Driving Position must have: a. A 6 Point Harness or a 7 Point Harness b. One of the two: * Anti-Submarine Belts with tilt lock adjusters (“quick adjusters”) * Two sets of Anti-Submarine Belts installed"),
+  ("T.2.3.2", "All Lap Belts must incorporate a tilt lock adjuster (“quick adjuster”) Lap Belts with “pull-up” adjusters are recommended over “pull-down” adjusters."),
+  ("T.2.3.3", "The Shoulder Belts must be the over the shoulder type. Only separate shoulder straps are permitted. “Y” type shoulder straps are not permitted. The “H” type configuration is permitted."),
+  ("T.2.4.2", "Any guide or support for the belts must be material meeting F.3.2.1.j"),
+  ("T.2.4.5", "Eyebolts or Weld Eyes must: a. Be one piece. No eyenuts or swivels. b. Be harness manufacturer supplied Threads should be 7/16-20 or greater c. Be aligned to let the harness clip-on bracket pivot freely, and not touch other harness brackets (lap and anti sub) or other vehicle parts d. Have a positive locking feature on threads or by the belt itself T.2.4.6 below e. Have a shank inserted through a Welded Insert F.3.4.3"),
+  ("T.2.4.6", "For the belt itself to be considered a positive locking feature, the eyebolt must: a. Have minimum 10 threads engaged in a threaded insert b. Be shimmed to fully tight c. Be properly aligned with the clip-on harness bracket (not twisted) to prevent the belt creating a torque on the eyebolt"),
+  ("T.2.5.1", "The Lap Belts must pass around the pelvic area below the Anterior Superior Iliac Spines (the hip bones)"),
+  ("T.2.5.2", "Installation of the Lap Belts must go in a straight line from the mounting point until they reach the driver's body without touching any hole in the seat or any other intermediate structure"),
+  ("T.2.5.3", "The seat must be rolled or grommeted where the Belts or Harness pass through a hole in the seat"),
+  ("T.2.5.6", "The Lap Belts must attach by one of the two: a. Bolt or eyebolt through a welded tube insert or tested monocoque attachment F.7.8.9 b. Bolt to a tab or bracket, or clip to an eye ( T.2.4.3 ) on a tube frame"),
+  ("T.2.5.7", "In side view, the Lap Belt must be capable of pivoting freely by using a shouldered bolt or an eye bolt attachment"),
+  ("T.2.6.3", "The Shoulder Belts must attach by one of the four: a. Wrap around the Shoulder Harness Mounting bar b. Bolt through a welded tube insert or tested monocoque attachment F.7.8.9 c. Bolt to a well gusseted tab behind the Shoulder Harness Mounting Bar or clip to an eye ( T.2.4.3 ) loaded in tension on the Shoulder Harness Mounting bar d. Wrap around physically tested hardware attached to a monocoque"),
+  ("T.2.7.1", "The Anti-Submarine Belt of a 5 point harness must be mounted with the mounting point in line with or slightly forward of the driver’s Chest to Groin Line with an Anti-Submarine Belt Side View Angle no more than 20°"),
+  ("T.2.7.3", "Installation of all Anti-Submarine Belts must go in a straight line from the Anti-Submarine Belt Mounting Point(s) without touching any hole in the seat or any other intermediate structure until they reach: a. The release buckle for the 5 Point Harness mounting per T.2.7.1 b. The first point where the belt touches the driver’s body for the 6 Point Harness mounting per T.2.7.2"),
+  ("T.2.7.4", "The Anti Submarine Belts must attach by one of the three: a. Bolt or eyebolt through a welded tube insert or tested monocoque attachment F.7.8.9 b. Bolt to a tab or bracket, or clip to an eye ( T.2.4.3 ) on a tube frame c. Wrap around a tube meeting F.3.2.1.j that connects the Lower Side Impact tubes F.6.4.5. The belt must not be able to touch the ground."),
+  ("T.2.8.1", "A Head Restraint must be provided to limit the rearward motion of the driver’s head"),
+  ("T.2.8.2", "The Head Restraint must be vertical or near vertical in side view"),
+  ("T.2.8.3", "All material and structure of the Head Restraint must be in one or the two of: a. Rollover Protection Envelope F.1.13 b. Head Restraint Protection (if used) F.5.10"),
+  ("T.2.8.4", "Items must not: a. Attach to the material or structure of the Head Restraint b. Be 25 mm or less to the Head Restraint"),
+  ("T.2.8.5", "The Head Restraint must attach to the chassis near the top and near the bottom of the Head Restraint. The attachment and mounting must withstand a force applied at any location greater than: a. 900 N applied in a rearward direction b. 300 N applied in a lateral or vertical direction"),
+  ("T.2.8.7.a", "The Head Restraint padding must: Be an energy absorbing material that is one of the two: * Meets SFI Spec 45.2 * CONFOR CF45 (Blue) or CONFOR CF45M (Blue) FIA Technical List No 17"),
+  ("T.2.8.7.e", "The Head Restraint padding must: Be covered with a thin, flexible material that contains a ~20 mm diameter inspection hole in a surface other than the front surface"),
+  ("V.3.1.1", "The vehicle must have a fully operational suspension system with shock absorbers, front and rear, with usable minimum wheel travel of 50 mm, with a driver seated"),
+  ("V.3.1.3", "All suspension mounting points must be visible at Technical Inspection by direct view or by removing any covers"),
+  ("V.3.2.1", "The Steering Wheel must be mechanically connected to the front wheels"),
+  ("V.3.2.2", "Electrically operated steering of the front wheels is prohibited"),
+  ("V.3.2.3", "Steering systems must use a rigid mechanical linkage capable of tension and compression loads for operation"),
+  ("V.3.2.6", "The steering rack must be mechanically attached to the Chassis F.5.14"),
+  ("V.3.2.7", "Joints between all components attaching the Steering Wheel to the steering rack must be mechanical and be visible at Technical Inspection. Bonded joints without a mechanical backup are not permitted."),
+  ("V.3.2.10", "Rear wheel steering may be used. a. Rear wheel steering must incorporate mechanical stops to limit the range of angular movement of the rear wheels to a maximum of six degrees (6°) b. The team must provide the ability for the steering angle range to be verified at Technical Inspection with a driver in the vehicle c. Rear wheel steering may be electrically operated"),
+  ("V.3.3.2", "The Steering Wheel must be attached to the column with a quick disconnect"),
+  ("V.3.3.3", "The driver must be able to operate the quick disconnect while in their driving position with gloves on"),
+  ("V.3.3.4", "The Steering Wheel must have a continuous perimeter that is near circular or near oval The outer perimeter profile may have some straight sections, but no concave sections. “H”, “Figure 8”, or cutout wheels are not permitted."),
+  ("V.4.1", "Wheel Size Wheels must be 203.2 mm (8.0 inches) or more in diameter."),
+  ("V.4.2.1", "Any wheel mounting system that uses a single retaining nut must incorporate a device to retain the nut and the wheel if the nut loosens. A second nut (jam nut) does not meet this requirement"),
+  ("V.4.2.2", "Teams using modified lug bolts or custom designs must provide proof that Good Engineering Practices have been followed in their design."),
+  ("V.4.2.3", "If used, aluminum wheel nuts must be hard anodized and in pristine condition."),
+  ("V.4.3.2", "Wet Tires Any size or type of treaded or grooved tire where: * The tread pattern or grooves were molded in by the tire manufacturer, or were cut by the tire manufacturer or appointed agent. Any grooves that have been cut must have documented proof that this rule was met * There is a minimum tread depth of 2.4 mm"),
+  ("V.4.3.4", "Tire Pressure a. Tire Pressure must be in the range permitted by the manufacturer at all times b. Tire Pressure may be inspected at any time"),
+  ("V.4.3.5", "Requirements for All Tires a. Teams must not do any hand cutting, grooving or modification of the tires b. Tire warmers are not permitted c. No traction enhancers may be applied to the tires at any time onsite at the competition"),
+  ("V.3.2.9", "Spherical rod ends and spherical bearings in the steering must meet V.3.1.5 above"),
   ("T.3.1.1", "The vehicle must have a Brake System"),
   ("T.3.1.2.a", "The Brake System must: Act on all four wheels"),
   ("T.3.1.2.b", "The Brake System must: Be operated by a single control"),

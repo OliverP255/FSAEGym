@@ -38,6 +38,7 @@ import FsaeProofs.Rules.Floor
 import FsaeProofs.Rules.Lines
 import FsaeProofs.Rules.Fasteners
 import FsaeProofs.Rules.BrakeSystem
+import FsaeProofs.Rules.DriverSystems
 import FsaeProofs.Idealise
 import FsaeProofs.Verified
 

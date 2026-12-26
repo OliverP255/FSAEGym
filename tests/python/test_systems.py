@@ -11,7 +11,7 @@ import tempfile
 
 import pytest
 
-from test_layout_frame import frame, layout, panel, exhaust, with_fluids, statuses, rule, verdicts, guard   # noqa: F401
+from test_layout_frame import frame, layout, panel, exhaust, with_fluids, statuses, rule, verdicts, guard, steering_suspension   # noqa: F401
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 CHECK = os.path.join(ROOT, ".lake", "build", "bin", "systems-check")
@@ -21,15 +21,16 @@ CHECK = os.path.join(ROOT, ".lake", "build", "bin", "systems-check")
 def check():
     subprocess.run(["lake", "build", "systems-check"], cwd=ROOT, check=True, capture_output=True)
 
-    def go(lines, layout, frame, extra=None):
+    def go(lines, layout, frame, extra=None, suspension=None):
         systems = {"format": "fsae-car-systems", "formatVersion": 1, "lines": lines, **(extra or {})}
         paths = []
         try:
-            for obj in (systems, layout, frame):
+            for obj in (systems, layout, frame, *([suspension] if suspension else [])):
                 with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
                     json.dump(obj, f)
                     paths.append(f.name)
-            p = subprocess.run([CHECK, paths[0], "--layout", paths[1], "--frame", paths[2], "--json"],
+            p = subprocess.run([CHECK, paths[0], "--layout", paths[1], "--frame", paths[2], "--json",
+                                *(["--suspension", paths[3]] if suspension else [])],
                                capture_output=True, text=True, timeout=120)
             return p.returncode, (json.loads(p.stdout) if p.stdout.strip() else None), p.stderr
         finally:
@@ -470,3 +471,185 @@ def test_bad_brakes_are_rejected(check, layout, frame):
                {"front": {"wheels": ["XL"]}}):
         code, obj, err = check([], car(layout), frame, {"brakes": brakes(**kw)})
         assert code == 3 and "brakes" in err
+
+
+# ---- harness, head restraint, cockpit, steering, suspension, wheels ----
+
+HARNESS = {"points": 6, "specification": "SFI 16.1", "expiryYear": 2027, "lapAdjuster": "tiltLock", "shoulderType": "separateStraps",
+           "lapAttachment": "boltToTab", "shoulderAttachment": "wrapAroundBar", "antiSubmarineAttachment": "wrapAroundTube",
+           "antiSubmarineTube": "ASB", "antiSubmarineBeltCanTouchGround": False}
+# y +-100, z 830 to 1100, in front of the Main Hoop (x 0, top 1162.7) and 30 mm from the firewall (x -20)
+PAD = {"min": [10, -100, 830], "max": [60, 100, 1100], "role": "headRestraint"}
+RESTRAINT = {"foam": "CONFOR CF45", "lateralLoadEccentricityMm": 90, "struts": {"members": ["S_L", "S_R"]}}
+
+
+def with_tubes(frame, strut=(500, 25.4, 1.65), asb_y=235, asb_role="harnessAttachment"):
+    """Struts at x 0, y +-150, up to z 1150; and a tube across the Lower Side Impact tubes, which are at y +-235 where x is 500."""
+    f = json.loads(json.dumps(frame))
+    length, od, wall = strut
+
+    def tube(mid, role, a, b, od, wall):
+        for end, (x, y, z) in (("a", a), ("b", b)):
+            f["nodes"].append({"id": f"{mid}_{end}", "x": x, "y": y, "z": z})
+        f["members"].append({"id": mid, "role": role, "material": "steel", "section": {"shape": "round", "od": od, "wall": wall},
+                             "segments": [{"kind": "line", "from": f"{mid}_a", "to": f"{mid}_b"}], "sourceIds": []})
+    for mid, y in (("S_L", 150), ("S_R", -150)):
+        tube(mid, "structural", (0, y, 1150 - length), (0, y, 1150), od, wall)
+    tube("ASB", asb_role, (500, -asb_y, 100), (500, asb_y, 100), 25.4, 1.65)
+    return f
+
+
+def driver(check, layout, frame, rid, boxes=None, travel=None, **sections):
+    lay = car(layout)
+    lay["boxes"].update(boxes or {})
+    code, obj, err = check([], lay, frame, sections, travel)
+    assert obj is not None, err
+    vs = set(verdicts(obj, rid).values())
+    return rule(obj, rid)["status"], "no" if "no" in vs else "unknown" if "unknown" in vs else "yes"
+
+
+@pytest.mark.parametrize("rid, change, status", [
+    ("T.2.2.1", {}, "pass"),
+    ("T.2.2.1", {"points": 4}, "fail"),
+    ("T.2.2.1", {"specification": "other"}, "undetermined"),
+    ("T.2.2.2", {"labelled": True}, "needs_evidence"),
+    ("T.2.2.2", {"labelled": False}, "fail"),
+    ("T.2.2.3", {}, "pass"),
+    ("T.2.2.3", {"expiryYear": 2026}, "fail"),
+    ("T.2.2.6", {"modified": True}, "fail"),
+    ("T.2.3.1", {}, "undetermined"),                                         # the reference driver is reclined by 40 degrees
+    ("T.2.3.1", {"antiSubmarineAdjuster": "tiltLock"}, "pass"),
+    ("T.2.3.1", {"antiSubmarineSets": 2}, "pass"),
+    ("T.2.3.1", {"points": 5, "antiSubmarineAdjuster": "tiltLock"}, "fail"),
+    ("T.2.3.2", {}, "pass"),
+    ("T.2.3.2", {"lapAdjuster": "other"}, "undetermined"),
+    ("T.2.3.3", {}, "pass"),
+    ("T.2.3.3", {"shoulderType": "yType"}, "fail"),
+    ("T.2.4.5", {}, "pass"),
+    ("T.2.4.5", {"lapAttachment": "clipToEye"}, "undetermined"),
+    ("T.2.4.6", {"antiSubmarineAttachment": None}, "undetermined"),
+    ("T.2.5.2", {"touchesSeatOrStructure": True}, "fail"),
+    ("T.2.5.3", {"seatOpeningsRolled": False}, "fail"),
+    ("T.2.5.3", {"seatOpeningsRolled": True}, "needs_evidence"),
+    ("T.2.5.6", {}, "pass"),
+    ("T.2.5.6", {"lapAttachment": "wrapAroundTube"}, "fail"),
+    ("T.2.5.7", {"lapPivotsFreely": False}, "fail"),
+    ("T.2.6.3", {}, "pass"),
+    ("T.2.6.3", {"shoulderAttachment": "boltToTab"}, "undetermined"),
+    ("T.2.7.1", {}, "pass"),
+    ("T.2.7.1", {"points": 5}, "undetermined"),
+    ("T.2.7.4", {}, "needs_evidence"),
+    ("T.2.7.4", {"antiSubmarineBeltCanTouchGround": True}, "fail"),
+    ("T.2.7.4", {"antiSubmarineAttachment": "wrapAroundBar"}, "fail"),
+])
+def test_harness(check, layout, frame, rid, change, status):
+    h = {k: v for k, v in {**HARNESS, **change}.items() if v is not None}
+    assert driver(check, layout, with_tubes(frame), rid, harness=h)[0] == status
+
+
+@pytest.mark.parametrize("tube, name, verdict", [
+    ({}, "ASB", "yes"),
+    ({"asb_y": 234}, "ASB", "unknown"),                                      # stops 1 mm short of the tubes' centrelines
+    ({"asb_role": "structural"}, "ASB", "unknown"),
+    ({}, "S_L", "unknown"),
+])
+def test_tube_for_the_anti_submarine_belts(check, layout, frame, tube, name, verdict):
+    assert driver(check, layout, with_tubes(frame, **tube), "T.2.7.4", harness={**HARNESS, "antiSubmarineTube": name})[1] == verdict
+
+
+@pytest.mark.parametrize("strut, change, pad, verdict", [
+    # wall 1.65: I = 3.14 / 64 x (25.4^4 - 22.1^4) = 8717.8 mm4; 900 L / 4 x 12.7 / I = 0.32778 L MPa
+    ((549, 25.4, 1.65), {}, {}, "yes"),                                      # 179.95
+    ((550, 25.4, 1.65), {}, {}, "unknown"),                                  # 180.28
+    ((500, 10, 1), {}, {}, "no"),                                            # 1942, over 2 x 600 for two struts
+    ((500, 25.4, 1.65), {"lateralLoadEccentricityMm": 375}, {}, "yes"),      # 4/3 x 375 = 500
+    ((500, 25.4, 1.65), {"lateralLoadEccentricityMm": 376}, {}, "unknown"),
+    ((500, 25.4, 1.65), {"lateralLoadEccentricityMm": None}, {}, "unknown"),
+    ((500, 25.4, 1.65), {"struts": {"members": ["S_L"]}}, {}, "unknown"),
+    ((500, 25.4, 1.65), {"struts": {}}, {}, "unknown"),
+    ((500, 25.4, 1.65), {}, {"max": [60, 151, 1100]}, "unknown"),            # padding beyond the struts
+])
+def test_head_restraint_struts(check, layout, frame, strut, change, pad, verdict):
+    got = driver(check, layout, with_tubes(frame, strut), "T.2.8.5", {"pad": {**PAD, **pad}}, headRestraint={**RESTRAINT, **change})
+    assert got == ("fail" if verdict == "no" else "needs_evidence", verdict)
+
+
+@pytest.mark.parametrize("rid, change, boxes, verdict", [
+    ("T.2.8.1", {}, {}, "yes"),
+    ("T.2.8.2", {"nearVertical": False}, {}, "no"),
+    ("T.2.8.3", {}, {}, "yes"),
+    ("T.2.8.3", {}, {"pad": {**PAD, "min": [-50, -100, 830]}}, "unknown"),   # behind the hoop the brace is below z 1000
+    ("T.2.8.3", {}, {"pad": {**PAD, "min": [10, -250, 830]}}, "unknown"),     # outside the hoop's bend
+    ("T.2.8.4", {}, {}, "yes"),
+    ("T.2.8.4", {}, {"camera": {"min": [85, -20, 900], "max": [100, 20, 950], "role": "other"}}, "no"),        # exactly 25
+    ("T.2.8.4", {}, {"camera": {"min": [85.1, -20, 900], "max": [100, 20, 950], "role": "other"}}, "yes"),
+    ("T.2.8.4", {"itemsAttached": True}, {}, "no"),
+    ("T.2.8.7.a", {}, {}, "yes"),
+    ("T.2.8.7.a", {"foam": "other"}, {}, "unknown"),
+])
+def test_head_restraint(check, layout, frame, rid, change, boxes, verdict):
+    assert driver(check, layout, with_tubes(frame), rid, {"pad": PAD, **boxes}, headRestraint={**RESTRAINT, **change})[1] == verdict
+
+
+def springs(**kw):
+    """(200 / 2 - 15) x 9.81 = 833.85 N on a corner; 133.416 N/mm x 0.5^2 = 33.354 N/mm at the wheel: 25 mm of sag."""
+    return {"springs": [{"axle": a, "springRateNPerMm": 133.416, "preloadMm": 0, "motionRatio": 0.5, "axleMassWithDriverKg": 200,
+                         "unsprungPerCornerKg": 15, "sagMm": 99, **kw} for a in ("front", "rear")]}
+
+
+@pytest.mark.parametrize("change, verdict", [
+    ({}, "yes"),                                                             # 25 bump + min(25, 25)
+    ({"springRateNPerMm": 133.5}, "no"),                                     # 24.98 of sag: the declared 99 is not used
+    ({"preloadMm": 0.1}, "no"),                                              # 24.8
+    ({"springRateNPerMm": 100}, "yes"),
+])
+def test_usable_wheel_travel(check, layout, frame, change, verdict):
+    susp = steering_suspension()
+    for w in ("RL", "RR"):
+        susp["corners"][w] = {"wheelZStatic": 228.6, "wheelZFullBump": 253.6, "wheelZFullDroop": 203.6}
+    assert driver(check, layout, frame, "V.3.1.1", travel=susp)[1] == "unknown"
+    code, obj, err = check([], car(layout), frame, {"suspension": springs(**change)}, susp)
+    assert obj is not None, err
+    assert set(verdicts(obj, "V.3.1.1").values()) == {verdict}
+
+
+@pytest.mark.parametrize("rid, sections, status", [
+    ("T.1.3.4", {"cockpit": {"movingPartsShielded": {"shieldsRemovable": False}}}, "fail"),
+    ("T.1.4.1", {"cockpit": {"accelerator": {"returnsToZero": True, "positiveStop": True}}}, "needs_evidence"),
+    ("T.1.4.1", {"cockpit": {"accelerator": {"returnsToZero": True, "positiveStop": False}}}, "fail"),
+    ("T.1.4.2", {"cockpit": {"accelerator": {"jammableMechanismCovered": False}}}, "fail"),
+    ("V.3.1.3", {"suspension": {"mountingPointsVisible": False, "coversRemovable": False}}, "fail"),
+    ("V.3.1.3", {"suspension": {"mountingPointsVisible": False, "coversRemovable": True}}, "needs_evidence"),
+    ("V.3.2.1", {"steering": {"actuation": "mechanical"}}, "needs_evidence"),
+    ("V.3.2.1", {"steering": {"actuation": "other"}}, "fail"),
+    ("V.3.2.2", {"steering": {"electricallyOperated": True}}, "fail"),
+    ("V.3.2.3", {"steering": {"rigidLinkage": False}}, "fail"),
+    ("V.3.2.7", {"steering": {"bondedJoints": True}}, "fail"),
+    ("V.3.2.10", {"steering": {"rearWheelSteering": False}}, "pass"),
+    ("V.3.2.10", {"steering": {"rearWheelSteering": True}}, "undetermined"),
+    ("V.3.3.2", {"steering": {"wheel": {"quickDisconnect": False}}}, "fail"),
+    ("V.3.3.4", {"steering": {"wheel": {"perimeter": "nearRound", "concaveSections": True}}}, "fail"),
+    ("V.4.1", {"wheels": {"rimDiameterMm": 203.2}}, "pass"),
+    ("V.4.1", {"wheels": {"rimDiameterMm": 203.1}}, "fail"),
+    ("V.4.2.1", {"wheels": {"lugsPerWheel": 4}}, "pass"),
+    ("V.4.2.1", {"wheels": {"lugsPerWheel": 1}}, "undetermined"),
+    ("V.4.2.2", {"wheels": {"customLugBolts": True}}, "undetermined"),
+    ("V.4.2.3", {"wheels": {"lugNutMaterial": "aluminum"}}, "undetermined"),
+    ("V.4.3.2", {"tyres": {"wet": None}}, "pass"),
+    ("V.4.3.2", {"tyres": {}}, "undetermined"),
+    ("V.4.3.2", {"tyres": {"wet": {"treadDepthMm": 2.3}}}, "fail"),
+    ("V.4.3.4", {"tyres": {"pressureKPa": 83, "pressureMinKPa": 70, "pressureMaxKPa": 83}}, "pass"),
+    ("V.4.3.4", {"tyres": {"pressureKPa": 83, "pressureMinKPa": 84}}, "fail"),
+    ("V.4.3.4", {"tyres": {"pressureKPa": 83}}, "undetermined"),
+    ("V.4.3.5", {"tyres": {"warmers": True}}, "fail"),
+])
+def test_declared_systems(check, layout, frame, rid, sections, status):
+    assert driver(check, layout, frame, rid, **sections)[0] == status
+
+
+def test_bad_driver_sections_are_rejected(check, layout, frame):
+    twice = {"springs": springs()["springs"][:1] * 2}
+    for bad in ({"harness": {"specification": "SFI 99"}}, {"suspension": twice}, {"suspension": springs(motionRatio=0)},
+                {"steering": {"wheel": {"quickDisconnect": "yes"}}}):
+        code, obj, err = check([], car(layout), frame, bad)
+        assert code == 3 and next(iter(bad)) in err

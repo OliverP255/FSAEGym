@@ -1,6 +1,6 @@
 # Car systems: `systems.json` and `systems-check`
 
-`systems.json` holds what a box cannot: the route and specification of every line, hose, cable and wiring loom, and the car's fasteners, brackets, links and brakes. `systems-check` reads it together with the layout and the frame.
+`systems.json` holds what a box cannot: the route and specification of every line, hose, cable and wiring loom, and the car's fasteners, brackets, links, brakes, harness, steering, springs and wheels. `systems-check` reads it together with the layout and the frame.
 
 ```bash
 lake exe systems-check examples/car-systems/systems.json \
@@ -55,7 +55,7 @@ Every row of `fasteners[]` is a group of equal fasteners and is taken as critica
 | `attachment` | `welded`, `bolted`, `other`; bolted brackets need `boltCount` |
 | `beltsPerBracket`, `yieldWeldedMPa`, `ultimateWeldedMPa`, `weldedBothSides` (optional) | read for harness brackets |
 
-`links[]` are read for `id`, `system` (a use), `from`, `to` and `ends[]`: `joint` (`rodEnd`, `sphericalBearing`, `clevis`, `welded`, `other`), `mounting` (`doubleShear`, `singleShear`, `other`), `jamNut`, `captureOdMm`, `housingIdMm`. Two sections are read in part: `harness` (`lapAttachment`, `shoulderAttachment`, `antiSubmarineAttachment`: `boltToTab`, `boltThroughInsert`, `clipToEye`, `wrapAroundBar`, `wrapAroundTube`, `other`) and `frameDetails` (`boltedPrimaryJoints`, a number).
+`links[]` are read for `id`, `system` (a use), `from`, `to` and `ends[]`: `joint` (`rodEnd`, `sphericalBearing`, `clevis`, `welded`, `other`), `mounting` (`doubleShear`, `singleShear`, `other`), `jamNut`, `captureOdMm`, `housingIdMm`. `harness` holds `lapAttachment`, `shoulderAttachment` and `antiSubmarineAttachment` (`boltToTab`, `boltThroughInsert`, `clipToEye`, `wrapAroundBar`, `wrapAroundTube`, `other`); of `frameDetails`, `boltedPrimaryJoints` (a number) is read.
 
 ### Brakes
 
@@ -73,6 +73,20 @@ Every row of `fasteners[]` is a group of equal fasteners and is taken as critica
 | `light` (optional) | `colour`, `background` (`red`, `black`, `other`), `shape` (`rectangular`, `triangular`, `round`, `other`), `shiningAreaCm2`, `widthMm`, `heightMm`, `ledSpacingMm`, `diffuser`, `ledRows` |
 
 T.3.1.2.c is recomputed from these. With all four tyres at the friction limit μ, the front axle carries the static load plus μ h / L of the weight; a wheel locks when its caliper torque reaches μ × its load × the tyre's radius. `lockLoad_sum` in `FsaeProofs/Rules/BrakeSystem.lean` proves that the four loads add up to the weight.
+
+### Driver equipment, steering, suspension, wheels
+
+Every key is optional; a missing one leaves its rule undetermined. Other keys in these sections are accepted and not read.
+
+| section | keys read |
+|---|---|
+| `harness` | `points`, `specification` (`SFI 16.1`, `SFI 16.5`, `FIA 8853/2016`, `other`), `labelled`, `expiryYear`, `modified`, `lapAdjuster` and `antiSubmarineAdjuster` (`tiltLock`, `other`), `antiSubmarineSets`, `shoulderType` (`separateStraps`, `hType`, `yType`, `other`), `lapPivotsFreely`, `antiSubmarineTube` (a frame member's id), `antiSubmarineBeltCanTouchGround`, `touchesSeatOrStructure`, `seatOpeningsRolled` |
+| `headRestraint` | `foam` (`CONFOR CF45`, `CONFOR CF45M`, `SFI 45.2`, `other`), `nearVertical`, `itemsAttached`, `lateralLoadEccentricityMm`, `struts.members` (frame members' ids; their length and size come from the frame) |
+| `steering` | `actuation` (`mechanical`, `other`), `electricallyOperated`, `rigidLinkage`, `bondedJoints`, `jointsVisible`, `rearWheelSteering`, `wheel`: `quickDisconnect`, `operableWithGloves`, `perimeter` (`nearRound`, `nearOval`, `other`), `concaveSections`, `continuousPerimeter` |
+| `suspension` | `mountingPointsVisible`, `coversRemovable`, `springs[]`, one per axle: `axle` (`front`, `rear`), `springRateNPerMm`, `preloadMm`, `motionRatio` (damper travel per wheel travel), `axleMassWithDriverKg`, `unsprungPerCornerKg`. A `sagMm` is ignored: the check works it out |
+| `wheels` | `rimDiameterMm`, `lugsPerWheel`, `lugNutMaterial` (`steel`, `aluminum`, `titanium`, `other`), `customLugBolts` |
+| `tyres` | `wet` (`null` for no wet set, or `{"treadDepthMm": …}`), `dry.modified`, `warmers`, `tractionEnhancers`, `pressureKPa`, `pressureMinKPa`, `pressureMaxKPa` (the maker's range) |
+| `cockpit` | `accelerator`: `returnsToZero`, `positiveStop`, `jammableMechanismCovered`; `movingPartsShielded.shieldsRemovable` |
 
 ## Geometry
 

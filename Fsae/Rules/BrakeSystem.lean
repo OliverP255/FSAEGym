@@ -207,7 +207,4 @@ def brakeSpecChecks : List CheckEntry := [
   L_T_3_1_1, L_T_3_1_2_a, L_T_3_1_2_b, L_T_3_1_2_c, L_T_3_1_3, L_T_3_1_4, L_T_3_1_6, L_T_3_2_1, L_T_3_2_2, L_T_3_2_3,
   L_T_3_3_1, L_T_3_4_1, L_T_3_4_2_a, L_T_3_4_2_b, L_T_3_4_3, L_T_3_4_4]
 
-/-- Every check `systems-check` runs. Each has a proof (`FsaeProofs/Verified.lean`, `systems_checks_verified`). -/
-def systemsChecks : List CheckEntry := lineChecks ++ fastenerChecks ++ brakeSpecChecks
-
 end Fsae

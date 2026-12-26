@@ -20,6 +20,7 @@ import FsaeProofs.Rules.Floor
 import FsaeProofs.Rules.Lines
 import FsaeProofs.Rules.Fasteners
 import FsaeProofs.Rules.BrakeSystem
+import FsaeProofs.Rules.DriverSystems
 import FsaeProofs.Idealise
 
 /-!
@@ -372,7 +373,61 @@ def systemsVerified : List VerifiedRule := [
   ⟨L_T_3_4_2_a, L_T_3_4_2_a.Spec, L_T_3_4_2_a.decides⟩,
   ⟨L_T_3_4_2_b, L_T_3_4_2_b.Spec, L_T_3_4_2_b.decides⟩,
   ⟨L_T_3_4_3, L_T_3_4_3.Spec, L_T_3_4_3.decides⟩,
-  ⟨L_T_3_4_4, L_T_3_4_4.Spec, L_T_3_4_4.decides⟩
+  ⟨L_T_3_4_4, L_T_3_4_4.Spec, L_T_3_4_4.decides⟩,
+  ⟨L_T_1_3_1, L_T_1_3_1.Spec, L_T_1_3_1.decides⟩,
+  ⟨L_T_1_3_2, L_T_1_3_2.Spec, L_T_1_3_2.decides⟩,
+  ⟨L_T_1_3_3, L_T_1_3_3.Spec, L_T_1_3_3.decides⟩,
+  ⟨L_T_1_3_4, L_T_1_3_4.Spec, L_T_1_3_4.decides⟩,
+  ⟨L_T_1_4_1, L_T_1_4_1.Spec, L_T_1_4_1.decides⟩,
+  ⟨L_T_1_4_2, L_T_1_4_2.Spec, L_T_1_4_2.decides⟩,
+  ⟨L_T_1_4_3, L_T_1_4_3.Spec, L_T_1_4_3.decides⟩,
+  ⟨L_T_2_2_1, L_T_2_2_1.Spec, L_T_2_2_1.decides⟩,
+  ⟨L_T_2_2_2, L_T_2_2_2.Spec, L_T_2_2_2.decides⟩,
+  ⟨L_T_2_2_3, L_T_2_2_3.Spec, L_T_2_2_3.decides⟩,
+  ⟨L_T_2_2_4, L_T_2_2_4.Spec, L_T_2_2_4.decides⟩,
+  ⟨L_T_2_2_5, L_T_2_2_5.Spec, L_T_2_2_5.decides⟩,
+  ⟨L_T_2_2_6, L_T_2_2_6.Spec, L_T_2_2_6.decides⟩,
+  ⟨L_T_2_3_1, L_T_2_3_1.Spec, L_T_2_3_1.decides⟩,
+  ⟨L_T_2_3_2, L_T_2_3_2.Spec, L_T_2_3_2.decides⟩,
+  ⟨L_T_2_3_3, L_T_2_3_3.Spec, L_T_2_3_3.decides⟩,
+  ⟨L_T_2_4_2, L_T_2_4_2.Spec, L_T_2_4_2.decides⟩,
+  ⟨L_T_2_4_5, L_T_2_4_5.Spec, L_T_2_4_5.decides⟩,
+  ⟨L_T_2_4_6, L_T_2_4_6.Spec, L_T_2_4_6.decides⟩,
+  ⟨L_T_2_5_1, L_T_2_5_1.Spec, L_T_2_5_1.decides⟩,
+  ⟨L_T_2_5_2, L_T_2_5_2.Spec, L_T_2_5_2.decides⟩,
+  ⟨L_T_2_5_3, L_T_2_5_3.Spec, L_T_2_5_3.decides⟩,
+  ⟨L_T_2_5_6, L_T_2_5_6.Spec, L_T_2_5_6.decides⟩,
+  ⟨L_T_2_5_7, L_T_2_5_7.Spec, L_T_2_5_7.decides⟩,
+  ⟨L_T_2_6_3, L_T_2_6_3.Spec, L_T_2_6_3.decides⟩,
+  ⟨L_T_2_7_1, L_T_2_7_1.Spec, L_T_2_7_1.decides⟩,
+  ⟨L_T_2_7_3, L_T_2_7_3.Spec, L_T_2_7_3.decides⟩,
+  ⟨L_T_2_7_4, L_T_2_7_4.Spec, L_T_2_7_4.decides⟩,
+  ⟨L_T_2_8_1, L_T_2_8_1.Spec, L_T_2_8_1.decides⟩,
+  ⟨L_T_2_8_2, L_T_2_8_2.Spec, L_T_2_8_2.decides⟩,
+  ⟨L_T_2_8_3, L_T_2_8_3.Spec, L_T_2_8_3.decides⟩,
+  ⟨L_T_2_8_4, L_T_2_8_4.Spec, L_T_2_8_4.decides⟩,
+  ⟨L_T_2_8_5, L_T_2_8_5.Spec, L_T_2_8_5.decides⟩,
+  ⟨L_T_2_8_7_a, L_T_2_8_7_a.Spec, L_T_2_8_7_a.decides⟩,
+  ⟨L_T_2_8_7_e, L_T_2_8_7_e.Spec, L_T_2_8_7_e.decides⟩,
+  ⟨L_V_3_1_1, L_V_3_1_1.Spec, L_V_3_1_1.decides⟩,
+  ⟨L_V_3_1_3, L_V_3_1_3.Spec, L_V_3_1_3.decides⟩,
+  ⟨L_V_3_2_1, L_V_3_2_1.Spec, L_V_3_2_1.decides⟩,
+  ⟨L_V_3_2_2, L_V_3_2_2.Spec, L_V_3_2_2.decides⟩,
+  ⟨L_V_3_2_3, L_V_3_2_3.Spec, L_V_3_2_3.decides⟩,
+  ⟨L_V_3_2_6, L_V_3_2_6.Spec, L_V_3_2_6.decides⟩,
+  ⟨L_V_3_2_7, L_V_3_2_7.Spec, L_V_3_2_7.decides⟩,
+  ⟨L_V_3_2_9, L_V_3_2_9.Spec, L_V_3_2_9.decides⟩,
+  ⟨L_V_3_2_10, L_V_3_2_10.Spec, L_V_3_2_10.decides⟩,
+  ⟨L_V_3_3_2, L_V_3_3_2.Spec, L_V_3_3_2.decides⟩,
+  ⟨L_V_3_3_3, L_V_3_3_3.Spec, L_V_3_3_3.decides⟩,
+  ⟨L_V_3_3_4, L_V_3_3_4.Spec, L_V_3_3_4.decides⟩,
+  ⟨L_V_4_1, L_V_4_1.Spec, L_V_4_1.decides⟩,
+  ⟨L_V_4_2_1, L_V_4_2_1.Spec, L_V_4_2_1.decides⟩,
+  ⟨L_V_4_2_2, L_V_4_2_2.Spec, L_V_4_2_2.decides⟩,
+  ⟨L_V_4_2_3, L_V_4_2_3.Spec, L_V_4_2_3.decides⟩,
+  ⟨L_V_4_3_2, L_V_4_3_2.Spec, L_V_4_3_2.decides⟩,
+  ⟨L_V_4_3_4, L_V_4_3_4.Spec, L_V_4_3_4.decides⟩,
+  ⟨L_V_4_3_5, L_V_4_3_5.Spec, L_V_4_3_5.decides⟩
 ]
 
 /-- The checks `systems-check` runs are exactly these proved ones, in order. -/

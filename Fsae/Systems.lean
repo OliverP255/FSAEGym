@@ -230,6 +230,117 @@ structure BrakeSpec where
   light : Option BrakeLight := none
   deriving DecidableEq, Repr, Inhabited
 
+/-! ## Driver equipment, steering, suspension and wheels
+
+Every field is optional: a missing one leaves its rule undetermined. -/
+
+inductive HarnessStandard where
+  | sfi16_1 | sfi16_5 | fia8853_2016 | other
+  deriving DecidableEq, Repr, Inhabited
+inductive BeltAdjuster where
+  | tiltLock | other
+  deriving DecidableEq, Repr, Inhabited
+inductive ShoulderType where
+  | separateStraps | hType | yType | other
+  deriving DecidableEq, Repr, Inhabited
+
+structure HarnessSpec where
+  points : Option Rat := none
+  standard : Option HarnessStandard := none
+  labelled : Option Bool := none
+  expiryYear : Option Rat := none
+  modified : Option Bool := none
+  lapAdjuster : Option BeltAdjuster := none
+  antiSubmarineAdjuster : Option BeltAdjuster := none
+  antiSubmarineSets : Option Rat := none
+  shoulderType : Option ShoulderType := none
+  lapPivotsFreely : Option Bool := none
+  /-- The frame member the anti-submarine belts wrap around. -/
+  antiSubmarineTube : Option String := none
+  beltCanTouchGround : Option Bool := none
+  touchesSeatOrStructure : Option Bool := none
+  seatOpeningsRolled : Option Bool := none
+  deriving DecidableEq, Repr, Inhabited
+
+inductive RestraintFoam where
+  | sfi45_2 | conforCF45 | conforCF45M | other
+  deriving DecidableEq, Repr, Inhabited
+
+structure HeadRestraintSpec where
+  foam : Option RestraintFoam := none
+  nearVertical : Option Bool := none
+  itemsAttached : Option Bool := none
+  /-- The frame members that carry the Head Restraint. -/
+  strutMembers : List String := []
+  /-- Distance from the struts to the front face of the padding, mm. -/
+  eccentricityMm : Option Rat := none
+  deriving DecidableEq, Repr, Inhabited
+
+inductive SteeringActuation where
+  | mechanical | other
+  deriving DecidableEq, Repr, Inhabited
+inductive RimShape where
+  | nearRound | nearOval | other
+  deriving DecidableEq, Repr, Inhabited
+
+structure SteeringSpec where
+  actuation : Option SteeringActuation := none
+  electric : Option Bool := none
+  rigidLinkage : Option Bool := none
+  bondedJoints : Option Bool := none
+  jointsVisible : Option Bool := none
+  rearWheelSteering : Option Bool := none
+  quickDisconnect : Option Bool := none
+  gloves : Option Bool := none
+  rimShape : Option RimShape := none
+  concave : Option Bool := none
+  continuous : Option Bool := none
+  deriving DecidableEq, Repr, Inhabited
+
+/-- The springs of one axle. Masses are of the car with its driver. -/
+structure AxleSpring where
+  front : Bool
+  rateNPerMm : Rat
+  preloadMm : Rat
+  /-- Damper travel per wheel travel. -/
+  motionRatio : Rat
+  axleMassKg : Rat
+  unsprungPerCornerKg : Rat
+  deriving DecidableEq, Repr, Inhabited
+
+inductive NutMaterial where
+  | steel | aluminum | titanium | other
+  deriving DecidableEq, Repr, Inhabited
+
+structure WheelSpec where
+  rimDiameterMm : Option Rat := none
+  lugsPerWheel : Option Rat := none
+  nutMaterial : Option NutMaterial := none
+  customLugBolts : Option Bool := none
+  deriving DecidableEq, Repr, Inhabited
+
+/-- The wet set: declared as none, or with a tread depth. -/
+inductive WetTyres where
+  | noSet | set (treadDepthMm : Option Rat)
+  deriving DecidableEq, Repr, Inhabited
+
+structure TyreSpec where
+  wet : Option WetTyres := none
+  modified : Option Bool := none
+  warmers : Option Bool := none
+  enhancers : Option Bool := none
+  pressureKPa : Option Rat := none
+  pressureMinKPa : Option Rat := none
+  pressureMaxKPa : Option Rat := none
+  deriving DecidableEq, Repr, Inhabited
+
+structure CockpitSpec where
+  pedalReturns : Option Bool := none
+  pedalStop : Option Bool := none
+  mechanismCovered : Option Bool := none
+  shieldsRemovable : Option Bool := none
+  deriving DecidableEq, Repr, Inhabited
+
 structure Systems where
   lines : List SystemLine := []
   fasteners : List Fastener := []
@@ -241,6 +352,15 @@ structure Systems where
   /-- Bolted joints in the Primary Structure. -/
   boltedPrimaryJoints : Option Rat := none
   brakes : Option BrakeSpec := none
+  harness : HarnessSpec := {}
+  headRestraint : HeadRestraintSpec := {}
+  steering : SteeringSpec := {}
+  springs : List AxleSpring := []
+  mountingPointsVisible : Option Bool := none
+  coversRemovable : Option Bool := none
+  wheelSpec : WheelSpec := {}
+  tyres : TyreSpec := {}
+  cockpit : CockpitSpec := {}
   deriving DecidableEq, Repr, Inhabited
 
 end Fsae
