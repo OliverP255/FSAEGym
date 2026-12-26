@@ -188,6 +188,8 @@ inductive PartRole where
   | exhaust
   /-- The rear Jacking Point (VE.2.1): the envelope of its frame tube, used to find that tube. -/
   | jackingPoint
+  /-- A Floor Closeout panel under the driver compartment (T.1.7). -/
+  | floorCloseout
   /-- The steering column (T.1.1.4.a: may be removed for the T.1.1 template). -/
   | steeringColumn
   /-- The steering rack (V.3.2.6). -/

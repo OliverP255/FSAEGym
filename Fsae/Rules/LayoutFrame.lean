@@ -477,13 +477,17 @@ def firewallBlocks (d : Design) (driver haz : Part) : Tri :=
     let walls := partsWith d .firewall
     if walls.any fun w => yzCovers w overlap && xBlocks w driver haz then .yes else .unknown
 
+/-- The bottom of the driver compartment: the lowest floor panel's top, or the seat's underside if that is lower. -/
+def compartmentFloor (d : Design) (seat : Part) : Rat :=
+  (partsWith d .floorCloseout).foldl (fun z f => min z f.max.z) seat.min.z
+
 def driverRegion (d : Design) : Option Part := do
   let seats := partsWith d .seat
   let seat ← seats.head?
   let tmpl ← d.driverTemplate
   let helmetBottom := tmpl.head.z - 150 + 100
   some { name := "driver region", role := .other,
-         min := seat.min, max := ⟨seat.max.x, seat.max.y, helmetBottom⟩ }
+         min := ⟨seat.min.x, seat.min.y, compartmentFloor d seat⟩, max := ⟨seat.max.x, seat.max.y, helmetBottom⟩ }
 
 def firewallTri (d : Design) : Tri :=
   match driverRegion d with
@@ -496,8 +500,9 @@ def firewallTri (d : Design) : Tri :=
 def T_1_8 : CheckEntry where
   id := "T.1.8"
   statement := "for each hazardous part (engine, fuel system, coolant), every fore-aft line of sight from " ++
-    "the driver region (seat box up to 100 mm above the helmet bottom) to the part passes through a firewall " ++
-    "panel's box (one panel covering their yz overlap; only passes are claimed)"
+    "the driver region (seat box, from the floor closeout's top up to 100 mm above the helmet bottom) to the part passes through a firewall " ++
+    "panel's box (one panel covering their yz overlap; only passes are claimed). Oblique lines of sight, past a " ++
+    "panel's edges or to a part beside the driver region, need evidence"
   decide d :=
     if (partsWith d .firewall).isEmpty then .unknown
     else (firewallTri d).onlyYes
@@ -514,7 +519,8 @@ def T_1_8 : CheckEntry where
       else hazParts.map fun h =>
         let v := firewallBlocks d dr h
         { subject := h.name, verdict := v.onlyYes,
-          detail := if v == .yes then s!"a firewall panel blocks line-of-sight to {h.name}"
+          detail := if !yzOverlaps dr h then s!"no fore-aft line joins the driver region and {h.name}; oblique lines need evidence"
+            else if v == .yes then s!"a firewall panel blocks every fore-aft line of sight to {h.name}"
             else s!"no single firewall panel covers the full yz overlap between the driver and {h.name}; " ++
               "this may still pass with multiple panels or non-axis-aligned blocking" }
 

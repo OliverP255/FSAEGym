@@ -106,8 +106,8 @@ def test_layout_and_frame_pass(base):
     s = statuses(obj)
     assert obj["scope"] == "the car layout and frame" and code == 1    # T.5.5.4, below
     assert {k: s[k] for k in FRAME_RULES} == {k: "pass" for k in FRAME_RULES}
-    # the reference layout has no firewall, head restraint, chain or wheel-travel data: those wait for it
-    no_data = {"T.1.8", "T.2.8", "V.3.1.1",
+    # the reference layout has no floor, head restraint, chain or wheel-travel data: those wait for it
+    no_data = {"T.1.7.2", "T.1.7.3", "T.2.8", "V.3.1.1",
                "T.5.2.2.a", "T.5.2.2.b", "T.5.2.7.b", "T.5.2.7.c",
                "T.2.5.4.a", "T.2.5.5", "T.2.6.2", "T.2.6.3.a", "T.2.7.2.a", "T.2.4.1",   # no harness anchors
                "T.3.1.3", "T.3.1.4", "T.2.6.1",
@@ -953,3 +953,94 @@ def test_components_below_the_chain(run, layout, frame, boxes, points, listed):
     found = [f["subject"] for rr in r["readings"] for f in rr["findings"] if f["verdict"] == "unknown"]
     assert r["status"] == "needs_evidence" and found == [f"{n} below g" for n in listed]
     assert r["readings"][0]["verdict"] == ("unknown" if listed else "yes")
+
+
+# ---------------------------------------------------------------- floor closeout (T.1.7) and firewall sealing (T.1.8)
+# Reference frame: side edges y -272.7..272.7; plate rear face x 1512.7; pedal box x 1200..1450, |y| <= 150, z from
+# 100; seat x 230..700, |y| <= 200, z from 113. The fluids layout's firewall is x -21..-20, |y| <= 290, z from 75.
+
+FLOOR = ("T.1.7.2", "T.1.7.3", "T.1.7.4", "T.1.8", "T.1.8.6.a", "T.1.6.3")
+FLOOR_OK = {"T.1.7.2": "pass", "T.1.7.3": "pass", "T.1.7.4": "needs_evidence", "T.1.8": "needs_evidence",
+            "T.1.8.6.a": "needs_evidence", "T.1.6.3": "needs_evidence"}
+
+
+def panel(lo=(-21, -272.7, 73.8), hi=(1512.7, 272.7, 75), **kw):
+    b = {"min": list(lo), "max": list(hi), "role": "floorCloseout", "material": "aluminum", "construction": "solid"}
+    b.update(kw)
+    return {k: v for k, v in b.items() if v is not None}
+
+
+def rear(x, **kw):
+    return panel(hi=(x, 272.7, 75), **kw)
+
+
+def front(x, **kw):
+    return panel(lo=(x, -272.7, 73.8), **kw)
+
+
+def floor(run, layout, frame, boxes):
+    code, obj, err = run(with_fluids(layout, boxes=boxes), frame)
+    assert obj is not None, err
+    return obj
+
+
+def verdicts(obj, rid):
+    return {f["subject"]: f["verdict"] for rr in rule(obj, rid)["readings"] for f in rr["findings"]}
+
+
+SHORT_WALL = {"min": [-21, -290, 100], "max": [-20, 290, 850], "role": "firewall"}
+
+
+@pytest.mark.parametrize("boxes, expect", [
+    ({"f": panel()}, {}),
+    ({"r": rear(800), "f": front(800)}, {}),                                       # shared edge
+    ({"r": rear(800), "f": front(803)}, {"T.1.7.2": "undetermined"}),              # 3 mm gap, allowed by T.1.7.4
+    ({"r": rear(800), "f": front(803.1)}, {"T.1.7.2": "fail", "T.1.7.4": "fail"}),
+    ({"f": panel(hi=(1512.6, 272.7, 75))}, {"T.1.7.2": "undetermined"}),           # ahead of the pedals
+    ({"f": panel(hi=(1440, 272.7, 75))}, {"T.1.7.2": "fail"}),                     # a hole under the pedals
+    ({"f": panel(lo=(-20.9, -272.7, 73.8))}, {"T.1.7.2": "undetermined"}),         # 0.1 mm short of the rear face
+    ({"f": panel(lo=(0, -272.7, 73.8))}, {"T.1.7.2": "undetermined"}),             # meets no firewall
+    ({"f": panel(hi=(1512.7, 272.6, 75))}, {"T.1.7.2": "undetermined"}),           # 0.1 mm short of the tubes' side
+    ({"l": panel(lo=(-21, 10, 73.8)), "r": panel(hi=(1512.7, -10, 75))},           # a 20 mm slot along the car
+     {"T.1.7.2": "fail", "T.1.7.4": "fail"}),
+    ({"f": panel(hi=(1512.7, 272.7, 100.1))}, {"T.1.7.2": "undetermined"}),        # reaches above the pedals' underside
+    ({"f": panel(construction="other")}, {"T.1.7.3": "fail"}),
+    ({"f": panel(construction=None)}, {"T.1.7.3": "undetermined"}),
+    ({"f": panel(material="steel")}, {}),
+    ({"f": panel(material="composite")}, {"T.1.7.3": "undetermined"}),
+    ({"f": panel(material=None)}, {"T.1.7.3": "undetermined"}),
+    ({"f": panel(), "firewall": SHORT_WALL}, {"T.1.7.2": "undetermined"}),         # a 25 mm slot under the firewall
+    # headers over a floor that runs behind the firewall: 24 and 25 mm above it
+    ({"f": panel(lo=(-100, -272.7, 73.8)), "h": exhaust([-90, -50, 99], [-50, 50, 300], "header")}, {"T.1.6.3": "fail"}),
+    ({"f": panel(lo=(-100, -272.7, 73.8)), "h": exhaust([-90, -50, 100], [-50, 50, 300], "header")}, {}),
+    ({}, {"T.1.7.2": "undetermined", "T.1.7.3": "undetermined"}),
+])
+def test_floor(run, layout, frame, boxes, expect):
+    s = statuses(floor(run, layout, frame, boxes))
+    want = dict(FLOOR_OK)
+    want.update(expect)
+    assert {k: s[k] for k in FLOOR} == want
+    assert all(s[k] == "needs_evidence" for k in ("T.1.7.1", "T.1.8.1", "T.1.8.3.a", "T.1.8.3.b", "T.1.8.4.a",
+                                                  "T.1.8.4.b", "T.1.8.6.b", "T.1.8.6.c", "T.1.8.6.d", "T.1.8.6.e"))
+
+
+def test_slot_under_the_firewall_is_listed(run, layout, frame):
+    obj = floor(run, layout, frame, {"f": panel()})
+    assert verdicts(obj, "T.1.8.6.a") == {"firewall": "yes"}
+    obj = floor(run, layout, frame, {"f": panel(), "firewall": SHORT_WALL})
+    assert verdicts(obj, "T.1.8.6.a") == {"firewall": "unknown"}
+    detail = rule(obj, "T.1.8.6.a")["readings"][0]["findings"][0]["detail"]
+    assert "open slot of 25.000 mm" in detail
+
+
+def test_the_driver_compartment_reaches_the_floor(run, layout, frame):
+    """The engine starts at z 90: with a floor at z 75 the firewall must come down to the engine's underside."""
+    wall = dict(SHORT_WALL, min=[-21, -290, 91])
+    assert verdicts(floor(run, layout, frame, {"firewall": wall}), "T.1.8")["engine"] == "yes"
+    assert verdicts(floor(run, layout, frame, {"firewall": wall, "f": panel()}), "T.1.8")["engine"] == "unknown"
+
+
+def test_a_part_beside_the_driver_is_not_reported_blocked(run, layout, frame):
+    obj = floor(run, layout, frame, {"f": panel()})
+    d = {f["subject"]: f["detail"] for rr in rule(obj, "T.1.8")["readings"] for f in rr["findings"]}
+    assert "no fore-aft line" in d["radiator"] and "blocks" in d["engine"]

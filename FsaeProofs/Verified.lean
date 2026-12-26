@@ -16,6 +16,7 @@ import FsaeProofs.Rules.Shutdown
 import FsaeProofs.Rules.Fluids
 import FsaeProofs.Rules.Exhaust
 import FsaeProofs.Rules.Drivetrain
+import FsaeProofs.Rules.Floor
 import FsaeProofs.Idealise
 
 /-!
@@ -278,7 +279,21 @@ def layoutFrameExtra : List VerifiedRule := [
   ⟨IC_2_3_3_a, IC_2_3_3_a.Spec, IC_2_3_3_a.decides⟩,
   ⟨IC_2_3_3_b, IC_2_3_3_b.Spec, IC_2_3_3_b.decides⟩,
   ⟨IC_5_3_1_a, IC_5_3_1_a.Spec, IC_5_3_1_a.decides⟩,
-  ⟨IC_5_3_1_b, IC_5_3_1_b.Spec, IC_5_3_1_b.decides⟩
+  ⟨IC_5_3_1_b, IC_5_3_1_b.Spec, IC_5_3_1_b.decides⟩,
+  ⟨T_1_7_1, T_1_7_1.Spec, T_1_7_1.decides⟩,
+  ⟨T_1_7_2, T_1_7_2.Spec, T_1_7_2.decides⟩,
+  ⟨T_1_7_3, T_1_7_3.Spec, T_1_7_3.decides⟩,
+  ⟨T_1_7_4, T_1_7_4.Spec, T_1_7_4.decides⟩,
+  ⟨T_1_8_1, T_1_8_1.Spec, T_1_8_1.decides⟩,
+  ⟨T_1_8_3_a, T_1_8_3_a.Spec, T_1_8_3_a.decides⟩,
+  ⟨T_1_8_3_b, T_1_8_3_b.Spec, T_1_8_3_b.decides⟩,
+  ⟨T_1_8_4_a, T_1_8_4_a.Spec, T_1_8_4_a.decides⟩,
+  ⟨T_1_8_4_b, T_1_8_4_b.Spec, T_1_8_4_b.decides⟩,
+  ⟨T_1_8_6_a, T_1_8_6_a.Spec, T_1_8_6_a.decides⟩,
+  ⟨T_1_8_6_b, T_1_8_6_b.Spec, T_1_8_6_b.decides⟩,
+  ⟨T_1_8_6_c, T_1_8_6_c.Spec, T_1_8_6_c.decides⟩,
+  ⟨T_1_8_6_d, T_1_8_6_d.Spec, T_1_8_6_d.decides⟩,
+  ⟨T_1_8_6_e, T_1_8_6_e.Spec, T_1_8_6_e.decides⟩
 ]
 
 def layoutFrameVerified : List VerifiedRule := layoutVerified ++ layoutFrameExtra

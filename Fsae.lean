@@ -37,6 +37,7 @@ import Fsae.Rules.Shutdown
 import Fsae.Rules.Fluids
 import Fsae.Rules.Exhaust
 import Fsae.Rules.Drivetrain
+import Fsae.Rules.Floor
 
 /-!
 # Fsae: the checker

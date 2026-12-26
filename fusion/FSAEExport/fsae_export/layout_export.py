@@ -34,6 +34,7 @@ Vec = Tuple[float, float, float]
 BOX_ROLES = ("antiIntrusionPlate", "impactAttenuator", "pedalBox", "nonCrushable", "seat", "lowVoltageBattery",
              "control", "airIntake", "fuelSystem", "firewall", "chainGuard", "headRestraint",
              "engine", "coolant", "brakeMasterCylinder", "brakeReservoir", "bodywork", "aeroDevice", "catchCan", "exhaust", "jackingPoint",
+             "floorCloseout",
              "steeringColumn", "steeringRack", "other")
 POINT_ROLES = ("brakeLight", "primaryMasterSwitch", "control", "lapBeltAnchor", "shoulderBeltAnchor",
                "antiSubmarineBeltAnchor", "groin", "exhaustOutlet", "steeringWheel", "brakeOverTravelSwitch",

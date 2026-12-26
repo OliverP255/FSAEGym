@@ -100,7 +100,7 @@ def T_5_2_2_c : CheckEntry where
 role counts, `other`, the engine and coolant parts included: a box does not say what it carries. -/
 def harmlessBelow (r : PartRole) : Bool :=
   [PartRole.antiIntrusionPlate, .impactAttenuator, .seat, .firewall, .chainGuard, .headRestraint, .bodywork,
-   .aeroDevice, .catchCan, .exhaust, .jackingPoint].contains r
+   .aeroDevice, .catchCan, .exhaust, .jackingPoint, .floorCloseout].contains r
 
 /-- The part meets the shield's plan rectangle (touching counts) and has some of it below the shield's top. -/
 def belowShield (g p : Part) : Bool :=
@@ -123,8 +123,8 @@ def T_5_2_2_d : CheckEntry where
   id := "T.5.2.2.d"
   statement := "no drawn part that could be a fuel, brake, control, pressurized or electrical component is below the " ++
     "chain: none meets a chainGuard box's plan rectangle with any of it below that box's top (every role but the " ++
-    "plate, attenuator, seat, firewall, guard, head restraint, bodywork, aero device, catch can, exhaust and jacking " ++
-    "point counts, and so do switch, light and control points); if one is there the shield must cover the chain's " ++
+    "plate, attenuator, seat, firewall, guard, head restraint, bodywork, aero device, catch can, exhaust, jacking " ++
+    "point and floor closeout counts, and so do switch, light and control points); if one is there the shield must cover the chain's " ++
     "bottom, which a box cannot show. Undrawn brake lines, hoses and wiring need evidence"
   decide d := onShield d fun _ gs => if gs.all (clearBelow d) then .yes else .unknown
   explain d := shieldFindings d fun _ gs => gs.flatMap fun g =>

@@ -6,6 +6,7 @@ import Fsae.Rules.Shutdown
 import Fsae.Rules.Fluids
 import Fsae.Rules.Exhaust
 import Fsae.Rules.Drivetrain
+import Fsae.Rules.Floor
 
 /-!
 # Car layout: `layout.json` → `Design`, and the rules checked on it
@@ -53,6 +54,7 @@ def partRoles : List (String × PartRole) :=
    ("fuelSystem", .fuelSystem), ("firewall", .firewall), ("chainGuard", .chainGuard),
    ("headRestraint", .headRestraint), ("engine", .engine), ("coolant", .coolant),
    ("brakeMasterCylinder", .brakeMasterCylinder), ("brakeReservoir", .brakeReservoir), ("bodywork", .bodywork), ("aeroDevice", .aeroDevice), ("catchCan", .catchCan), ("exhaust", .exhaust), ("jackingPoint", .jackingPoint),
+   ("floorCloseout", .floorCloseout),
    ("steeringColumn", .steeringColumn), ("steeringRack", .steeringRack),
    ("other", .other)]
 def circuits : List (String × BrakeCircuit) := [("front", .front), ("rear", .rear)]
@@ -449,7 +451,9 @@ def layoutFrameChecks : List CheckEntry := layoutChecks ++ [
   T_5_5_1, T_5_5_2, T_5_5_3, T_5_5_4, T_5_5_5, T_5_6_1, T_5_6_2_a, T_5_6_2_b, T_5_6_2_c, T_5_6_3, T_5_6_4, T_5_6_5,
   IC_7_1_1, T_1_6_3, IC_7_2_3, T_1_6_1, IC_7_2_1, IC_7_2_4, IC_7_3_2, IC_7_4,
   T_5_2_1, T_5_2_2_a, T_5_2_2_b, T_5_2_2_c, T_5_2_2_d, T_5_2_5, T_5_2_7_a, T_5_2_7_b, T_5_2_7_c, T_5_2_7_d,
-  T_5_2_9, T_5_2_10_a, T_5_2_10_b, T_5_2_10_c, T_3_1_8, IC_2_3_3_a, IC_2_3_3_b, IC_5_3_1_a, IC_5_3_1_b
+  T_5_2_9, T_5_2_10_a, T_5_2_10_b, T_5_2_10_c, T_3_1_8, IC_2_3_3_a, IC_2_3_3_b, IC_5_3_1_a, IC_5_3_1_b,
+  T_1_7_1, T_1_7_2, T_1_7_3, T_1_7_4, T_1_8_1, T_1_8_3_a, T_1_8_3_b, T_1_8_4_a, T_1_8_4_b,
+  T_1_8_6_a, T_1_8_6_b, T_1_8_6_c, T_1_8_6_d, T_1_8_6_e
 ]
 
 /-- Rules reported with their findings but decided by evidence, not geometry (a reading that
@@ -491,7 +495,19 @@ def evidenceNotes : List (String × String) := [
   ("IC.2.3.3.a", "intake supports to the engine: needs evidence"),
   ("IC.2.3.3.b", "intake supports to the Chassis: needs evidence"),
   ("IC.5.3.1.a", "Fuel Tank mounting: needs evidence"),
-  ("IC.5.3.1.b", "Fuel Tank loads: needs evidence")]
+  ("IC.5.3.1.b", "Fuel Tank loads: needs evidence"),
+  ("T.1.8", "fore-aft lines of sight checked; oblique ones, past a panel's edges, need evidence"),
+  ("T.1.7.1", "track debris kept out: needs evidence"),
+  ("T.1.7.4", "gaps between the boxes checked; the gap along the panels' own edges needs evidence"),
+  ("T.1.8.1", "separation of the Driver Harness: needs evidence"),
+  ("T.1.8.3.a", "firewall material: needs evidence"), ("T.1.8.3.b", "firewall mounting: needs evidence"),
+  ("T.1.8.4.a", "aluminum firewall layer, with lithium batteries: needs evidence"),
+  ("T.1.8.4.b", "grounding of that layer, with lithium batteries: needs evidence"),
+  ("T.1.8.6.a", "bottom edges checked; other edges, joints, pass throughs and seals, and any slot listed, need evidence"),
+  ("T.1.8.6.b", "overlap and sealing of firewall panels: needs evidence"),
+  ("T.1.8.6.c", "firewall seals not stressed: needs evidence"),
+  ("T.1.8.6.d", "grommets at pass throughs: needs evidence"),
+  ("T.1.8.6.e", "rating of firewall seals and adhesives: needs evidence")]
 
 def evidenceOnly : List String := evidenceNotes.map (·.1)
 
@@ -604,6 +620,25 @@ def layoutTexts : List (String × String) := [
     "the engine oil, the liquid cooling systems, any lithium batteries (T.1.8.1.a). The Firewall must extend " ++
     "so that any point on the driver's body less than 100 mm above the bottom of the helmet must not be " ++
     "in direct line of sight with any part given in T.1.8.1 (T.1.8.2)"),
+  ("T.1.7.1", "All vehicles must have a Floor Closeout to prevent track debris from entering"),
+  ("T.1.7.2", "The Floor Closeout must extend from the foot area to the firewall"),
+  ("T.1.7.3", "The panel(s) must be made of a solid, non brittle material"),
+  ("T.1.7.4", "If multiple panels are used, gaps between panels must not exceed 3 mm"),
+  ("T.1.8.1", "A Firewall(s) must separate the driver compartment and any portion of the Driver Harness from: All " ++
+    "components of the Fuel System, the engine oil, the liquid cooling systems, any lithium batteries (T.1.8.1.a)"),
+  ("T.1.8.3.a", "Any Firewall must: Be a non permeable surface made from a rigid, Nonflammable Material"),
+  ("T.1.8.3.b", "Any Firewall must: Be mounted tightly"),
+  ("T.1.8.4.a", "For EV or if batteries or battery packs with lithium chemistry are used: The Firewall or the part of " ++
+    "the Firewall on the side towards the battery and/or Tractive System must be: Made of aluminum. The Firewall layer " ++
+    "itself must not be aluminum tape."),
+  ("T.1.8.4.b", "For EV or if batteries or battery packs with lithium chemistry are used: The Firewall or the part of " ++
+    "the Firewall on the side towards the battery and/or Tractive System must be: Grounded, refer to EV.7.7 Grounding"),
+  ("T.1.8.6.a", "Any Firewall must seal completely against the passage of fluids (the Firewall itself, joints, edges, " ++
+    "any pass throughs and Floor Closeout)"),
+  ("T.1.8.6.b", "Firewalls that have multiple panels must overlap and be sealed at the joints"),
+  ("T.1.8.6.c", "Sealing between Firewalls must not be a stressed part of the Firewall"),
+  ("T.1.8.6.d", "Grommets must be used to seal any pass through for wiring, cables, Pressurized Systems, etc"),
+  ("T.1.8.6.e", "Any seals or adhesives used with the Firewall must be rated for the application environment"),
   ("T.2.8", "Head Restraint: within 25 mm of the helmet back (T.2.8.6.a), contact point ≥ 50 mm from every " ++
     "edge (T.2.8.6.b), ≥ 38 mm thick (T.2.8.7.b), ≥ 150 mm wide (T.2.8.7.c), ≥ 280 mm tall (T.2.8.7.d)"),
   ("IC.2.2", "Any portion of the air intake system that is less than 350 mm above the ground must be " ++

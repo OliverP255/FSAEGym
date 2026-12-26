@@ -37,10 +37,10 @@ def sensitive (p : Part) : Bool :=
       | some s => oilSystems.contains s
       | none => false)
 
-/-- Possibly flammable or sensitive: bodywork or an aerodynamic device of undeclared or other material may be
+/-- Possibly flammable or sensitive: bodywork, an aerodynamic device or a floor panel of undeclared or other material may be
 composite, and a part tagged `other` may hold oil or be electrical. -/
 def maybeSensitive (p : Part) : Bool :=
-  p.role == .other || ((p.role == .bodywork || p.role == .aeroDevice) && p.material != some .composite &&
+  p.role == .other || ((p.role == .bodywork || p.role == .aeroDevice || p.role == .floorCloseout) && p.material != some .composite &&
     p.material != some .steel && p.material != some .aluminum)
 
 def sepTri (e p : Part) : Tri :=
@@ -56,8 +56,8 @@ def IC_7_1_1 : CheckEntry where
   id := "IC.7.1.1"
   statement := "every exhaust box has an air gap of at least 25 mm (T.1.6.3.b; no contact, T.1.6.3.a) to every fuel " ++
     "system part, oil catch can (engine oil, differential, gearbox), battery, brake master cylinder or reservoir, and " ++
-    "part declared composite (bodywork of undeclared material, or a part tagged other, within 25 mm is undetermined); the engine, the " ++
-    "exhaust's mount, is excluded; radiation shielding (T.1.6.3.c) needs evidence"
+    "part declared composite (bodywork or a floor panel of undeclared material, or a part tagged other, within 25 mm " ++
+    "is undetermined); the engine, the exhaust's mount, is excluded; radiation shielding (T.1.6.3.c) needs evidence"
   decide := exhaustSepTri
   explain d :=
     if (exhausts d).isEmpty then [({ subject := "exhaust", verdict := .unknown, detail := "no exhaust part" } : Finding)]
@@ -71,7 +71,7 @@ def heatSource (p : Part) : Bool :=
   p.role == .exhaust || p.role == .engine || p.role == .coolant ||
     (p.role == .catchCan && p.catchSystem == some .coolant)
 
-def contactPlace (p : Part) : Bool := p.role == .seat || p.role == .firewall
+def contactPlace (p : Part) : Bool := p.role == .seat || p.role == .firewall || p.role == .floorCloseout
 
 def heatPairs (d : Design) : List (Part × Part) :=
   (d.parts.filter heatSource).flatMap fun h => (d.parts.filter contactPlace).map (h, ·)
@@ -83,8 +83,8 @@ def heatTri (d : Design) : Tri :=
 def T_1_6_3 : CheckEntry where
   id := "T.1.6.3"
   statement := "every heat source (exhaust, engine, coolant part, coolant catch can) has an air gap of at least 25 mm " ++
-    "(T.1.6.3.b; no contact, T.1.6.3.a) to the seat and to every firewall part, the places the driver could " ++
-    "contact; radiation shielding (T.1.6.3.c), undrawn hoses and other surfaces need evidence"
+    "(T.1.6.3.b; no contact, T.1.6.3.a) to the seat and to every firewall and floor closeout part, the places the " ++
+    "driver could contact; radiation shielding (T.1.6.3.c), undrawn hoses and other surfaces need evidence"
   decide := heatTri
   explain d := (heatPairs d).filter (fun p => !gap25 p.1 p.2) |>.map fun p =>
     { subject := s!"{p.1.name} to {p.2.name}", verdict := .no, detail := s!"gap {gapStr p.1 p.2} mm (at least 25)" }
