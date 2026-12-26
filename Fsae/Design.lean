@@ -1,4 +1,4 @@
-import Fsae.Vec3
+import Fsae.Systems
 
 /-!
 # The `Design` data model
@@ -426,6 +426,8 @@ structure Design where
   wheelTravel : List WheelTravel := []
   /-- The low voltage circuit (`--circuit`). -/
   circuit : Option Circuit := none
+  /-- Lines, fasteners and specifications (`systems.json`). -/
+  systems : Option Systems := none
   deriving DecidableEq, Repr, Inhabited
 
 namespace Design

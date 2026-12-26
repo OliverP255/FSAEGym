@@ -90,6 +90,14 @@ def render() -> str:
             reading = "<br>".join(cell(s) for s in statements)
             lines.append(f"| {rule_id} | `{tool}` | {reading} | {VERDICT.get(status, status)} |")
         lines.append("")
+    systems = json.loads(subprocess.run([os.path.join(BIN, "systems-check"), "--rules"], capture_output=True, text=True,
+                                        check=True).stdout)
+    lines += [f"## Lines and car systems, `systems-check` ({len(systems)})", "",
+              "Read from `systems.json` together with the layout and the frame. A rule listed above too is checked there "
+              "for the parts drawn as boxes.", "", "| rule | reading | a pass still needs evidence |", "|---|---|---|"]
+    lines += [f"| {r['id']} | {cell(r['statement'])} | {'yes' if r['needsEvidence'] else 'no'} |"
+              for r in sorted(systems, key=lambda r: (list(SECTIONS).index(r["id"].split(".")[0]), sort_key(r["id"])))]
+    lines.append("")
     return "\n".join(lines)
 
 

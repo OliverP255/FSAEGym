@@ -1,6 +1,6 @@
 name = "fsae"
 version = "0.1.0"
-defaultTargets = ["Fsae", "fsae-parse", "fsae-check", "layout-check", "FsaeTest"]
+defaultTargets = ["Fsae", "fsae-parse", "fsae-check", "layout-check", "systems-check", "FsaeTest"]
 
 [[require]]
 name = "mathlib"
@@ -29,3 +29,7 @@ root = "MainCheck"
 [[lean_exe]]
 name = "layout-check"
 root = "MainLayout"
+
+[[lean_exe]]
+name = "systems-check"
+root = "MainSystems"

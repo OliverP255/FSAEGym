@@ -34,10 +34,12 @@ exactly what is proved, what is assumed and what is out of scope.
 
 | | |
 |---|---|
-| rule ids with a proved check | **173**: F 69, T 58, IC 29, V 11, VE 6 |
-| proved checks | **186** (one rule id can have several readings) |
+| rule ids with a proved check | **172**: F 69, T 58, IC 29, V 10, VE 6 |
+| rule ids that only ask for evidence | **48**: reported in every run, never passed by the checker |
+| proved checks | **192** (one rule id can have several readings) |
 | `fsae-check`, the tube frame | 198 rule entries from F.3, F.5, F.6 and V.1 |
 | `layout-check`, the whole car | 152 rule entries: layout, cockpit, floor, firewall, aero, bodywork, brakes, steering, fuel, cooling, exhaust, intake, shutdown circuit |
+| `systems-check`, lines and hoses | 23 rule entries: clearances, firewall crossings, fuel, brake and vent lines |
 | escape hatches | none: no `sorry`, no custom axioms, no `native_decide` (`tools/check_proofs.sh`) |
 
 Every rule in scope appears in every report with a status, so nothing is silently skipped. [docs/rules-covered.md](docs/rules-covered.md) lists each covered rule with its reading.
@@ -69,6 +71,8 @@ lake exe layout-check examples/car-layout/layout.json \
   --circuit examples/electrical/circuit.json                 # the whole car
 ```
 
+`systems-check` checks lines, hoses, cables and wiring from a `systems.json`: [docs/car-systems.md](docs/car-systems.md).
+
 ## Repository layout
 
 | path | what |
@@ -79,7 +83,7 @@ lake exe layout-check examples/car-layout/layout.json \
 | `Fsae/RuleText.lean` | the rule text, generated from `rules/` |
 | `FsaeProofs/` | the proofs (with Mathlib): the real-number model (`Real/`), interval bridges (`Bridge/`), each reading's statement and proof (`Rules/`), and `Verified.lean`, which ties the checks that run to the proved ones |
 | `FsaeProofs/manifest.json` | generated: every check's statement, theorem, source location and axioms |
-| `MainCheck.lean`, `MainLayout.lean`, `Main.lean` | the `fsae-check`, `layout-check` and `fsae-parse` executables |
+| `MainCheck.lean`, `MainLayout.lean`, `MainSystems.lean`, `Main.lean` | the `fsae-check`, `layout-check`, `systems-check` and `fsae-parse` executables |
 | `FsaeTest/` | `#guard` tests run by `lake build` |
 | `fusion/` | Autodesk Fusion integration: the exporter (`FSAEExport/fsae_export`, Python, Fusion-free core), and scripts to check rules and self-test inside Fusion |
 | `examples/` | the reference car, and a small sample frame |

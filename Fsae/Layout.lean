@@ -745,7 +745,23 @@ layout's wheels, driver template, parts and points. -/
 def mergeFrame (frame layout : Design) : Design :=
   { frame with wheels := layout.wheels, driverTemplate := layout.driverTemplate,
                parts := layout.parts, points := layout.points,
-               chain := layout.chain, wheelTravel := layout.wheelTravel, circuit := layout.circuit }
+               chain := layout.chain, wheelTravel := layout.wheelTravel, circuit := layout.circuit,
+               systems := layout.systems }
+
+/-- The results of `ev` on the design as exported and, unless `strict`, under the frame's input
+assumptions (A-FRONT-PLANE, A-LEVEL-TUBE, A-LATERAL-PLANE), as in `fsae-check`. -/
+def evaluateWith (ev : Design → List RuleResult) (scope : String) (d : Design) (strict : Bool) : Run :=
+  let frontMoves := frontMoves d
+  let levelMoves := levelMoves (frontSnapHoops d)
+  let moves := bendMoves (levelSnap (frontSnapHoops d))
+  let lit := ev d
+  let base : Run := { strict, frontMoves, moves, levelMoves, applied := false, rejected := [], rules := lit, scope }
+  if strict || (moves.isEmpty && frontMoves.isEmpty && levelMoves.isEmpty) then base
+  else
+    let d' := idealise d
+    let errs := diagnose d'
+    if !errs.isEmpty then { base with rejected := errs }
+    else { base with applied := true, rules := mergeIdealised base.ids lit (ev d') }
 
 /-- A layout run, with or without a frame. F.8.5.7.a depends on
 A-PLATE-ON-BULKHEAD when the design has no Front Bulkhead (`--strict` reports it
@@ -754,20 +770,8 @@ undetermined instead). With a frame, the frame's input assumptions
 def evaluateLayout (d : Design) (strict : Bool) (frame : Bool := false) : Run :=
   let checks := if frame then layoutFrameChecks else layoutChecks
   let ids := layoutIds checks
-  let ev (x : Design) := ids.map (evaluateLayoutRule checks x)
-  let frontMoves := frontMoves d
-  let levelMoves := levelMoves (frontSnapHoops d)
-  let moves := bendMoves (levelSnap (frontSnapHoops d))
-  let lit := ev d
-  let base : Run := { strict, frontMoves, moves, levelMoves, applied := false, rejected := [], rules := lit,
-                      scope := if frame then "the car layout and frame" else "the car layout" }
-  let run : Run :=
-    if strict || (moves.isEmpty && frontMoves.isEmpty && levelMoves.isEmpty) then base
-    else
-      let d' := idealise d
-      let errs := diagnose d'
-      if !errs.isEmpty then { base with rejected := errs }
-      else { base with applied := true, rules := mergeIdealised base.ids lit (ev d') }
+  let run := evaluateWith (fun x => ids.map (evaluateLayoutRule checks x))
+    (if frame then "the car layout and frame" else "the car layout") d strict
   if !(d.withRole .frontBulkhead).isEmpty then run
   else
     { run with

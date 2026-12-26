@@ -233,3 +233,33 @@ Every rule entry below has at least one formal reading with a Lean proof that th
 | VE.2.1.2.g | `layout-check` | some 300 mm of the Jacking Point tube has nothing behind it (no drawn item or other frame tube in the open region rearward of its centre within its height); only passes are claimed | pass |
 | VE.2.1.2.h | `layout-check` | the bottom of the Jacking Point tube is at least 75 mm above the ground | pass |
 | VE.2.1.2.i | `layout-check` | pivoting about the front contact line until the Jacking Point tube's bottom is 200 mm above the ground, every rear tyre at full droop stays off the ground | pass |
+
+## Lines and car systems, `systems-check` (23)
+
+Read from `systems.json` together with the layout and the frame. A rule listed above too is checked there for the parts drawn as boxes.
+
+| rule | reading | a pass still needs evidence |
+|---|---|---|
+| F.9.1.1.a | every point of every fuel line, vent lines included, below the top of the upper side impact tubes is in the side impact bay (as for the boxes). A line with a path point beside the bay, below the upper tubes and outside every chassis tube, fails; one elsewhere, such as behind the Main Hoop, is undetermined | no |
+| F.9.1.2 | no point of any fuel line, vent lines included, is below the lowest point of the structural tubes' surface (the chassis's lower surface) | no |
+| T.1.6.3 | every coolant line, the coolant catch can's vent hose included, has an air gap of at least 25 mm (T.1.6.3.b; no contact, T.1.6.3.a) to the seat and to every firewall and floor closeout box; radiation shielding (T.1.6.3.c) and other surfaces need evidence | yes |
+| T.1.8.1.a | every engine, fuel system and coolant box, and every fuel, coolant and oil line, is wholly behind the rear face of one firewall box that is behind the seat, at least as wide as it, with its bottom edge on a floor closeout box; otherwise undetermined. That the firewall covers the compartment's full section, and lithium batteries, need evidence | yes |
+| T.1.8.6.d | every straight run of a line that enters a firewall box has a grommet naming that box, at a point within 1 mm of the box and of the line's centreline, and within the line's radius plus 1 mm of that run; lines that are not drawn, and that the grommet seals, need evidence | yes |
+| T.3.1.7 | every brake line is steel tube, stainless braided PTFE hose or metal braided hose; plastic tube fails | no |
+| T.3.1.9 | no point of any brake line, the hoses to the wheels included, is below the lowest point of the structural tubes' surface (the chassis's lower surface) | no |
+| T.5.2.2.d | no line (fuel, brake, coolant, oil, cable, wiring) has a point below a chainGuard box's top within the box's plan rectangle; if one has, the shield must cover the chain's bottom, which needs evidence. Lines that are not drawn need evidence | yes |
+| T.5.6.5 | every coolant catch can box has a coolantVent line that starts at it (within half the hose's outer diameter), has an inner diameter of at least 3 mm and ends at or below the chassis's lowest node | no |
+| IC.3.3.1.a | the throttle cable or rod operates smoothly: evidence | yes |
+| IC.3.3.1.b | the throttle cable or rod cannot bind or stick: evidence | yes |
+| IC.3.3.1.c | the throttle cable is at least 50 mm from every exhaust box; that it is out of the exhaust stream needs evidence | yes |
+| IC.3.3.1.d | the driver's foot cannot bend or kink the throttle cable or rod: evidence | yes |
+| IC.5.6.1 | the vents do not spill fuel in hard cornering or acceleration: evidence | yes |
+| IC.5.6.2 | every fuel vent line declares checkValve true (false fails); that the valve is fitted and holds when inverted needs evidence | yes |
+| IC.5.6.3 | the last point of every fuel vent line's path is outside the bodywork, sideways: at its x and z a bodywork box lies between the whole hose and the centre plane, and no bodywork box lies level with or outboard of it; any other exit is undetermined | no |
+| IC.5.7.1 | fuel lines are securely attached to the vehicle or engine: evidence | yes |
+| IC.5.7.2 | fuel lines are shielded from rotating equipment failure and collision damage: evidence | yes |
+| IC.5.7.3 | every fuel supply and return line is metal or rubber, not plastic tube | no |
+| IC.5.7.4 | every rubber fuel line, vent lines included, has barbed or beadedTube (annular bulb) fittings (a) and fuelLine clamps: full 360° wrap, nut and bolt, rolled edges (b); lines that are not rubber meet this | no |
+| IC.5.7.5 | no fuel line, vent lines included, has a wormGear clamp; a line without threaded fittings must declare its clamps | no |
+| IC.6.1.1 | every fuel line, vent lines included, is metal braided hose with threaded fittings, reinforced rubber hose declared abrasionProtected, or rigid steel tube | no |
+| IC.7.1.1 | every fuel, oil and brake line has an air gap of at least 25 mm (T.1.6.3.b) to every exhaust box; radiation shielding (T.1.6.3.c) needs evidence | yes |

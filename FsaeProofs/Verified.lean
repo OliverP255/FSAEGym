@@ -17,6 +17,7 @@ import FsaeProofs.Rules.Fluids
 import FsaeProofs.Rules.Exhaust
 import FsaeProofs.Rules.Drivetrain
 import FsaeProofs.Rules.Floor
+import FsaeProofs.Rules.Lines
 import FsaeProofs.Idealise
 
 /-!
@@ -301,6 +302,36 @@ def layoutFrameVerified : List VerifiedRule := layoutVerified ++ layoutFrameExtr
 set_option maxRecDepth 2000 in
 /-- The checks `layout-check --frame` runs are exactly these proved ones, in order. -/
 theorem layout_frame_checks_verified : layoutFrameVerified.map (·.entry) = layoutFrameChecks := rfl
+
+/-- The checks of `systems-check` (`systems.json` with a layout and frame), proved. -/
+def systemsVerified : List VerifiedRule := [
+  ⟨L_T_1_6_3, L_T_1_6_3.Spec, L_T_1_6_3.decides⟩,
+  ⟨L_IC_7_1_1, L_IC_7_1_1.Spec, L_IC_7_1_1.decides⟩,
+  ⟨L_IC_3_3_1_a, L_IC_3_3_1_a.Spec, L_IC_3_3_1_a.decides⟩,
+  ⟨L_IC_3_3_1_b, L_IC_3_3_1_b.Spec, L_IC_3_3_1_b.decides⟩,
+  ⟨L_IC_3_3_1_c, L_IC_3_3_1_c.Spec, L_IC_3_3_1_c.decides⟩,
+  ⟨L_IC_3_3_1_d, L_IC_3_3_1_d.Spec, L_IC_3_3_1_d.decides⟩,
+  ⟨L_T_3_1_7, L_T_3_1_7.Spec, L_T_3_1_7.decides⟩,
+  ⟨L_T_3_1_9, L_T_3_1_9.Spec, L_T_3_1_9.decides⟩,
+  ⟨L_F_9_1_1_a, L_F_9_1_1_a.Spec, L_F_9_1_1_a.decides⟩,
+  ⟨L_F_9_1_2, L_F_9_1_2.Spec, L_F_9_1_2.decides⟩,
+  ⟨L_IC_5_6_1, L_IC_5_6_1.Spec, L_IC_5_6_1.decides⟩,
+  ⟨L_IC_5_6_2, L_IC_5_6_2.Spec, L_IC_5_6_2.decides⟩,
+  ⟨L_IC_5_6_3, L_IC_5_6_3.Spec, L_IC_5_6_3.decides⟩,
+  ⟨L_IC_5_7_1, L_IC_5_7_1.Spec, L_IC_5_7_1.decides⟩,
+  ⟨L_IC_5_7_2, L_IC_5_7_2.Spec, L_IC_5_7_2.decides⟩,
+  ⟨L_IC_5_7_3, L_IC_5_7_3.Spec, L_IC_5_7_3.decides⟩,
+  ⟨L_IC_5_7_4, L_IC_5_7_4.Spec, L_IC_5_7_4.decides⟩,
+  ⟨L_IC_5_7_5, L_IC_5_7_5.Spec, L_IC_5_7_5.decides⟩,
+  ⟨L_IC_6_1_1, L_IC_6_1_1.Spec, L_IC_6_1_1.decides⟩,
+  ⟨L_T_5_2_2_d, L_T_5_2_2_d.Spec, L_T_5_2_2_d.decides⟩,
+  ⟨L_T_5_6_5, L_T_5_6_5.Spec, L_T_5_6_5.decides⟩,
+  ⟨L_T_1_8_1_a, L_T_1_8_1_a.Spec, L_T_1_8_1_a.decides⟩,
+  ⟨L_T_1_8_6_d, L_T_1_8_6_d.Spec, L_T_1_8_6_d.decides⟩
+]
+
+/-- The checks `systems-check` runs are exactly these proved ones, in order. -/
+theorem systems_checks_verified : systemsVerified.map (·.entry) = systemsChecks := rfl
 
 /-! ## Results under the input assumptions
 

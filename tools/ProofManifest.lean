@@ -86,7 +86,8 @@ def entryJ (id reading : String) (e : Expr) : MetaM Json := do
 
 /-- Theorems about the whole run that the audit page cites. -/
 def framework : List Name := [
-  ``Fsae.all_checks_verified, ``Fsae.layout_checks_verified, ``Fsae.layout_frame_checks_verified, ``Fsae.VerifiedRule.sound, ``Fsae.VerifiedRule.refute,
+  ``Fsae.all_checks_verified, ``Fsae.layout_checks_verified, ``Fsae.layout_frame_checks_verified, ``Fsae.systems_checks_verified,
+  ``Fsae.VerifiedRule.sound, ``Fsae.VerifiedRule.refute,
   ``Fsae.diagnose_eq_nil_iff,
   ``Fsae.idealise_close, ``Fsae.frontSnap_close, ``Fsae.levelSnap_close, ``Fsae.lateralSnap_close,
   ``Fsae.idealiseSeg_lateral, ``Fsae.bendMoves_moved2,
@@ -104,10 +105,11 @@ def run : MetaM Unit := do
   let layout ← entriesJ ``Fsae.layoutVerified Fsae.layoutVerified
   -- The frame-only additions (the rest of layoutFrameVerified is layoutVerified).
   let extra ← entriesJ ``Fsae.layoutFrameExtra Fsae.layoutFrameExtra
+  let systems ← entriesJ ``Fsae.systemsVerified Fsae.systemsVerified
   let fw ← framework.mapM declJ
   let j := Json.mkObj [("format", toJson "fsae-proof-manifest"), ("formatVersion", toJson 1),
     ("lean", toJson Lean.versionString), ("checks", toJson checks),
-    ("layoutChecks", toJson layout), ("layoutFrameChecks", toJson extra), ("framework", toJson fw)]
+    ("layoutChecks", toJson layout), ("layoutFrameChecks", toJson extra), ("systemsChecks", toJson systems), ("framework", toJson fw)]
   IO.FS.writeFile out (j.pretty ++ "\n")
 
 end Fsae.ManifestGen

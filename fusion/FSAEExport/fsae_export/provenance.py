@@ -15,8 +15,8 @@ import subprocess
 from typing import Dict, List, Optional
 
 SOURCE_DIRS = ("Fsae", "FsaeProofs")
-SOURCE_FILES = ("Fsae.lean", "FsaeProofs.lean", "Main.lean", "MainCheck.lean", "MainLayout.lean", "lakefile.toml",
-                "lean-toolchain", "lake-manifest.json", "tools/ProofManifest.lean")
+SOURCE_FILES = ("Fsae.lean", "FsaeProofs.lean", "Main.lean", "MainCheck.lean", "MainLayout.lean", "MainSystems.lean",
+                "lakefile.toml", "lean-toolchain", "lake-manifest.json", "tools/ProofManifest.lean")
 
 
 def default_repo() -> str:

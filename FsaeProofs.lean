@@ -35,6 +35,7 @@ import FsaeProofs.Rules.Fluids
 import FsaeProofs.Rules.Exhaust
 import FsaeProofs.Rules.Drivetrain
 import FsaeProofs.Rules.Floor
+import FsaeProofs.Rules.Lines
 import FsaeProofs.Idealise
 import FsaeProofs.Verified
 
