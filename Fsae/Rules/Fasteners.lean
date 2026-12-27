@@ -315,15 +315,22 @@ instance (b : Bracket) : Decidable (EdgeRatioOk b) := by unfold EdgeRatioOk; inf
 /-- Brackets on the Primary Structure other than suspension tabs, which F.5.4.3 excludes. -/
 def structureBrackets (d : Design) : List Bracket := (sys d).brackets.filter fun b => b.use != .suspension
 
+/-- Uses whose bolted brackets join the Primary Structure: frame, harness, seat, head restraint and brake pedal. -/
+def frameJointUses : List PartUse :=
+  [.primaryStructure, .lapBelt, .shoulderBelt, .antiSubmarineBelt, .harnessBracket, .brakePedal, .seat, .headRestraint]
+
+def edgeRatioTri (b : Bracket) : Tri := propTri (EdgeRatioOk b) (b.use ∈ frameJointUses ∧ ¬EdgeRatioOk b)
+
 def L_F_5_4_3 : CheckEntry where
   id := "F.5.4.3"
   statement := "every listed bracket except suspension tabs has e/D of at least 1.5, e from the hole's edge to the nearest " ++
-    "free edge (edgeDistanceMm less half the hole) and D the hole's diameter; a smaller ratio fails for use " ++
-    "primaryStructure and is undetermined for other uses, which may not be bolted connections in the Primary Structure"
+    "free edge (edgeDistanceMm less half the hole) and D the hole's diameter; a smaller ratio fails for the " ++
+    "uses primaryStructure, lapBelt, shoulderBelt, antiSubmarineBelt, harnessBracket, brakePedal, seat and headRestraint, and is " ++
+    "undetermined for other uses, which may not be bolted connections in the Primary Structure"
   decide d := if (sys d).brackets.isEmpty && !decide (NoBoltedJoints d) then .unknown
-    else Tri.all (structureBrackets d) fun b => propTri (EdgeRatioOk b) (b.use = .primaryStructure ∧ ¬EdgeRatioOk b)
+    else Tri.all (structureBrackets d) edgeRatioTri
   explain d := (structureBrackets d).map fun b =>
-    { subject := b.id, verdict := propTri (EdgeRatioOk b) (b.use = .primaryStructure ∧ ¬EdgeRatioOk b),
+    { subject := b.id, verdict := edgeRatioTri b,
       detail := s!"e = {fmt3 (b.edgeDistanceMm - b.holeMm / 2)} mm, D = {fmt3 b.holeMm} mm, 1.5 D = {fmt3 (3 / 2 * b.holeMm)} mm" }
 
 /-! ## V.3.1.5 and T.8.4 joints -/

@@ -228,20 +228,26 @@ def grommetOn (w : Part) (l : SystemLine) (ab : Vec3 × Vec3) : Bool :=
 def passTri (w : Part) (l : SystemLine) (ab : Vec3 × Vec3) : Tri :=
   (runClearTri 0 (pedalBoxOf w) l.r 6 ab.1 ab.2).or (Tri.ofBool (grommetOn w l ab))
 
+/-- A floor closeout's box may be the envelope of a sloped panel, so a line in it without a grommet is undetermined. -/
+def floorPassTri (w : Part) (l : SystemLine) (ab : Vec3 × Vec3) : Tri := (passTri w l ab).softenNo true
+
 def grommetTri (d : Design) (l : SystemLine) : Tri :=
-  Tri.all (partsWith d .firewall) fun w => Tri.all l.runs (passTri w l)
+  (Tri.all (partsWith d .firewall) fun w => Tri.all l.runs (passTri w l)).and
+    (Tri.all (partsWith d .floorCloseout) fun w => Tri.all l.runs (floorPassTri w l))
 
 def L_T_1_8_6_d : CheckEntry where
   id := "T.1.8.6.d"
-  statement := "every straight run of a line that enters a firewall box has a grommet naming that box, at a point within " ++
-    "1 mm of the box and of the line's centreline, and within the line's radius plus 1 mm of that run; lines that are not drawn, and that the grommet seals, need evidence"
+  statement := "every straight run of a line that enters a firewall or floorCloseout box has a grommet naming that box, at a point " ++
+    "within 1 mm of the box and of the line's centreline, and within the line's radius plus 1 mm of that run. A missing grommet fails at a " ++
+    "firewall and is undetermined at a floor closeout, whose box may be the envelope of a sloped panel; lines that are not drawn, and " ++
+    "that the grommet seals, need evidence"
   decide d := if (partsWith d .firewall).isEmpty then .unknown else onLines (carLines d) (grommetTri d)
   explain d :=
     if (partsWith d .firewall).isEmpty then [{ subject := "firewall", verdict := .unknown, detail := "no part is tagged firewall" }]
-    else onLinesFindings "lines" (carLines d) fun l => (partsWith d .firewall).filterMap fun w =>
+    else onLinesFindings "lines" (carLines d) fun l => (partsWith d .firewall ++ partsWith d .floorCloseout).filterMap fun w =>
       if (Tri.all l.runs fun ab => runClearTri 0 (pedalBoxOf w) l.r 6 ab.1 ab.2) == .yes then none
       else
-        let v := Tri.all l.runs (passTri w l)
+        let v := Tri.all l.runs (if w.role == .floorCloseout then floorPassTri w l else passTri w l)
         some { subject := s!"{l.id} through {w.name}", verdict := v,
                detail := if v == .yes then "grommet at the crossing" else "no grommet at the crossing" }
 

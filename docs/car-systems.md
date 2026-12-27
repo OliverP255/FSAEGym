@@ -25,7 +25,7 @@ Exit codes: 0 no rule fails, 1 a rule fails, 2 a usage or file error, 3 a file w
 | `fittings` (optional) | `threaded`, `barbed`, `beadedTube`, `connector`, `other` |
 | `clamps` (optional) | `fuelLine`, `constantTension`, `wormGear`, `other` |
 | `abrasionProtected`, `checkValve` (optional) | true or false |
-| `grommets` (optional) | `[{"firewall": name of the firewall box, "at": [x, y, z]}]` |
+| `grommets` (optional) | `[{"firewall": name of the firewall or floorCloseout box, "at": [x, y, z]}]` |
 | `securedToVehicle`, `exitsOutsideBodywork`, `basis`, `note` (optional) | accepted, not used by any check |
 
 A declared yes/no that only restates its rule never passes the rule: the result stays "needs evidence". Declared false fails.
@@ -49,7 +49,7 @@ Every row of `fasteners[]` is a group of equal fasteners and is taken as critica
 |---|---|
 | `id`, `use` | name; a use from the list above |
 | `platesPerBracket`, `thicknessMm`, `holeMm`, `widthMm` | equal plates, each with one hole |
-| `edgeDistanceMm` | from the hole's **centre** to the nearest free edge. The rule's "e" is from the hole's edge: the check takes off half of `holeMm` |
+| `edgeDistanceMm` | from the hole's **centre** to the nearest free edge. The rule's "e" is from the hole's edge: the check takes off half of `holeMm`. Below 1.5 times `holeMm`, F.5.4.3 fails for `primaryStructure`, belt, `harnessBracket`, `brakePedal`, `seat` and `headRestraint` brackets, leaves other uses undetermined, and does not look at `suspension` |
 | `baseMm` | length of the plate's base on the tube |
 | `shear` | `single` or `double` |
 | `attachment` | `welded`, `bolted`, `other`; bolted brackets need `boltCount` |
@@ -124,5 +124,26 @@ F.8.5.3.b is calculated as `bondAreaMm2` × `adhesiveReferenceMPa` × 0.5, and t
 ## Geometry
 
 A line is every point within `odMm`/2 of its centreline. The distance from a straight run to a box is bounded exactly from below and above; a run the bounds do not settle is halved, up to six times, and stays undetermined after that. `FsaeProofs/Rules/Lines.lean` proves that a run is clear exactly when both halves are.
+
+### Lines of sight (T.1.8.2)
+
+No straight segment, in any direction, may join the driver to a listed part without meeting a `firewall` or `floorCloseout` box. Bodywork, tubes and the seat do not count, and an opening in a panel is not modelled.
+
+The driver is a set of boxes round the layout's `driver95` points, up to 100 mm above the helmet's bottom, which is 150 mm below the head's centre. The template is a side view, so the widths are assumptions:
+
+| Part of the driver | x and z | Width (mm) |
+|---|---|---|
+| torso, four boxes from hip to shoulder | 100 mm to each side of that line, fore-aft and up-down | 500 |
+| arms | from the shoulder forward to the rear end of the `steeringColumn` box, and at least 100 mm ahead of the hip; from 100 mm above the hip to 100 mm above the shoulder | 500 |
+| neck | 100 mm behind and ahead of the head's centre and shoulder; from the shoulder to the helmet's bottom | 200 |
+| head, two 50 mm layers | the 300 mm helmet circle | 224, then 284 |
+| thighs | from the hip halfway to the feet; from 100 mm below to 250 mm above the hip | 400 |
+| lower legs | on to the front of the `pedalBox` (915 mm ahead of the hip without one); from the lowest `floorCloseout` top to 250 mm above the hip | 400 |
+
+The parts are the `engine`, `fuelSystem` and `coolant` boxes, `catchCan` boxes for coolant or engine oil, a `lowVoltageBattery` whose `chemistry` is `lithium`, and the `fuelSupply`, `fuelReturn`, `fuelVent`, `coolant`, `coolantVent` and `oilVent` lines at their full outer diameter. Parts that are not drawn need evidence.
+
+- **Fails** when a segment between tried points (corners and middles of the boxes, five points along each run) misses every panel. The report gives both ends.
+- **Yes** when an exact covering argument shows that every segment is blocked. Round the part it takes a room bounded by panel faces, finds where a segment could enter that room, and shows each such place to be on a panel or itself hidden. Parts are halved up to 12 times. `FsaeProofs/Rules/SightLines.lean` proves the argument for all real points.
+- **Undetermined** when neither is found. Panels up to 25 mm thick bound the rooms; thicker ones still block.
 
 The readings are listed in [rules-covered.md](rules-covered.md), last section.

@@ -495,6 +495,7 @@ def systemsNotes : List (String × String) := [
   ("IC.5.7.1", "attachment of fuel lines: needs evidence"), ("IC.5.7.2", "shielding of fuel lines: needs evidence"),
   ("T.5.2.2.d", "drawn lines checked; anything listed below the guard, and undrawn lines, need evidence"),
   ("T.1.8.1.a", "drawn parts and lines checked; the firewall's cover of the section and lithium batteries need evidence"),
+  ("T.1.8.2", "drawn parts and lines checked; parts that are not drawn, and openings in a panel, need evidence"),
   ("T.1.8.6.d", "drawn lines checked; the grommets' sealing and undrawn lines need evidence"),
   ("T.8.3.1", "visible, positive locking: needs evidence"), ("T.8.3.3", "condition and supply of lock nuts: needs evidence"),
   ("T.8.4", "jam nuts declared; the fitted nuts need evidence"),
@@ -729,6 +730,9 @@ def systemsTexts : List (String × String) := [
   ("T.9.3.2.e", "Characteristics The OFF position must be clearly marked"),
   ("T.9.4.2", "The Inertia Switch must be: a. A resettable automotive crash sensor b. Mechanically and rigidly attached to the vehicle c. Removable to test functionality"),
   ("T.9.4.3.a", "Inertia Switch operation: Must trigger due to a longitudinal impact load which decelerates the vehicle at between 8 g and 11 g depending on the duration of the deceleration"),
+  ("T.1.8.2", "The Firewall must extend sufficiently far upwards and/or rearwards and/or sideways where any point on the " ++
+    "drivers body less than 100 mm above the bottom of the helmet of the tallest driver must not be in direct line of sight " ++
+    "with any part given in T.1.8.1 above"),
   ("T.1.8.3.a", "Any Firewall must: Be a non permeable surface made from a rigid, Nonflammable Material"),
   ("T.1.8.4.a", "For EV or if batteries or battery packs with lithium chemistry are used: The Firewall or the part of the Firewall on the side towards the battery and/or Tractive System must be: Made of aluminum. The Firewall layer itself must not be aluminum tape."),
   ("T.1.8.4.b", "For EV or if batteries or battery packs with lithium chemistry are used: The Firewall or the part of the Firewall on the side towards the battery and/or Tractive System must be: Grounded, refer to EV.7.7 Grounding"),

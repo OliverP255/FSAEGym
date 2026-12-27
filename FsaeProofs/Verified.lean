@@ -23,6 +23,7 @@ import FsaeProofs.Rules.BrakeSystem
 import FsaeProofs.Rules.DriverSystems
 import FsaeProofs.Rules.PowertrainSystems
 import FsaeProofs.Rules.IdentificationSystems
+import FsaeProofs.Rules.SightLines
 import FsaeProofs.Idealise
 
 /-!
@@ -553,7 +554,8 @@ def systemsVerified : List VerifiedRule := [
   ⟨L_VE_3_3_5, L_VE_3_3_5.Spec, L_VE_3_3_5.decides⟩,
   ⟨L_VE_3_3_6, L_VE_3_3_6.Spec, L_VE_3_3_6.decides⟩,
   ⟨L_VE_3_3_7_a, L_VE_3_3_7_a.Spec, L_VE_3_3_7_a.decides⟩,
-  ⟨L_VE_3_3_7_b, L_VE_3_3_7_b.Spec, L_VE_3_3_7_b.decides⟩
+  ⟨L_VE_3_3_7_b, L_VE_3_3_7_b.Spec, L_VE_3_3_7_b.decides⟩,
+  ⟨L_T_1_8_2, L_T_1_8_2.Spec, L_T_1_8_2.decides⟩
 ]
 
 set_option maxRecDepth 4000 in

@@ -327,7 +327,9 @@ def test_tab_strength(check, layout, frame, changes, verdict):
 
 
 @pytest.mark.parametrize("use, edge, want", [("primaryStructure", 20, "pass"), ("primaryStructure", 19.9, "fail"),
-                                             ("lapBelt", 19.9, "undetermined"), ("suspension", 12, "pass")])
+                                             ("lapBelt", 20, "pass"), ("lapBelt", 19.9, "fail"), ("brakePedal", 19.9, "fail"),
+                                             ("harnessBracket", 19.9, "fail"), ("seat", 19.9, "fail"),
+                                             ("engineMount", 19.9, "undetermined"), ("suspension", 12, "pass")])
 def test_edge_distance_ratio(status, use, edge, want):
     """e is from the hole's edge: 20 - 5 = 15 = 1.5 x 10."""
     assert status("F.5.4.3", brackets=[tab(use=use, edgeDistanceMm=edge)]) == want

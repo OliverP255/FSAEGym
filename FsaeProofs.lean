@@ -41,6 +41,7 @@ import FsaeProofs.Rules.BrakeSystem
 import FsaeProofs.Rules.DriverSystems
 import FsaeProofs.Rules.PowertrainSystems
 import FsaeProofs.Rules.IdentificationSystems
+import FsaeProofs.Rules.SightLines
 import FsaeProofs.Idealise
 import FsaeProofs.Verified
 

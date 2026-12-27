@@ -496,7 +496,7 @@ def evidenceNotes : List (String × String) := [
   ("IC.2.3.3.b", "intake supports to the Chassis: needs evidence"),
   ("IC.5.3.1.a", "Fuel Tank mounting: needs evidence"),
   ("IC.5.3.1.b", "Fuel Tank loads: needs evidence"),
-  ("T.1.8", "fore-aft lines of sight checked; oblique ones, past a panel's edges, need evidence"),
+  ("T.1.8", "fore-aft lines of sight checked; systems-check T.1.8.2 checks oblique ones, past a panel's edges"),
   ("T.1.7.1", "track debris kept out: needs evidence"),
   ("T.1.7.4", "gaps between the boxes checked; the gap along the panels' own edges needs evidence"),
   ("T.1.8.1", "separation of the Driver Harness: needs evidence"),

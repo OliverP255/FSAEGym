@@ -1,4 +1,4 @@
-import Fsae.Rules.PowertrainSystems
+import Fsae.Rules.SightLines
 
 /-!
 # Attenuator mounting, frame details, identification, equipment and driver gear (`systems.json`)
@@ -200,6 +200,6 @@ def identificationChecks : List CheckEntry := [
 
 /-- Every check `systems-check` runs. Each has a proof (`FsaeProofs/Verified.lean`, `systems_checks_verified`). -/
 def systemsChecks : List CheckEntry :=
-  lineChecks ++ fastenerChecks ++ brakeSpecChecks ++ driverChecks ++ powertrainChecks ++ identificationChecks
+  lineChecks ++ fastenerChecks ++ brakeSpecChecks ++ driverChecks ++ powertrainChecks ++ identificationChecks ++ sightChecks
 
 end Fsae

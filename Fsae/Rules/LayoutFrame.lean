@@ -502,7 +502,7 @@ def T_1_8 : CheckEntry where
   statement := "for each hazardous part (engine, fuel system, coolant), every fore-aft line of sight from " ++
     "the driver region (seat box, from the floor closeout's top up to 100 mm above the helmet bottom) to the part passes through a firewall " ++
     "panel's box (one panel covering their yz overlap; only passes are claimed). Oblique lines of sight, past a " ++
-    "panel's edges or to a part beside the driver region, need evidence"
+    "panel's edges or to a part beside the driver region, are checked by systems-check (T.1.8.2)"
   decide d :=
     if (partsWith d .firewall).isEmpty then .unknown
     else (firewallTri d).onlyYes
@@ -519,7 +519,7 @@ def T_1_8 : CheckEntry where
       else hazParts.map fun h =>
         let v := firewallBlocks d dr h
         { subject := h.name, verdict := v.onlyYes,
-          detail := if !yzOverlaps dr h then s!"no fore-aft line joins the driver region and {h.name}; oblique lines need evidence"
+          detail := if !yzOverlaps dr h then s!"no fore-aft line joins the driver region and {h.name}; systems-check T.1.8.2 checks oblique lines"
             else if v == .yes then s!"a firewall panel blocks every fore-aft line of sight to {h.name}"
             else s!"no single firewall panel covers the full yz overlap between the driver and {h.name}; " ++
               "this may still pass with multiple panels or non-axis-aligned blocking" }

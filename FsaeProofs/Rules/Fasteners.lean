@@ -161,7 +161,7 @@ theorem L_F_5_4_2.decides (d : Design) : Decides (L_F_5_4_2.decide d) (L_F_5_4_2
 def L_F_5_4_3.Spec (d : Design) : Prop := ∀ b ∈ structureBrackets d, EdgeRatioOk b
 theorem L_F_5_4_3.decides (d : Design) : Decides (L_F_5_4_3.decide d) (L_F_5_4_3.Spec d) := by
   show Decides (if (sys d).brackets.isEmpty && !decide (NoBoltedJoints d) then .unknown
-    else Tri.all (structureBrackets d) fun b => propTri (EdgeRatioOk b) (b.use = .primaryStructure ∧ ¬EdgeRatioOk b)) _
+    else Tri.all (structureBrackets d) edgeRatioTri) _
   split
   · exact Decides.unknown _
   · exact Decides.all fun b _ => propTri_decides

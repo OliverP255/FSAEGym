@@ -281,10 +281,15 @@ def GrommetP (w : Part) (l : SystemLine) (ab : Vec3 × Vec3) : Prop :=
   ∃ g ∈ l.grommets, ((g.firewall = w.name ∧ dist2 g.at_ (clampBox (pedalBoxOf w) g.at_) ≤ 1) ∧
     ∃ s ∈ l.runs, NearRunP g.at_ 1 s) ∧ NearRunP g.at_ (l.r + 1) ab
 
-/-- Each run stays out of each firewall box or has a grommet there. -/
+/-- Each run stays out of each firewall and Floor Closeout box or has a grommet there. -/
 def L_T_1_8_6_d.Spec (d : Design) : Prop := partsWith d .firewall ≠ [] ∧ carLines d ≠ [] ∧
-  ∀ l ∈ carLines d, ∀ w ∈ partsWith d .firewall, ∀ ab ∈ l.runs,
-    LineClearP 0 (pedalBoxOf w) ab.1 ab.2 l.r ∨ GrommetP w l ab
+  ∀ l ∈ carLines d, (∀ w ∈ partsWith d .firewall, ∀ ab ∈ l.runs, LineClearP 0 (pedalBoxOf w) ab.1 ab.2 l.r ∨ GrommetP w l ab) ∧
+    ∀ w ∈ partsWith d .floorCloseout, ∀ ab ∈ l.runs, LineClearP 0 (pedalBoxOf w) ab.1 ab.2 l.r ∨ GrommetP w l ab
+
+theorem pass_decides (w : Part) (l : SystemLine) (ab : Vec3 × Vec3) :
+    Decides (passTri w l ab) (LineClearP 0 (pedalBoxOf w) ab.1 ab.2 l.r ∨ GrommetP w l ab) := by
+  refine Decides.or (runClear_decides 0 (pedalBoxOf w) l.r 6 ab.1 ab.2) (Decides.ofBool ?_)
+  simp only [grommetOn, GrommetP, nearRun, NearRunP, List.any_eq_true, Bool.and_eq_true, decide_eq_true_eq]
 
 theorem L_T_1_8_6_d.decides (d : Design) : Decides (L_T_1_8_6_d.decide d) (L_T_1_8_6_d.Spec d) := by
   show Decides (if (partsWith d .firewall).isEmpty then .unknown else onLines (carLines d) (grommetTri d)) _
@@ -292,10 +297,9 @@ theorem L_T_1_8_6_d.decides (d : Design) : Decides (L_T_1_8_6_d.decide d) (L_T_1
   · exact Decides.unknown _
   · rename_i he
     have hne : partsWith d .firewall ≠ [] := by simpa using he
-    refine (onLines_decides fun l _ => Decides.all fun w _ => Decides.all fun ab _ =>
-      Decides.or (runClear_decides 0 (pedalBoxOf w) l.r 6 ab.1 ab.2)
-        (Decides.ofBool (P := GrommetP w l ab) ?_)).congr ⟨fun h => ⟨hne, h⟩, fun h => h.2⟩
-    simp only [grommetOn, GrommetP, nearRun, NearRunP, List.any_eq_true, Bool.and_eq_true, decide_eq_true_eq]
+    exact (onLines_decides fun l _ => Decides.and (Decides.all fun w _ => Decides.all fun ab _ => pass_decides w l ab)
+      (Decides.all fun w _ => Decides.all fun ab _ => (pass_decides w l ab).softenNo true)).congr
+        ⟨fun h => ⟨hne, h⟩, fun h => h.2⟩
 
 /-- Everything T.1.8.1.a names that is drawn is behind the rear face of `w`. -/
 def AllBehindP (d : Design) (w : Part) : Prop :=

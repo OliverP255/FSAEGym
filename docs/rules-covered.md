@@ -92,7 +92,7 @@ Every rule entry below has at least one formal reading with a Lean proof that th
 | T.1.7.2 | `layout-check` | in plan, the union of the floorCloseout boxes that lie below the seat and the pedal box covers the rectangle from the rear face of a firewall to the rear face of the Anti Intrusion Plate (the whole footwell is the foot area), over the full width of the chassis tubes there; the firewall is behind the seat, at least as wide as it, and its bottom edge is on a floor box. A hole between that firewall and the front of the pedal box, within the pedal box's width, fails; anything between the two readings, or no such firewall, is undetermined | pass |
 | T.1.7.3 | `layout-check` | every floorCloseout box declares construction solid (declared not solid fails) and material steel or aluminum; an undeclared, composite or other material is undetermined | pass |
 | T.1.7.4 | `layout-check` | with several floorCloseout boxes, each is within 3 mm of another (closest points, in x, y and z); holes between them in plan are T.1.7.2's. A box is an envelope, so the gap along the panels' own edges needs evidence | needs evidence |
-| T.1.8 | `layout-check` | for each hazardous part (engine, fuel system, coolant), every fore-aft line of sight from the driver region (seat box, from the floor closeout's top up to 100 mm above the helmet bottom) to the part passes through a firewall panel's box (one panel covering their yz overlap; only passes are claimed). Oblique lines of sight, past a panel's edges or to a part beside the driver region, need evidence | needs evidence |
+| T.1.8 | `layout-check` | for each hazardous part (engine, fuel system, coolant), every fore-aft line of sight from the driver region (seat box, from the floor closeout's top up to 100 mm above the helmet bottom) to the part passes through a firewall panel's box (one panel covering their yz overlap; only passes are claimed). Oblique lines of sight, past a panel's edges or to a part beside the driver region, are checked by systems-check (T.1.8.2) | needs evidence |
 | T.1.8.1 | `layout-check` | firewalls separate every portion of the Driver Harness, as well as the driver, from the listed systems: evidence | needs evidence |
 | T.1.8.3.a | `layout-check` | firewalls are non permeable, rigid and Nonflammable: evidence | needs evidence |
 | T.1.8.3.b | `layout-check` | firewalls are mounted tightly: evidence | needs evidence |
@@ -234,7 +234,7 @@ Every rule entry below has at least one formal reading with a Lean proof that th
 | VE.2.1.2.h | `layout-check` | the bottom of the Jacking Point tube is at least 75 mm above the ground | pass |
 | VE.2.1.2.i | `layout-check` | pivoting about the front contact line until the Jacking Point tube's bottom is 200 mm above the ground, every rear tyre at full droop stays off the ground | pass |
 
-## Lines and car systems, `systems-check` (244)
+## Lines and car systems, `systems-check` (245)
 
 Read from `systems.json` together with the layout and the frame. A rule listed above too is checked there for the parts drawn as boxes.
 
@@ -244,7 +244,7 @@ Read from `systems.json` together with the layout and the frame. A rule listed a
 | F.5.3.3 | the open ends of regulated tubing are not declared uncapped (openTubeEndsCapped false) | yes |
 | F.5.4.1 | the Primary Structure has no bolted joint (frameDetails.boltedPrimaryJoints is 0 and no fastener or bracket of use primaryStructure is listed); otherwise removable bolts and nuts need evidence | no |
 | F.5.4.2 | the Primary Structure has no bolted joint, as in F.5.4.1, or every fastener of use primaryStructure meets T.8.2.1 to T.8.2.5 | no |
-| F.5.4.3 | every listed bracket except suspension tabs has e/D of at least 1.5, e from the hole's edge to the nearest free edge (edgeDistanceMm less half the hole) and D the hole's diameter; a smaller ratio fails for use primaryStructure and is undetermined for other uses, which may not be bolted connections in the Primary Structure | no |
+| F.5.4.3 | every listed bracket except suspension tabs has e/D of at least 1.5, e from the hole's edge to the nearest free edge (edgeDistanceMm less half the hole) and D the hole's diameter; a smaller ratio fails for the uses primaryStructure, lapBelt, shoulderBelt, antiSubmarineBelt, harnessBracket, brakePedal, seat and headRestraint, and is undetermined for other uses, which may not be bolted connections in the Primary Structure | no |
 | F.5.5.1 | the adhesive and its strength suit both materials: evidence | yes |
 | F.5.5.2 | adhesive, age, expiry, preparation and equivalency are in the SES: evidence | yes |
 | F.5.11.2 | externalItemsOnMainHoopBraces is empty: no External Item is mounted on the Main Hoop or its braces; otherwise evidence | no |
@@ -270,12 +270,13 @@ Read from `systems.json` together with the layout and the frame. A rule listed a
 | T.1.4.3 | every Vehicle Control is worked with the whole driver inside the Side Impact Structure and its side planes: evidence | yes |
 | T.1.6.3 | every coolant line, the coolant catch can's vent hose included, has an air gap of at least 25 mm (T.1.6.3.b; no contact, T.1.6.3.a) to the seat and to every firewall and floor closeout box; radiation shielding (T.1.6.3.c) and other surfaces need evidence | yes |
 | T.1.8.1.a | every engine, fuel system and coolant box, and every fuel, coolant and oil line, is wholly behind the rear face of one firewall box that is behind the seat, at least as wide as it, with its bottom edge on a floor closeout box; otherwise undetermined. That the firewall covers the compartment's full section, and lithium batteries, need evidence | yes |
+| T.1.8.2 | every straight segment, in any direction, from the driver to a drawn fuel, coolant or engine box, a coolant or engine oil catch can, a lithium battery, or a listed fuel, coolant or oil line meets a firewall or floorCloseout box. The driver is boxes round driver95, up to 100 mm above the helmet's bottom: torso along hip to shoulder, 100 mm to each side in side view, and arms to the steering column's rear end, both 500 mm wide; neck 200 mm wide; helmet circle; legs to the pedal box, up to 250 mm above the hip, 400 mm wide. The widths are assumed. Bodywork, tubes and the seat do not block; openings in a panel are not modelled. It fails on a segment that misses every panel; parts that are not drawn need evidence | yes |
 | T.1.8.3.a | the firewall is not declared permeable, flexible or flammable | yes |
 | T.1.8.4.a | the battery is lead acid, so the rule for lithium batteries does not apply | no |
 | T.1.8.4.b | the battery is lead acid, so the rule for lithium batteries does not apply | no |
 | T.1.8.6.b | the firewall's panels are not declared without overlap or unsealed (panelOverlapMm 0, jointsSealed false) | yes |
 | T.1.8.6.c | the firewall's seals are not declared stressed | yes |
-| T.1.8.6.d | every straight run of a line that enters a firewall box has a grommet naming that box, at a point within 1 mm of the box and of the line's centreline, and within the line's radius plus 1 mm of that run; lines that are not drawn, and that the grommet seals, need evidence | yes |
+| T.1.8.6.d | every straight run of a line that enters a firewall or floorCloseout box has a grommet naming that box, at a point within 1 mm of the box and of the line's centreline, and within the line's radius plus 1 mm of that run. A missing grommet fails at a firewall and is undetermined at a floor closeout, whose box may be the envelope of a sloped panel; lines that are not drawn, and that the grommet seals, need evidence | yes |
 | T.2.2.1 | the harness has 5, 6 or 7 points and its specification is SFI 16.1, SFI 16.5 or FIA 8853/2016 | no |
 | T.2.2.2 | the belts are not declared unlabelled (labelled false) | yes |
 | T.2.2.3 | expiryYear is 2027 (the competition year) or later | no |
