@@ -10,9 +10,9 @@ A Formula SAE 2027 internal-combustion car for a USD 20,000 parts budget. This p
 
 | | value | from |
 |---|---|---|
-| parts cost | USD 19,993.86 of 20,000, with USD 1,816 of contingency unspent | `parts-selection/` |
-| mass without driver | 240.9 kg (target 230) | `car-frame/mass.py` |
-| with a 95 kg driver | 335.9 kg, 52.1% on the rear axle, CG 326 mm high | `car-frame/mass.py` |
+| parts cost | USD 19,993.86 of 20,000, with USD 1,176 of contingency unspent | `parts-selection/` |
+| mass without driver | 238.9 kg (target 230) | `car-frame/mass.py` |
+| with a 95 kg driver | 333.9 kg, 52.1% on the rear axle, CG 327 mm high | `car-frame/mass.py` |
 | wheelbase, track | 1840 mm; 1280 mm front, 1240 mm rear | `car-layout/` |
 | frame | 55 steel tubes, 33.0 kg, about 1150 N m/deg in torsion | `car-frame/` |
 | engine | Honda CBR600RR, 599 cc, 20 mm restrictor, chain drive to a TRE MK2 Quaife ATB differential | `parts-selection/`, `car-layout/` |
@@ -21,11 +21,13 @@ A Formula SAE 2027 internal-combustion car for a USD 20,000 parts budget. This p
 
 **Frame.** 25.4 mm steel tube in three walls: 2.413 mm hoops, shoulder harness bar and head restraint struts, 1.651 mm bulkhead and side impact, 1.245 mm elsewhere. The Anti Intrusion Plate is 2 mm steel, welded; the standard honeycomb attenuator is bonded to it, with a bulkhead diagonal.
 
-**Suspension.** Double wishbones with pushrods and rockers, 56 mm of wheel travel. Roll centres 33 mm front and 63 mm rear. The dampers' 550 lb/in springs at a 0.5 motion ratio give 23 to 24 N/mm at the wheel and 2.9 Hz. All links are 5/8 x 0.049 in tube with 3/8 in rod ends in double shear; the lowest safety factor is 2.7 (buckling of the front pushrods), with loads 1.3 times the 1.4 g and 3 g bump cases (`car-systems/link_loads.py`). The track is set by the tilt test: with the tallest driver aboard the car rolls over at about 61 degrees against the 60 required, and still passes if the centre of gravity is 10 mm higher than estimated (`car-frame/tilt.py`; IN.11.2.2 in `systems-check`).
+**Suspension.** Double wishbones with pushrods and rockers, 56 mm of wheel travel. Roll centres 34 mm front and 63 mm rear. The dampers' 550 lb/in springs at a 0.5 motion ratio give 23 to 24 N/mm at the wheel and 2.9 Hz. All links are 5/8 x 0.049 in tube with 3/8 in rod ends in double shear; the lowest safety factor is 2.7 (yield of the front lower wishbone tubes at full braking), with loads 1.3 times the 1.4 g and 3 g bump cases (`car-systems/link_loads.py`). The track is set by the tilt test: with the tallest driver aboard the car rolls over at about 61 degrees against the 60 required, and still passes if the centre of gravity is 10 mm higher than estimated (`car-frame/tilt.py`; IN.11.2.2 in `systems-check`).
+
+**Front corners.** Designed in detail as solids (`car-corners/`): a one-piece aluminium hub on two tapered roller bearings, a welded 4130 upright and a flat rotor, inside an 8 in wide Keizer 4-lug wheel with the Wilwood caliper. Clearances are checked over full steer and wheel travel. The welds, press fits and fatigue life are not yet calculated.
 
 **Steering.** Go-kart rack behind the front axle, 28 degrees of lock at the inner wheel, 0.2 degrees of bump steer at either end of the travel.
 
-**Brakes.** Two circuits from two 0.625 in master cylinders through a balance bar, four Wilwood GP200 calipers on 178 mm rotors. All four wheels lock at 1.4 g with 445 N on the pedal and 73% front bias. A 2000 N pedal load gives 89 MPa in the pedal and 30 MPa in the front lines.
+**Brakes.** Two circuits from two 0.625 in master cylinders through a balance bar, four Wilwood GP200 calipers on 178 mm rotors. All four wheels lock at 1.4 g with 448 N on the pedal and 73% front bias. A 2000 N pedal load gives 89 MPa in the pedal and 30 MPa in the front lines.
 
 **Fuel, intake, exhaust.** An 8 L tank between the Main Hoop and the seat back firewall. Cable throttle, 20 mm restrictor and a 3 L plenum over the cam cover. The exhaust runs low on the right to a silencer above the rear suspension, with the outlet 25 mm behind the rear axle and 500 mm high.
 
@@ -51,7 +53,7 @@ The three Lean checkers, run on the committed files:
 
 - **Tyre pressure (V.4.3.4, undetermined):** get Hoosier's permitted range for item 43075. The design uses 83 kPa (ESTIMATE).
 - **Structural Equivalency Spreadsheet:** due 11 January 2027.
-- **Measure before welding:** the real engine's mounts before its brackets and tube EMR_X, and the real seat, which clears T.1.5.1 by only 0.6 mm. Check the brake caliper's envelope inside the 10 in rim against the Wilwood drawing.
+- **Measure before welding:** the real engine's mounts before its brackets and tube EMR_X, and the real seat, which clears T.1.5.1 by only 0.6 mm.
 - **Weigh the car** with a driver and check the spring sag. Wheel travel (V.3.1.1) and the tilt test (IN.11) both rest on estimated masses.
 - **Budget:** about USD 6 is unallocated besides the unspent contingency. Wet tyres are not in the budget.
-- **Weight:** the car is 11 kg over its 230 kg target. The firewall and floor panels are about 6 kg of it.
+- **Weight:** the car is 9 kg over its 230 kg target. The firewall and floor panels are about 6 kg of it.

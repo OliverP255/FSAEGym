@@ -19,7 +19,7 @@ fuel pump,medium,Walbro fuel pump (medium),1,134.99,134.99,0.8
 "fuel tank, lines, regulator",low,Tank and plumbing (low),1,150.0,150.0,3.0
 harness,low,RaceQuip SFI 16.1 6-point camlock harness,1,219.95,219.95,2.2
 helmet,low,Zamp RZ-18H SA2020,2,300.0,600.0,
-hub and bearing,low,"Used ATV/UTV hub and bearing, adapted",4,60.0,240.0,7.2
+hub and bearing,medium,Machined hub with off-the-shelf bearing pair,4,220.0,880.0,5.2
 impact attenuator and anti-intrusion plate,low,Attenuator and plate (low),1,120.0,120.0,2.5
 intake with restrictor,low,"Intake, plenum, throttle, 20 mm restrictor (low)",1,150.0,150.0,3.0
 master cylinder,low,"Wilwood compact remote master cylinder, 0.625 in bore",2,75.06,150.12,
@@ -29,7 +29,7 @@ rim,medium,Keizer 10in FSAE 4-lug,4,225.0,900.0,
 rod ends and spherical bearings,low,"Rod end / spherical bearing, carbon steel 3/8 in",32,14.47,463.04,1.92
 seat,low,Kirkey 16 series economy aluminium seat,1,175.0,175.0,5.0
 shipping and sales tax allowance,medium,Freight and tax allowance (medium),1,1500.0,1500.0,
-spares and contingency,medium,Spares and contingency (medium),1,1816.24,1816.24,
+spares and contingency,medium,Spares and contingency (medium),1,1176.24,1176.24,
 spring,low,Spring included with damper (coil or air),4,0.0,0.0,
 sprockets and chain,low,520 chain and sprocket set (low),1,90.0,90.0,2.5
 steering rack,low,Go-kart rack and pinion,1,129.95,129.95,1.5

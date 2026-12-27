@@ -47,7 +47,7 @@ def lines():
         y0 = 100
         add(f"brake front {n} hard", "brakeFront", 4.8, 3.4, **hard,
             path=[(1602, y0, 175), (1602, 130 * s, 175), (1265, 182 * s, 250)])
-        add(f"brake front {n} hose", "brakeFront", 6.5, 3.2, **flex, path=[(1265, 182 * s, 250), (1235, 380 * s, 262), (1232, 560 * s, 235)])
+        add(f"brake front {n} hose", "brakeFront", 6.5, 3.2, **flex, path=[(1265, 182 * s, 250), (1235, 380 * s, 262), (1240, 590 * s, 235)])
     add("brake rear main", "brakeRear", 4.8, 3.4, **hard, path=[
         (1602, -35, 160), (1590, 120, 130), (1270, 178, 100), (900, 225, 85), (600, 245, 85), (200, 262, 90), (-22, 268, 105),
         (-420, 245, 135), (-640, 235, 170)],
@@ -145,7 +145,7 @@ def fasteners():
     add("balance bar pivot bolt", "brake", 1, 10.0, 60, grade="10.9", shear="double")
     add("master cylinder bolts", "brake", 4, 8.0, 40, grade="8.8", shear="single")
     add("pedal box to frame bolts", "brake", 4, 8.0, 40, grade="8.8", shear="single")
-    add("caliper mounting bolts", "brake", 8, 9.525, 40, standard="SAE", grade="8", head="hex", lock="safetyWire", temp=200, shear="double")
+    add("caliper mounting bolts", "brake", 8, 7.9375, 30, standard="SAE", grade="8", head="hex", lock="safetyWire", temp=200, shear="single")
     add("brake rotor bolts", "brake", 16, 8.0, 30, grade="10.9", lock="allMetalLockNut", temp=250, shear="single")
     add("lap belt bolts", "lapBelt", 2, 10.0, 45, grade="12.9", shear="double", shouldered=True)
     add("seat mounting bolts", "seat", 6, 8.0, 35, grade="8.8", shear="single")
@@ -219,9 +219,9 @@ def specs():
                       wheel=dict(quickDisconnect=True, operableWithGloves=True, perimeter="nearRound", concaveSections=False, continuousPerimeter=True, diameterMm=250.0),
                       freePlayDeg=3.0),
         suspension=dict(mountingPointsVisible=True, coversRemovable=True, springs=springs()),
-        wheels=dict(rimDiameterMm=254.0, rimWidthMm=190.5, rimInnerUsableRadiusMm=115.0, retention="fourLugNuts", lugsPerWheel=4, lugNutMaterial="steel",
-                    customLugBolts=False, rotorMaxRadiusMm=88.9, caliperMaxRadiusMm=112.0,
-                    basis="Keizer 10 in 4-lug; caliper envelope radius ESTIMATE to be checked against the Wilwood drawing"),
+        wheels=dict(rimDiameterMm=254.0, rimWidthMm=203.2, rimInnerUsableRadiusMm=122.2, retention="fourLugNuts", lugsPerWheel=4, lugNutMaterial="steel",
+                    customLugBolts=False, rotorMaxRadiusMm=88.9, caliperMaxRadiusMm=107.1,
+                    basis="Keizer 10 in 4-lug, 2 in outer and 6 in inner half, drawing KA-08-07-8; caliper radius from Wilwood flyer FL255 (../car-corners/front_corner.py)"),
         tyres=dict(dry=dict(model="Hoosier 16.0x7.5-10 R20", tread="slick", modified=False), wet=None, warmers=False, tractionEnhancers=False,
                    pressureKPa=83.0, pressureRangeSource="manufacturer data sheet, to be obtained", rainOperation="no wet set in the budget: the car does not run in declared wet conditions"),
         cockpit=dict(accelerator=dict(returnsToZero=True, positiveStop=True, jammableMechanismCovered=True),

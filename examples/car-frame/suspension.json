@@ -10,19 +10,19 @@
    "damperMinMm": 143,
    "damperMaxMm": 200,
    "kingpinGround": [
-    1168.748866,
-    603.748866
+    1170.323662,
+    605.323662
    ],
    "maxSteerLeftDeg": 28,
-   "maxSteerRightDeg": 24.277201,
+   "maxSteerRightDeg": 23.993709,
    "kingpinLower": [
     1160,
     595,
-    100
+    118
    ],
    "kingpinUpper": [
-    1143.114688,
-    578.114688,
+    1144.689484,
+    579.689484,
     293
    ],
    "tieRodInner": [
@@ -45,19 +45,19 @@
    "damperMinMm": 143,
    "damperMaxMm": 200,
    "kingpinGround": [
-    1168.748866,
-    -603.748866
+    1170.323662,
+    -605.323662
    ],
-   "maxSteerLeftDeg": 24.277201,
+   "maxSteerLeftDeg": 23.993709,
    "maxSteerRightDeg": 28,
    "kingpinLower": [
     1160,
     -595,
-    100
+    118
    ],
    "kingpinUpper": [
-    1143.114688,
-    -578.114688,
+    1144.689484,
+    -579.689484,
     293
    ],
    "tieRodInner": [

@@ -26,16 +26,17 @@ import frame  # noqa: E402
 LAY = frame.layout()
 R_TYRE = LAY["wheels"]["FL"]["radius"]
 
-# Ball joints: (x offset from the axle, y inboard of the wheel centre plane, z). Layout choices, inside
-# the 10 in rim (ESTIMATE 115 mm usable radius from the wheel centre). Pick-ups: (member, x offset from
+# Ball joints: (x offset from the axle, y inboard of the wheel centre plane, z). Layout choices, inside the 10 in rim,
+# which is clear to 122.2 mm from the wheel centre (Keizer drawing: 9.625 in brake clearance). The front lower joint is
+# as low as the lower wishbone can go without touching the rim at full steer (../car-corners/front_corner.py --check). Pick-ups: (member, x offset from
 # the axle, tab height above the tube centreline; tabs are ESTIMATE welded clevis brackets).
 T5 = math.tan(math.radians(5.0))       # E-KPI and E-CASTER: the upper ball joint inboard of and behind the lower
 AXLES = {
     "front": dict(x=LAY["wheels"]["FL"]["center"][0], half_track=LAY["wheels"]["FL"]["center"][1],
-                  lower_bj=(0.0, 45.0, 100.0), upper_bj=(-193 * T5, 45.0 + 193 * T5, 293.0),
-                  # tabs bring both pivots to z 87.7 on the raked support (FBS_L rises 20 mm to the bulkhead);
+                  lower_bj=(0.0, 45.0, 118.0), upper_bj=(-175 * T5, 45.0 + 175 * T5, 293.0),
+                  # tabs bring both pivots to z 101.7 on the raked support (FBS_L rises 20 mm to the bulkhead);
                   # the rear clevis stands outboard of the tube
-                  lower=(("FBS_L_L", -100.0, 26.0 - 20 * 160 / 737.3, 24.0), ("FBS_L_L", 150.0, 26.0 - 20 * 410 / 737.3, 24.0)),
+                  lower=(("FBS_L_L", -100.0, 39.0 - 20 * 160 / 737.3, 24.0), ("FBS_L_L", 150.0, 39.0 - 20 * 410 / 737.3, 24.0)),
                   upper=(("FSU_L", -150.0, 7.0, 28.0), ("FSU_L", 70.0, 7.0, 28.0)),        # FSU ends at x 1240.6
                   target=dict(rc=35.0, kpi=5.0, caster=5.0)),
     "rear": dict(x=LAY["wheels"]["RL"]["center"][0], half_track=LAY["wheels"]["RL"]["center"][1],
@@ -191,7 +192,7 @@ MR_TARGET = {"front": 0.49, "rear": 0.50}        # damper / wheel
 SAG_TARGET = 28.5                                # mm of wheel travel from full droop to static, driver seated
 DAMPER_STATIC = {k: DAMPER_LONG - SAG_TARGET * v for k, v in MR_TARGET.items()}
 ROCKERS = {   # A: pushrod bracket on the lower arm; P: rocker pivot; rp: pushrod arm; ddir: damper from rocker to its mount
-    "front": dict(A=(1160.0, 555.0, 112.0), P=(1185.0, 245.0, 470.0), rp=55.0, ddir=(-1.0, 0.0, 0.0)),  # 27 mm above FBS_U
+    "front": dict(A=(1160.0, 555.0, 130.0), P=(1185.0, 245.0, 470.0), rp=55.0, ddir=(-1.0, 0.0, 0.0)),  # 27 mm above FBS_U
     "rear": dict(A=(-666.0, 540.0, 115.0), P=(-580.0, 225.0, 395.0), rp=-85.0, ddir=(0.0, -1.0, 0.0),
                  axis=(1.0, 0.0, 0.0)),    # A ahead of the half shaft; damper arm up, over the upper rear engine mount
 }
@@ -288,7 +289,7 @@ if __name__ == "__main__":
                   f"scrub radius {r['scrub']:.1f} mm")
         c = r["camber"]
         print(f"  camber change: bump +{TRAVEL:.0f} mm {c[TRAVEL]:+.2f} deg, rebound -{TRAVEL:.0f} mm {c[-TRAVEL]:+.2f} deg")
-        print(f"  ball joints at most {r['bj_from_wheel_centre']:.1f} mm from the wheel centre (10 in rim: ESTIMATE 115 usable)")
+        print(f"  ball joints at most {r['bj_from_wheel_centre']:.1f} mm from the wheel centre (10 in rim: clear to 122.2)")
     for name, r in dampers().items():
         L = r["lengths"]
         print(f"== {name} damper: pushrod bracket {tuple(round(c, 1) for c in r['A'])}, rocker pivot "

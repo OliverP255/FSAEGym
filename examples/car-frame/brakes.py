@@ -8,8 +8,8 @@ circuits, each with its own reservoir); fabricated pedal box with a balance bar;
 8.5 in". Car: mass, CG height and weight split from mass.py; tyre radius from layout.json; E-MU 1.4.
 
 Everything not in inputs/ is ESTIMATE: GP200 taken as two opposed 1.25 in pistons (one per pad),
-rotor 7.0 in (fits the 10 in rim), pad radius 15 mm in from the rotor edge, pad friction 0.45, pedal
-ratio 4:1. The pedal force to lock is the brake-test figure; T.3.2.2 (2000 N without failure) is a
+rotor 7.0 in (the caliper then clears the 10 in rim by 12 mm; an 8 in rotor would leave 3 mm), pad friction
+0.45, pedal ratio 4:1. Pad radius from Wilwood's drawing FL255: the piston's edge is flush with the rotor's. The pedal force to lock is the brake-test figure; T.3.2.2 (2000 N without failure) is a
 strength requirement and is evidence, not computed here.
 """
 import math
@@ -26,7 +26,7 @@ IN = 25.4
 PISTON_AREA = math.pi / 4 * (1.25 * IN) ** 2      # mm^2, per pad (components.csv: 1.25 in piston)
 MC_AREA = math.pi / 4 * (0.625 * IN) ** 2         # mm^2 (components.csv: 0.625 in bore)
 ROTOR_D = 7.0 * IN                 # ESTIMATE, within "about 7-8.5 in"
-R_EFF = ROTOR_D / 2 - 15.0         # ESTIMATE effective pad radius
+R_EFF = ROTOR_D / 2 - 1.25 * IN / 2   # piston centre (FL255)
 MU_PAD = 0.45                      # ESTIMATE
 PEDAL_RATIO = 4.0                  # ESTIMATE: 200 mm pedal, 50 mm to the balance bar
 DRIVER_FORCE = 500.0               # ESTIMATE pedal force a driver applies hard (not a rule value)

@@ -16,6 +16,7 @@ The folders follow the order the car was designed in:
 | 3 | [`car-frame/`](car-frame/) | the 4130 tube frame drawn around the layout (`design.json`), suspension, steering, brakes and mass | `fsae-check`, `layout-check --frame --suspension` |
 | 4 | [`electrical/`](electrical/) | the low-voltage shutdown circuit as a netlist (`circuit.json`) | `layout-check --circuit` |
 | 5 | [`car-systems/`](car-systems/) | lines, hoses and wiring, suspension links and their loads, critical fasteners, brackets, brakes, and the specification of every other part (`systems.json`) | `systems-check` |
+| 6 | [`car-corners/`](car-corners/) | detailed design of the made parts at each wheel, as solids: front hub, upright and rotor so far | clearance and stress scripts; the bolts and wheel data go through `systems-check` |
 
 `sample-frame.json` is a separate, small 27-member frame used in the documentation and tests.
 
