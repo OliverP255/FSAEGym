@@ -46,7 +46,7 @@ def shapes():
         out.setdefault("links", []).append((k["id"], "tube", ([k["from"], k["to"]], k["odMm"])))
     rear = lay["wheels"]["RL"]["center"]
     for n, s, y in (("half shaft L", 1, 78.0), ("half shaft R", -1, 90.0)):
-        out["links"].append((n, "tube", ([[rear[0], s * y, rear[2]], [rear[0], s * 500.0, rear[2]]], 30.0)))
+        out["links"].append((n, "tube", ([[rear[0], s * y, rear[2]], [rear[0], s * 560.0, rear[2]]], 30.0)))
     for k in systems["lines"]:
         out.setdefault(LINE_GROUP[k["system"]], []).append((k["id"], "tube", (k["path"], k["odMm"])))
     return out

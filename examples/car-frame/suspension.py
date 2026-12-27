@@ -191,8 +191,8 @@ MR_TARGET = {"front": 0.49, "rear": 0.50}        # damper / wheel
 SAG_TARGET = 28.5                                # mm of wheel travel from full droop to static, driver seated
 DAMPER_STATIC = {k: DAMPER_LONG - SAG_TARGET * v for k, v in MR_TARGET.items()}
 ROCKERS = {   # A: pushrod bracket on the lower arm; P: rocker pivot; rp: pushrod arm; ddir: damper from rocker to its mount
-    "front": dict(A=(1160.0, 495.0, 112.0), P=(1185.0, 245.0, 470.0), rp=55.0, ddir=(-1.0, 0.0, 0.0)),  # 27 mm above FBS_U
-    "rear": dict(A=(-666.0, 480.0, 115.0), P=(-580.0, 225.0, 395.0), rp=-85.0, ddir=(0.0, -1.0, 0.0),
+    "front": dict(A=(1160.0, 555.0, 112.0), P=(1185.0, 245.0, 470.0), rp=55.0, ddir=(-1.0, 0.0, 0.0)),  # 27 mm above FBS_U
+    "rear": dict(A=(-666.0, 540.0, 115.0), P=(-580.0, 225.0, 395.0), rp=-85.0, ddir=(0.0, -1.0, 0.0),
                  axis=(1.0, 0.0, 0.0)),    # A ahead of the half shaft; damper arm up, over the upper rear engine mount
 }
 

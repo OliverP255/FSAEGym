@@ -11,18 +11,18 @@
    "damperMaxMm": 200,
    "kingpinGround": [
     1168.748866,
-    543.748866
+    603.748866
    ],
    "maxSteerLeftDeg": 28,
-   "maxSteerRightDeg": 24.561895,
+   "maxSteerRightDeg": 24.277201,
    "kingpinLower": [
     1160,
-    535,
+    595,
     100
    ],
    "kingpinUpper": [
     1143.114688,
-    518.114688,
+    578.114688,
     293
    ],
    "tieRodInner": [
@@ -32,8 +32,8 @@
    ],
    "tieRodOuter": [
     1090,
-    514.646739,
-    243
+    572.36413,
+    242
    ],
    "steeringStops": "rack",
    "steeringFreePlayDeg": 3
@@ -46,18 +46,18 @@
    "damperMaxMm": 200,
    "kingpinGround": [
     1168.748866,
-    -543.748866
+    -603.748866
    ],
-   "maxSteerLeftDeg": 24.561895,
+   "maxSteerLeftDeg": 24.277201,
    "maxSteerRightDeg": 28,
    "kingpinLower": [
     1160,
-    -535,
+    -595,
     100
    ],
    "kingpinUpper": [
     1143.114688,
-    -518.114688,
+    -578.114688,
     293
    ],
    "tieRodInner": [
@@ -67,8 +67,8 @@
    ],
    "tieRodOuter": [
     1090,
-    -514.646739,
-    243
+    -572.36413,
+    242
    ],
    "steeringStops": "rack",
    "steeringFreePlayDeg": 3

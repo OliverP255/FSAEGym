@@ -20,8 +20,8 @@ import steering as St    # noqa: E402
 import suspension as S   # noqa: E402
 
 G, MU, DYNAMIC = 9.81, B.MU_TYRE, 1.3
-TRACK = {"front": 1160.0, "rear": 1120.0}
-TOE_IN, TOE_OUT = (-790.0, 282.0, 231.0), (-770.0, 510.0, 200.0)   # rear toe link: 0.07 deg toe change over +-28 mm
+TRACK = {k: 2 * a["half_track"] for k, a in S.AXLES.items()}
+TOE_IN, TOE_OUT = (-790.0, 282.0, 231.0), (-770.0, 570.0, 199.0)   # rear toe link: 0.07 deg toe change over +-28 mm
 E_STEEL, SY = 200000.0, 305.0           # F.3.4.2 steel properties, non-welded
 OD, WALL = 15.875, 1.245                # 5/8 x 0.049 in tube
 NAMES = ("lower fore", "lower aft", "upper fore", "upper aft", "toe", "pushrod")

@@ -47,7 +47,7 @@ def lines():
         y0 = 100
         add(f"brake front {n} hard", "brakeFront", 4.8, 3.4, **hard,
             path=[(1602, y0, 175), (1602, 130 * s, 175), (1265, 182 * s, 250)])
-        add(f"brake front {n} hose", "brakeFront", 6.5, 3.2, **flex, path=[(1265, 182 * s, 250), (1235, 350 * s, 262), (1232, 500 * s, 235)])
+        add(f"brake front {n} hose", "brakeFront", 6.5, 3.2, **flex, path=[(1265, 182 * s, 250), (1235, 380 * s, 262), (1232, 560 * s, 235)])
     add("brake rear main", "brakeRear", 4.8, 3.4, **hard, path=[
         (1602, -35, 160), (1590, 120, 130), (1270, 178, 100), (900, 225, 85), (600, 245, 85), (200, 262, 90), (-22, 268, 105),
         (-420, 245, 135), (-640, 235, 170)],
@@ -56,7 +56,7 @@ def lines():
         (-640, 235, 170), (-640, 235, 362), (-640, -235, 362), (-640, -235, 180)])
     for n, s in SIDES:
         z = 170 if s > 0 else 180
-        add(f"brake rear {n} hose", "brakeRear", 6.5, 3.2, **flex, path=[(-640, 235 * s, z), (-605, 370 * s, 190), (-600, 485 * s, 215)])
+        add(f"brake rear {n} hose", "brakeRear", 6.5, 3.2, **flex, path=[(-640, 235 * s, z), (-605, 400 * s, 190), (-600, 545 * s, 215)])
     an6 = dict(construction="metalBraidedHose", fittings="threaded", basis="AN-6 stainless braided fuel hose, reusable threaded ends")
     add("fuel pickup", "fuelSupply", 14.0, 8.7, path=[(80, 150, 135), (80, 160, 140)], **an6)
     add("fuel return from regulator", "fuelReturn", 14.0, 8.7, path=[(20, 175, 150), (10, 175, 165), (10, 175, 300), (10, 140, 300), (20, 140, 300)], **an6)
@@ -273,9 +273,16 @@ def specs():
     )
 
 
+def mass_properties():
+    import mass
+    return dict(driverAboard="95th", fuelFull=True, unsprungKgPerCorner=S.UNSPRUNG,
+                items=[{"name": n, "kg": round(m, 3), "at": r1(c)} for n, m, c in mass.items() + [("driver", *mass.DRIVER)]],
+                basis="parts list and frame tubes; ESTIMATE where the parts list gives no mass; to be confirmed by weighing")
+
+
 def build():
     return dict(format="fsae-car-systems", formatVersion=1, source="systems.py", units="mm N MPa kg L V A degrees", lines=lines(), links=links(),
-                fasteners=fasteners(), brackets=brackets(), brakes=brakes(), **specs())
+                fasteners=fasteners(), brackets=brackets(), brakes=brakes(), massProperties=mass_properties(), **specs())
 
 
 if __name__ == "__main__":

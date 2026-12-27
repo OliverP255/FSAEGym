@@ -21,7 +21,7 @@ LAY = S.LAY
 RACK = LAY["boxes"]["steering rack"]
 R_IN = ((RACK["min"][0] + RACK["max"][0]) / 2, RACK["max"][1], (RACK["min"][2] + RACK["max"][2]) / 2)
 ARM_BACK = 70.0          # steering arm: tie rod outer point this far behind the axle
-ARM_Z = 243.0            # its height: least bump steer over +-28 mm with the rack ends at z 180
+ARM_Z = 242.0            # its height: least bump steer over +-28 mm with the rack ends at z 180
 STEER_MAX = 28.0         # E-STEER
 TYRE = LAY["wheels"]["FL"]
 

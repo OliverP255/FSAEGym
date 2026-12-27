@@ -11,6 +11,7 @@ mm; x forward, y left, z up; ground z = 0; Main Hoop at x = 0.
 | `mass.py` | mass, weight distribution and CG height against E-MASS, E-WDIST, E-CGH |
 | `steering.py` | rack and tie rods, Ackermann, bump steer, full lock (E-STEER 28°) and the tyre's sweep |
 | `brakes.py` | brake sizing: pedal force and balance-bar bias to lock all four wheels (T.3.1.2.c) |
+| `tilt.py` | tilt test: the angle at which the car rolls over (60° required), rigid and with the springs |
 | `stiffness.py` | torsional stiffness of the frame (beam model) |
 | `suspension_json.py` | writes `suspension.json` (format fsae-suspension) for `layout-check --suspension` |
 
@@ -64,7 +65,7 @@ by MHBS_L crossed with EMF and EMA, which meet on it.
 ## Not yet done
 
 - Suspension kinematics are a front-view (2D) estimate for camber; motion ratios are 3D.
-- The rear pushrod passes 13 mm clear of the half shaft (ESTIMATE shaft radius 15 mm) and 25 mm clear of the upper wishbone at the worst wheel position.
+- The rear pushrod passes 11 mm clear of the half shaft (ESTIMATE shaft radius 15 mm) and 13 mm clear of the upper wishbone at the worst wheel position.
 - Springs are 550 lb/in at a 0.5 motion ratio: 23 to 24 N/mm at the wheel, 28 to 30 mm of sag with the driver, 2.9 Hz. The droop travel depends on that sag, so weigh the car and check it before relying on V.3.1.1.
-- The bare frame's torsional stiffness is about 1150 N m/deg (`stiffness.py`), 2.1 times the car's 540 N m/deg roll stiffness. There is no anti-roll bar.
+- The bare frame's torsional stiffness is about 1150 N m/deg (`stiffness.py`), 1.75 times the car's 650 N m/deg roll stiffness. There is no anti-roll bar.
 - Brake bias needs 73% front from a balance bar between two 0.625 in master cylinders (ESTIMATE pads, rotors, pedal ratio): near the end of a typical bar's range.

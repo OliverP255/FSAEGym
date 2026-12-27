@@ -85,7 +85,7 @@ CONTINGENCY = "spares and contingency"
 FROM_CONTINGENCY = [
     ("Rod end / spherical bearing, carbon steel 3/8 in (8 more)", 8, 14.47, 0.06,
      "the design has 32 rod ends and 8 outboard spherical bearings; inputs/ allows for 32"),
-    ("4130 5/8 in x 0.049 in link tube, 8.5 m", 1, 68.00, 3.3, "wishbones, pushrods, tie rods, toe links (7.4 m plus waste); price ESTIMATE"),
+    ("4130 5/8 in x 0.049 in link tube, 8.5 m", 1, 68.00, 3.3, "wishbones, pushrods, tie rods, toe links (7.4 m of tube between rod ends, plus waste); price ESTIMATE"),
 ]
 
 # Short names for categories whose names in components.csv are long.
