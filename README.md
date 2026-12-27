@@ -52,8 +52,12 @@ An internal-combustion car for a USD 20,000 budget: a 55-tube steel frame, a lay
 
 | checker | pass | fail | needs evidence |
 |---|---|---|---|
-| `fsae-check examples/car-frame/design.json` | 60 | 0 | 76 |
+| `fsae-check examples/car-frame/design.json` | 60 | 0 | 77 |
 | `layout-check` with frame, suspension and circuit | 97 | 0 | 55 |
+| `systems-check` with layout, frame and suspension | 117 | 0 | 134 |
+
+One more is undetermined: V.4.3.4 needs the tyre maker's permitted pressure range. [examples/DESIGN.md](examples/DESIGN.md)
+summarises the design and what is left to settle before building.
 
 [examples/README.md](examples/README.md) walks through the car's files in the order they
 were designed.
