@@ -150,14 +150,14 @@ F.5.6.4 to F.5.6.6 refer to the 95th percentile male template. The design may in
 
 ## 10. Out of scope (for now)
 
-- **Not yet formalised in the frame report** (12 rule entries): F.5.2.4 (several tubes in place of a bend), F.5.10.1.c and F.5.10.2 (head restraint mounting, not in the design format), F.6.3.3.a–b, and the vehicle-level dimensions V.1.1.a–c, V.1.3.1 and V.1.4. `layout-check` decides V.1.1.a–c, V.1.4.1 and V.1.4.2 from the whole car (section 11). The catalogue in `Fsae/Catalogue.lean` gives the reason for each.
-- **Needs evidence** (76 frame entries): welding and joining, material properties and certificates, structural equivalency, inspection holes, and everything about components that are not frame tubes.
+- **Not yet formalised in the frame report** (9 rule entries): F.5.2.4 (several tubes in place of a bend), F.5.10.1.c and F.5.10.2 (head restraint mounting, not in the design format), and the vehicle-level dimensions V.1.1.a–c and V.1.4. `layout-check` decides V.1.1.a–c, V.1.4.1 and V.1.4.2 from the whole car (section 11). The catalogue in `Fsae/Catalogue.lean` gives the reason for each.
+- **Needs evidence** (77 frame entries): welding and joining, material properties and certificates, structural equivalency, inspection holes, and everything about components that are not frame tubes.
 - **Known formalisation limits**, all reported as undetermined:
   - F.5.6.4.a–c with a leaning Main Hoop or Front Hoop;
   - side-view angles of bends not in a plane containing y.
 - **Certificates** are parsed and validated, but no rule reads them yet.
 - **Car layout**: section 11. It covers only the rules listed there.
-- **Rule scope**: `fsae-check` covers F.3, F.5, F.6 and V.1 of the Formula SAE Rules 2027 (v1.0), 198 entries; `layout-check` covers 152 more entries across the car. `systems-check` covers lines, fasteners, brackets, joints, brakes, harness, steering, suspension travel, wheels, powertrain, electrical system, identification and equipment, and lines of sight from the driver, 245 entries ([car-systems.md](car-systems.md)). All take their rule text from `rules/fsae-2027-design-rules.md`. Every entry appears in every report, with a status.
+- **Rule scope**: `fsae-check` covers F.3, F.5, F.6 and V.1 of the Formula SAE Rules 2027 (v1.0), 198 entries; `layout-check` covers 152 more entries across the car. `systems-check` covers lines, fasteners, brackets, joints, brakes, harness, steering, suspension travel, wheels, powertrain, electrical system, identification and equipment, lines of sight from the driver and the tilt test, 252 entries ([car-systems.md](car-systems.md)). All take their rule text from `rules/fsae-2027-design-rules.md`. Every entry appears in every report, with a status.
 
 ## 11. The car layout, before the frame exists
 

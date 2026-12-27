@@ -116,6 +116,9 @@ def rows : List Row := [
   ⟨"F.5.6.4", .needsEvidence, "the team's own drivers are checked at inspection (IN.9.1); a, b and c check the 95th percentile template"⟩,
   ⟨"F.5.6.6", .needsEvidence, "the template's position (seat rearmost, pedals forward, hip centre at least 915 mm from the pedals, shoulders on the seat back, head within 25 mm of the head restraint) is taken from the design; the seat, pedals and head restraint are not in the model"⟩,
   ⟨"F.5.10.2", .notYetFormalised, "head restraint mounting is not in the design format"⟩,
+  ⟨"F.6.3.3.a", .information, "the option checked under F.6.3.3"⟩,
+  ⟨"F.6.3.3.b", .information, "the option checked under F.6.3.3"⟩,
+  ⟨"V.1.3.1", .needsEvidence, "the centre of gravity is not in the design format; systems-check V.1.3.1 checks the tilt at 60°"⟩,
   ⟨"F.6.5.2.a", .information, "conditions on a bent bar; F.6.5.2 checks that no bar is bent"⟩,
   ⟨"F.6.5.2.b", .information, "conditions on a bent bar; F.6.5.2 checks that no bar is bent"⟩
 ]

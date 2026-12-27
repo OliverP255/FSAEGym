@@ -24,6 +24,7 @@ import FsaeProofs.Rules.DriverSystems
 import FsaeProofs.Rules.PowertrainSystems
 import FsaeProofs.Rules.IdentificationSystems
 import FsaeProofs.Rules.SightLines
+import FsaeProofs.Rules.Stability
 import FsaeProofs.Idealise
 
 /-!
@@ -555,7 +556,14 @@ def systemsVerified : List VerifiedRule := [
   ⟨L_VE_3_3_6, L_VE_3_3_6.Spec, L_VE_3_3_6.decides⟩,
   ⟨L_VE_3_3_7_a, L_VE_3_3_7_a.Spec, L_VE_3_3_7_a.decides⟩,
   ⟨L_VE_3_3_7_b, L_VE_3_3_7_b.Spec, L_VE_3_3_7_b.decides⟩,
-  ⟨L_T_1_8_2, L_T_1_8_2.Spec, L_T_1_8_2.decides⟩
+  ⟨L_T_1_8_2, L_T_1_8_2.Spec, L_T_1_8_2.decides⟩,
+  ⟨L_V_1_3_1, L_V_1_3_1.Spec, L_V_1_3_1.decides⟩,
+  ⟨L_IN_11_2_2, L_IN_11_2_2.Spec, L_IN_11_2_2.decides⟩,
+  ⟨L_F_8_2_2_a, L_F_8_2_2_a.Spec, L_F_8_2_2_a.decides⟩,
+  ⟨L_F_9_2, L_F_9_2.Spec, L_F_9_2.decides⟩,
+  ⟨L_V_2_2_a, L_V_2_2_a.Spec, L_V_2_2_a.decides⟩,
+  ⟨L_V_2_2_b, L_V_2_2_b.Spec, L_V_2_2_b.decides⟩,
+  ⟨L_V_2_2_c, L_V_2_2_c.Spec, L_V_2_2_c.decides⟩
 ]
 
 set_option maxRecDepth 4000 in

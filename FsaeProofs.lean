@@ -42,6 +42,7 @@ import FsaeProofs.Rules.DriverSystems
 import FsaeProofs.Rules.PowertrainSystems
 import FsaeProofs.Rules.IdentificationSystems
 import FsaeProofs.Rules.SightLines
+import FsaeProofs.Rules.Stability
 import FsaeProofs.Idealise
 import FsaeProofs.Verified
 

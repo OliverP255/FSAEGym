@@ -112,12 +112,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 56,
+    "endLine": 57,
     "file": "FsaeProofs/Verified.lean",
     "kind": "def",
-    "line": 54,
+    "line": 55,
     "name": "Fsae.roleSizeRule",
-    "startLine": 54
+    "startLine": 55
    }
   },
   {
@@ -197,12 +197,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 56,
+    "endLine": 57,
     "file": "FsaeProofs/Verified.lean",
     "kind": "def",
-    "line": 54,
+    "line": 55,
     "name": "Fsae.roleSizeRule",
-    "startLine": 54
+    "startLine": 55
    }
   },
   {
@@ -282,12 +282,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 56,
+    "endLine": 57,
     "file": "FsaeProofs/Verified.lean",
     "kind": "def",
-    "line": 54,
+    "line": 55,
     "name": "Fsae.roleSizeRule",
-    "startLine": 54
+    "startLine": 55
    }
   },
   {
@@ -331,12 +331,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 56,
+    "endLine": 57,
     "file": "FsaeProofs/Verified.lean",
     "kind": "def",
-    "line": 54,
+    "line": 55,
     "name": "Fsae.roleSizeRule",
-    "startLine": 54
+    "startLine": 55
    }
   },
   {
@@ -380,12 +380,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 56,
+    "endLine": 57,
     "file": "FsaeProofs/Verified.lean",
     "kind": "def",
-    "line": 54,
+    "line": 55,
     "name": "Fsae.roleSizeRule",
-    "startLine": 54
+    "startLine": 55
    }
   },
   {
@@ -429,12 +429,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 56,
+    "endLine": 57,
     "file": "FsaeProofs/Verified.lean",
     "kind": "def",
-    "line": 54,
+    "line": 55,
     "name": "Fsae.roleSizeRule",
-    "startLine": 54
+    "startLine": 55
    }
   },
   {
@@ -514,12 +514,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 56,
+    "endLine": 57,
     "file": "FsaeProofs/Verified.lean",
     "kind": "def",
-    "line": 54,
+    "line": 55,
     "name": "Fsae.roleSizeRule",
-    "startLine": 54
+    "startLine": 55
    }
   },
   {
@@ -2389,12 +2389,12 @@
     "propext"
    ],
    "doc": "The checks with proofs are exactly the checks the command runs, in order.",
-   "endLine": 133,
+   "endLine": 134,
    "file": "FsaeProofs/Verified.lean",
    "kind": "theorem",
-   "line": 133,
+   "line": 134,
    "name": "Fsae.all_checks_verified",
-   "startLine": 132
+   "startLine": 133
   },
   {
    "axioms": [
@@ -2403,12 +2403,12 @@
     "propext"
    ],
    "doc": "The layout checks with proofs are exactly the checks `layout-check` runs, in order.",
-   "endLine": 157,
+   "endLine": 158,
    "file": "FsaeProofs/Verified.lean",
    "kind": "theorem",
-   "line": 157,
+   "line": 158,
    "name": "Fsae.layout_checks_verified",
-   "startLine": 156
+   "startLine": 157
   },
   {
    "axioms": [
@@ -2417,12 +2417,12 @@
     "propext"
    ],
    "doc": "The checks `layout-check --frame` runs are exactly these proved ones, in order.",
-   "endLine": 310,
+   "endLine": 311,
    "file": "FsaeProofs/Verified.lean",
    "kind": "theorem",
-   "line": 310,
+   "line": 311,
    "name": "Fsae.layout_frame_checks_verified",
-   "startLine": 309
+   "startLine": 310
   },
   {
    "axioms": [
@@ -2431,32 +2431,32 @@
     "propext"
    ],
    "doc": "The checks `systems-check` runs are exactly these proved ones, in order.",
-   "endLine": 563,
+   "endLine": 571,
    "file": "FsaeProofs/Verified.lean",
    "kind": "theorem",
-   "line": 563,
+   "line": 571,
    "name": "Fsae.systems_checks_verified",
-   "startLine": 562
+   "startLine": 570
   },
   {
    "axioms": [],
    "doc": "",
-   "endLine": 49,
+   "endLine": 50,
    "file": "FsaeProofs/Verified.lean",
    "kind": "theorem",
-   "line": 48,
+   "line": 49,
    "name": "Fsae.VerifiedRule.sound",
-   "startLine": 48
+   "startLine": 49
   },
   {
    "axioms": [],
    "doc": "",
-   "endLine": 52,
+   "endLine": 53,
    "file": "FsaeProofs/Verified.lean",
    "kind": "theorem",
-   "line": 51,
+   "line": 52,
    "name": "Fsae.VerifiedRule.refute",
-   "startLine": 51
+   "startLine": 52
   },
   {
    "axioms": [
@@ -2563,12 +2563,12 @@
     "propext"
    ],
    "doc": "A pass under the input assumptions: the rule's statement holds for a design\nreached from the exported one by A-FRONT-PLANE, A-LEVEL-TUBE and A-LATERAL-PLANE, each step\nmoving points by at most 10⁻⁹ mm and changing nothing else (`idealise_close`).",
-   "endLine": 578,
+   "endLine": 586,
    "file": "FsaeProofs/Verified.lean",
    "kind": "theorem",
-   "line": 575,
+   "line": 583,
    "name": "Fsae.VerifiedRule.sound_idealised",
-   "startLine": 572
+   "startLine": 580
   },
   {
    "axioms": [
@@ -2577,12 +2577,12 @@
     "propext"
    ],
    "doc": "A fail under the input assumptions: the rule's statement is false for that design.",
-   "endLine": 584,
+   "endLine": 592,
    "file": "FsaeProofs/Verified.lean",
    "kind": "theorem",
-   "line": 581,
+   "line": 589,
    "name": "Fsae.VerifiedRule.refute_idealised",
-   "startLine": 580
+   "startLine": 588
   }
  ],
  "layoutChecks": [
@@ -7654,7 +7654,7 @@
  ],
  "lean": "4.35.0",
  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
- "sourceDigest": "c4d6954485335387a5fd759688b88173c8053d1b4b497d3b83c373d2d223c3bd",
+ "sourceDigest": "ba76932cb5511025c7889bbb6dc1c6266a05d32e25bc33cc6bdf27aea5150907",
  "systemsChecks": [
   {
    "check": "Fsae.L_T_1_6_3",
@@ -15168,6 +15168,234 @@
     "line": 547,
     "name": "Fsae.L_T_1_8_2.decides",
     "startLine": 547
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_V_1_3_1",
+   "id": "V.1.3.1",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 85,
+    "file": "FsaeProofs/Rules/Stability.lean",
+    "kind": "def",
+    "line": 85,
+    "name": "Fsae.L_V_1_3_1.Spec",
+    "source": "def L_V_1_3_1.Spec : Design → Prop := TiltSpec",
+    "startLine": 85
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 86,
+    "file": "FsaeProofs/Rules/Stability.lean",
+    "kind": "theorem",
+    "line": 86,
+    "name": "Fsae.L_V_1_3_1.decides",
+    "startLine": 86
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_IN_11_2_2",
+   "id": "IN.11.2.2",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 87,
+    "file": "FsaeProofs/Rules/Stability.lean",
+    "kind": "def",
+    "line": 87,
+    "name": "Fsae.L_IN_11_2_2.Spec",
+    "source": "def L_IN_11_2_2.Spec : Design → Prop := TiltSpec",
+    "startLine": 87
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 88,
+    "file": "FsaeProofs/Rules/Stability.lean",
+    "kind": "theorem",
+    "line": 88,
+    "name": "Fsae.L_IN_11_2_2.decides",
+    "startLine": 88
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_F_8_2_2_a",
+   "id": "F.8.2.2.a",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "A welded plate whose box holds, in front view, both ends of every straight Front Bulkhead tube.",
+    "endLine": 91,
+    "file": "FsaeProofs/Rules/Stability.lean",
+    "kind": "def",
+    "line": 91,
+    "name": "Fsae.L_F_8_2_2_a.Spec",
+    "source": "/-- A welded plate whose box holds, in front view, both ends of every straight Front Bulkhead tube. -/\ndef L_F_8_2_2_a.Spec : Design → Prop := fun d => WeldedPlate d ∧ ∃ p ∈ partsWith d .antiIntrusionPlate, PlateCovers d p",
+    "startLine": 90
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 92,
+    "file": "FsaeProofs/Rules/Stability.lean",
+    "kind": "theorem",
+    "line": 92,
+    "name": "Fsae.L_F_8_2_2_a.decides",
+    "startLine": 92
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_F_9_2",
+   "id": "F.9.2",
+   "reading": "",
+   "spec": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 94,
+    "file": "FsaeProofs/Rules/Stability.lean",
+    "kind": "def",
+    "line": 94,
+    "name": "Fsae.L_F_9_2.Spec",
+    "source": "def L_F_9_2.Spec : Design → Prop := fun d => fuelOf d .tank ≠ [] ∧ ∀ p ∈ fuelOf d .tank, SideShielded d p ∧ RearShielded d p",
+    "startLine": 94
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "doc": "",
+    "endLine": 95,
+    "file": "FsaeProofs/Rules/Stability.lean",
+    "kind": "theorem",
+    "line": 95,
+    "name": "Fsae.L_F_9_2.decides",
+    "startLine": 95
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_V_2_2_a",
+   "id": "V.2.2.a",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 97,
+    "file": "FsaeProofs/Rules/Stability.lean",
+    "kind": "def",
+    "line": 97,
+    "name": "Fsae.L_V_2_2_a.Spec",
+    "source": "def L_V_2_2_a.Spec (_ : Design) : Prop := True",
+    "startLine": 97
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 98,
+    "file": "FsaeProofs/Rules/Stability.lean",
+    "kind": "theorem",
+    "line": 98,
+    "name": "Fsae.L_V_2_2_a.decides",
+    "startLine": 98
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_V_2_2_b",
+   "id": "V.2.2.b",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 99,
+    "file": "FsaeProofs/Rules/Stability.lean",
+    "kind": "def",
+    "line": 99,
+    "name": "Fsae.L_V_2_2_b.Spec",
+    "source": "def L_V_2_2_b.Spec (_ : Design) : Prop := True",
+    "startLine": 99
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 100,
+    "file": "FsaeProofs/Rules/Stability.lean",
+    "kind": "theorem",
+    "line": 100,
+    "name": "Fsae.L_V_2_2_b.decides",
+    "startLine": 100
+   },
+   "via": null
+  },
+  {
+   "check": "Fsae.L_V_2_2_c",
+   "id": "V.2.2.c",
+   "reading": "",
+   "spec": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 101,
+    "file": "FsaeProofs/Rules/Stability.lean",
+    "kind": "def",
+    "line": 101,
+    "name": "Fsae.L_V_2_2_c.Spec",
+    "source": "def L_V_2_2_c.Spec (_ : Design) : Prop := True",
+    "startLine": 101
+   },
+   "specArgs": "",
+   "theorem": {
+    "axioms": [],
+    "doc": "",
+    "endLine": 102,
+    "file": "FsaeProofs/Rules/Stability.lean",
+    "kind": "theorem",
+    "line": 102,
+    "name": "Fsae.L_V_2_2_c.decides",
+    "startLine": 102
    },
    "via": null
   }

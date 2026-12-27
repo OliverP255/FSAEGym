@@ -537,6 +537,20 @@ structure EquipmentSpec where
   paddingMm : Option Rat := none
   deriving DecidableEq, Repr, Inhabited
 
+/-- A mass and the position of its centre. -/
+structure MassItem where
+  name : String
+  kg : Rat
+  at_ : Vec3
+  deriving DecidableEq, Repr, Inhabited
+
+structure MassSpec where
+  /-- Percentile of the driver whose mass is in the items. -/
+  driverAboard : Option String := none
+  fuelFull : Option Bool := none
+  items : List MassItem := []
+  deriving DecidableEq, Repr, Inhabited
+
 structure Systems where
   lines : List SystemLine := []
   fasteners : List Fastener := []
@@ -552,6 +566,7 @@ structure Systems where
   headRestraint : HeadRestraintSpec := {}
   steering : SteeringSpec := {}
   springs : List AxleSpring := []
+  mass : MassSpec := {}
   mountingPointsVisible : Option Bool := none
   coversRemovable : Option Bool := none
   wheelSpec : WheelSpec := {}

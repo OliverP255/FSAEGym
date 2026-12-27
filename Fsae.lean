@@ -44,6 +44,7 @@ import Fsae.Rules.BrakeSystem
 import Fsae.Rules.DriverSystems
 import Fsae.Rules.PowertrainSystems
 import Fsae.Rules.SightLines
+import Fsae.Rules.Stability
 import Fsae.Rules.IdentificationSystems
 
 /-!

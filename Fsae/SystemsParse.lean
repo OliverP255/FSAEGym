@@ -255,7 +255,7 @@ def parseSpring (path : String) (j : Json) : M AxleSpring := do
 def parseWheelSpec (kvs : List (String × Json)) : M WheelSpec := do
   let p := "wheels"
   return { rimDiameterMm := ← optNum p kvs "rimDiameterMm", lugsPerWheel := ← optNum p kvs "lugsPerWheel",
-           nutMaterial := ← optEnum p kvs "lugMetal" "nut material" metals, customLugBolts := ← optBool p kvs "customLugBolts" }
+           nutMaterial := ← optEnum p kvs "lugNutMaterial" "nut material" metals, customLugBolts := ← optBool p kvs "customLugBolts" }
 
 def parseTyres (kvs : List (String × Json)) : M TyreSpec := do
   let p := "tyres"
@@ -305,6 +305,16 @@ def optTexts (path : String) (kvs : List (String × Json)) (k : String) : M (Opt
   match kvs.lookup k with
   | none => pure none
   | some j => some <$> strList s!"{path}.{k}" j
+
+def parseMassItem (path : String) (j : Json) : M MassItem := do
+  let kvs ← fields path j
+  expectKeys path kvs ["name", "kg", "at"] ["basis", "note"]
+  return { name := ← field path kvs "name" asString, kg := ← positive path kvs "kg", at_ := ← field path kvs "at" parseVec }
+
+def parseMass (kvs : List (String × Json)) : M MassSpec := do
+  let p := "massProperties"
+  return { driverAboard := ← optText p kvs "driverAboard", fuelFull := ← optBool p kvs "fuelFull",
+           items := ← listOf kvs "items" fun q j => parseMassItem s!"{p}.{q}" j }
 
 def parseIntake (t i : List (String × Json)) : M IntakeSpec := do
   return { returnSprings := ← optNum "throttle" t "returnSpringsAtBody", tpsAsSpring := ← optBool "throttle" t "tpsUsedAsSpring",
@@ -424,7 +434,8 @@ def systemsSections : List String := ["lines", "fasteners", "brackets", "links",
 def partSections : List (String × List String) :=
   [("frameDetails", ["boltedPrimaryJoints", "openTubeEndsCapped", "holesAtLeast4mm", "externalItemsOnMainHoopBraces"]),
    ("jackingPoint", ["colour"]), ("cockpit", ["accelerator", "movingPartsShielded.shieldsRemovable"]),
-   ("suspension", ["springs", "mountingPointsVisible", "coversRemovable"])]
+   ("suspension", ["springs", "mountingPointsVisible", "coversRemovable"]),
+   ("massProperties", ["driverAboard", "fuelFull", "items"])]
 def systemsHeader : List String := ["format", "formatVersion", "source", "units", "note"]
 
 def parseSystemsJson (j : Json) : M (Systems × List String) := do
@@ -454,6 +465,7 @@ def parseSystemsJson (j : Json) : M (Systems × List String) := do
               | none => pure none),
             harness := ← parseHarness harness, headRestraint := ← parseHeadRestraint (← section? kvs "headRestraint"),
             steering := ← parseSteering (← section? kvs "steering"), springs,
+            mass := ← parseMass (← section? kvs "massProperties"),
             mountingPointsVisible := ← optBool "suspension" susp "mountingPointsVisible",
             coversRemovable := ← optBool "suspension" susp "coversRemovable",
             wheelSpec := ← parseWheelSpec (← section? kvs "wheels"), tyres := ← parseTyres (← section? kvs "tyres"),
@@ -496,6 +508,11 @@ def systemsNotes : List (String × String) := [
   ("T.5.2.2.d", "drawn lines checked; anything listed below the guard, and undrawn lines, need evidence"),
   ("T.1.8.1.a", "drawn parts and lines checked; the firewall's cover of the section and lithium batteries need evidence"),
   ("T.1.8.2", "drawn parts and lines checked; parts that are not drawn, and openings in a panel, need evidence"),
+  ("V.1.3.1", "calculated; the masses and the CG need evidence from weighing"),
+  ("IN.11.2.2", "calculated; the masses and the CG need evidence from weighing"),
+  ("F.8.2.2.a", "the plate's box checked; its real outline needs evidence"),
+  ("F.9.2", "the tank's place checked; the shield's strength needs evidence"),
+  ("V.2.2.a", "needs evidence"), ("V.2.2.b", "needs evidence"), ("V.2.2.c", "needs evidence"),
   ("T.1.8.6.d", "drawn lines checked; the grommets' sealing and undrawn lines need evidence"),
   ("T.8.3.1", "visible, positive locking: needs evidence"), ("T.8.3.3", "condition and supply of lock nuts: needs evidence"),
   ("T.8.4", "jam nuts declared; the fitted nuts need evidence"),
@@ -730,6 +747,15 @@ def systemsTexts : List (String × String) := [
   ("T.9.3.2.e", "Characteristics The OFF position must be clearly marked"),
   ("T.9.4.2", "The Inertia Switch must be: a. A resettable automotive crash sensor b. Mechanically and rigidly attached to the vehicle c. Removable to test functionality"),
   ("T.9.4.3.a", "Inertia Switch operation: Must trigger due to a longitudinal impact load which decelerates the vehicle at between 8 g and 11 g depending on the duration of the deceleration"),
+  ("V.1.3.1", "The track and center of gravity must combine to provide sufficient rollover stability. See IN.11.2"),
+  ("IN.11.2.2", "Vehicle does not roll when tilted at an angle of 60° to the horizontal, corresponding to 1.7 g"),
+  ("F.8.2.2.a", "The outside profile requirement of the Anti Intrusion Plate depends on the method of attachment to the Front Bulkhead: " ++
+    "Welded joints: the profile must align with or be more than the centerline of the Front Bulkhead tubes on all sides"),
+  ("F.9.2", "All Fuel Tanks must be shielded from side or rear impact"),
+  ("V.2.2.a", "The driver must have sufficient visibility to the front and sides of the vehicle"),
+  ("V.2.2.b", "When seated in driving position, the driver must have a minimum field of vision of 100° to the left and the right sides"),
+  ("V.2.2.c", "If mirrors are required for this rule, they must remain in position and adjusted to enable the required visibility " ++
+    "throughout all Dynamic Events"),
   ("T.1.8.2", "The Firewall must extend sufficiently far upwards and/or rearwards and/or sideways where any point on the " ++
     "drivers body less than 100 mm above the bottom of the helmet of the tallest driver must not be in direct line of sight " ++
     "with any part given in T.1.8.1 above"),

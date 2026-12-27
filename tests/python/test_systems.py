@@ -637,6 +637,7 @@ def test_usable_wheel_travel(check, layout, frame, change, verdict):
     ("V.4.2.1", {"wheels": {"lugsPerWheel": 1}}, "undetermined"),
     ("V.4.2.2", {"wheels": {"customLugBolts": True}}, "undetermined"),
     ("V.4.2.3", {"wheels": {"lugNutMaterial": "aluminum"}}, "undetermined"),
+    ("V.4.2.3", {"wheels": {"lugNutMaterial": "steel"}}, "pass"),
     ("V.4.3.2", {"tyres": {"wet": None}}, "pass"),
     ("V.4.3.2", {"tyres": {}}, "undetermined"),
     ("V.4.3.2", {"tyres": {"wet": {"treadDepthMm": 2.3}}}, "fail"),

@@ -32,6 +32,7 @@ SECTIONS = {
     "IC": "IC: Internal combustion engine vehicles",
     "V": "V: Vehicle requirements",
     "VE": "VE: Vehicle and driver equipment",
+    "IN": "IN: Technical inspection",
 }
 VERDICT = {"pass": "pass", "fail": "**fail**", "undetermined": "undetermined",
            "needs_evidence": "needs evidence", "not_applicable": "n/a"}

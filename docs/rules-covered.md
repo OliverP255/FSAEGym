@@ -234,7 +234,7 @@ Every rule entry below has at least one formal reading with a Lean proof that th
 | VE.2.1.2.h | `layout-check` | the bottom of the Jacking Point tube is at least 75 mm above the ground | pass |
 | VE.2.1.2.i | `layout-check` | pivoting about the front contact line until the Jacking Point tube's bottom is 200 mm above the ground, every rear tyre at full droop stays off the ground | pass |
 
-## Lines and car systems, `systems-check` (245)
+## Lines and car systems, `systems-check` (252)
 
 Read from `systems.json` together with the layout and the frame. A rule listed above too is checked there for the parts drawn as boxes.
 
@@ -251,6 +251,7 @@ Read from `systems.json` together with the layout and the frame. A rule listed a
 | F.5.11.4 | no engine or suspension mount is on the span of the Main Hoop or its braces above other nodes: evidence | yes |
 | F.5.11.5 | externalItemsOnMainHoopBraces is empty: no External Item is mounted on the Main Hoop or its braces; otherwise evidence | no |
 | F.5.11.6 | External Items do not point at the driver: evidence | yes |
+| F.8.2.2.a | the Anti Intrusion Plate is welded (plateAttachment) and its box reaches, in front view, at least the centreline of every Front Bulkhead tube on all sides; a box that stops short fails. Another attachment, or a bent bulkhead tube, is undetermined; that the plate fills its box needs evidence | yes |
 | F.8.2.3 | the Anti Intrusion Plate is welded to the Front Bulkhead (plateAttachment) with welds of at least 25 mm (plateWeldLengthMm) and gaps no longer than the welds (plateWeldGapMm, 0 if continuous); other methods and the SES need evidence | yes |
 | F.8.4.3.a | the bulkhead diagonal's attachments carry 30 kN in any direction: evidence (its geometry is in layout-check) | yes |
 | F.8.5.2 | a standard Impact Attenuator is bonded; any other attachment of one fails, and a custom one needs evidence | no |
@@ -261,6 +262,7 @@ Read from `systems.json` together with the layout and the frame. A rule listed a
 | F.8.7.1 | no box but the attenuator and bodywork reaches ahead of the Anti Intrusion Plate, and objectsForwardOfPlate names nothing but nose cone or bodywork, so nothing adds to the attenuator's peak load; otherwise the calculation needs evidence. That the nose is light needs evidence | yes |
 | F.9.1.1.a | every point of every fuel line, vent lines included, below the top of the upper side impact tubes is in the side impact bay (as for the boxes). A line with a path point beside the bay, below the upper tubes and outside every chassis tube, fails; one elsewhere, such as behind the Main Hoop, is undetermined | no |
 | F.9.1.2 | no point of any fuel line, vent lines included, is below the lowest point of the structural tubes' surface (the chassis's lower surface) | no |
+| F.9.2 | every fuel tank box is shielded from the side by the Side Impact Structure (inside its bay, no higher than the upper tubes' top) and from the rear by the Main Hoop and the structure behind it (wholly ahead of the Main Hoop's tubes). A tank that reaches past every structural tube to one side or to the rear fails; anything else is undetermined. The shield's strength needs evidence | yes |
 | T.1.3.1 | the driver's hips are completely inside the Major Structure: evidence | yes |
 | T.1.3.2 | with the feet on the pedals, no part of the feet and legs ahead of the Front Hoop is above or outside the structural tubing: evidence | yes |
 | T.1.3.3 | moving suspension and steering parts and sharp edges between the Front Hoop and 100 mm behind the pedals have solid shields: evidence | yes |
@@ -420,6 +422,10 @@ Read from `systems.json` together with the layout and the frame. A rule listed a
 | IC.8.3.1 | maximumVoltageV is at most 60 (T.9.1.2) | no |
 | IC.9.1.3 | the electrical symbol is not declared missing beside a switch (symbolAdjacent false) | yes |
 | IC.9.4.2 | the Cockpit Main Switch is not declared obstructed (unobstructed false) | yes |
+| V.1.3.1 | calculated: tilted 60° to the left and to the right, with the 95th percentile driver and full fuel, the resultant of the weight through the CG of massProperties.items passes inside the line that joins the two downhill tyres' contact centres (wheel centres, at the ground), both as a rigid body and with the body rolled about that line until the uphill wheels are at full droop (suspension.json). It fails when the rigid body already rolls over, and is undetermined between the two. Tyre width, which helps, and tyre deflection and lift from the links' angles are not modelled; masses need evidence from weighing | yes |
+| V.2.2.a | the driver sees enough to the front and sides: evidence | yes |
+| V.2.2.b | the seated driver's field of vision reaches 100° to each side: evidence | yes |
+| V.2.2.c | mirrors, if the field of vision needs them, stay adjusted: evidence | yes |
 | V.3.1.1 | calculated at each corner: bump travel from ride height, plus the lesser of the droop travel and the static sag, is at least 50 mm. The sag is (axleMassWithDriverKg / 2 - unsprungPerCornerKg) x 9.81 / (springRateNPerMm x motionRatio²) - preloadMm / motionRatio; travel is from suspension.json and ride height from the layout's wheels. The dampers, masses and rates need evidence | yes |
 | V.3.1.3 | the suspension mounting points are not declared hidden (mountingPointsVisible and coversRemovable both false) | yes |
 | V.3.1.4 | every listed suspension fastener meets T.8.2.1 to T.8.2.5 | no |
@@ -485,3 +491,4 @@ Read from `systems.json` together with the layout and the frame. A rule listed a
 | VE.3.3.6 | the gloves are not declared all leather | yes |
 | VE.3.3.7.a | the driver can release the arm restraints and get out unassisted: evidence | yes |
 | VE.3.3.7.b | the arm restraints are certified to SFI 3.3 | no |
+| IN.11.2.2 | calculated: tilted 60° to the left and to the right, with the 95th percentile driver and full fuel, the resultant of the weight through the CG of massProperties.items passes inside the line that joins the two downhill tyres' contact centres (wheel centres, at the ground), both as a rigid body and with the body rolled about that line until the uphill wheels are at full droop (suspension.json). It fails when the rigid body already rolls over, and is undetermined between the two. Tyre width, which helps, and tyre deflection and lift from the links' angles are not modelled; masses need evidence from weighing | yes |

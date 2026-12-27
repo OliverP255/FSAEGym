@@ -125,6 +125,24 @@ F.8.5.3.b is calculated as `bondAreaMm2` × `adhesiveReferenceMPa` × 0.5, and t
 
 A line is every point within `odMm`/2 of its centreline. The distance from a straight run to a box is bounded exactly from below and above; a run the bounds do not settle is halved, up to six times, and stays undetermined after that. `FsaeProofs/Rules/Lines.lean` proves that a run is clear exactly when both halves are.
 
+### Tilt test (V.1.3.1, IN.11.2.2)
+
+| `massProperties` key | |
+|---|---|
+| `driverAboard` | `"95th"`: the items include the 95th percentile driver. Any other value leaves the check undetermined |
+| `fuelFull` | true: the items include a full tank |
+| `items` | `[{"name", "kg", "at": [x, y, z]}]`, every mass of the car as tested, wheels and other unsprung parts included; `basis` and `note` are optional. The ground is z = 0 |
+
+The check adds up the mass and finds the CG. With the car tilted 60°, the resultant through the CG meets the ground plane √3 times the CG's height towards the downhill side. The car stands while that point is inside the line that joins the two downhill tyres' contact centres. Both directions are tried.
+
+The body also rolls on its springs. At the point of tipping the uphill wheels carry nothing, so the body is turned about the downhill contact line until the uphill side is at full droop (`wheelZStatic` in the layout less `wheelZFullDroop` in `suspension.json`, over the track; the larger of the two axles). The full droop travel counts even if the sag is smaller, because a loose spring gives no support before the stop.
+
+- **Yes** when the car stands both as a rigid body and with that roll.
+- **Fails** when it rolls over as a rigid body.
+- **Undetermined** between the two, or without the masses or the droop travel.
+
+Tyre width would help and is not counted. Tyre deflection and lift from the links' angles are not modelled. A yes is reported as needs evidence, since only weighing settles the masses. `FsaeProofs/Rules/Stability.lean` proves the verdicts for the true rotation and the real √3.
+
 ### Lines of sight (T.1.8.2)
 
 No straight segment, in any direction, may join the driver to a listed part without meeting a `firewall` or `floorCloseout` box. Bodywork, tubes and the seat do not count, and an opening in a panel is not modelled.
