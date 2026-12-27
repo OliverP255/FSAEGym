@@ -21,7 +21,7 @@ import suspension as S   # noqa: E402
 
 G, MU, DYNAMIC = 9.81, B.MU_TYRE, 1.3
 TRACK = {k: 2 * a["half_track"] for k, a in S.AXLES.items()}
-TOE_IN, TOE_OUT = (-790.0, 282.0, 231.0), (-770.0, 570.0, 199.0)   # rear toe link: 0.07 deg toe change over +-28 mm
+TOE_IN, TOE_OUT = (-790.0, 282.0, 231.0), (-770.0, 570.0, 196.0)   # rear toe link: 0.1 deg toe change over +-28 mm
 E_STEEL, SY = 200000.0, 305.0           # F.3.4.2 steel properties, non-welded
 OD, WALL = 15.875, 1.245                # 5/8 x 0.049 in tube
 NAMES = ("lower fore", "lower aft", "upper fore", "upper aft", "toe", "pushrod")
@@ -56,16 +56,22 @@ def cases(axle):
     return {k: tuple(DYNAMIC * f for f in v) for k, v in out.items()}
 
 
+def load_point(axle, case):
+    """Where the tyre force acts on the upright. Braking torque passes through the caliper into the upright, so the force
+    acts at the contact patch; driving torque passes through the half shaft, so the force acts at the wheel's axis."""
+    w = S.hard_points(axle)["wheel"]
+    return np.array([w[0], w[1], w[2] if case == "drive" else 0.0])
+
+
 def solve(axle):
     """name -> (most compressive, most tensile) load."""
-    L, h = links(axle), S.hard_points(axle)
-    patch = np.array([h["wheel"][0], h["wheel"][1], 0.0])
+    L = links(axle)
     A = []
     for p, q in L:
         u = np.subtract(q, p) / math.dist(p, q)
         A.append(np.r_[u, np.cross(p, u)])
     A = np.array(A).T
-    f = np.array([np.linalg.solve(A, -np.r_[F, np.cross(patch, F)]) for F in cases(axle).values()])
+    f = np.array([np.linalg.solve(A, -np.r_[F, np.cross(load_point(axle, n), F)]) for n, F in cases(axle).items()])
     return {n: (min(0.0, f[:, i].min()), max(0.0, f[:, i].max())) for i, n in enumerate(NAMES)}
 
 

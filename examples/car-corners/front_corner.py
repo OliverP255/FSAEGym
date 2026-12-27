@@ -130,9 +130,9 @@ def hub():
     return body
 
 
-def rotor():
+def rotor(register=24.05):
     y0, y1 = ROTOR_Y - ROTOR_T / 2, ROTOR_Y + ROTOR_T / 2
-    out = ycyl(ROTOR_R, y0, y1) - ycyl(24.05, y0 - 1, y1 + 1)
+    out = ycyl(ROTOR_R, y0, y1) - ycyl(register, y0 - 1, y1 + 1)
     for k in range(4):
         x, z = around(ROTOR_BOLT_R, k)
         out -= ycyl(ROTOR_BOLT_D / 2 + 0.05, y0 - 1, y1 + 1, x, z)
@@ -217,21 +217,29 @@ def upright():
         body += where * Pos(0, 0, s * (JOINT_GAP / 2 + PLATE / 2)) * arm
     body += where * Pos(24, 5, 0) * Box(4, 34, JOINT_GAP + PLATE)
     holes.append(where * Cylinder(BOLT_HOLE / 2, 60))
-    # caliper bracket
-    d, m = CAL_D1, MOUNT_HALF
-    y = (CAL_FACE - BRACKET, CAL_FACE)
-    body += yplate(Polygon((0, -29), (30, -36), (52, -40), (52, 40), (30, 36), (0, 29), align=None), *y)
-    for s in (-1, 1):
-        body += box((50, d), y, (min(s * 21.5, s * (m + 10)), max(s * 21.5, s * (m + 10)))) + ycyl(10.0, *y, d, s * m)
-        body += box((50, 58), y, (min(s * 15.5, s * 23), max(s * 15.5, s * 23))) - ycyl(6.0, y[0] - 1, y[1] + 1, 58, s * 15.5)     # 6 mm root radius
-        body += extrude(Plane((0, 0, s * 26.0 - 2), x_dir=(1, 0, 0), z_dir=(0, 0, 1)) * Polygon((10, -80), (28, -72), (50, y[0]), (50, y[1]), (10, y[1]), align=None), 4)
-        holes.append(ycyl(MOUNT_HOLE / 2, y[0] - 1, y[1] + 1, d, s * m))
+    plate, bolts = caliper_bracket()
+    body += plate
+    holes += bolts
     # bores: cups against a central shoulder
     inner = SHOULDER - BRG["T"], NUT_FACE + BRG["T"]
     body -= ycyl(25.4, y0 - 10, y1 + 10) + ycyl(BRG["D"] / 2, inner[0], y1 + 10) + ycyl(BRG["D"] / 2, y0 - 10, inner[1])
     for h in holes:
         body -= h
     return body
+
+
+def caliper_bracket():
+    """The plate the caliper bolts to, with its two gussets, and its bolt holes."""
+    holes = []
+    d, m = CAL_D1, MOUNT_HALF
+    y = (CAL_FACE - BRACKET, CAL_FACE)
+    body = yplate(Polygon((0, -29), (30, -36), (52, -40), (52, 40), (30, 36), (0, 29), align=None), *y)
+    for s in (-1, 1):
+        body += box((50, d), y, (min(s * 21.5, s * (m + 10)), max(s * 21.5, s * (m + 10)))) + ycyl(10.0, *y, d, s * m)
+        body += box((50, 58), y, (min(s * 15.5, s * 23), max(s * 15.5, s * 23))) - ycyl(6.0, y[0] - 1, y[1] + 1, 58, s * 15.5)     # 6 mm root radius
+        body += extrude(Plane((0, 0, s * 26.0 - 2), x_dir=(1, 0, 0), z_dir=(0, 0, 1)) * Polygon((10, -80), (28, -72), (50, y[0]), (50, y[1]), (10, y[1]), align=None), 4)
+        holes.append(ycyl(MOUNT_HOLE / 2, y[0] - 1, y[1] + 1, d, s * m))
+    return body, holes
 
 
 def rim():
@@ -256,16 +264,18 @@ def reactions(force, yo, yi):
     return at(yo, yi), at(yi, yo), pad
 
 
-def bearing_loads():
-    """Per load case (link_loads.cases): reactions at the two pressure centres, equivalent static load, hub stress."""
-    z = math.pi / 32 * (BRG["d"] ** 4 - 18.0 ** 4) / BRG["d"]
+def bearing_loads(axle="front", shoulder=SHOULDER, nut_face=NUT_FACE, bore=18.0):
+    """Per load case (link_loads.cases): reactions at the two pressure centres, equivalent static load, and the hub's
+    von Mises stress at the outer bearing's shoulder (bending, with the half shaft's torque when driving)."""
+    z = math.pi / 32 * (BRG["d"] ** 4 - bore ** 4) / BRG["d"]
     out = {}
-    for name, (fx, fy, fz) in K.cases("front").items():
-        o, i, pad = reactions((fx, fy, fz), SHOULDER - BRG["a"], NUT_FACE + BRG["a"])
+    for name, (fx, fy, fz) in K.cases(axle).items():
+        o, i, pad = reactions((fx, fy, fz), shoulder - BRG["a"], nut_face + BRG["a"])
         ro, ri = math.hypot(*o), math.hypot(*i)
         p0 = max(ro, ri, 0.5 * max(ro, ri) + BRG["Y0"] * (abs(fy) + 0.5 * min(ro, ri) / 1.8))
-        m = fz * -SHOULDER + fy * S.R_TYRE + pad * (ROTOR_Y - SHOULDER)
-        out[name] = dict(outer=ro, inner=ri, p0=p0, s0=BRG["C0_kN"] * 1000 / p0, stress=math.hypot(m, fx * SHOULDER) / z)
+        m = fz * -shoulder + fy * S.R_TYRE + pad * (ROTOR_Y - shoulder)
+        torque = max(0.0, fx) * S.R_TYRE
+        out[name] = dict(outer=ro, inner=ri, p0=p0, s0=BRG["C0_kN"] * 1000 / p0, stress=math.hypot(math.hypot(m, fx * shoulder) / z, math.sqrt(3) * torque / (2 * z)))
     return out
 
 
@@ -282,10 +292,11 @@ def matrix(axis, ang):
     return np.eye(3) + math.sin(ang) * x + (1 - math.cos(ang)) * x @ x
 
 
-def links_seen_by_upright(dz, rack):
-    """Links as (name, outer, inner) in the upright's own frame, for wheel travel dz and rack travel `rack`; and the steer angle."""
+def links_seen_by_upright(dz, rack=0.0, axle="front", joints_=None):
+    """Links as (name, outer, inner) in the upright's own frame, for wheel travel dz and rack travel `rack`; the steer angle;
+    and how far each spherical joint is turned."""
     import numpy as np
-    h = S.hard_points("front")
+    h = S.hard_points(axle)
     (l1, l2), (u1, u2), lb, ub = h["lower_in"], h["upper_in"], h["lower_bj"], h["upper_bj"]
     al, au = St.axis_unit(l1, l2), St.axis_unit(u1, u2)
     phi = S.solve(lambda a: S.rodrigues(lb, l1, al, a)[2] - lb[2] - dz, -0.6, 0.6) if dz else 0.0
@@ -296,19 +307,20 @@ def links_seen_by_upright(dz, rack):
     c = np.cross(k0, k1)
     s = np.linalg.norm(c)
     tilt = matrix(c / s, math.asin(s)) if s > 1e-12 else np.eye(3)
-    arm, r_in = np.array(St.arm_point()), np.array(St.R_IN) + [0, rack, 0]
-    length, a0, l0 = math.dist(St.arm_point(), St.R_IN), np.array(lb), np.array(lb2)
+    arm, r_in = (St.arm_point(), St.R_IN) if axle == "front" else (K.TOE_OUT, K.TOE_IN)
+    length, a0, l0 = math.dist(arm, r_in), np.array(lb), np.array(lb2)
+    arm, r_in = np.array(arm), np.array(r_in) + [0, rack, 0]
     psi = S.solve(lambda p: np.linalg.norm(l0 + matrix(k1, p) @ tilt @ (arm - a0) - r_in) - length, -1.0, 1.0)
     R = matrix(k1, psi) @ tilt
     w = np.array(h["wheel"])
 
     def back(p):
         return tuple(a0 + R.T @ (np.array(p) - l0) - w)
-    d = S.dampers()["front"]
+    d = S.dampers()[axle]
     rows = [("lower fore", lb2, max(l1, l2)), ("lower aft", lb2, min(l1, l2)), ("upper fore", ub2, max(u1, u2)), ("upper aft", ub2, min(u1, u2)),
-            ("tie rod", l0 + R @ (arm - a0), r_in), ("pushrod", S.rodrigues(d["A"], l1, al, phi), d["Rp"])]
+            ("tie rod" if axle == "front" else "toe link", l0 + R @ (arm - a0), r_in), ("pushrod", S.rodrigues(d["A"], l1, al, phi), d["Rp"])]
     # how far each spherical joint is turned from square to its bolt
-    j, turn = joints(), {}
+    j, turn = joints_ or joints(), {}
     for key, normal in (("lower", np.cross(np.subtract(l1, lb2), np.subtract(l2, lb2))), ("upper", np.cross(np.subtract(u1, ub2), np.subtract(u2, ub2))), ("tie", None)):
         lean = math.radians(j[key][1])
         bolt = R @ np.array([0, -math.sin(lean), math.cos(lean)])
@@ -327,35 +339,35 @@ def rod(p, q, start=0.0, length=170.0, r=K.OD / 2):
     return Plane(a, z_dir=u) * Pos(0, 0, (length - start) / 2) * Cylinder(r, length - start)
 
 
-def clearances(parts):
-    """[(what, mm)]: fixed gaps first, then the smallest gap of each link over steer and travel."""
-    fixed, rows = parts["upright"], []
+def clearances(parts, axle="front", joints_=None, hardware_=None):
+    """[(what, mm)]: fixed gaps first, then the smallest gap of each link over steer (front) and travel."""
+    joints_, rows = joints_ or joints(), []
 
     def gap(a, b, x, y):
         rows.append((f"{a} to {b}", x.distance_to(y)))
-    gap("caliper", "rim", parts["caliper"], parts["rim"])
-    gap("caliper", "wheel centre", parts["caliper"], parts["wheel centre"])
-    gap("caliper", "hub", parts["caliper"], parts["hub"])
-    gap("upright", "rim", fixed, parts["rim"])
-    gap("upright", "rotor", fixed, parts["rotor"])
-    gap("upright", "hub", fixed, parts["hub"])
-    (lx, ly, lz), _ = joints()["lower"]
+    for a, b in (("caliper", "rim"), ("caliper", "wheel centre"), ("caliper", "hub"), ("upright", "rim"), ("upright", "rotor"), ("upright", "hub"),
+                 ("outer joint", "upright"), ("outer joint", "caliper")):
+        if a in parts:
+            gap(a, b, parts[a], parts[b])
+    (lx, ly, lz), _ = joints_["lower"]
     head = Pos(lx, ly, lz - JOINT_GAP / 2 - LOWER_PLATE - HEAD / 2) * Cylinder(8.3, HEAD)
     gap("lower joint bolt head", "rim", head, parts["rim"])
-    for n, s in hardware():
+    for n, s in hardware() if hardware_ is None else hardware_:
         for other in ("upright", "caliper"):
             gap(n, other, s, parts[other])
     travel = St.lock()[0]
+    racks = (-travel, 0.0, travel) if axle == "front" else (0.0,)
+    others = [n for n in ("rim", "upright", "caliper", "rotor", "outer joint") if n in parts]
     low, joint_turn, steer = {}, {}, []
     for dz in (-S.TRAVEL, 0.0, S.TRAVEL):
-        for rack in (-travel, 0.0, travel):
-            links, psi, turn = links_seen_by_upright(dz, rack)
+        for rack in racks:
+            links, psi, turn = links_seen_by_upright(dz, rack, axle, joints_)
             steer.append(psi)
             for k, v in turn.items():
                 joint_turn[k] = max(joint_turn.get(k, 0.0), v)
             for n, p, q in links:
                 solid = rod(p, q, 0.0 if n == "pushrod" else 20.0)      # a link's own cup is inside its clevis up to 20 mm
-                for other in ("rim", "upright", "caliper", "rotor"):
+                for other in others:
                     d = solid.distance_to(parts[other])
                     if d < low.get((n, other), (1e9,))[0]:
                         low[n, other] = (d, f"travel {dz:+.0f}, steer {psi:+.0f}")
@@ -364,7 +376,10 @@ def clearances(parts):
 
 
 def build():
-    parts = {"hub": hub(), "upright": upright(), "rotor": rotor(), "caliper": caliper(), "rim": rim(), "wheel centre": wheel_centre()}
+    return sound({"hub": hub(), "upright": upright(), "rotor": rotor(), "caliper": caliper(), "rim": rim(), "wheel centre": wheel_centre()})
+
+
+def sound(parts):
     for n, p in parts.items():
         if len(p.solids()) != 1 or not p.is_valid:
             raise SystemExit(f"{n}: {len(p.solids())} solids, valid {p.is_valid}: it must be one sound piece")

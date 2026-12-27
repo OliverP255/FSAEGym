@@ -260,8 +260,8 @@
     ],
     [
      -600.0,
-     545.0,
-     215.0
+     570.0,
+     235.0
     ]
    ],
    "securedToVehicle": true,
@@ -287,8 +287,8 @@
     ],
     [
      -600.0,
-     -545.0,
-     215.0
+     -570.0,
+     235.0
     ]
    ],
    "securedToVehicle": true,
@@ -1438,19 +1438,19 @@
    "from": [
     -560.0,
     270.9,
-    130.0
+    145.0
    ],
    "to": [
-    -680.0,
+    -650.0,
     575.0,
-    105.0
+    118.0
    ],
    "odMm": 15.875,
    "wallMm": 1.245,
    "material": "4130 steel",
-   "compressionN": 3408,
-   "tensionN": 3357,
-   "bucklingN": 28307,
+   "compressionN": 420,
+   "tensionN": 4283,
+   "bucklingN": 30038,
    "yieldN": 17453,
    "ends": [
     {
@@ -1475,19 +1475,19 @@
    "from": [
     -790.0,
     256.8,
-    143.3
+    158.3
    ],
    "to": [
-    -680.0,
+    -650.0,
     575.0,
-    105.0
+    118.0
    ],
    "odMm": 15.875,
    "wallMm": 1.245,
    "material": "4130 steel",
-   "compressionN": 3510,
-   "tensionN": 4975,
-   "bucklingN": 26515,
+   "compressionN": 4016,
+   "tensionN": 1146,
+   "bucklingN": 24857,
    "yieldN": 17453,
    "ends": [
     {
@@ -1512,19 +1512,19 @@
    "from": [
     -530.0,
     300.7,
-    335.0
+    328.8
    ],
    "to": [
-    -680.0,
+    -660.0,
     565.0,
-    302.0
+    290.0
    ],
    "odMm": 15.875,
    "wallMm": 1.245,
    "material": "4130 steel",
-   "compressionN": 477,
-   "tensionN": 975,
-   "bucklingN": 32570,
+   "compressionN": 2223,
+   "tensionN": 625,
+   "bucklingN": 34483,
    "yieldN": 17453,
    "ends": [
     {
@@ -1549,19 +1549,19 @@
    "from": [
     -800.0,
     284.2,
-    326.8
+    320.6
    ],
    "to": [
-    -680.0,
+    -660.0,
     565.0,
-    302.0
+    290.0
    ],
    "odMm": 15.875,
    "wallMm": 1.245,
    "material": "4130 steel",
-   "compressionN": 1857,
-   "tensionN": 1164,
-   "bucklingN": 32432,
+   "compressionN": 0,
+   "tensionN": 1735,
+   "bucklingN": 30630,
    "yieldN": 17453,
    "ends": [
     {
@@ -1584,21 +1584,21 @@
    "id": "rear pushrod L",
    "system": "suspension",
    "from": [
-    -666.0,
+    -636.0,
     540.0,
-    115.0
+    131.0
    ],
    "to": [
     -580.0,
-    281.5,
-    458.5
+    279.6,
+    460.1
    ],
    "odMm": 15.875,
    "wallMm": 1.245,
    "material": "4130 steel",
-   "compressionN": 4763,
+   "compressionN": 4729,
    "tensionN": 0,
-   "bucklingN": 15833,
+   "bucklingN": 16978,
    "yieldN": 17453,
    "ends": [
     {
@@ -1628,14 +1628,14 @@
    "to": [
     -770.0,
     570.0,
-    199.0
+    196.0
    ],
    "odMm": 15.875,
    "wallMm": 1.245,
    "material": "4130 steel",
-   "compressionN": 581,
-   "tensionN": 1027,
-   "bucklingN": 36078,
+   "compressionN": 808,
+   "tensionN": 1076,
+   "bucklingN": 35993,
    "yieldN": 17453,
    "ends": [
     {
@@ -1660,19 +1660,19 @@
    "from": [
     -560.0,
     -270.9,
-    130.0
+    145.0
    ],
    "to": [
-    -680.0,
+    -650.0,
     -575.0,
-    105.0
+    118.0
    ],
    "odMm": 15.875,
    "wallMm": 1.245,
    "material": "4130 steel",
-   "compressionN": 3408,
-   "tensionN": 3357,
-   "bucklingN": 28307,
+   "compressionN": 420,
+   "tensionN": 4283,
+   "bucklingN": 30038,
    "yieldN": 17453,
    "ends": [
     {
@@ -1697,19 +1697,19 @@
    "from": [
     -790.0,
     -256.8,
-    143.3
+    158.3
    ],
    "to": [
-    -680.0,
+    -650.0,
     -575.0,
-    105.0
+    118.0
    ],
    "odMm": 15.875,
    "wallMm": 1.245,
    "material": "4130 steel",
-   "compressionN": 3510,
-   "tensionN": 4975,
-   "bucklingN": 26515,
+   "compressionN": 4016,
+   "tensionN": 1146,
+   "bucklingN": 24857,
    "yieldN": 17453,
    "ends": [
     {
@@ -1734,19 +1734,19 @@
    "from": [
     -530.0,
     -300.7,
-    335.0
+    328.8
    ],
    "to": [
-    -680.0,
+    -660.0,
     -565.0,
-    302.0
+    290.0
    ],
    "odMm": 15.875,
    "wallMm": 1.245,
    "material": "4130 steel",
-   "compressionN": 477,
-   "tensionN": 975,
-   "bucklingN": 32570,
+   "compressionN": 2223,
+   "tensionN": 625,
+   "bucklingN": 34483,
    "yieldN": 17453,
    "ends": [
     {
@@ -1771,19 +1771,19 @@
    "from": [
     -800.0,
     -284.2,
-    326.8
+    320.6
    ],
    "to": [
-    -680.0,
+    -660.0,
     -565.0,
-    302.0
+    290.0
    ],
    "odMm": 15.875,
    "wallMm": 1.245,
    "material": "4130 steel",
-   "compressionN": 1857,
-   "tensionN": 1164,
-   "bucklingN": 32432,
+   "compressionN": 0,
+   "tensionN": 1735,
+   "bucklingN": 30630,
    "yieldN": 17453,
    "ends": [
     {
@@ -1806,21 +1806,21 @@
    "id": "rear pushrod R",
    "system": "suspension",
    "from": [
-    -666.0,
+    -636.0,
     -540.0,
-    115.0
+    131.0
    ],
    "to": [
     -580.0,
-    -281.5,
-    458.5
+    -279.6,
+    460.1
    ],
    "odMm": 15.875,
    "wallMm": 1.245,
    "material": "4130 steel",
-   "compressionN": 4763,
+   "compressionN": 4729,
    "tensionN": 0,
-   "bucklingN": 15833,
+   "bucklingN": 16978,
    "yieldN": 17453,
    "ends": [
     {
@@ -1850,14 +1850,14 @@
    "to": [
     -770.0,
     -570.0,
-    199.0
+    196.0
    ],
    "odMm": 15.875,
    "wallMm": 1.245,
    "material": "4130 steel",
-   "compressionN": 581,
-   "tensionN": 1027,
-   "bucklingN": 36078,
+   "compressionN": 808,
+   "tensionN": 1076,
+   "bucklingN": 35993,
    "yieldN": 17453,
    "ends": [
     {

@@ -43,7 +43,7 @@ least 28 mm from the nearest tube axis, the room a 3/8 in rod end needs.
 | mount | on | where |
 |---|---|---|
 | front wishbones | FBS_L (lower), FSU (upper); pivots 24 and 28 mm outboard of the tube | x 1060 and 1310 / 1010 and 1230 |
-| rear wishbones | RL (lower, tab 35 up), MHBS_U (upper, 28 mm outboard) | x -560 and -790 / -530 and -800 |
+| rear wishbones | RL (lower, tab 50 up), MHBS_U (upper, 28 mm outboard, 10 mm below) | x -560 and -790 / -530 and -800 |
 | rear toe links | bracket from RV | pivot (-790, ±282, 231) (`../car-systems/link_loads.py`) |
 | front rockers | bracket from FBS_U | pivot (1185, ±245, 470) |
 | front dampers | tabs on FBS_U, fore-aft above it (outside the T.1.2 template) | x 974..1210, \|y\| 236..295; reservoirs below |
@@ -65,7 +65,7 @@ by MHBS_L crossed with EMF and EMA, which meet on it.
 ## Not yet done
 
 - Suspension kinematics are a front-view (2D) estimate for camber; motion ratios are 3D.
-- The rear pushrod passes 11 mm clear of the half shaft (ESTIMATE shaft radius 15 mm) and 13 mm clear of the upper wishbone at the worst wheel position.
+- The rear pushrod passes 5 mm clear of the half shaft's outer joint (81 mm VW Golf Mk1 joint; `../car-corners/rear_corner.py`) and 7 mm clear of the upper wishbone at the worst wheel position.
 - Springs are 550 lb/in at a 0.5 motion ratio: 23 to 24 N/mm at the wheel, 28 to 30 mm of sag with the driver, 2.9 Hz. The droop travel depends on that sag, so weigh the car and check it before relying on V.3.1.1.
 - The bare frame's torsional stiffness is about 1150 N m/deg (`stiffness.py`), 1.75 times the car's 650 N m/deg roll stiffness. There is no anti-roll bar.
 - Brake bias needs 73% front from a balance bar between two 0.625 in master cylinders (ESTIMATE pads, rotors, pedal ratio): near the end of a typical bar's range.

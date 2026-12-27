@@ -56,7 +56,7 @@ def lines():
         (-640, 235, 170), (-640, 235, 362), (-640, -235, 362), (-640, -235, 180)])
     for n, s in SIDES:
         z = 170 if s > 0 else 180
-        add(f"brake rear {n} hose", "brakeRear", 6.5, 3.2, **flex, path=[(-640, 235 * s, z), (-605, 400 * s, 190), (-600, 545 * s, 215)])
+        add(f"brake rear {n} hose", "brakeRear", 6.5, 3.2, **flex, path=[(-640, 235 * s, z), (-605, 400 * s, 190), (-600, 570 * s, 235)])
     an6 = dict(construction="metalBraidedHose", fittings="threaded", basis="AN-6 stainless braided fuel hose, reusable threaded ends")
     add("fuel pickup", "fuelSupply", 14.0, 8.7, path=[(80, 150, 135), (80, 160, 140)], **an6)
     add("fuel return from regulator", "fuelReturn", 14.0, 8.7, path=[(20, 175, 150), (10, 175, 165), (10, 175, 300), (10, 140, 300), (20, 140, 300)], **an6)

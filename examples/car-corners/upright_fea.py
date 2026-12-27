@@ -1,6 +1,6 @@
-"""Linear stress analysis of the front upright (front_corner.py) under the four load cases of link_loads.py.
+"""Linear stress analysis of an upright (front_corner.py, rear_corner.py) under the load cases of link_loads.py.
 
-    python3 examples/car-corners/front_upright_fea.py [mesh size, mm]
+    python3 upright_fea.py front|rear [mesh size, mm]
 
 Needs build123d, gmsh and CalculiX (`ccx`, found on the PATH or inside FreeCAD). The upright carries the bearing reactions,
 the caliper's drag and the six link forces; these balance, so the 3-2-1 supports that stop it drifting should carry almost
@@ -19,6 +19,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import front_corner as F   # noqa: E402
+import rear_corner as R    # noqa: E402
 
 CCX = shutil.which("ccx") or "/Applications/FreeCAD.app/Contents/Resources/bin/ccx"
 E, NU = 205000.0, 0.29
@@ -59,8 +60,10 @@ def main():
 
 
 def analyse(work):
-    size = float(sys.argv[1]) if len(sys.argv) > 1 else 3.0
-    F.export_step(F.upright(), os.path.join(work, "u.step"))
+    axle = sys.argv[1]
+    C = {"front": F, "rear": R}[axle]
+    size = float(sys.argv[2]) if len(sys.argv) > 2 else 4.0
+    F.export_step(C.upright(), os.path.join(work, "u.step"))
     tags, xyz, tets, faces, corners = mesh(os.path.join(work, "u.step"), size)
     at = dict(zip(tags, xyz))
 
@@ -70,25 +73,24 @@ def analyse(work):
     def bore(centre, axis, r, near=1e9):
         c, a = np.array(centre), np.array(axis) / np.linalg.norm(axis)
         return on(lambda p: np.all(np.abs(np.linalg.norm((p - c) - np.outer((p - c) @ a, a), axis=1) - r) < 0.02) and np.all(np.abs((p - c) @ a) < near))
-    ends = (F.SHOULDER - F.BRG["T"], F.NUT_FACE + F.BRG["T"])
+    ends = (C.SHOULDER - F.BRG["T"], C.NUT_FACE + F.BRG["T"])
     rc = F.BRG["D"] / 2
     cups = [on(lambda p, s=s, e=e: np.all(np.abs(np.hypot(p[:, 0], p[:, 2]) - rc) < 0.02) and np.all(s * (p[:, 1] - e) > -0.02)) for s, e in ((1, ends[0]), (-1, ends[1]))]
     seats = [on(lambda p, e=e: np.all(np.abs(p[:, 1] - e) < 0.02) and np.all(np.hypot(p[:, 0], p[:, 2]) < rc + 0.02)) for e in ends]
-    j = F.joints()
+    j = C.joints()
     holes = {k: bore(p, (0, -math.sin(math.radians(a)), math.cos(math.radians(a))), F.BOLT_HOLE / 2, 16) for k, (p, a) in j.items()}
     lugs = [bore((F.CAL_D1, 0, s * F.MOUNT_HALF), (0, 1, 0), F.MOUNT_HOLE / 2) for s in (1, -1)]
     for n, g in [("cups", cups), ("seats", seats), ("holes", list(holes.values())), ("lugs", lugs)]:
         assert all(len(x) for x in g), (n, [len(x) for x in g])
 
-    links = F.K.links("front")
-    h = F.S.hard_points("front")
-    patch = np.array([h["wheel"][0], h["wheel"][1], 0.0])
+    links = F.K.links(axle)
+    h = F.S.hard_points(axle)
     unit = [np.subtract(q, p) / math.dist(p, q) for p, q in links]
     A = np.array([np.r_[u, np.cross(p, u)] for (p, _), u in zip(links, unit)]).T
     where = ("lower", "lower", "upper", "upper", "tie", "lower")
     steps, total = [], []
-    y = F.SHOULDER - F.BRG["a"], F.NUT_FACE + F.BRG["a"]    # the bearings' pressure centres
-    for name, f in F.K.cases("front").items():
+    y = C.SHOULDER - F.BRG["a"], C.NUT_FACE + F.BRG["a"]    # the bearings' pressure centres
+    for name, f in F.K.cases(axle).items():
         load = {}
 
         def push(nodes, force, at_point, bearing=False):
@@ -115,7 +117,7 @@ def analyse(work):
         c, arm = 2 * F.MOUNT_HALF, (F.B.R_EFF - F.CAL_D1, F.ROTOR_Y - (F.CAL_FACE - F.BRACKET / 2))
         for s, lug in zip((1, -1), lugs):
             push(lug, (s * arm[0] * pad / c, s * arm[1] * pad / c, -pad / 2), (F.CAL_D1, F.CAL_FACE - F.BRACKET / 2, s * F.MOUNT_HALF))
-        t = np.linalg.solve(A, -np.r_[f, np.cross(patch, f)])
+        t = np.linalg.solve(A, -np.r_[f, np.cross(F.K.load_point(axle, name), f)])
         for k in holes:
             push(holes[k], sum(t[i] * unit[i] for i in range(6) if where[i] == k), j[k][0])
         steps.append((name, load))

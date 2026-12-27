@@ -40,10 +40,12 @@ AXLES = {
                   upper=(("FSU_L", -150.0, 7.0, 28.0), ("FSU_L", 70.0, 7.0, 28.0)),        # FSU ends at x 1240.6
                   target=dict(rc=35.0, kpi=5.0, caster=5.0)),
     "rear": dict(x=LAY["wheels"]["RL"]["center"][0], half_track=LAY["wheels"]["RL"]["center"][1],
-                 lower_bj=(0.0, 45.0, 105.0), upper_bj=(0.0, 55.0, 302.0),
-                 lower=(("RL_L", 120.0, 35.0, 0.0), ("RL_L", -110.0, 35.0, 0.0)),
+                 # the joints stand ahead of the axle: the pushrod then passes ahead of the half shaft's outer joint
+                 # (../car-corners/rear_corner.py --check)
+                 lower_bj=(30.0, 45.0, 118.0), upper_bj=(20.0, 55.0, 290.0),
+                 lower=(("RL_L", 120.0, 50.0, 0.0), ("RL_L", -110.0, 50.0, 0.0)),
                  # the front pick-up is 150 mm ahead of the axle so the pushrod passes behind that leg over the full travel
-                 upper=(("MHBS_U_L", 150.0, -3.8, 28.0), ("MHBS_U_L", -120.0, -3.8, 28.0)),
+                 upper=(("MHBS_U_L", 150.0, -10.0, 28.0), ("MHBS_U_L", -120.0, -10.0, 28.0)),
                  target=dict(rc=55.0, kpi=None, caster=None)),
 }
 ROD_END_ROOM = 27.0   # tube radius 12.7 + rod end eye radius 12.7 (3/8 in, 1 in head) + 1.6 gap; ESTIMATE until bought
@@ -193,7 +195,7 @@ SAG_TARGET = 28.5                                # mm of wheel travel from full 
 DAMPER_STATIC = {k: DAMPER_LONG - SAG_TARGET * v for k, v in MR_TARGET.items()}
 ROCKERS = {   # A: pushrod bracket on the lower arm; P: rocker pivot; rp: pushrod arm; ddir: damper from rocker to its mount
     "front": dict(A=(1160.0, 555.0, 130.0), P=(1185.0, 245.0, 470.0), rp=55.0, ddir=(-1.0, 0.0, 0.0)),  # 27 mm above FBS_U
-    "rear": dict(A=(-666.0, 540.0, 115.0), P=(-580.0, 225.0, 395.0), rp=-85.0, ddir=(0.0, -1.0, 0.0),
+    "rear": dict(A=(-636.0, 540.0, 131.0), P=(-580.0, 225.0, 395.0), rp=-85.0, ddir=(0.0, -1.0, 0.0),
                  axis=(1.0, 0.0, 0.0)),    # A ahead of the half shaft; damper arm up, over the upper rear engine mount
 }
 
