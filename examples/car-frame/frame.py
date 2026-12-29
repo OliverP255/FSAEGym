@@ -21,8 +21,9 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-REPO = os.path.dirname(os.path.dirname(HERE))
-LAYOUT = os.path.join(REPO, "examples", "car-layout", "layout.json")
+CAR = os.path.dirname(HERE)          # the folder that holds the car: car-frame, car-layout, ...
+REPO = os.path.dirname(CAR)
+LAYOUT = os.path.join(CAR, "car-layout", "layout.json")
 sys.path.insert(0, os.path.join(REPO, "fusion", "FSAEExport"))
 
 OD = 25.4                                     # tubes.csv: 1 in OD

@@ -19,7 +19,8 @@ import os
 from collections import Counter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-REPO = os.path.dirname(os.path.dirname(HERE))
+CAR = os.path.dirname(HERE)          # the folder that holds the car: car-frame, car-layout, ...
+REPO = os.path.dirname(CAR)
 INPUTS = os.path.join(REPO, "inputs")
 TIERS = ["low", "medium", "high"]
 
@@ -105,7 +106,7 @@ ALIASES = {
 FREIGHT = "shipping and sales tax allowance"
 
 # Tube quantity. Estimates, stated in the output.
-FRAME = os.path.join(REPO, "examples", "car-frame", "design.json")
+FRAME = os.path.join(CAR, "car-frame", "design.json")
 FRAME_GROWTH = 1.0    # the car frame as drawn; mounts not yet drawn (engine, dampers, rack, attenuator) are not included
 STOCK_FOR_SECTION = {(25.4, 2.413): (25.4, 2.413), (25.4, 1.651): (25.4, 1.651), (25.4, 1.245): (25.4, 1.245),
                      (25.4, 2.4): (25.4, 2.413), (25.4, 1.65): (25.4, 1.651),

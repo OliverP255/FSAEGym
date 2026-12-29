@@ -35,6 +35,8 @@ A Formula SAE 2027 internal-combustion car for a USD 20,000 parts budget. This p
 
 **Electrical.** 12 V, with the shutdown circuit in `electrical/circuit.json`: two master switches, brake over travel switch and inertia switch.
 
+The whole car is built as solids in `car-assembly/`, with real CAD for the engine, differential, wheels, dampers, master cylinders and ECU. The engine and differential models are similar units, not the exact ones in the parts list. The seat, radiator, calipers, steering rack, pedal box, battery and intake are plain shapes until their CAD is added. The one open clash is the chain guard, which needs a notch at the engine case.
+
 The whole car is also drawn in Fusion as `car-assembly 20k` (`car-systems/assembly.py` redraws it from the data).
 
 ## Rule checks

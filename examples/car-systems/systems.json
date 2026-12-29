@@ -696,7 +696,12 @@
      760.0
     ],
     [
-     -185.0,
+     -215.0,
+     -110.0,
+     760.0
+    ],
+    [
+     -215.0,
      -35.0,
      760.0
     ]
@@ -1116,7 +1121,7 @@
    "wallMm": 1.245,
    "material": "4130 steel",
    "compressionN": 391,
-   "tensionN": 2955,
+   "tensionN": 2956,
    "bucklingN": 25650,
    "yieldN": 17453,
    "ends": [
@@ -1152,7 +1157,7 @@
    "odMm": 15.875,
    "wallMm": 1.245,
    "material": "4130 steel",
-   "compressionN": 4285,
+   "compressionN": 4286,
    "tensionN": 0,
    "bucklingN": 14135,
    "yieldN": 17453,
@@ -1338,7 +1343,7 @@
    "wallMm": 1.245,
    "material": "4130 steel",
    "compressionN": 391,
-   "tensionN": 2955,
+   "tensionN": 2956,
    "bucklingN": 25650,
    "yieldN": 17453,
    "ends": [
@@ -1374,7 +1379,7 @@
    "odMm": 15.875,
    "wallMm": 1.245,
    "material": "4130 steel",
-   "compressionN": 4285,
+   "compressionN": 4286,
    "tensionN": 0,
    "bucklingN": 14135,
    "yieldN": 17453,
@@ -1485,7 +1490,7 @@
    "odMm": 15.875,
    "wallMm": 1.245,
    "material": "4130 steel",
-   "compressionN": 4016,
+   "compressionN": 4015,
    "tensionN": 1146,
    "bucklingN": 24857,
    "yieldN": 17453,
@@ -1707,7 +1712,7 @@
    "odMm": 15.875,
    "wallMm": 1.245,
    "material": "4130 steel",
-   "compressionN": 4016,
+   "compressionN": 4015,
    "tensionN": 1146,
    "bucklingN": 24857,
    "yieldN": 17453,
@@ -3014,18 +3019,18 @@
     "name": "damper FL",
     "kg": 0.9,
     "at": [
-     1092.0,
-     265.4,
-     440.9
+     1091.5,
+     270.2,
+     441.8
     ]
    },
    {
     "name": "damper FR",
     "kg": 0.9,
     "at": [
-     1092.0,
-     -265.4,
-     440.9
+     1091.5,
+     -270.2,
+     441.8
     ]
    },
    {
@@ -3033,8 +3038,8 @@
     "kg": 0.9,
     "at": [
      -580.0,
-     132.1,
-     453.1
+     131.8,
+     458.0
     ]
    },
    {
@@ -3042,8 +3047,8 @@
     "kg": 0.9,
     "at": [
      -580.0,
-     -132.1,
-     453.1
+     -131.8,
+     458.0
     ]
    },
    {
@@ -3059,9 +3064,9 @@
     "name": "ECU",
     "kg": 0.5,
     "at": [
-     98.0,
-     210.0,
-     230.0
+     97.0,
+     203.5,
+     217.0
     ]
    },
    {
@@ -3167,7 +3172,7 @@
     "name": "intake with restrictor",
     "kg": 3.0,
     "at": [
-     -271.1,
+     -265.6,
      0.0,
      638.3
     ]
@@ -3393,8 +3398,8 @@
     "kg": 0.3,
     "at": [
      1157.5,
-     254.3,
-     456.7
+     256.8,
+     457.0
     ]
    },
    {
@@ -3402,8 +3407,8 @@
     "kg": 0.3,
     "at": [
      1157.5,
-     -254.3,
-     456.7
+     -256.8,
+     457.0
     ]
    },
    {
@@ -3411,8 +3416,8 @@
     "kg": 0.3,
     "at": [
      -580.0,
-     256.4,
-     424.1
+     252.5,
+     427.8
     ]
    },
    {
@@ -3420,8 +3425,8 @@
     "kg": 0.3,
     "at": [
      -580.0,
-     -256.4,
-     424.1
+     -252.5,
+     427.8
     ]
    },
    {
@@ -3497,7 +3502,7 @@
     "preloadMm": 0.0,
     "motionRatio": 0.5,
     "wheelRateNPerMm": 24.08,
-    "axleMassWithDriverKg": 174.1,
+    "axleMassWithDriverKg": 174.0,
     "unsprungPerCornerKg": 13.0,
     "sagMm": 30.2,
     "bumpMm": 28.0,

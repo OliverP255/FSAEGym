@@ -17,6 +17,7 @@ The folders follow the order the car was designed in:
 | 4 | [`electrical/`](electrical/) | the low-voltage shutdown circuit as a netlist (`circuit.json`) | `layout-check --circuit` |
 | 5 | [`car-systems/`](car-systems/) | lines, hoses and wiring, suspension links and their loads, critical fasteners, brackets, brakes, and the specification of every other part (`systems.json`) | `systems-check` |
 | 6 | [`car-corners/`](car-corners/) | detailed design of the made parts at each wheel, as solids: hubs, uprights and rotors | clearance and stress scripts; the bolts and wheel data go through `systems-check` |
+| 7 | [`car-assembly/`](car-assembly/) | the whole car as solids, with makers' and community part CAD where there is some (`parts.json`, `fit.md`) | clash check in `build.py` |
 
 `sample-frame.json` is a separate, small 27-member frame used in the documentation and tests.
 
@@ -44,6 +45,7 @@ python3 examples/parts-selection/select_parts.py --budget 20000    # usd-20000/
 python3 examples/car-frame/suspension_json.py                      # car-frame/suspension.json
 python3 examples/car-systems/systems.py                            # car-systems/systems.json
 python3 examples/car-frame/mass.py                                 # prints mass, weight split, CG height
+python3 examples/car-assembly/build.py                             # car-assembly/ parts.json, fit.md, pictures (needs the part CAD)
 ```
 
 The layout and the frame are CAD models in Autodesk Fusion, exported to `layout.json` and

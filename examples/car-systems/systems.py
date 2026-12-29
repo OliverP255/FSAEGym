@@ -79,7 +79,7 @@ def lines():
     add("differential vent", "oilVent", 9.0, 6.0, construction="reinforcedRubberHose", fittings="barbed", clamps="constantTension",
         path=[(-640, 50, 285.5), (-640, 60, 340), (-640, 150, 340), (-640, 160, 300), (-565, 175, 300), (-565, 190, 285)], basis="differential vent to its catch can, over the chain guard")
     add("throttle cable", "throttleCable", 6.0, 1.5, construction="steelBowdenCable", fittings="threaded", path=[
-        (1390, -100, 300), (1250, -165, 325), (900, -232, 325), (200, -262, 325), (-22, -268, 330), (-48, -235, 345), (-48, -235, 640), (-100, -160, 760), (-185, -35, 760)],
+        (1390, -100, 300), (1250, -165, 325), (900, -232, 325), (200, -262, 325), (-22, -268, 330), (-48, -235, 345), (-48, -235, 640), (-100, -160, 760), (-215, -110, 760), (-215, -35, 760)],
         grommets=[{"firewall": "firewall seat back", "at": [175.5, -262.7, 325.6]}, {"firewall": "firewall main hoop", "at": [-20.5, -268, 330]}],
         basis="1.5 mm cable in a lined conduit; no bend tighter than 75 mm radius")
     add("clutch cable", "clutchCable", 6.0, 1.5, construction="steelBowdenCable", fittings="threaded", path=[

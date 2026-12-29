@@ -14,10 +14,11 @@ import math
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-REPO = os.path.dirname(os.path.dirname(HERE))
-LAY = json.load(open(os.path.join(REPO, "examples", "car-layout", "layout.json")))
+CAR = os.path.dirname(HERE)          # the folder that holds the car: car-frame, car-layout, ...
+REPO = os.path.dirname(CAR)
+LAY = json.load(open(os.path.join(CAR, "car-layout", "layout.json")))
 FRAME = json.load(open(os.path.join(HERE, "design.json")))
-PARTS = list(csv.DictReader(open(os.path.join(REPO, "examples", "parts-selection", "usd-20000", "parts_list.csv"))))
+PARTS = list(csv.DictReader(open(os.path.join(CAR, "parts-selection", "usd-20000", "parts_list.csv"))))
 TUBES = list(csv.DictReader(open(os.path.join(REPO, "inputs", "tubes.csv"))))
 
 

@@ -45,14 +45,14 @@
  "boxes": {
   "engine CBR600RR": {
    "min": [
-    -549,
+    -549.1,
     -243,
     60
    ],
    "max": [
     -60,
     219,
-    535
+    535.1
    ],
    "role": "engine",
    "note": "envelope of the CBR600RR solid model (inputs/cad/engine_cbr600rr) without its airbox and throttle bodies, stock sump cut flat to z 60 (modified sump, parts list). GrabCAD community model, not the bought unit: measure before manufacture. Cylinder centreline y 0, crankshaft (-325, z 231)"
@@ -205,17 +205,17 @@
   },
   "ECU": {
    "min": [
-    28,
-    170,
+    21,
+    157,
     200
    ],
    "max": [
-    168,
+    173,
     250,
-    260
+    234
    ],
    "role": "other",
-   "note": "ESTIMATE size and position; left, behind the seat back"
+   "note": "size from the maker's CAD (150 x 91 x 32), connectors to the rear; ESTIMATE position; left, behind the seat back"
   },
   "fuel pump": {
    "min": [
@@ -239,7 +239,7 @@
     181.9
    ],
    "max": [
-    1610,
+    1610.1,
     57.25,
     258.1
    ],
@@ -254,7 +254,7 @@
     181.9
    ],
    "max": [
-    1610,
+    1610.1,
     -12.75,
     258.1
    ],
@@ -294,112 +294,112 @@
   },
   "damper RL": {
    "min": [
-    -609.4,
-    14.2,
-    423.8
+    -610,
+    27,
+    428
    ],
    "max": [
-    -550.6,
-    250,
-    482.5
+    -550,
+    236.5,
+    488
    ],
    "role": "other",
    "note": "DNM Burner RCP-2S 200 mm coil-over, 550 lb/in spring (components.csv); rear, motion ratio 0.50; body envelope 58.7 mm diameter from the 210 mm model (inputs/cad/damper_dnm_rcp2s); reservoir is its own box"
   },
   "rocker RL": {
    "min": [
-    -592,
-    213,
-    383
+    -592.5,
+    213.5,
+    383.5
    ],
    "max": [
-    -568,
-    299.8,
-    465.1
+    -567.5,
+    291.5,
+    472
    ],
    "role": "other",
    "note": "ESTIMATE plate rocker envelope; pivot on a tab on the frame"
   },
   "damper RR": {
    "min": [
-    -609.4,
-    -250,
-    423.8
+    -610,
+    -236.5,
+    428
    ],
    "max": [
-    -550.6,
-    -14.2,
-    482.5
+    -550,
+    -27,
+    488
    ],
    "role": "other",
    "note": "DNM Burner RCP-2S 200 mm coil-over, 550 lb/in spring (components.csv); rear, motion ratio 0.50; body envelope 58.7 mm diameter from the 210 mm model (inputs/cad/damper_dnm_rcp2s); reservoir is its own box"
   },
   "rocker RR": {
    "min": [
-    -592,
-    -299.8,
-    383
+    -592.5,
+    -291.5,
+    383.5
    ],
    "max": [
-    -568,
-    -213,
-    465.1
+    -567.5,
+    -213.5,
+    472
    ],
    "role": "other",
    "note": "ESTIMATE plate rocker envelope; pivot on a tab on the frame"
   },
   "damper FL": {
    "min": [
-    974,
-    236,
+    986.5,
+    240.5,
     411.5
    ],
    "max": [
-    1210,
-    294.7,
-    470.2
+    1196.5,
+    300,
+    472
    ],
    "role": "other",
    "note": "DNM Burner RCP-2S 200 mm coil-over, 550 lb/in spring (components.csv); front, motion ratio 0.49; body envelope 58.7 mm diameter from the 210 mm model (inputs/cad/damper_dnm_rcp2s); reservoir is its own box"
   },
   "rocker FL": {
    "min": [
-    1118.1,
-    231.2,
-    428.8
+    1118.5,
+    226,
+    425
    ],
    "max": [
-    1197,
-    277.4,
-    484.6
+    1196.5,
+    287.5,
+    489
    ],
    "role": "other",
    "note": "ESTIMATE plate rocker envelope; pivot on a bracket from the bulkhead upper support"
   },
   "damper FR": {
    "min": [
-    974,
-    -294.7,
+    986.5,
+    -300,
     411.5
    ],
    "max": [
-    1210,
-    -236,
-    470.2
+    1196.5,
+    -240.5,
+    472
    ],
    "role": "other",
    "note": "DNM Burner RCP-2S 200 mm coil-over, 550 lb/in spring (components.csv); front, motion ratio 0.49; body envelope 58.7 mm diameter from the 210 mm model (inputs/cad/damper_dnm_rcp2s); reservoir is its own box"
   },
   "rocker FR": {
    "min": [
-    1118.1,
-    -277.4,
-    428.8
+    1118.5,
+    -287.5,
+    425
    ],
    "max": [
-    1197,
-    -231.2,
-    484.6
+    1196.5,
+    -226,
+    489
    ],
    "role": "other",
    "note": "ESTIMATE plate rocker envelope; pivot on a bracket from the bulkhead upper support"
@@ -616,12 +616,12 @@
   },
   "air filter": {
    "min": [
-    -220,
+    -185,
     -60,
     700
    ],
    "max": [
-    -150,
+    -115,
     60,
     820
    ],
@@ -632,12 +632,12 @@
   },
   "throttle body": {
    "min": [
-    -270,
+    -235,
     -35,
     725
    ],
    "max": [
-    -220,
+    -185,
     35,
     795
    ],
@@ -648,12 +648,12 @@
   },
   "restrictor": {
    "min": [
-    -400,
+    -365,
     -35,
     725
    ],
    "max": [
-    -270,
+    -235,
     35,
     795
    ],
@@ -977,56 +977,56 @@
   },
   "damper reservoir RL": {
    "min": [
-    -597,
-    80.8,
-    482.5
+    -597.5,
+    39,
+    486.5
    ],
    "max": [
-    -563,
-    151.8,
-    533.5
+    -562.5,
+    160,
+    538
    ],
    "role": "other",
    "note": "piggyback reservoir, above the damper body; size from the RCP-2S model"
   },
   "damper reservoir FL": {
    "min": [
-    1045.5,
-    248.4,
-    360
+    999,
+    253,
+    362
    ],
    "max": [
-    1116.5,
-    282.4,
-    411
+    1119.5,
+    288,
+    413
    ],
    "role": "other",
    "note": "piggyback reservoir, under the damper body at its frame end, clear of the rocker; size from the RCP-2S model"
   },
   "damper reservoir RR": {
    "min": [
-    -597,
-    -151.8,
-    482.5
+    -597.5,
+    -160,
+    486.5
    ],
    "max": [
-    -563,
-    -80.8,
-    533.5
+    -562.5,
+    -39,
+    538
    ],
    "role": "other",
    "note": "piggyback reservoir, above the damper body; size from the RCP-2S model"
   },
   "damper reservoir FR": {
    "min": [
-    1045.5,
-    -282.4,
-    360
+    999,
+    -288,
+    362
    ],
    "max": [
-    1116.5,
-    -248.4,
-    411
+    1119.5,
+    -253,
+    413
    ],
    "role": "other",
    "note": "piggyback reservoir, under the damper body at its frame end, clear of the rocker; size from the RCP-2S model"
