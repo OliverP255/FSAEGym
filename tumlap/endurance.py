@@ -17,7 +17,7 @@ from car import Car
 from lap import Lap
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TRACK = os.path.join(HERE, "..", "openlap", "endurance_track_mis2024.txt")
+TRACK = os.path.join(HERE, "endurance_track_mis2024.txt")
 EXAMPLE_CAR = os.path.join(HERE, "example_car.json")
 TOTAL_M = 22000  # Rules D.12.2.1
 G = 9.80665

@@ -2,7 +2,7 @@
 
 Gives the simulated time for the 22 km Formula SAE endurance event, like [`openlap/`](../openlap), but the
 load on each tyre is calculated and only the driven wheels accelerate the car. Centre of gravity, wheelbase and
-track width therefore affect the time. It runs on the same track file, `openlap/endurance_track_mis2024.txt`.
+track width therefore affect the time. Its track file is a copy of the one in `openlap/`.
 It stands alone for now and does not read the Lean checkers, Fusion models or the car's JSON files.
 
 ```bash
@@ -17,6 +17,7 @@ python -m unittest test_endurance
 | `endurance.py` | sets up the car and track, runs a flying lap and scales it to 22 km |
 | `car.py` | TUM's tyre loads, tyre grip and gearbox |
 | `lap.py` | TUM's solver: the speed along the track |
+| `endurance_track_mis2024.txt` | distance [m] and curvature [1/m] of the centreline, traced from the 2024 Michigan endurance map |
 | `example_car.json` | example car; it also runs in `openlap/` |
 
 ## Car parameters
