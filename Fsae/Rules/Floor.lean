@@ -55,7 +55,7 @@ def holeIn (fs : List Part) (r core : PlanRect) : Option (Rat × Rat) :=
   let g : Rat := 3 / 2
   let xs := cellMids ([core.xlo, core.xhi] ++ fs.flatMap fun f => [f.min.x - g, f.max.x + g])
   let ys := cellMids ([core.ylo, core.yhi] ++ fs.flatMap fun f => [f.min.y - g, f.max.y + g])
-  (xs.flatMap fun x => ys.map (x, ·)).find? fun p =>
+  (xs.eraseDups.flatMap fun x => ys.eraseDups.map (x, ·)).find? fun p =>
     inPlanRect r p.1 p.2 && inPlanRect core p.1 p.2 && fs.all fun f => !underGrown g f p.1 p.2
 
 /-! ## T.1.7.2 extent -/

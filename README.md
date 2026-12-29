@@ -77,6 +77,8 @@ lake exe layout-check examples/car-layout/layout.json \
 
 `systems-check` checks lines, wiring, fasteners, brackets, joints, brakes, harness, steering, wheels, powertrain, electrical system, identification and equipment from a `systems.json`: [docs/car-systems.md](docs/car-systems.md).
 
+Both take `--parts parts.json`, which describes the CAD of each part, so that the rules are decided on the parts themselves: [docs/real-parts.md](docs/real-parts.md).
+
 ## Repository layout
 
 | path | what |

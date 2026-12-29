@@ -11,6 +11,8 @@ lake exe systems-check examples/car-systems/systems.json \
 
 Exit codes: 0 no rule fails, 1 a rule fails, 2 a usage or file error, 3 a file was rejected (stderr says why). Top-level sections that no check reads yet are named on stderr.
 
+`--parts parts.json` decides the rules on the real parts instead of the layout's boxes: [real-parts.md](real-parts.md).
+
 ## Format
 
 `"format": "fsae-car-systems"`, `"formatVersion": 1`. Coordinates and lengths are in millimetres, in the layout's axes. Unknown keys in a line are rejected.

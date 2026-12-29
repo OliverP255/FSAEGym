@@ -208,7 +208,7 @@ def L_T_2_8_4 : CheckEntry := sysEntry "T.2.8.4"
    "undrawn items need evidence") "items near the head restraint"
   (fun d => restraints d ≠ [] ∧ closeItems d = [] ∧ (restraintOf d).itemsAttached ≠ some true)
   (fun d => closeItems d ≠ [] ∨ (restraintOf d).itemsAttached = some true)
-  fun d => if (closeItems d).isEmpty then "no box within 25 mm" else "within 25 mm: " ++ ", ".intercalate ((closeItems d).map (·.name))
+  fun d => if (closeItems d).isEmpty then "no box within 25 mm" else "within 25 mm: " ++ ", ".intercalate ((closeItems d).map (·.name)).eraseDups
 
 /-- The frame members named as struts. -/
 def struts (d : Design) : List Member := d.members.filter fun m => (restraintOf d).strutMembers.contains m.id

@@ -7654,7 +7654,7 @@
  ],
  "lean": "4.35.0",
  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
- "sourceDigest": "845a023adf90c79fde63cfabf340ddd5e33e9b591560a27eff08ccefed516448",
+ "sourceDigest": "a314af1481bc364f7fefa7f09efd42e241490f4f69dcc31566ee98e1dee467e6",
  "systemsChecks": [
   {
    "check": "Fsae.L_T_1_6_3",
@@ -15146,13 +15146,13 @@
      "propext"
     ],
     "doc": "Every segment from a driver box to a listed part meets a firewall or Floor Closeout box.",
-    "endLine": 545,
+    "endLine": 559,
     "file": "FsaeProofs/Rules/SightLines.lean",
     "kind": "def",
-    "line": 544,
+    "line": 558,
     "name": "Fsae.L_T_1_8_2.Spec",
     "source": "/-- Every segment from a driver box to a listed part meets a firewall or Floor Closeout box. -/\ndef L_T_1_8_2.Spec (d : Design) : Prop := ∃ t, d.driverTemplate = some t ∧ partsWith d .firewall ≠ [] ∧ sightParts d ≠ [] ∧\n  ∀ q ∈ sightParts d, ∀ A ∈ driverBoxes d t, ∀ c ∈ q.2, HiddenP (sightPanels d) A c",
-    "startLine": 543
+    "startLine": 557
    },
    "specArgs": "",
    "theorem": {
@@ -15162,12 +15162,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 559,
+    "endLine": 581,
     "file": "FsaeProofs/Rules/SightLines.lean",
     "kind": "theorem",
-    "line": 547,
+    "line": 569,
     "name": "Fsae.L_T_1_8_2.decides",
-    "startLine": 547
+    "startLine": 569
    },
    "via": null
   },

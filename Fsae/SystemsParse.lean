@@ -870,8 +870,8 @@ def systemsTexts : List (String × String) := [
     "1.5 or higher. “D” equals the hole diameter. “e” equals the distance from the edge of the hole to the nearest free edge. " ++
     "Tabs attaching the Suspension to the Primary Structure are NOT “in the Primary Structure”")]
 
-def evaluateSystemsRule (d : Design) (id : String) : RuleResult :=
-  let rs := (systemsChecks.filter (·.id == id)).map fun c => { entry := c, verdict := c.decide d, findings := c.explain d }
+def evaluateSystemsRule (d : Design) (id : String) (look : Look := lookPlain) : RuleResult :=
+  let rs := (systemsChecks.filter (·.id == id)).map (readingWith look d)
   let text := (systemsTexts.lookup id).getD (layoutText id)
   match systemsNotes.lookup id with
   | some note =>
@@ -879,7 +879,7 @@ def evaluateSystemsRule (d : Design) (id : String) : RuleResult :=
     else { id, text, status := .needsEvidence, note, readings := rs }
   | none => { id, text, status := combine rs, note := "", readings := rs }
 
-def evaluateSystems (d : Design) (strict : Bool) : Run :=
-  evaluateWith (fun x => ((systemsChecks.map (·.id)).eraseDups).map (evaluateSystemsRule x)) "the car systems" d strict
+def evaluateSystems (d : Design) (strict : Bool) (look : Look := lookPlain) : Run :=
+  evaluateWith (fun x => ((systemsChecks.map (·.id)).eraseDups).map (evaluateSystemsRule x · look)) "the car systems" d strict
 
 end Fsae

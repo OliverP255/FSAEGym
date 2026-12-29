@@ -74,7 +74,7 @@ def L_F_8_7_1 : CheckEntry := sysEntry "F.8.7.1"
    "needs evidence") "items ahead of the plate"
   (fun d => partsWith d .antiIntrusionPlate ≠ [] ∧ StandardIA d ∧ aheadOfPlate d = [] ∧
     Given (attenuatorOf d).objectsForward fun l => ∀ x ∈ l, x ∈ ["nose cone", "bodywork"])
-  (fun _ => False) fun d => s!"drawn: {if (aheadOfPlate d).isEmpty then "none" else ", ".intercalate ((aheadOfPlate d).map (·.name))}; declared: {listStr (attenuatorOf d).objectsForward}"
+  (fun _ => False) fun d => s!"drawn: {if (aheadOfPlate d).isEmpty then "none" else ", ".intercalate ((aheadOfPlate d).map (·.name)).eraseDups}; declared: {listStr (attenuatorOf d).objectsForward}"
 
 /-! ## Frame details -/
 

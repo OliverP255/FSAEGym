@@ -32,6 +32,17 @@ import FsaeProofs
 #print axioms Fsae.bendMoves_moved2
 #print axioms Fsae.VerifiedRule.sound_idealised
 #print axioms Fsae.VerifiedRule.refute_idealised
+#print axioms Fsae.carried
+#print axioms Fsae.CarriedRule.sound
+#print axioms Fsae.CarriedRule.refute
+#print axioms Fsae.Real.pass
+#print axioms Fsae.Real.fail
+#print axioms Fsae.T_1_7_2.carry
+#print axioms Fsae.T_1_7_2.carry_no
+#print axioms Fsae.regionTri_yes
+#print axioms Fsae.regionTri_no
+#print axioms Fsae.lookReal_eq
+#print axioms Fsae.joinBoxes_within
 LEAN
 out=$(lake env lean "$tmp")
 echo "$out"

@@ -144,6 +144,7 @@ F.5.6.4 to F.5.6.6 refer to the 95th percentile male template. The design may in
 
 - Fusion's API and the exporter: section 2.
 - Lean's kernel, compiler and JSON parser, and Mathlib.
+- With `--parts`, the script that writes `parts.json`: each solid is inside its extent and cover, the filled boxes are inside it, the points are on it, and it is where it will be on the car ([real-parts.md](real-parts.md)).
 - That each formal reading is a fair reading of the rulebook text. The readings are written in plain words in the report so a person can judge them, and each rule's text is shown beside them.
 - That the driver template's placement and the team's drivers are as F.5.6.4 and F.5.6.6 require (needs evidence).
 - That the design file is the car. Geometry checks say nothing about welds, material certificates or how the frame is built.

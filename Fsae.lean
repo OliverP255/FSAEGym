@@ -46,6 +46,8 @@ import Fsae.Rules.PowertrainSystems
 import Fsae.Rules.SightLines
 import Fsae.Rules.Stability
 import Fsae.Rules.IdentificationSystems
+import Fsae.RealParts
+import Fsae.RealPartsParse
 
 /-!
 # Fsae: the checker

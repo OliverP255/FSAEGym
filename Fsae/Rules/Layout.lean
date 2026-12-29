@@ -78,7 +78,7 @@ def V_1_1_c : CheckEntry where
       let ins := d.boxes.filter (enters · z)
       { subject := s!"tyre {w.position.toString}", verdict := Tri.ofBool ins.isEmpty,
         detail := s!"zone x {fmt3 z.xlo}..{fmt3 z.xhi}, y {fmt3 z.ylo}..{fmt3 z.yhi}: " ++
-          (if ins.isEmpty then "nothing inside" else "inside: " ++ ", ".intercalate (ins.map (·.name))) }
+          (if ins.isEmpty then "nothing inside" else "inside: " ++ ", ".intercalate (ins.map (·.name)).eraseDups) }
 
 /-! ## F.8.2.1 Anti Intrusion Plate material -/
 

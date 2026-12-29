@@ -45,6 +45,7 @@ import FsaeProofs.Rules.SightLines
 import FsaeProofs.Rules.Stability
 import FsaeProofs.Idealise
 import FsaeProofs.Verified
+import FsaeProofs.RealParts
 
 /-!
 # FsaeProofs: every check decides its rule

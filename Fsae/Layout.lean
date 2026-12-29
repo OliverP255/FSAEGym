@@ -743,10 +743,18 @@ def layoutIds (checks : List CheckEntry) : List String :=
   let ids := (checks.map (·.id)).eraseDups
   ids ++ (layoutRows.map (·.pattern)).filter fun p => !ids.any (fun i => i == p || i.startsWith (p ++ "."))
 
-def evaluateLayoutRule (checks : List CheckEntry) (d : Design) (id : String) : RuleResult :=
+/-- How a check is run on a design: its verdict and its findings. -/
+abbrev Look := CheckEntry → Design → Tri × List Finding
+def lookPlain : Look := fun c d => (c.decide d, c.explain d)
+
+def readingWith (look : Look) (d : Design) (c : CheckEntry) : ReadingResult :=
+  let r := look c d
+  { entry := c, verdict := r.1, findings := r.2 }
+
+def evaluateLayoutRule (checks : List CheckEntry) (d : Design) (id : String) (look : Look := lookPlain) : RuleResult :=
   let checks := checks.filter (·.id == id)
   if !checks.isEmpty then
-    let rs := checks.map fun c => { entry := c, verdict := c.decide d, findings := c.explain d }
+    let rs := checks.map (readingWith look d)
     if evidenceOnly.contains id && !rs.any (·.verdict == .no) then
       { id, text := layoutText id, status := .needsEvidence, note := (evidenceNotes.lookup id).getD "",
         readings := rs }
@@ -782,10 +790,10 @@ def evaluateWith (ev : Design → List RuleResult) (scope : String) (d : Design)
 A-PLATE-ON-BULKHEAD when the design has no Front Bulkhead (`--strict` reports it
 undetermined instead). With a frame, the frame's input assumptions
 (A-FRONT-PLANE, A-LATERAL-PLANE) apply as in `fsae-check`. -/
-def evaluateLayout (d : Design) (strict : Bool) (frame : Bool := false) : Run :=
+def evaluateLayout (d : Design) (strict : Bool) (frame : Bool := false) (look : Look := lookPlain) : Run :=
   let checks := if frame then layoutFrameChecks else layoutChecks
   let ids := layoutIds checks
-  let run := evaluateWith (fun x => ids.map (evaluateLayoutRule checks x))
+  let run := evaluateWith (fun x => ids.map (evaluateLayoutRule checks x · look))
     (if frame then "the car layout and frame" else "the car layout") d strict
   if !(d.withRole .frontBulkhead).isEmpty then run
   else

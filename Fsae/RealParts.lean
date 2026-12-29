@@ -1,0 +1,616 @@
+import Fsae.Report
+import Fsae.Rules.IdentificationSystems
+
+/-!
+# Real parts (`--parts`): checking the parts themselves instead of their layout boxes
+
+A layout box is an envelope. `parts.json` describes the placed solid of a part from both sides:
+
+* `extent`: its bounding box; `cover`: boxes whose union contains it (outer bounds);
+* `points`: points on it; `filled`: boxes wholly inside it (inner bounds).
+
+A rule that keeps parts out of a region is decided by the outer bounds, and broken by the points. A rule that needs material somewhere
+is decided by the filled boxes, and broken by the cover. A rule about a part's size reads its extent. Each rule's own check is run
+on a design whose boxes are replaced by those bounds (`reshape`), so its proof still applies; `FsaeProofs/RealParts.lean` proves
+that the verdict carries over to every set of boxes between the bounds.
+
+A part that moves (`moves`) keeps its layout box, which is the envelope of the movement, enlarged to hold the solid.
+-/
+
+namespace Fsae
+
+inductive PartSource where
+  | makerCad | communityCad | teamCad | simplified
+  deriving DecidableEq, Repr, Inhabited
+
+inductive PartMatch where
+  | exact | standIn | simplified
+  deriving DecidableEq, Repr, Inhabited
+
+/-- What the layout calls the part, or what it is fixed to when the layout has no box for it. -/
+structure RealPart where
+  name : String
+  /-- Moves with this wheel. -/
+  wheel : Option WheelPosition := none
+  /-- Fixed to the car, at one end at least. -/
+  body : Bool := false
+  /-- This is the tyre itself, or the rim: the wheel, as the rules read it from the layout. -/
+  tyre : Option WheelPosition := none
+  /-- Given as the steering wheel. -/
+  steering : Bool := false
+  /-- Given as the steering wheel, and where `design.json` has it. -/
+  steeringAt : Bool := false
+  /-- This is a frame tube, as `design.json` has it. -/
+  tube : Bool := false
+  role : PartRole := .other
+  material : Option PartMaterial := none
+  geometry : PartSource
+  fit : PartMatch
+  tol : Rat
+  extent : Box
+  /-- Already cut to the extent. -/
+  cover : List Box
+  points : List Vec3
+  filled : List Box := []
+
+/-- No layout box: a part at a wheel or on the car's body. -/
+def RealPart.extra (r : RealPart) : Bool := r.wheel.isSome || r.body
+
+/-! ## Replacing the boxes -/
+
+/-! ## Joining boxes -/
+
+/-- `b` starts in `a` along the axis and has the same faces on the other two: together they are one box. -/
+def join2 (k : Coord) (a b : Box) : Option Box :=
+  if (Coord.all.all fun j => decide (j = k) || decide (a.lo.on j = b.lo.on j ∧ a.hi.on j = b.hi.on j)) &&
+      decide (a.lo.on k ≤ b.lo.on k ∧ b.lo.on k ≤ a.hi.on k) then
+    some { a with hi := a.hi.put k (max (a.hi.on k) (b.hi.on k)) }
+  else none
+
+def joinRun (k : Coord) : List Box → List Box
+  | [] => []
+  | [a] => [a]
+  | a :: b :: rest => match join2 k a b with
+    | some c => joinRun k (c :: rest)
+    | none => a :: joinRun k (b :: rest)
+termination_by bs => bs.length
+
+def lexLe : List Rat → List Rat → Bool
+  | a :: as, b :: bs => decide (a < b) || (decide (a = b) && lexLe as bs)
+  | _, _ => true
+
+/-- Boxes that can be joined along the axis come next to each other. -/
+def joinAlong (bs : List Box) (k : Coord) : List Box :=
+  let key (b : Box) := ((Coord.all.filter (· ≠ k)).flatMap fun j => [b.lo.on j, b.hi.on j]) ++ [b.lo.on k]
+  joinRun k (((bs.map fun b => (key b, b)).mergeSort fun p q => lexLe p.1 q.1).map (·.2))
+
+def joinOrders : List (List Coord) := [[.x, .y, .z], [.x, .z, .y], [.y, .x, .z], [.y, .z, .x], [.z, .x, .y], [.z, .y, .x]]
+
+/-- The same space in fewer boxes: the order of the axes that leaves the fewest. -/
+def joinBoxes (bs : List Box) : List Box :=
+  joinOrders.foldl (fun best o => let c := (o ++ o).foldl joinAlong bs; if c.length < best.length then c else best) bs
+
+def Part.withBox (p : Part) (b : Box) : Part := { p with min := b.lo, max := b.hi }
+
+/-- The smallest box holding both. -/
+def hullBox (p : Part) (b : Box) : Box :=
+  ⟨p.name, ⟨min p.min.x b.lo.x, min p.min.y b.lo.y, min p.min.z b.lo.z⟩, ⟨max p.max.x b.hi.x, max p.max.y b.hi.y, max p.max.z b.hi.z⟩⟩
+
+def pointBox (n : String) (v : Vec3) : Box := ⟨n, v, v⟩
+
+/-- The layout box is the envelope of a movement, not of one position. -/
+def moves (p : Part) : Bool := p.coversFullTravel || [PartRole.pedalBox, .control, .steeringRack].contains p.role
+
+/-- How a rule reads the parts of one role. -/
+inductive Use where
+  /-- Nothing of the part may be somewhere. -/
+  | clear
+  /-- Material must be somewhere. -/
+  | solid
+  /-- Its overall size and position. -/
+  | extent
+  /-- The space the layout gives it. -/
+  | space
+  /-- The lowest top of any of its boxes, filled or cover: an upturned edge must not raise it. -/
+  | tops
+  deriving DecidableEq, Repr, Inhabited
+
+/-- The parts to read finely, by name; `none` is every part. -/
+abbrev Pick := Option (List String)
+def picked (k : Pick) (n : String) : Bool := match k with | none => true | some ns => ns.contains n
+
+/-- Which bound a design is made of. -/
+inductive Side2 where
+  /-- For a pass: every part by its extent. -/
+  | pass
+  /-- For a pass: these parts by their cover boxes. -/
+  | passFine (k : Pick)
+  /-- For a fail: these parts by all their points, the others by one. -/
+  | fail (k : Pick)
+
+def boxesFor (s : Side2) (u : Use) (p : Part) (r : RealPart) : List Box :=
+  if moves p then [hullBox p r.extent] else
+  match u, s with
+  | .space, _ => [hullBox p r.extent]
+  | .extent, _ => [r.extent]
+  | .tops, _ => r.filled ++ r.cover
+  | .clear, .pass => [r.extent]
+  | .clear, .passFine k => if picked k r.name then r.cover else [r.extent]
+  | .clear, .fail k => (if picked k r.name then r.points else r.points.take 1).map (pointBox r.name)
+  | .solid, .fail _ => r.cover
+  | .solid, _ => r.filled
+
+abbrev Uses := List (PartRole × Use)
+def useOf (us : Uses) (r : PartRole) : Use := (us.lookup r).getD .clear
+
+/-- The real part of a layout box; a jacking point box marks a frame tube. -/
+def realOf (R : List RealPart) (p : Part) : Option RealPart :=
+  if p.role = .jackingPoint then none else R.find? fun r => r.name = p.name && !r.extra && r.tyre.isNone
+
+def RealPart.asPart (r : RealPart) : Part :=
+  { name := r.name, role := r.role, min := r.extent.lo, max := r.extent.hi, material := r.material }
+
+def reshapePart (R : List RealPart) (us : Uses) (s : Side2) (p : Part) : List Part :=
+  match realOf R p with
+  | none => [p]
+  | some r => (boxesFor s (useOf us p.role) p r).map p.withBox
+
+/-- The design with each box replaced by its real part's, and the parts `ex` that have no box added. -/
+def reshape (R ex : List RealPart) (us : Uses) (s : Side2) (d : Design) : Design :=
+  { d with parts := d.parts.flatMap (reshapePart R us s) ++ ex.flatMap fun r => (boxesFor s (useOf us r.role) r.asPart r).map r.asPart.withBox }
+
+/-! ## How each rule reads parts -/
+
+def liquids : Uses := liquidRoles.map (·, .extent)
+
+/-- Rules whose own check runs on the reshaped design. Roles not named are read as `clear`. -/
+def partReadings : List (String × Uses) := [
+  ("V.1.1.a", []), ("V.1.1.b", []), ("V.1.1.c", []), ("V.1.4.1", []), ("V.3.2.4.a", []),
+  ("F.8.5.6.a", [(.impactAttenuator, .extent)]),
+  ("F.8.5.7.a", [(.impactAttenuator, .extent), (.antiIntrusionPlate, .extent)]), ("F.8.5.7.b", [(.impactAttenuator, .extent)]),
+  ("F.8.5.3.b", [(.impactAttenuator, .extent)]),
+  ("F.8.6.1", [(.antiIntrusionPlate, .extent)]), ("F.8.7.1", [(.antiIntrusionPlate, .extent)]),
+  ("F.8.6.3.a", [(.antiIntrusionPlate, .extent)]), ("F.8.6.3.b", []), ("F.8.6.3.c", []),
+  ("F.9.1.1.a", []), ("F.9.1.1.b", []), ("F.9.1.2", []), ("F.9.2", []),
+  ("T.1.1", []), ("T.1.2", []), ("T.1.4.4", []), ("T.1.5.1", [(.seat, .extent)]), ("T.1.6.3", []),
+  ("T.1.7.2", [(.floorCloseout, .solid), (.firewall, .extent), (.seat, .extent), (.antiIntrusionPlate, .extent)]),
+  ("T.1.8", [(.firewall, .solid), (.seat, .space), (.floorCloseout, .tops)]),
+  ("T.1.8.1.a", [(.firewall, .extent), (.seat, .extent), (.floorCloseout, .solid)]),
+  ("T.1.8.2", [(.firewall, .solid), (.floorCloseout, .solid), (.steeringColumn, .extent)]),
+  ("T.2.8.3", []), ("T.2.8.4", []), ("T.2.8.5", [(.headRestraint, .extent)]), ("T.3.1.9", []),
+  ("T.5.2.2.d", [(.chainGuard, .extent)]), ("T.5.2.7.c", [(.chainGuard, .extent)]),
+  ("T.5.5.4", (.seat, .extent) :: liquids), ("T.5.6.1", liquids), ("T.5.6.2.b", [(.firewall, .extent)]),
+  ("T.5.6.3", liquids), ("T.5.6.4", liquids), ("T.5.6.5", liquids),
+  ("T.7.4", []), ("T.7.5", [(.headRestraint, .extent)]), ("T.7.6", [(.headRestraint, .extent)]),
+  ("T.7.7.1", [(.headRestraint, .extent)]), ("T.7.7.2", [(.headRestraint, .extent)]),
+  ("T.9.2.1", []), ("IC.1.2", []), ("IC.2.2", []),
+  ("IC.5.4.2.a", [(.fuelSystem, .extent)]), ("IC.5.4.3", [(.fuelSystem, .extent)]), ("IC.5.6.3", [(.bodywork, .extent)]),
+  ("IC.7.1.1", []), ("IC.7.2.3", []), ("VE.2.1.2.f", []), ("VE.2.1.2.g", [])]
+
+/-! ## Parts at a wheel -/
+
+/-- Rules in which a part at a wheel is read against its own wheel by `wheelReading`. -/
+def ownWheelRules : List String := ["V.1.1.a", "V.1.1.c", "V.1.4.1"]
+
+/-- "No part of the vehicle": these read the frame tubes too. Every other rule about the frame reads it from `design.json`. -/
+def openWheelRules : List String := ["V.1.1.a", "V.1.1.b", "V.1.1.c"]
+
+/-- The parts without a box that the rule's own check reads. A part that only moves with a wheel keeps its height above the ground
+(V.1.4.1) and turns with a steered wheel (V.3.2.4.a). -/
+def extrasFor (id : String) (R : List RealPart) : List RealPart :=
+  let ex := (R.filter (·.extra)).filter fun r =>
+    !(r.tube && !openWheelRules.contains id) && !(r.steeringAt && (id == "T.1.1" || id == "T.1.2"))
+  if id = "V.1.1.a" || id = "V.1.1.c" then ex.filter (·.wheel.isNone)
+  else if id = "V.1.4.1" then ex.filter (·.body)
+  else if id = "V.3.2.4.a" then ex.filter fun r => r.body || (r.wheel != some .FL && r.wheel != some .FR)
+  else ex
+
+/-- In side view the whole box is within the tyre's outer diameter. -/
+def inTyreDisc (w : Wheel) (b : Box) : Bool :=
+  [b.lo.x, b.hi.x].all fun x => [b.lo.z, b.hi.z].all fun z => decide ((x - w.center.x) ^ 2 + (z - w.center.z) ^ 2 ≤ w.radius ^ 2)
+
+/-- A box of a part at wheel `own` is clear of `w` for the region `meets`: outside it, or at its own wheel and within the tyre's outer
+diameter there. -/
+def wheelClear (region : Box → Wheel → Bool) (own : WheelPosition) (w : Wheel) (b : Box) : Bool :=
+  !region b w || (w.position == own && inTyreDisc w b)
+
+def regionTri (region : Box → Wheel → Bool) (d : Design) (r : RealPart) (own : WheelPosition) : Tri :=
+  if d.wheels.all fun w => r.cover.all (wheelClear region own w) then .yes
+  else if d.wheels.any fun w => r.points.any fun v => !wheelClear region own w (pointBox r.name v) then .no
+  else .unknown
+
+def wheelGroundTri (d : Design) (r : RealPart) : Tri :=
+  match ground? d with
+  | some g => Tri.ofBool (decide (g < r.extent.lo.z))
+  | none => .unknown
+
+def wheelTri (id : String) (d : Design) (r : RealPart) (own : WheelPosition) : Tri :=
+  if d.wheels.isEmpty then .unknown
+  else if id = "V.1.1.a" then regionTri overTyre d r own
+  else if id = "V.1.1.c" then regionTri (fun b w => enters b (tyreZone w)) d r own
+  else wheelGroundTri d r
+
+def wheelFinding (id : String) (d : Design) (r : RealPart) (own : WheelPosition) : Finding :=
+  let v := wheelTri id d r own
+  { subject := r.name, verdict := v, detail :=
+      if id = "V.1.4.1" then s!"moves with wheel {own.toString}; lowest point z {fmt3 r.extent.lo.z}"
+      else s!"at wheel {own.toString}: " ++ match v with
+        | .yes => "within the tyre's outer diameter wherever it is between the wheel's planes, and clear of the other tyres"
+        | .no => "a point of it is in a tyre's zone, outside its own tyre's outer diameter"
+        | .unknown => "a cover box reaches into a tyre's zone, but no point of the part is shown there" }
+
+/-- The parts at a wheel, for the rules in `ownWheelRules`. -/
+def wheelReading (id : String) (R : List RealPart) (d : Design) : List Finding :=
+  if ownWheelRules.contains id then R.filterMap fun r => r.wheel.map (wheelFinding id d r) else []
+
+/-! ## Rules that need more than one bound at once -/
+
+/-- The part's box or, with a real part, its extent. -/
+def extentPart (R : List RealPart) (p : Part) : Part :=
+  match realOf R p with
+  | some r => p.withBox r.extent
+  | none => p
+
+def filledParts (R : List RealPart) (p : Part) : List Part :=
+  match realOf R p with
+  | some r => r.filled.map p.withBox
+  | none => [p]
+
+def coverParts (R : List RealPart) (p : Part) : List Part :=
+  match realOf R p with
+  | some r => r.cover.map p.withBox
+  | none => [p]
+
+/-- Every box read by its extent. -/
+def extentDesign (R : List RealPart) (d : Design) : Design := { d with parts := d.parts.map (extentPart R) }
+
+/-- `t`, but a yes only with `more`. -/
+def yesOnlyIf (t : Tri) (more : Bool) : Tri := if t == .yes && !more then .unknown else t
+
+/-- F.8.2.1: the filled boxes that are as thick as the plate's extent make up at least 90% of its volume, so it is a flat plate of that
+thickness. -/
+def flatPlate (R : List RealPart) (p : Part) : Bool :=
+  let e := extentPart R p
+  let fs := (filledParts R p).filter fun f => decide (e.thickness - onTol ≤ f.thickness)
+  (listPairs fs).all (fun q => !overlapIn q.1 q.2) && decide (9 / 10 * boxVolume e ≤ (fs.map boxVolume).sum)
+
+def plateParts (R : List RealPart) (d : Design) : Tri :=
+  yesOnlyIf (F_8_2_1.decide (extentDesign R d)) (((d.part? .antiIntrusionPlate).map (flatPlate R)).getD false)
+
+/-- F.8.2.2.a: each end of the bulkhead tubes' centrelines is in a filled box. -/
+def nodesFilled (R : List RealPart) (d : Design) : Bool :=
+  (partsWith d .antiIntrusionPlate).any fun p => (bulkheadNodes d).all fun i => (filledParts R p).any fun f =>
+    decide (f.min.y - onTol ≤ (d.pos i).y ∧ (d.pos i).y ≤ f.max.y + onTol ∧ f.min.z - onTol ≤ (d.pos i).z ∧ (d.pos i).z ≤ f.max.z + onTol)
+
+def outlineParts (R : List RealPart) (d : Design) : Tri := yesOnlyIf (L_F_8_2_2_a.decide (extentDesign R d)) (nodesFilled R d)
+
+/-- T.2.8: for every head restraint one filled box meets the dimensions by itself. -/
+def restraintParts (R : List RealPart) (d : Design) : Tri :=
+  yesOnlyIf (T_2_8.decide (extentDesign R d)) ((partsWith d .headRestraint).all fun p =>
+    (filledParts R p).any fun f => T_2_8.decide { d with parts := [f] } == .yes)
+
+/-- T.7.2.4: no edge is excused as shielded, since a box ahead of it may be larger than the bodywork in it. -/
+def edgePartsTri (R : List RealPart) (d : Design) : Tri :=
+  if (bodyParts d).isEmpty then .unknown
+  else if Tri.all (bodyParts d) edgeTri == .yes then .yes
+  else if T_7_2_4.decide (extentDesign R d) == .no then .no else .unknown
+
+/-- T.1.7.4: near another panel by their filled boxes; not near any by their covers. -/
+def gapPartsTri (R : List RealPart) (d : Design) : Tri :=
+  let fs := floors d
+  let near (f : Part → List Part) (p q : Part) : Bool := (f p).any fun a => (f q).any fun b => decide (boxGap2 a b ≤ 9)
+  if fs.isEmpty then .unknown else if fs.length ≤ 1 then .yes
+  else if fs.all fun p => fs.any fun q => decide (q ≠ p) && near (filledParts R) p q then .yes
+  else if fs.any fun p => fs.all fun q => decide (q = p) || !near (coverParts R) p q then .no
+  else .unknown
+
+/-- T.1.8.6.a: each firewall also has filled boxes that meet, at its bottom edge, filled boxes of another panel. -/
+def bottomParts (R : List RealPart) (d : Design) : Tri :=
+  let ps := floors d ++ partsWith d .firewall
+  yesOnlyIf (T_1_8_6_a.decide (extentDesign R d)) ((partsWith d .firewall).all fun w => (filledParts R w).any fun a =>
+    decide (a.min.z ≤ (extentPart R w).min.z + 1) && ps.any fun q => decide (q ≠ w) && (filledParts R q).any (bottomMeets a))
+
+/-- T.1.8.6.d for one line and one panel. -/
+def passPartsTri (R : List RealPart) (w : Part) (l : SystemLine) : Tri :=
+  let e := extentPart R w
+  let t := Tri.all l.runs (if w.role == .floorCloseout then floorPassTri e l else passTri e l)
+  match t, realOf R w with
+  | .yes, _ => .yes
+  | t, none => t
+  | t, some r =>
+    if r.cover.all fun c => Tri.all l.runs (fun ab => runClearTri 0 c l.r 6 ab.1 ab.2) == .yes then .yes
+    else if t == .no && r.points.any fun v => l.runs.any fun ab => decide (dist2 v (lerp ab.1 ab.2 (projT ab.1 ab.2 v)) < l.r ^ 2) then .no
+    else .unknown
+
+def panels (d : Design) : List Part := partsWith d .firewall ++ partsWith d .floorCloseout
+
+def grommetPartsTri (R : List RealPart) (d : Design) : Tri :=
+  if (partsWith d .firewall).isEmpty then .unknown
+  else onLines (carLines d) fun l => Tri.all (panels d) fun w => passPartsTri R w l
+
+/-- The x values at which the set of boxes over a station changes, between `lo` and `hi`, and one x between each two. -/
+def stations (bs : List Part) (lo hi : Rat) : List Rat :=
+  let inner := (bs.flatMap fun b => [b.min.x, b.max.x]).filter fun x => decide (lo < x ∧ x < hi)
+  (lo :: hi :: cellMids (lo :: hi :: inner))
+
+/-- T.5.2.2.b: also no station along the chain at which no guard has any cover box. -/
+def guardSpanParts (R : List RealPart) (d : Design) : Tri :=
+  onShield (extentDesign R d) fun c gs =>
+    let bs := (guards d).flatMap (coverParts R)
+    if (stations bs c.xLo c.xHi).any fun x => decide (c.xLo ≤ x ∧ x ≤ c.xHi) && bs.all (!spansX · x) then .no else coverTri c gs
+
+/-- T.5.2.2.c: also a cover box that low at each end. -/
+def guardEndsParts (R : List RealPart) (d : Design) : Tri :=
+  onShield (extentDesign R d) fun c gs =>
+    let bs := (guards d).flatMap (coverParts R)
+    Tri.ofBool (reachesLow c gs c.xLo && reachesLow c gs c.xHi && reachesLow c bs c.xLo && reachesLow c bs c.xHi)
+
+/-- The width at `x`, by the boxes over it. -/
+def widthAt (bs : List Part) (x : Rat) : Rat :=
+  let over := bs.filter (spansX · x)
+  greatestOf (over.map (·.max.y)) - leastOf (over.map (·.min.y))
+
+/-- T.5.2.7.b: each guard is wide enough by its extent, and nowhere over the chain narrower by its cover. -/
+def guardWidthParts (R : List RealPart) (d : Design) : Tri :=
+  onShield (extentDesign R d) fun c gs => Tri.ofBool (gs.all (fun g => decide (3 * c.widthMm ≤ g.max.y - g.min.y)) &&
+    (guards d).all fun g =>
+      let bs := coverParts R g
+      (stations bs (max c.xLo (extentPart R g).min.x) (min c.xHi (extentPart R g).max.x)).all fun x =>
+        bs.all (!spansX · x) || !decide (c.xLo ≤ x ∧ x ≤ c.xHi) || decide (3 * c.widthMm ≤ widthAt bs x))
+
+/-- What the extra condition is, for the report. -/
+structure Special where
+  decide : List RealPart → Design → Tri
+  extra : String
+
+def specials : List (String × Special) := [
+  ("F.8.2.1", ⟨plateParts, "a pass needs filled boxes of the plate's full thickness over at least 90% of its extent"⟩),
+  ("F.8.2.2.a", ⟨outlineParts, "a pass needs every end of the bulkhead centrelines in a filled box"⟩),
+  ("T.2.8", ⟨restraintParts, "a pass needs one filled box that meets every dimension by itself"⟩),
+  ("T.7.2.4", ⟨edgePartsTri, "no edge is excused as shielded by other bodywork"⟩),
+  ("T.1.7.4", ⟨gapPartsTri, "a pass needs filled boxes within 3 mm of another panel's; a panel whose cover is farther than that from every other fails"⟩),
+  ("T.1.8.6.a", ⟨bottomParts, "a pass needs a filled box at each firewall's bottom edge that meets a filled box of another panel"⟩),
+  ("T.1.8.6.d", ⟨grommetPartsTri, "a line without a grommet passes if it clears every cover box of the panel, and fails only if a point of the panel is inside it"⟩),
+  ("T.5.2.2.b", ⟨guardSpanParts, "it fails where no cover box of any guard is over a station along the chain"⟩),
+  ("T.5.2.2.c", ⟨guardEndsParts, "it fails where no cover box reaches that low at an end of the chain"⟩),
+  ("T.5.2.7.b", ⟨guardWidthParts, "it fails where a guard's cover boxes over the chain are narrower than that"⟩)]
+
+/-! ## Deciding a rule on the real parts -/
+
+/-- Names in the findings that are not a yes. -/
+def named (fs : List Finding) (n : String) : Bool :=
+  fs.any fun f => f.verdict != .yes && (hasSub f.subject n || hasSub f.detail n)
+
+/-- One finding for each subject and verdict: the one with the least margin. -/
+def tidy (fs : List Finding) : List Finding :=
+  fs.foldl (fun acc f =>
+    if acc.any fun g => g.subject == f.subject && g.verdict == f.verdict then
+      acc.map fun g => if g.subject == f.subject && g.verdict == f.verdict then
+        (match g.margin, f.margin with
+         | some a, some b => if b < a then f else g
+         | _, _ => g) else g
+    else acc ++ [f]) []
+
+/-- The first design, of those that can show a pass, on which the check says yes; else the verdict on `failing`, if that is no. -/
+def firstYes (decide : Design → Tri) (ds : List Design) (failing : Design) : Tri :=
+  if ds.any fun x => decide x == .yes then .yes else if decide failing == .no then .no else .unknown
+
+def namesIn (R : List RealPart) (fs : List Finding) : List String := (R.filter fun r => named fs r.name).map (·.name)
+
+/-- The parts the findings on the extents name. -/
+def pick1 (e : CheckEntry) (R : List RealPart) (us : Uses) (d : Design) : List String :=
+  namesIn R (e.explain (reshape R (extrasFor e.id R) us .pass d))
+
+/-- Those and the ones the next findings name; every part if none is named. -/
+def pick2 (e : CheckEntry) (R : List RealPart) (us : Uses) (d : Design) : Pick :=
+  let ns := pick1 e R us d
+  if ns.isEmpty then none
+  else some (ns ++ namesIn R (e.explain (reshape R (extrasFor e.id R) us (.passFine (some ns)) d)))
+
+/-- The designs that can show a pass, coarse to fine: every part by its extent; the parts the findings name by their cover, twice.
+None for T.1.8.2 if a floor panel has no filled box: the driver's feet reach down to the panels' tops. -/
+def passDesigns (e : CheckEntry) (R : List RealPart) (us : Uses) (d : Design) : List Design :=
+  if e.id = "T.1.8.2" && (partsWith d .floorCloseout).any (fun p => (filledParts R p).isEmpty) then [] else
+  let ex := extrasFor e.id R
+  [reshape R ex us .pass d, reshape R ex us (.passFine (some (pick1 e R us d))) d, reshape R ex us (.passFine (pick2 e R us d)) d]
+
+def failDesign (e : CheckEntry) (R : List RealPart) (us : Uses) (d : Design) : Design :=
+  reshape R (extrasFor e.id R) us (.fail (pick2 e R us d)) d
+
+def andWheels (id : String) (R : List RealPart) (d : Design) (t : Tri) : Tri := t.and (Tri.all (wheelReading id R d) (·.verdict))
+
+/-- The verdict with real parts. -/
+def decideReal (R : List RealPart) (e : CheckEntry) (d : Design) : Tri :=
+  match specials.lookup e.id, partReadings.lookup e.id with
+  | some s, _ => s.decide R d
+  | none, some us => andWheels e.id R d (firstYes e.decide (passDesigns e R us d) (failDesign e R us d))
+  | none, none => e.decide d
+
+/-- A finding that only the outer bounds show. -/
+def notShown (g : Finding) : Finding :=
+  if g.verdict == .no then
+    { g with verdict := .unknown, detail := g.detail ++ " (on the cover and filled boxes; not shown by the part's points)" }
+  else g
+
+/-- `firstYes` with its findings: it stops at the first pass, finds each explanation once and skips a design that is the same as the
+one before. -/
+def firstLook (e : CheckEntry) (R : List RealPart) (us : Uses) (d : Design) : Tri × List Finding :=
+  let ex := extrasFor e.id R
+  let d0 := reshape R ex us .pass d
+  let bare := e.id = "T.1.8.2" && (partsWith d .floorCloseout).any (fun p => (filledParts R p).isEmpty)
+  if !bare && e.decide d0 == .yes then (.yes, e.explain d0)
+  else
+    let fs0 := e.explain d0
+    let ns := namesIn R fs0
+    let d1 := reshape R ex us (.passFine (some ns)) d
+    if !bare && decide (d1.parts ≠ d0.parts) && e.decide d1 == .yes then (.yes, e.explain d1)
+    else
+      let fs := if d1.parts = d0.parts then fs0 else e.explain d1
+      let k := if ns.isEmpty then none else some (ns ++ namesIn R fs)
+      let d2 := reshape R ex us (.passFine k) d
+      if !bare && decide (d2.parts ≠ d1.parts) && e.decide d2 == .yes then (.yes, e.explain d2)
+      else
+        let f := reshape R ex us (.fail k) d
+        if e.decide f == Tri.no then (Tri.no, (e.explain f).filter (·.verdict == Tri.no))
+        else if bare then (.unknown, [{ subject := "floor", verdict := .unknown, detail := "a floorCloseout panel has no filled boxes in parts.json" }])
+        else (.unknown, (if d2.parts = d1.parts then fs else e.explain d2).map notShown)
+
+/-- The verdict (`decideReal`, `lookReal_eq`) and its findings. -/
+def lookReal (R : List RealPart) (e : CheckEntry) (d : Design) : Tri × List Finding :=
+  match specials.lookup e.id, partReadings.lookup e.id with
+  | some s, _ =>
+    let v := s.decide R d
+    let x := extentDesign R d
+    (v, if v == e.decide x then e.explain x else { subject := "real parts", verdict := v, detail := s.extra } :: e.explain x)
+  | none, some us =>
+    let ws := wheelReading e.id R d
+    let r := firstLook e R us d
+    (r.1.and (Tri.all ws (·.verdict)), tidy r.2 ++ ws)
+  | none, none => (e.decide d, e.explain d)
+
+/-! ## The parts themselves, for the report -/
+
+def coolingRoles : List PartRole := [.engine, .fuelSystem, .coolant]
+def panelRoles : List PartRole := [.firewall, .floorCloseout]
+
+/-- The roles a rule reads, for the report's list of stand-ins; a rule that is not here reads every part. -/
+def rolesRead : List (String × List PartRole) := [
+  ("F.8.2.1", [.antiIntrusionPlate]), ("F.8.2.2.a", [.antiIntrusionPlate]), ("F.8.5.3.b", [.impactAttenuator]),
+  ("F.8.5.6.a", [.impactAttenuator]), ("F.8.5.7.a", [.impactAttenuator, .antiIntrusionPlate]), ("F.8.5.7.b", [.impactAttenuator]),
+  ("F.8.6.3.a", [.pedalBox, .antiIntrusionPlate]), ("F.8.6.3.b", [.pedalBox]),
+  ("F.8.6.3.c", [.pedalBox, .nonCrushable, .lowVoltageBattery, .brakeMasterCylinder, .brakeReservoir]),
+  ("F.9.1.1.a", [.fuelSystem]), ("F.9.1.1.b", [.fuelSystem]), ("F.9.1.2", [.fuelSystem]), ("F.9.2", [.fuelSystem]),
+  ("T.1.4.4", [.control]), ("T.1.5.1", [.seat]),
+  ("T.1.6.3", [.exhaust, .engine, .coolant, .catchCan, .seat] ++ panelRoles),
+  ("T.1.7.2", [.floorCloseout, .firewall, .seat, .pedalBox, .antiIntrusionPlate]), ("T.1.7.4", [.floorCloseout]),
+  ("T.1.8", [.seat] ++ panelRoles ++ coolingRoles), ("T.1.8.1.a", [.seat] ++ panelRoles ++ coolingRoles),
+  ("T.1.8.2", [.steeringColumn, .pedalBox, .catchCan, .lowVoltageBattery] ++ panelRoles ++ coolingRoles),
+  ("T.1.8.6.a", panelRoles), ("T.1.8.6.d", panelRoles), ("T.2.8", [.headRestraint]), ("T.2.8.3", [.headRestraint]),
+  ("T.2.8.5", [.headRestraint]), ("T.3.1.9", [.brakeMasterCylinder, .brakeReservoir, .pedalBox]),
+  ("T.5.2.2.b", [.chainGuard]), ("T.5.2.2.c", [.chainGuard]), ("T.5.2.7.b", [.chainGuard]), ("T.5.2.7.c", [.chainGuard]),
+  ("T.5.5.4", .seat :: liquidRoles), ("T.5.6.1", [.catchCan]), ("T.5.6.2.b", [.catchCan, .firewall]), ("T.5.6.3", [.catchCan]),
+  ("T.5.6.4", [.catchCan]), ("T.5.6.5", [.catchCan]), ("T.7.2.4", [.bodywork]), ("T.7.4", [.bodywork, .aeroDevice]),
+  ("T.7.5", [.aeroDevice, .headRestraint]), ("T.7.6", [.aeroDevice, .headRestraint]), ("T.7.7.1", [.aeroDevice, .headRestraint]),
+  ("T.7.7.2", [.bodywork, .headRestraint]), ("T.9.2.1", [.lowVoltageBattery]), ("IC.1.2", [.airIntake, .fuelSystem]),
+  ("IC.2.2", [.airIntake]), ("IC.5.4.2.a", [.fuelSystem]), ("IC.5.4.3", [.fuelSystem]), ("IC.5.6.3", [.bodywork]),
+  ("IC.7.2.3", [.exhaust])]
+
+def geometryRules : List String := partReadings.map (·.1) ++ specials.map (·.1)
+
+/-- Layout boxes that should have a real part and do not. -/
+def boxOnly (R : List RealPart) (d : Design) : List Part := d.parts.filter fun p => p.role != .jackingPoint && (realOf R p).isNone
+
+def roleOf (d : Design) (r : RealPart) : PartRole :=
+  if r.extra then r.role else ((d.parts.find? (·.name == r.name)).map (·.role)).getD .other
+
+/-- For a rule that reads boxes: the parts it reads that are not the exact part, and those that are only a box. -/
+def partsNote (R : List RealPart) (d : Design) (id : String) : List (String × List String) :=
+  if !geometryRules.contains id then [] else
+  let reads (r : PartRole) : Bool := match rolesRead.lookup id with
+    | some rs => rs.contains r
+    | none => true
+  let of (m : PartMatch) := (R.filter fun r => r.tyre.isNone && r.fit == m && reads (roleOf d r)).map (·.name)
+  [("standIn", of .standIn), ("simplified", of .simplified), ("boxOnly", ((boxOnly R d).filter (reads ·.role)).map (·.name))].filter
+    (!·.2.isEmpty)
+
+/-- How far `[lo, hi]` sticks out of `[lo', hi']`, each side of each axis. -/
+def overhang (r out : Box) : List (String × Rat) :=
+  [("-x", out.lo.x - r.lo.x), ("+x", r.hi.x - out.hi.x), ("-y", out.lo.y - r.lo.y), ("+y", r.hi.y - out.hi.y),
+   ("-z", out.lo.z - r.lo.z), ("+z", r.hi.z - out.hi.z)]
+
+/-- The box a part must be in: its layout box, or for a tyre its wheel's. -/
+def homeOf (d : Design) (r : RealPart) : Option Box :=
+  match r.tyre with
+  | some pos => (d.wheels.find? (·.position == pos)).map fun w =>
+      ⟨r.name, ⟨w.center.x - w.radius, w.center.y - w.width / 2, w.center.z - w.radius⟩,
+        ⟨w.center.x + w.radius, w.center.y + w.width / 2, w.center.z + w.radius⟩⟩
+  | none => if r.extra then none else (d.parts.find? (·.name == r.name)).map fun p => ⟨p.name, p.min, p.max⟩
+
+/-- The part's extent is within its box, to `onTol` (0.001 mm). -/
+def insideTri (d : Design) (r : RealPart) : Tri :=
+  match homeOf d r with
+  | some b => Tri.ofBool ((overhang r.extent b).all fun s => decide (s.2 ≤ onTol))
+  | none => .yes
+
+def partRow (id text statement : String) (d : Design) (f : Design → List Finding) : RuleResult :=
+  let fs := f d
+  let e : CheckEntry := { id, statement, decide := fun d => Tri.all (f d) (·.verdict), explain := f }
+  let v := Tri.all fs (·.verdict)
+  { id, text, status := if v == .yes then .pass else if v == .no then .fail else .undetermined, note := "",
+    readings := [{ entry := e, verdict := v, findings := fs }] }
+
+def insideFindings (R : List RealPart) (d : Design) : List Finding :=
+  R.filter (fun r => !r.extra) |>.map fun r =>
+    let out := ((homeOf d r).map (overhang r.extent)).getD []
+    let bad := out.filter fun s => decide (onTol < s.2)
+    { subject := r.name, verdict := insideTri d r,
+      detail := if bad.isEmpty then "inside its box" else "sticks out of its box: " ++ ", ".intercalate (bad.map fun s => s!"{s.1} by {fmt3 s.2} mm"),
+      value := some (ratF (greatestOf (out.map (·.2)))), bound := some (.atMost (ratF onTol)), unit := "mm" }
+
+/-- The least and greatest of each coordinate, over the points. -/
+def pointsHull (vs : List Vec3) : Box :=
+  let xs := vs.map (·.x)
+  let ys := vs.map (·.y)
+  let zs := vs.map (·.z)
+  ⟨"", ⟨leastOf xs, leastOf ys, leastOf zs⟩, ⟨greatestOf xs, greatestOf ys, greatestOf zs⟩⟩
+
+def boxInside (g : Rat) (b out : Box) : Bool :=
+  decide (out.lo.x - g ≤ b.lo.x ∧ b.hi.x ≤ out.hi.x + g ∧ out.lo.y - g ≤ b.lo.y ∧ b.hi.y ≤ out.hi.y + g ∧
+    out.lo.z - g ≤ b.lo.z ∧ b.hi.z ≤ out.hi.z + g)
+
+def tubePrefix : String := "frame "
+
+/-- The space round a member's nodes, grown by its outer diameter on every side. Bent members have arcs outside their nodes: grown by their
+length too. -/
+def memberSpace (d : Design) (m : Member) : Box :=
+  let ps := m.nodeSeq.map d.pos
+  let h := pointsHull ps
+  let g := m.profile.od + (if ps.length ≤ 2 then 0 else (h.hi.x - h.lo.x) + (h.hi.y - h.lo.y) + (h.hi.z - h.lo.z))
+  { h with lo := h.lo - ⟨g, g, g⟩, hi := h.hi + ⟨g, g, g⟩ }
+
+/-- An entry named "frame ID", fixed to the body, that lies on the frame's member ID is that tube. -/
+def isTube (d : Design) (r : RealPart) : Bool :=
+  r.body && r.wheel.isNone && r.role == .other && d.members.any fun m => tubePrefix ++ m.id == r.name && boxInside 0 r.extent (memberSpace d m)
+
+/-- A part given as the steering wheel, fixed to the body and within its outer radius of the centre along each axis, is the steering wheel. -/
+def isSteeringWheel (d : Design) (r : RealPart) : Bool :=
+  r.steering && r.body && r.wheel.isNone && d.steeringWheel.any fun w =>
+    let g := w.outerRadius
+    boxInside 0 r.extent ⟨"", w.center - ⟨g, g, g⟩, w.center + ⟨g, g, g⟩⟩
+
+def tagParts (d : Design) (R : List RealPart) : List RealPart :=
+  R.map fun r => { r with tube := isTube d r, steeringAt := isSteeringWheel d r }
+
+/-- Named as a tube, but not on it. -/
+def looseTubes (R : List RealPart) (d : Design) : List RealPart :=
+  R.filter fun r => !r.tube && d.members.any fun m => tubePrefix ++ m.id == r.name
+
+def coveredFindings (R : List RealPart) (d : Design) : List Finding :=
+  (looseTubes R d).map (fun r => { subject := r.name, verdict := .unknown, detail := "it is not on the frame member of that name: read as a part" }) ++
+  (R.filter fun r => r.steering && !r.steeringAt).map (fun r =>
+    { subject := r.name, verdict := .unknown, detail := "given as the steering wheel, but not where design.json has it: read as a part" }) ++
+  match boxOnly R d with
+  | [] => [{ subject := "layout boxes", verdict := .yes, detail := "each has a real part" }]
+  | ps => ps.map fun p => { subject := p.name, verdict := .unknown, detail := "no entry in parts.json: the rules read its layout box" }
+
+def fitFindings (R : List RealPart) : List Finding :=
+  match R.filter (·.fit != .exact) with
+  | [] => [{ subject := "parts", verdict := .yes, detail := "every part is the exact part" }]
+  | rs => rs.map fun r => { subject := r.name, verdict := .unknown, detail :=
+      (if r.fit == .standIn then "a similar part stands in for it" else "a simplified shape stands in for it") ++
+        ": a pass that reads it is not a pass of the bought part" }
+
+/-- Not rules of the book: what `parts.json` says about the parts, reported with every run that reads it. -/
+def partRows (R : List RealPart) (d : Design) : List RuleResult := [
+  partRow "PARTS.1" "(not an FSAE rule) Every real part lies inside its layout box, and every tyre and rim inside its wheel's."
+    "the extent of each part in parts.json is within its layout box on every side, to 0.001 mm; a tyre's or rim's within the box round its wheel" d (insideFindings R),
+  partRow "PARTS.2" "(not an FSAE rule) Every layout box has a real part."
+    "every layout box but a jackingPoint has an entry in parts.json, and every entry named as a frame tube, or given as the steering wheel, is where design.json has it" d (coveredFindings R),
+  partRow "PARTS.3" "(not an FSAE rule) Every real part is the part that will be on the car."
+    "every entry in parts.json has match exact" d fun _ => fitFindings R]
+
+/-- Add the rows about the parts, and to each rule the parts it reads that are not the exact ones. -/
+def withParts (R : List RealPart) (d : Design) (run : Run) : Run :=
+  { run with rules := partRows R d ++ run.rules.map fun r => { r with parts := partsNote R d r.id } }
+
+end Fsae

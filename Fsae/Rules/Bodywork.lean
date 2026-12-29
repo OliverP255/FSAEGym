@@ -35,7 +35,7 @@ def V_1_1_a : CheckEntry where
   explain d := d.wheels.map fun w =>
     let hits := d.boxes.filter (overTyre · w)
     { subject := s!"tyre {w.position.toString}", verdict := Tri.ofBool hits.isEmpty,
-      detail := if hits.isEmpty then "nothing above it" else "above it: " ++ ", ".intercalate (hits.map (·.name)) }
+      detail := if hits.isEmpty then "nothing above it" else "above it: " ++ ", ".intercalate (hits.map (·.name)).eraseDups }
 
 /-! ## V.1.1.b -/
 
@@ -59,7 +59,7 @@ def V_1_1_b : CheckEntry where
     let hits := d.boxes.filter fun b => outboardOf b w && sideOverlap b w
     { subject := s!"tyre {w.position.toString}", verdict := Tri.ofBool hits.isEmpty,
       detail := if hits.isEmpty then "nothing outboard covers it in side view"
-        else "covered from the side by: " ++ ", ".intercalate (hits.map (·.name)) }
+        else "covered from the side by: " ++ ", ".intercalate (hits.map (·.name)).eraseDups }
 
 /-! ## F.8.6.1 -/
 
@@ -84,7 +84,7 @@ def F_8_6_1 : CheckEntry where
         (d.points.filter fun q => aheadOf pl.max.x ⟨q.name, q.at_, q.at_⟩).map (·.name)
       [{ subject := "ahead of the plate", verdict := Tri.ofBool bad.isEmpty,
          detail := if bad.isEmpty then s!"only the attenuator and bodywork reach forward of x = {fmt3 pl.max.x}"
-           else "forward of the plate and not attenuator or bodywork: " ++ ", ".intercalate bad }]
+           else "forward of the plate and not attenuator or bodywork: " ++ ", ".intercalate bad.eraseDups }]
     | none => [{ subject := "plate", verdict := .unknown, detail := "no part tagged antiIntrusionPlate" }]
 
 end Fsae

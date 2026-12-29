@@ -60,6 +60,8 @@ structure RuleResult where
   assumptions : List String := []
   /-- The status on the design as exported, when the result depends on an assumption. -/
   asExported : Option RuleStatus := none
+  /-- With `--parts`: the parts this rule reads that are not the exact part, by kind. -/
+  parts : List (String × List String) := []
 
 def combine (rs : List ReadingResult) : RuleStatus :=
   let must := rs.filter (·.entry.modality == .must)
@@ -159,7 +161,10 @@ def renderRule (r : RuleResult) (verbose : Bool) : List String :=
   let readings := r.readings.flatMap fun rr =>
     [s!"    reading{if rr.entry.reading.isEmpty then "" else s!" '{rr.entry.reading}'"}: {rr.entry.statement} -> {triMsg rr.verdict}"] ++
     (if verbose || rr.verdict != .yes then rr.findings.filter (fun f => verbose || f.verdict != .yes) |>.map findingLine else [])
-  [head] ++ text ++ readings
+  let parts := r.parts.map fun (k, ns) =>
+    let what := if k == "boxOnly" then "no real part, layout box read" else if k == "standIn" then "stand-in for the real part" else "simplified shape"
+    s!"    parts, {what}: " ++ ", ".intercalate (ns.take 6) ++ (if ns.length > 6 then s!" and {ns.length - 6} more" else "")
+  [head] ++ text ++ readings ++ parts
 
 def counts (rs : List RuleResult) (st : RuleStatus) : Nat := (rs.filter (·.status == st)).length
 
@@ -252,7 +257,9 @@ def ruleJ (r : RuleResult) : Json :=
   Json.mkObj ([("id", Json.str r.id), ("status", Json.str r.status.key), ("note", Json.str r.note),
     ("text", Json.str r.text),
     ("assumptions", Json.arr (r.assumptions.map Json.str).toArray)] ++
-    (match r.asExported with | some st => [("asExportedStatus", Json.str st.key)] | none => []) ++ [
+    (match r.asExported with | some st => [("asExportedStatus", Json.str st.key)] | none => []) ++
+    (if r.parts.isEmpty then [] else
+      [("parts", Json.mkObj (r.parts.map fun (k, ns) => (k, Json.arr (ns.map Json.str).toArray)))]) ++ [
     ("readings", Json.arr (r.readings.map fun rr => Json.mkObj [
       ("reading", Json.str rr.entry.reading), ("modality", Json.str (if rr.entry.modality == .must then "must" else "should")),
       ("statement", Json.str rr.entry.statement), ("verdict", Json.str rr.verdict.toString),

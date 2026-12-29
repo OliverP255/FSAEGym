@@ -4,6 +4,8 @@ The car layout (wheels, driver template, components and a few points) lives in F
 
 Units: mm. Axes: x forward, y left, z up, ground at z = 0, Main Hoop at x = 0.
 
+A box is the space a part may take. To check the CAD of the parts themselves, see [real-parts.md](real-parts.md).
+
 ## 1. One-time setup: draw the tagged layout
 
 The layout must be drawn by the script. Each body carries hidden tags (attribute group `fsae`) that the exporter reads. A layout drawn by hand, or drawn before November 2026, has no tags, and the export would be empty.

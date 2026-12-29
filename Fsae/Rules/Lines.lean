@@ -275,7 +275,7 @@ def L_T_1_8_1_a : CheckEntry where
         let ps := (d.parts.filter fun p => hazardousRoles.contains p.role && !decide (p.max.x ≤ w.min.x)).map (·.name)
         let ls := ((linesOf d firewallSystems).filter fun l => !l.path.all fun p => decide (p.x + l.r ≤ w.min.x)).map (·.id)
         { subject := w.name, verdict := if allBehind d w then .yes else .unknown,
-          detail := if (ps ++ ls).isEmpty then "everything listed is behind it" else "not wholly behind it: " ++ ", ".intercalate (ps ++ ls) }
+          detail := if (ps ++ ls).isEmpty then "everything listed is behind it" else "not wholly behind it: " ++ ", ".intercalate (ps.eraseDups ++ ls) }
     | none => [{ subject := "seat", verdict := .unknown, detail := "no part is tagged seat" }]
 
 /-! ## Materials, fittings and clamps -/

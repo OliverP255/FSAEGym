@@ -1,11 +1,14 @@
 import Fsae
 import Fsae.SystemsParse
+import Fsae.RealPartsParse
 
 /-!
-`systems-check SYSTEMS --layout LAYOUT --frame DESIGN [--suspension SUSP] [--json] [--strict]`
+`systems-check SYSTEMS --layout LAYOUT --frame DESIGN [--suspension SUSP] [--parts PARTS] [--json] [--strict]`
 
 Checks the car systems (`systems.json`, format `fsae-car-systems`: lines, hoses, cables and wiring) against
 the layout and the frame. The parts drawn as boxes are checked by `layout-check`.
+
+`--parts PARTS` reads the real parts (`parts.json`), as in `layout-check`.
 
 `systems-check --rules` lists the rule ids, texts and readings as JSON; it needs no files.
 
@@ -17,7 +20,7 @@ by its parser.
 
 open Fsae
 
-def usage : String := "usage: systems-check SYSTEMS --layout LAYOUT --frame DESIGN [--suspension SUSP] [--json] [--strict]"
+def usage : String := "usage: systems-check SYSTEMS --layout LAYOUT --frame DESIGN [--suspension SUSP] [--parts PARTS] [--json] [--strict]"
 
 /-- Split `--KEY PATH` out of the arguments. -/
 def takeOpt (key : String) : List String → Option String × List String
@@ -42,11 +45,12 @@ def rulesJson : Lean.Json :=
 
 def main (args0 : List String) : IO UInt32 := do
   if args0 == ["--rules"] then do IO.println rulesJson.compress; return 0
-  if ["--layout", "--frame", "--suspension"].any (args0.getLast? == some ·) then
+  if ["--layout", "--frame", "--suspension", "--parts"].any (args0.getLast? == some ·) then
     do IO.eprintln usage; return 2
   let (layoutPath, args1) := takeOpt "--layout" args0
   let (framePath, args2) := takeOpt "--frame" args1
-  let (suspPath, args) := takeOpt "--suspension" args2
+  let (suspPath, args3) := takeOpt "--suspension" args2
+  let (partsPath, args) := takeOpt "--parts" args3
   if let some bad := args.find? (fun a => a.startsWith "--" && !["--json", "--strict"].contains a) then
     IO.eprintln s!"unknown option {bad}"; IO.eprintln usage; return 2
   let ([path], some lp, some fp) := (args.filter (fun a => !a.startsWith "--"), layoutPath, framePath)
@@ -71,7 +75,13 @@ def main (args0 : List String) : IO UInt32 := do
     for e in errs do IO.eprintln s!"error: frame and layout together: {e}"
     return 3
   if !unread.isEmpty then IO.eprintln s!"note: sections not checked yet: {", ".intercalate unread}"
-  let run := evaluateSystems d (args.contains "--strict")
+  let run ← match partsPath with
+    | none => pure (evaluateSystems d (args.contains "--strict"))
+    | some pp => match ← load pp (Layout.parsePartsText lay) with
+      | .error c => return c
+      | .ok R0 =>
+        let R := tagParts d R0
+        pure (withParts R d (evaluateSystems d (args.contains "--strict") (lookReal R)))
   if args.contains "--json" then IO.println (renderJson run).compress
   else IO.println (renderText run false)
   return (if run.rules.any (·.status == .fail) then 1 else 0)

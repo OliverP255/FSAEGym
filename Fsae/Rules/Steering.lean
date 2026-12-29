@@ -102,6 +102,14 @@ def stepClear (sc : SteerCorner) (obs : List Obs) (u1 u2 : Rat) : Bool :=
     ax.any (fun p => (Obs.box "" b.1 b.2).beyond p.1 p.2) ||
       (steerCands sc u1 u2 o).any fun n => o.beyond n (sweptSup sc u1 u2 n)
 
+/-- The obstacles `stepClear` does not clear, for the report. -/
+def stepBlockers (sc : SteerCorner) (obs : List Obs) (u1 u2 : Rat) : List String :=
+  let ax := axes6.map fun n => (n, sweptSup sc u1 u2 n)
+  (obs.filter fun o =>
+    let b := o.bounds
+    !(ax.any (fun p => (Obs.box "" b.1 b.2).beyond p.1 p.2) ||
+      (steerCands sc u1 u2 o).any fun n => o.beyond n (sweptSup sc u1 u2 n))).map Obs.name
+
 /-- Rational bound on tan of half the angle α (degrees, 0 ≤ α ≤ 90): x/(1 − x²/2) with x at or
 above απ/360. -/
 def tanHalfUp (a : Rat) : Rat :=
@@ -167,9 +175,9 @@ def V_3_2_4_a : CheckEntry where
         let us := steerUs sc
         let pairs := us.zip (us.drop 1)
         let bad := pairs.filter fun (u1, u2) => !stepClear sc obs u1 u2
-        let blockers := (bad.flatMap fun (u1, u2) =>
-          (obs.filter fun o => !stepClear sc [o] u1 u2).map Obs.name).eraseDups
-        if stepsClear sc obs us then
+        let blockers := bad.foldl (fun ns (u1, u2) =>
+          ns ++ (stepBlockers sc (obs.filter fun o => !ns.contains o.name) u1 u2).eraseDups) []
+        if bad.isEmpty && stepsClear sc obs us then
           { subject := s!"tyre {w.position.toString}", verdict := .yes,
             detail := s!"clear from {fmt3 sc.aR}° right to {fmt3 sc.aL}° left over droop {fmt3 sc.hlo} to " ++
               s!"bump {fmt3 sc.hhi} mm" }
