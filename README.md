@@ -93,6 +93,7 @@ lake exe layout-check examples/car-layout/layout.json \
 | `examples/` | the reference car, and a small sample frame |
 | `inputs/` | the design brief: supplier catalogue, design estimates and event data the reference car was designed from |
 | `rules/` | the design rules extracted from the rulebook, verbatim with rule numbers: `fsae-2027-design-rules.md` (source for `Fsae/RuleText.lean`) and the same as a page |
+| `openlap/` | endurance lap-time simulator, based on OpenLapSim (GPL v3); not yet connected to the checkers or the car's files |
 | `schema/` | JSON Schema for `design.json` (the Lean parser is the authority) |
 | `docs/` | the formal model, every rule covered (generated), the file formats, and building a car in Fusion |
 | `tests/python/` | pytest suite, with a stand-in Fusion API (`fake_adsk`) |
@@ -147,3 +148,6 @@ and the rules that read certificates.
 The code and documentation are released under the [MIT licence](LICENSE). The rule text quoted
 from the Formula SAE Rules 2027 (in `rules/` and `Fsae/RuleText.lean`, and shorter quotations
 elsewhere) is © 2026 SAE International and is not covered by the MIT licence.
+
+`openlap/` is based on [OpenLapSim](https://github.com/dstrassera/OpenLapSim) and is under
+the [GPL v3](openlap/LICENSE.txt), not the MIT licence.
