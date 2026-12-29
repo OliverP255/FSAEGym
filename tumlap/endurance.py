@@ -29,7 +29,12 @@ START_M = (1614, 1620, 1630, 1640)
 DRAG_COEFF = 0.83
 FRONTAL_AREA = 0.9  # m^2
 DOWNFORCE_COEFF = 0.0
-FIXED = ("clt", "cx", "afrcar", "rear_downforce")
+# Estimates, the same for every car
+DRIVELINE_EFFICIENCY = 0.9
+ROLLING_RESISTANCE = 0.02  # drag force / load on the tyres
+DRIVER_MARGIN = 0.5  # m/s below the cornering limit
+FIXED = ("clt", "cx", "afrcar", "rear_downforce", "reff", "f_roll",
+         "driver_margin")
 
 
 class CombustionCar(Car):
@@ -38,8 +43,7 @@ class CombustionCar(Car):
     def __init__(self, c):
         given = [k for k in FIXED if k in c]
         if given:
-            raise ValueError("aerodynamics are the same for every car; "
-                             f"remove {', '.join(given)} from the car")
+            raise ValueError(f"the same for every car: remove {', '.join(given)} from the car")
         rear = c["rear_weight"]
         axle_downforce = DOWNFORCE_COEFF * FRONTAL_AREA / 2
         # loadEff is the grip lost per 10 kN on the whole car, so a tyre
@@ -62,7 +66,7 @@ class CombustionCar(Car):
                 "sf": c["track_front"],
                 "sr": c["track_rear"],
                 "m": c["mcar"],
-                "f_roll": c["f_roll"],
+                "f_roll": ROLLING_RESISTANCE,
                 "c_w_a": DRAG_COEFF * FRONTAL_AREA,
                 "c_z_a_f": axle_downforce,
                 "c_z_a_r": axle_downforce,
@@ -75,7 +79,7 @@ class CombustionCar(Car):
                 "i_trans": 1 / np.array(c["rGearRat"], dtype=float),
                 "n_shift": np.array(shift_rpm(c)) / 60,
                 "e_i": np.ones(n_gears),
-                "eta_g": c["reff"],
+                "eta_g": DRIVELINE_EFFICIENCY,
             },
             pars_tires={"f": tyre, "r": dict(tyre), "tire_model_exp": 2.0},
         )
@@ -124,7 +128,7 @@ def solve(car, curvature, step):
     driver = SimpleNamespace(
         carobj=CombustionCar(car), throttle_pos=np.ones(n),
         em_boost_use=np.zeros(n, dtype=bool),
-        pars_driver={"vel_subtr_corner": car["driver_margin"],
+        pars_driver={"vel_subtr_corner": DRIVER_MARGIN,
                      "initial_energy": 0.0, "em_strategy": "NONE",
                      "use_recuperation": False, "use_lift_coast": False})
     lap = Lap(driver, track,

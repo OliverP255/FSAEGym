@@ -2,18 +2,20 @@
 import json
 import math
 import unittest
+from unittest import mock
 
-from endurance import EXAMPLE_CAR, G, CombustionCar, simulate
+import numpy as np
+
+from endurance import EXAMPLE_CAR, G, CombustionCar, simulate, solve
 
 with open(EXAMPLE_CAR) as f:
     CAR = json.load(f)
-# no load sensitivity or rolling resistance, so results have simple formulas
-PLAIN = dict(CAR, loadEff=0, f_roll=0)
+PLAIN = dict(CAR, loadEff=0)  # no load sensitivity, so results have simple formulas
 
 
 def plain_car():
     car = CombustionCar(PLAIN)
-    car.pars_general["c_w_a"] = 0.0  # no drag either
+    car.pars_general.update(c_w_a=0.0, f_roll=0.0)  # no drag or rolling resistance
     return car
 
 
@@ -43,7 +45,7 @@ class TestHandCalculations(unittest.TestCase):
         self.assertAlmostEqual((loads[5] - loads[2]) / 2, hand, places=3)
 
 
-class TestFixedAerodynamics(unittest.TestCase):
+class TestFixedValues(unittest.TestCase):
 
     def test_no_downforce(self):
         car = CombustionCar(CAR)
@@ -53,8 +55,18 @@ class TestFixedAerodynamics(unittest.TestCase):
     def test_drag(self):  # 0.5 * 1.2 * 0.83 * 0.9 * 20^2
         self.assertAlmostEqual(CombustionCar(CAR).air_res(20.0, False), 179.28)
 
+    def test_rolling_resistance(self):  # 0.02 * 300 * 9.80665
+        self.assertAlmostEqual(CombustionCar(CAR).roll_res(CAR["mcar"] * G), 58.84, places=2)
+
+    def test_driver_margin(self):
+        with mock.patch("endurance.Lap") as lap:
+            solve(CAR, np.zeros(3), 1.0)
+        driver = lap.call_args.args[0]
+        self.assertEqual(driver.pars_driver["vel_subtr_corner"], 0.5)
+
     def test_car_cannot_set_its_own(self):
-        for key in ("clt", "cx", "afrcar", "rear_downforce"):
+        for key in ("clt", "cx", "afrcar", "rear_downforce", "reff",
+                    "f_roll", "driver_margin"):
             with self.assertRaises(ValueError):
                 CombustionCar(dict(CAR, **{key: 1.0}))
 
@@ -66,7 +78,7 @@ class TestLap(unittest.TestCase):
         cls.base = simulate(CAR)
 
     def test_example_car(self):
-        self.assertAlmostEqual(self.base["lap_s"], 140.587, places=3)
+        self.assertAlmostEqual(self.base["lap_s"], 139.685, places=3)
         self.assertAlmostEqual(self.base["event_s"],
                                self.base["lap_s"] * 22000 / 2146.5, places=6)
 

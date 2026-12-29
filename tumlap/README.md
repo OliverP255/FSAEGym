@@ -25,20 +25,26 @@ python -m unittest test_endurance
 | key | meaning |
 |---|---|
 | `mcar` | mass with driver, kg |
-| `gripx`, `gripy` | tyre friction coefficients, longitudinal and lateral |
+| `gripx`, `gripy` | tyre friction coefficients at zero load, longitudinal and lateral |
 | `loadEff` | fraction of grip lost per 10 kN of vertical load on the whole car |
 | `rtyre` | tyre radius, m |
-| `rGearRat`, `reff` | overall gear ratios, driveline efficiency |
+| `rGearRat` | overall gear ratios |
 | `EngNm`, `EngRpm` | engine torque curve |
 | `rho` | air density, kg/m³ |
 | `drive` | driven wheels: `RWD`, `FWD` or `AWD` |
 | `wheelbase`, `track_front`, `track_rear` | m |
 | `rear_weight` | share of the weight on the rear axle |
 | `h_cog` | height of the centre of gravity, m |
-| `f_roll` | rolling resistance coefficient |
-| `driver_margin` | m/s by which the driver stays below the cornering limit |
 
-`setupName` and `mbrk` in the example file are not used.
+These estimates are fixed in `endurance.py` for every car, and a car file that sets one is refused:
+
+| key | fixed at | meaning |
+|---|---|---|
+| `reff` | 0.9 | driveline efficiency |
+| `f_roll` | 0.02 | rolling resistance coefficient |
+| `driver_margin` | 0.5 m/s | how far the driver stays below the cornering limit |
+
+`carName` is only a label and does not affect the result.
 
 Wings are not allowed for now, so the aerodynamics are fixed in `endurance.py` and a car file that sets them
 (`clt`, `cx`, `afrcar`, `rear_downforce`) is refused. Every car has no downforce, a drag coefficient of 0.83 and a
@@ -46,13 +52,23 @@ frontal area of 0.9 m²: the 2003 Monash car without wings, measured in a wind t
 *Aerodynamics for Formula SAE: Initial design and performance prediction*, SAE 2006-01-0806).
 
 In `example_car.json` the wheelbase, track widths, weight distribution and centre of gravity are the reference
-car's. The rest, including mass, grip, `f_roll` and `driver_margin`, are illustrative.
+car's. `gripx`, `gripy` and `loadEff` are for its tyre, the Hoosier 16.0x7.5-10 R20, worked out from the test data in
+[`inputs/`](../inputs/README.md#tyre-grip-data). The rest, including mass and `rtyre`, are illustrative.
+
+To get the grip values from `inputs/wheels_tyres.csv` and `inputs/estimates_design.csv`:
+
+- grip at zero load on the test machine: `mu0 = rig_mu_y - 0.667 * rig_mu_y_per_kn` = 2.68
+- `gripy = E-ROAD * mu0` = 1.8
+- `loadEff = -2.5 * rig_mu_y_per_kn / mu0` = 0.27
+- `gripx = E-MUX * gripy` = 1.6. For the other two tyres, use `rig_mu_x` the same way as `rig_mu_y`.
+
+`loadEff` applies to both directions, so it is taken from the cornering data.
 
 ## Limits of the model
 
 - It has not been compared with a real car. The tests only compare it with hand calculations.
-- The tyre values are not measured. How much grip falls with load decides whether a higher centre of gravity
-  is slower, so tyre data is needed before comparing designs.
+- Tyre grip was measured on a test machine. The step down to road grip (`E-ROAD`) is an estimate and has a large
+  effect on the time.
 - Handling stability is not modelled, so a shorter wheelbase can look faster than it would be.
 - Braking is limited by the tyres only. Some traced corners are tighter than a car would take.
 - Reliability, fuel, tyre wear and driver changes are not modelled.

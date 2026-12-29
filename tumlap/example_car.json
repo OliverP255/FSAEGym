@@ -1,13 +1,11 @@
 {
-    "setupName": "FSAE_IC_Example_600cc",
+    "carName": "FSAE_IC_Example_600cc",
     "mcar": 300,
-    "mbrk": 1800,
-    "gripx": 1.5,
-    "gripy": 1.6,
-    "loadEff": 0.1,
+    "gripx": 1.6,
+    "gripy": 1.8,
+    "loadEff": 0.27,
     "rtyre": 0.26,
     "rGearRat": [17.8, 13.0, 11.0, 9.5, 8.3, 7.6],
-    "reff": 0.9,
     "EngNm": [35, 45, 55, 58, 50, 40],
     "EngRpm": [0, 4000, 7000, 10000, 12500, 13500],
     "rho": 1.2,
@@ -16,7 +14,5 @@
     "rear_weight": 0.521,
     "h_cog": 0.327,
     "track_front": 1.28,
-    "track_rear": 1.24,
-    "f_roll": 0.02,
-    "driver_margin": 0.5
+    "track_rear": 1.24
 }
