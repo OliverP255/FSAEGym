@@ -32,18 +32,18 @@ Columns shared by the supplier files (`engines`, `wheels_tyres`, `tubes`, `compo
   teeth / front sprocket teeth for the overall ratio.
 - `front_sprocket_teeth` (`engines.csv`): the sizes sold to fit the engine's output shaft with 520 chain. Any whole number
   of rear teeth in the range in the differential's `key_dimensions` (`components.csv`) can be bought.
-- `torque_curve_rpm`, `torque_curve_nm`: a measured full-throttle curve, in Nm at engine speed.
-  `torque_curve_restrictor` says whether the 20 mm restrictor was fitted. Curves without it are too high for a Formula SAE
-  car, so do not compare them with one that has it. `torque_curve_measured_at` is where the torque was measured;
-  a rear wheel curve already includes driveline losses, so divide it by `E-REFF` to get torque at the engine.
+- `torque_curve_rpm`, `torque_curve_nm`: full-throttle torque with the 20 mm restrictor, for every engine, in Nm at engine
+  speed. `torque_curve_basis` is `measured` or `estimate` (`E-RESTR`). All are at the rear wheel (`torque_curve_at`), so
+  they include driveline losses: divide by `E-REFF` to get torque at the engine.
+- `restricted_power_kw`, `restricted_torque_nm`: the peaks of that curve, at the engine.
 - `rig_mu_y`, `rig_mu_x` (`wheels_tyres.csv`): peak cornering and longitudinal friction coefficient on a test machine at
   667 N of load, 12 psi and no camber, on a rim `test_rim_width_in` wide. `rig_mu_y_per_kn`, `rig_mu_x_per_kn`: change
-  for each extra 1000 N (tested from about 220 to 1110 N). Blank means not tested.
+  for each extra 1000 N (tested from about 220 to 1110 N).
   Grip on the road is lower: grip = `E-ROAD` × (`rig_mu` + `rig_mu_per_kn` × (load in N − 667) / 1000).
 - `meets_sizes` (`tubes.csv`): the F.3.4.1 sizes the tube meets.
 
 Engine, damper, differential, master cylinder and tyre CAD: community models in `cad/` (untracked, sources in `cad/SOURCES.md`); the engine mounts there are not measured on the bought unit.
-Not held: US shipping quotes, rear sprocket sizes for the used ATV differential, restricted torque curves for the CBR600F4i and CRF450R, tyre rolling resistance, braking and acceleration grip of the 16.0x7.5-10 tyre.
+Not held: US shipping quotes, rear sprocket sizes for the used ATV differential, measured restricted torque curves for the CBR600F4i and CRF450R, tyre rolling resistance.
 
 Dates are YYYY-MM-DD. Blank means unknown. No personal contact details or account numbers.
 
@@ -52,8 +52,10 @@ Dates are YYYY-MM-DD. Blank means unknown. No personal contact details or accoun
 Tests by Calspan for the FSAE Tire Test Consortium (FSAE TTC), Round 9, January 2022. The consortium's data is for
 members and is not in this repository. The figures come from Magic Formula fits to it published in
 [MLP-MF-FSAE-Tire-Model](https://github.com/noahemery/MLP-MF-FSAE-Tire-Model) (`tire_predict.py`, read 2026-12-29).
-Its reported fit error is 3 to 5% for cornering and 6 to 8% for longitudinal grip. For the 16.0x7.5-10 tyre a separate fit,
-[TeR-Tire](https://github.com/calico21/TeR-Tire), gives the same cornering grip within 1% at 667 N.
+Its reported fit error is 3 to 5% for cornering and 6 to 8% for longitudinal grip.
+Only tyres tested in both directions are listed. 16-inch tyres are left out: the consortium could not run drive or brake
+tests on them, because the adapter they needed could not carry drive torque
+([scutracing-VDToolbox](https://github.com/xuzhuohan0418/scutracing-VDToolbox)).
 `E-ROAD` is from the consortium's [Round 5 guide](https://www.millikenresearch.com/Contents_Round5.pdf).
 
 ## Engine data
@@ -62,12 +64,19 @@ Read 2026-12-29. Curves marked "read from the chart" are accurate to about 1 Nm.
 
 | engine | gear ratios | torque curve |
 |---|---|---|
-| CBR600F4i | [Torquepedia](https://www.torquepedia.com/honda/cbr600f4i/2001), 2001 model. It gives 4th as 1.428; 1.421 is from [Motorcyclespecs](https://www.motorcyclespecs.co.za/model/Honda/honda_cbr600f4_01.html) | Read from the chart (figure 4.2) in [Pereira 2009](https://utpedia.utp.edu.my/id/eprint/8928/), who does not say where it was measured or whether a restrictor was fitted. Its 71 kW peak is too high for a restricted engine, so it is taken as the standard one |
-| CBR600RR | Honda's 2024 owner's manual, as quoted by a web search (the file could not be opened) | Student car tested 2014-12-14, table in figure 16 of [Mukkamala and others 2015](https://www.ripublication.com/ijaer10/ijaerv10n17_164.pdf). The engine's model year is not given. The paper does not say outright that the restrictor was fitted; it is assumed because the car was built to the rules |
-| CRF450R | [Honda's 2022 owner's manual](https://www.manualslib.com/manual/2423458/Honda-Crf450r-2022.html?page=78) | Standard 2023 motorcycle, no restrictor, read from the chart in [Dirt Rider's test](https://www.dirtrider.com/tests/honda-crf450r-dyno-test-2023/) |
+| CBR600F4i | [Torquepedia](https://www.torquepedia.com/honda/cbr600f4i/2001), 2001 model. It gives 4th as 1.428; 1.421 is from [Motorcyclespecs](https://www.motorcyclespecs.co.za/model/Honda/honda_cbr600f4_01.html) | Estimate from the unrestricted curve in [Pereira 2009](https://utpedia.utp.edu.my/id/eprint/8928/), figure 4.2. He does not say where it was measured; it is taken as rear wheel because its 71 kW peak is 87% of Honda's claim |
+| CBR600RR | Honda's 2024 owner's manual, as quoted by a web search (the file could not be opened) | Measured on a student car with the 20 mm restrictor: [Sun Devil Motorsports](https://github.com/NIXELFi/helios/tree/main/physics_findings/references/dyno), `sdm25-team-dyno.csv`, chassis dynamometer. Points below 7000 rpm are left out because the team doubts them. The test stopped at 12500 rpm |
+| CRF450R | [Honda's 2022 owner's manual](https://www.manualslib.com/manual/2423458/Honda-Crf450r-2022.html?page=78) | Estimate from the unrestricted rear wheel curve of a 2023 motorcycle in [Dirt Rider's test](https://www.dirtrider.com/tests/honda-crf450r-dyno-test-2023/) |
 
-A related engine with race parts, the CRF450X in Oregon State's 2013 car, peaked at about 38 Nm near 8,200 rpm on
-gasoline ([Duncan 2014](https://ir.library.oregonstate.edu/downloads/z603r084m), figure 10).
+**How the estimates are made (`E-RESTR`).** Air flow through a 20 mm throat (discharge coefficient 0.97, diffuser recovering 80%
+of the pressure drop) into a 3 L plenum is followed through the engine cycle, with each cylinder drawing air for 240 degrees.
+Torque falls with the air trapped, after allowing for friction. The thermal efficiency, 0.285, is the one fitted value.
+It was fitted to three restricted 600 cc engines: the team's two CBR600RR cars and a Yamaha R6 at
+[Queen's University Belfast](https://pureadmin.qub.ac.uk/ws/files/199557215/06SETC_173_Draft_Paper_submitted.pdf).
+
+**How accurate they are.** The typical (rms) error on those engines is 11%. For an engine left out of the fit it was 3%, 12 to 28% and
+17 to 20%. Real cars vary as much: the team's two, with the same engine and restrictor, differ by about 20% at 10600 rpm.
+No restricted 450 cc single was found to test the CRF450R estimate against.
 
 ## Sprocket data
 
