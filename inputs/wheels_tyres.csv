@@ -1,10 +1,10 @@
-type,item,tier,qty_per_car,price_usd,mass_kg,rim_diameter_in,tyre_outer_diameter_mm,tyre_width_mm
-rim,Keizer 10in 12-bolt shell set (needs own centres),low,4,130,,10,,
-rim,Keizer 10in FSAE 4-lug,medium,4,225,,10,,
-rim,Keizer 13in FSAE Veelvoud 3-piece,high,4,375,,13,,
-tyre,Hoosier FSAE 18.0x6.0-10 R20 (43100R20),low,4,285,4.1,10,460,206
-tyre,Hoosier FSAE 16.0x7.5-10 R20 (43075R20),medium,4,320,3.6,10,411,213
-tyre,Hoosier FSAE 20.5x7.0-13 R20 (43164R20),high,4,353,5.0,13,533,203
-wet tyre,No wet tyre set (run dry tyres only),low,4,0,,,,
-wet tyre,No wet tyre set (run dry tyres only),medium,4,0,,,,
-wet tyre,Goodyear Eagle F1 FSAE rain 20x7-13,high,4,352.99,,13,508,178
+type,item,tier,qty_per_car,price_usd,mass_kg,rim_diameter_in,tyre_outer_diameter_mm,tyre_width_mm,test_rim_width_in,rig_mu_y,rig_mu_y_per_kn,rig_mu_x,rig_mu_x_per_kn
+rim,Keizer 10in 12-bolt shell set (needs own centres),low,4,130,,10,,,,,,,
+rim,Keizer 10in FSAE 4-lug,medium,4,225,,10,,,,,,,
+rim,Keizer 13in FSAE Veelvoud 3-piece,high,4,375,,13,,,,,,,
+tyre,Hoosier FSAE 18.0x6.0-10 R20 (43100R20),low,4,285,4.1,10,460,206,7,2.64,-0.34,2.29,-0.22
+tyre,Hoosier FSAE 16.0x7.5-10 R20 (43075R20),medium,4,320,3.6,10,411,213,8,2.49,-0.29,,
+tyre,Hoosier FSAE 20.5x7.0-13 R20 (43164R20),high,4,353,5.0,13,533,203,8,2.48,-0.28,2.24,-0.21
+wet tyre,No wet tyre set (run dry tyres only),low,4,0,,,,,,,,,
+wet tyre,No wet tyre set (run dry tyres only),medium,4,0,,,,,,,,,
+wet tyre,Goodyear Eagle F1 FSAE rain 20x7-13,high,4,352.99,,13,508,178,,,,,

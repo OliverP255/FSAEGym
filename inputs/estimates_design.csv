@@ -19,7 +19,9 @@ E-KPI,kingpin inclination,5,deg,estimate
 E-CASTER,caster,5,deg,estimate
 E-STEER,max road wheel steer angle,28,deg,estimate
 E-TORS,frame torsional stiffness target,1500,Nm/deg,estimate
-E-MU,tyre peak friction coefficient (no test data),1.4,-,estimate
+E-ROAD,"road grip as a share of test machine grip, all tyres",0.67,-,"estimate: the Tire Test Consortium's Round 5 guide says roughly 2/3"
+E-MUX,"16.0x7.5-10 rig_mu_x as a share of its rig_mu_y (not tested; the other two tyres give 0.87 and 0.91)",0.89,-,estimate
+E-REFF,"driveline efficiency, all cars",0.9,-,estimate
 E-AERO,aerodynamic package,none,,scope choice
 E-WASTE,tube waste factor on centreline length,1.3,-,estimate
 E-ENGLIM,"engine limits: four-stroke piston engine, 710 cc or less (IC.1.1.1); restrictor 20.0 mm gasoline, 19.0 mm E85 (IC.2.4.3)",,,rule: rules/FSAE_Rules_2027_V1.pdf

@@ -27,8 +27,8 @@ damper,"DNM Burner RCP2S coil shock 200 mm, 550 lb spring",low,4,147,0.9,length 
 damper,Fox Float DPS Performance shock,medium,4,349,0.3,about 200 x 57 mm (confirm)
 damper,Ohlins TTX25 MkII FSAE damper (each),high,4,715,0.448,"length 200 mm eye to eye extended; stroke 57 mm; eye ID 8 mm, width 8 mm"
 differential,"Used Honda TRX-class ATV clutch differential, adapted",low,1,245,7,
-differential,"TRE MK2 Quaife ATB chain drive differential, FSAE",medium,1,2450,,
-differential,"TRE MK4 Quaife ATB chain drive differential, FSAE",high,1,3050,,
+differential,"TRE MK2 Quaife ATB chain drive differential, FSAE",medium,1,2450,,"520 chain rear sprocket, 36 to 54 teeth; 6 x 3/8 in bolts on a 139.7 mm circle"
+differential,"TRE MK4 Quaife ATB chain drive differential, FSAE",high,1,3050,,"520 chain rear sprocket, 36 to 54 teeth; 6 x 3/8 in bolts on a 139.7 mm circle"
 "driver suit, gloves, shoes, balaclava",Driver apparel set (low),low,2,350,,
 "driver suit, gloves, shoes, balaclava",Driver apparel set (medium),medium,2,600,,
 "driver suit, gloves, shoes, balaclava",Driver apparel set (high),high,2,1400,,
