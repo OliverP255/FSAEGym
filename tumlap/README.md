@@ -1,8 +1,8 @@
 # Endurance lap-time simulator with tyre loads and rear-wheel drive
 
-Gives the simulated time for the 22 km Formula SAE endurance event, like [`openlap/`](../openlap), but the
-load on each tyre is calculated and only the driven wheels accelerate the car. Centre of gravity, wheelbase and
-track width therefore affect the time. Its track file is a copy of the one in `openlap/`.
+Gives the simulated time for the 22 km Formula SAE endurance event. The load on
+each tyre is calculated and only the driven wheels accelerate the car, so centre of gravity, wheelbase and track
+width affect the time.
 It stands alone for now and does not read the Lean checkers, Fusion models or the car's JSON files.
 
 ```bash
@@ -24,45 +24,46 @@ python -m unittest test_endurance
 
 | key | meaning |
 |---|---|
-| `mcar` | mass with driver, kg |
-| `gripx`, `gripy` | tyre friction coefficients at zero load, longitudinal and lateral |
-| `loadEff` | fraction of grip lost per 10 kN of vertical load on the whole car |
-| `rtyre` | tyre radius, m |
-| `rGearRat` | overall gear ratios |
-| `EngNm`, `EngRpm` | engine torque curve |
-| `rho` | air density, kg/m³ |
-| `drive` | driven wheels: `RWD`, `FWD` or `AWD` |
-| `wheelbase`, `track_front`, `track_rear` | m |
-| `rear_weight` | share of the weight on the rear axle |
+| `m` | mass with driver, kg |
+| `mux`, `muy` | tyre friction coefficients at zero load, longitudinal and lateral |
+| `dmux_dfz`, `dmuy_dfz` | change of `mux` and `muy` per newton of load on one tyre (negative) |
+| `tyre_radius` | m |
+| `gear_ratios` | overall ratios, engine speed / wheel speed, first gear first |
+| `engine_torque`, `engine_rpm` | torque curve, Nm at each engine speed; the last speed is the rev limit |
+| `topology` | driven wheels: `RWD`, `FWD` or `AWD` |
+| `wheelbase` | m |
+| `sf`, `sr` | front and rear track width, m |
+| `rear_weight_share` | share of the weight on the rear axle, 0 to 1 |
 | `h_cog` | height of the centre of gravity, m |
 
-These estimates are fixed in `endurance.py` for every car, and a car file that sets one is refused:
+`m`, `mux`, `muy`, `dmux_dfz`, `dmuy_dfz`, `topology`, `sf`, `sr` and `h_cog` are TUM's names. TUM has no
+parameter for the others; `endurance.py` converts them.
+
+These values are fixed in `endurance.py` for every car, and a car file that sets one is refused:
 
 | key | fixed at | meaning |
 |---|---|---|
-| `reff` | 0.9 | driveline efficiency |
+| `rho_air` | 1.2 kg/m³ | air density |
+| `eta_g` | 0.9 | driveline efficiency |
 | `f_roll` | 0.02 | rolling resistance coefficient |
-| `driver_margin` | 0.5 m/s | how far the driver stays below the cornering limit |
+| `vel_subtr_corner` | 0.5 m/s | how far the driver stays below the cornering limit |
 
 `carName` is only a label and does not affect the result.
 
 Wings are not allowed for now, so the aerodynamics are fixed in `endurance.py` and a car file that sets them
-(`clt`, `cx`, `afrcar`, `rear_downforce`) is refused. Every car has no downforce, a drag coefficient of 0.83 and a
+(`c_w_a`, `c_z_a_f`, `c_z_a_r`) is refused. Every car has no downforce, a drag coefficient of 0.83 and a
 frontal area of 0.9 m²: the 2003 Monash car without wings, measured in a wind tunnel (Wordley and Saunders,
 *Aerodynamics for Formula SAE: Initial design and performance prediction*, SAE 2006-01-0806).
 
-In `example_car.json` the wheelbase, track widths, weight distribution and centre of gravity are the reference
-car's. `gripx`, `gripy` and `loadEff` are for its tyre, the Hoosier 16.0x7.5-10 R20, worked out from the test data in
-[`inputs/`](../inputs/README.md#tyre-grip-data). The rest, including mass and `rtyre`, are illustrative.
+In `example_car.json` the wheelbase, track widths, weight distribution and centre of gravity are from the reference car.
+`mux`, `muy`, `dmux_dfz`, `dmuy_dfz` and `tyre_radius` are for its tyre, the Hoosier
+18.0x6.0-10 R20, from the data in [`inputs/`](../inputs/README.md#tyre-grip-data). The rest, including mass, are illustrative.
 
 To get the grip values from `inputs/wheels_tyres.csv` and `inputs/estimates_design.csv`:
 
-- grip at zero load on the test machine: `mu0 = rig_mu_y - 0.667 * rig_mu_y_per_kn` = 2.68
-- `gripy = E-ROAD * mu0` = 1.8
-- `loadEff = -2.5 * rig_mu_y_per_kn / mu0` = 0.27
-- `gripx = E-MUX * gripy` = 1.6. For the other two tyres, use `rig_mu_x` the same way as `rig_mu_y`.
-
-`loadEff` applies to both directions, so it is taken from the cornering data.
+- `muy = E-ROAD * (rig_mu_y - 0.667 * rig_mu_y_per_kn)` = 1.92
+- `dmuy_dfz = E-ROAD * rig_mu_y_per_kn / 1000` = -0.000228
+- `mux` = 1.63 and `dmux_dfz` = -0.000147, the same way from `rig_mu_x` and `rig_mu_x_per_kn`
 
 ## Limits of the model
 
@@ -80,5 +81,9 @@ To get the grip values from `inputs/wheels_tyres.csv` and `inputs/estimates_desi
 and Betz, *A Quasi-Steady-State Lap Time Simulation for Electrified Race Cars*, EVER 2019,
 [doi:10.1109/ever.2019.8813646](https://doi.org/10.1109/ever.2019.8813646). They were modified in December 2026:
 cornering speed and acceleration are solved in steps of 0.001 instead of 0.2 m/s and 0.25 m/s², and plotting was
-removed. Everything in this folder is under the LGPL v3 ([LICENSE.txt](LICENSE.txt)), which adds permissions to
-the GPL v3 ([text](../openlap/LICENSE.txt)), not under the MIT licence of the rest of the repository.
+removed.
+
+`endurance_track_mis2024.txt` is from [OpenLapSim](https://github.com/dstrassera/OpenLapSim), traced from the 2024
+Michigan endurance map, and is under the GPL v3 ([LICENSE-GPL.txt](LICENSE-GPL.txt)). Everything else in this folder
+is under the LGPL v3 ([LICENSE.txt](LICENSE.txt)), which adds permissions to the GPL v3. Neither is under the MIT
+licence of the rest of the repository.

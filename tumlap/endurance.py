@@ -29,12 +29,13 @@ START_M = (1614, 1620, 1630, 1640)
 DRAG_COEFF = 0.83
 FRONTAL_AREA = 0.9  # m^2
 DOWNFORCE_COEFF = 0.0
+AIR_DENSITY = 1.2  # kg/m^3, the same for every car
 # Estimates, the same for every car
 DRIVELINE_EFFICIENCY = 0.9
 ROLLING_RESISTANCE = 0.02  # drag force / load on the tyres
 DRIVER_MARGIN = 0.5  # m/s below the cornering limit
-FIXED = ("clt", "cx", "afrcar", "rear_downforce", "reff", "f_roll",
-         "driver_margin")
+FIXED = ("c_w_a", "c_z_a_f", "c_z_a_r", "rho_air", "eta_g", "f_roll",
+         "vel_subtr_corner")
 
 
 class CombustionCar(Car):
@@ -44,46 +45,44 @@ class CombustionCar(Car):
         given = [k for k in FIXED if k in c]
         if given:
             raise ValueError(f"the same for every car: remove {', '.join(given)} from the car")
-        rear = c["rear_weight"]
+        rear = c["rear_weight_share"]
         axle_downforce = DOWNFORCE_COEFF * FRONTAL_AREA / 2
-        # loadEff is the grip lost per 10 kN on the whole car, so a tyre
-        # carrying a quarter of the load loses it four times as fast
         tyre = {
-            "circ_ref": 2 * math.pi * c["rtyre"],
+            "circ_ref": 2 * math.pi * c["tyre_radius"],
             "fz_0": 0.0,
-            "mux": c["gripx"],
-            "muy": c["gripy"],
-            "dmux_dfz": -4 * c["gripx"] * c["loadEff"] / 1e4,
-            "dmuy_dfz": -4 * c["gripy"] * c["loadEff"] / 1e4,
+            "mux": c["mux"],
+            "muy": c["muy"],
+            "dmux_dfz": c["dmux_dfz"],
+            "dmuy_dfz": c["dmuy_dfz"],
         }
-        n_gears = len(c["rGearRat"])
+        n_gears = len(c["gear_ratios"])
         super().__init__(
             powertrain_type="combustion",
             pars_general={
                 "lf": rear * c["wheelbase"],
                 "lr": (1 - rear) * c["wheelbase"],
                 "h_cog": c["h_cog"],
-                "sf": c["track_front"],
-                "sr": c["track_rear"],
-                "m": c["mcar"],
+                "sf": c["sf"],
+                "sr": c["sr"],
+                "m": c["m"],
                 "f_roll": ROLLING_RESISTANCE,
                 "c_w_a": DRAG_COEFF * FRONTAL_AREA,
                 "c_z_a_f": axle_downforce,
                 "c_z_a_r": axle_downforce,
                 "g": G,
-                "rho_air": c["rho"],
+                "rho_air": AIR_DENSITY,
                 "drs_factor": 0.0,
             },
-            pars_engine={"topology": c["drive"]},
+            pars_engine={"topology": c["topology"]},
             pars_gearbox={
-                "i_trans": 1 / np.array(c["rGearRat"], dtype=float),
+                "i_trans": 1 / np.array(c["gear_ratios"], dtype=float),
                 "n_shift": np.array(shift_rpm(c)) / 60,
                 "e_i": np.ones(n_gears),
                 "eta_g": DRIVELINE_EFFICIENCY,
             },
             pars_tires={"f": tyre, "r": dict(tyre), "tire_model_exp": 2.0},
         )
-        self.rpm, self.nm = c["EngRpm"], c["EngNm"]
+        self.rpm, self.nm = c["engine_rpm"], c["engine_torque"]
 
     def torque(self, n):
         """Engine torque [Nm] at n [1/s]; none past the rev limit."""
@@ -107,7 +106,7 @@ class CombustionCar(Car):
 
 def shift_rpm(c):
     """Revs at which the next gear pulls harder, per gear"""
-    rpm, nm, gears = c["EngRpm"], c["EngNm"], c["rGearRat"]
+    rpm, nm, gears = c["engine_rpm"], c["engine_torque"], c["gear_ratios"]
     limit = rpm[-1]
     revs = np.arange(rpm[int(np.argmax(nm))], limit, 10.0)
     out = []
