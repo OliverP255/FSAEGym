@@ -37,7 +37,7 @@ def middle(lay):
 
 def susp(lay, droop=30, corners=POS):
     z = {p: lay["wheels"][p]["center"][2] for p in POS}
-    return {"format": "fsae-suspension", "formatVersion": 1, "corners": {
+    return {"format": "fsae-suspension", "formatVersion": 1, "drive": "RWD", "corners": {
         p: {"wheelZStatic": z[p], "wheelZFullBump": z[p] + 30, "wheelZFullDroop": z[p] - droop} for p in corners}}
 
 

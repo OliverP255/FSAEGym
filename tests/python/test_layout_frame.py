@@ -350,7 +350,7 @@ def steering_suspension(left=25, right=25):
     fl = dict(corner, kingpinLower=[1330, 560, 110], kingpinUpper=[1322, 545, 330])
     fr = dict(corner, kingpinLower=[1330, -560, 110], kingpinUpper=[1322, -545, 330],
               maxSteerLeftDeg=right, maxSteerRightDeg=left)
-    return {"format": "fsae-suspension", "formatVersion": 1, "corners": {"FL": fl, "FR": fr}}
+    return {"format": "fsae-suspension", "formatVersion": 1, "drive": "RWD", "corners": {"FL": fl, "FR": fr}}
 
 
 def run_with_suspension(run, layout, frame, susp):
@@ -435,10 +435,42 @@ def test_intake_declarations(run, layout, frame, lay_args, rid, status):
     assert statuses(obj)[rid] == status, rule(obj, rid)
 
 
+@pytest.mark.parametrize("drive, message", [
+    ("RWD", None), ("FWD", None), ("AWD", None),
+    (None, "drive: missing"), ("rwd", "drive: unknown value"), ("", "drive: unknown value"), (4, "drive: expected a string"),
+])
+def test_drive_must_be_declared(run, layout, frame, drive, message):
+    susp = travel_suspension()
+    del susp["drive"]
+    if drive is not None:
+        susp["drive"] = drive
+    code, obj, err = run_with_suspension(run, layout, frame, susp)
+    if message is None:
+        assert obj is not None, err
+    else:
+        assert code == 3 and message in err
+
+
+@pytest.mark.parametrize("sprocket", ["drive", "driven"])
+@pytest.mark.parametrize("teeth, accepted", [
+    (14, True), (None, False), (0, False), (-14, False), (14.5, False), ("14", False),
+])
+def test_sprocket_teeth_must_be_declared(run, layout, frame, sprocket, teeth, accepted):
+    chain = copy.deepcopy(CHAIN)
+    del chain[sprocket]["teeth"]
+    if teeth is not None:
+        chain[sprocket]["teeth"] = teeth
+    code, obj, err = run_with_suspension(run, layout, frame, dict(travel_suspension(), chain=chain))
+    if accepted:
+        assert obj is not None, err
+    else:
+        assert code == 3 and f"chain.{sprocket}" in err and "teeth" in err
+
+
 def travel_suspension(bump=25, droop=25):
     corners = {k: {"wheelZStatic": 228.6, "wheelZFullBump": 228.6 + bump, "wheelZFullDroop": 228.6 - droop}
                for k in ("FL", "FR", "RL", "RR")}
-    return {"format": "fsae-suspension", "formatVersion": 1, "corners": corners}
+    return {"format": "fsae-suspension", "formatVersion": 1, "drive": "RWD", "corners": corners}
 
 
 def test_ground_clearance_over_the_travel(run, layout, frame):
@@ -878,8 +910,8 @@ def test_exhaust_near_a_part_tagged_other_is_not_shown(run, layout, frame):
 # Chain: drive sprocket (-400, z 250) radius 40, driven (-650, z 210) radius 100, so x -750..-360, z 110..310;
 # plane y 900, clear of the reference layout's boxes; width 17 (three widths 51).
 
-CHAIN = {"planeY": 900, "widthMm": 17, "drive": {"center": [-400, 900, 250], "radius": 40},
-         "driven": {"center": [-650, 900, 210], "radius": 100}}
+CHAIN = {"planeY": 900, "widthMm": 17, "drive": {"center": [-400, 900, 250], "radius": 40, "teeth": 14},
+         "driven": {"center": [-650, 900, 210], "radius": 100, "teeth": 40}}
 SHIELD = ("T.5.2.2.a", "T.5.2.2.b", "T.5.2.2.c", "T.5.2.2.d", "T.5.2.7.a", "T.5.2.7.b", "T.5.2.7.c")
 SHIELD_OK = {"T.5.2.2.a": "pass", "T.5.2.2.b": "pass", "T.5.2.2.c": "needs_evidence", "T.5.2.2.d": "needs_evidence",
              "T.5.2.7.a": "needs_evidence", "T.5.2.7.b": "pass", "T.5.2.7.c": "pass"}

@@ -229,11 +229,21 @@ def parseText (text : String) : Except (List String) Design := do
 /-! ## Suspension data parser
 
 `parseSuspension` reads `suspension.json` for chain and wheel-travel data.
-Only the fields that the layout checks need are read; the rest is ignored. -/
+The design must say which wheels are driven (`drive`): no check uses it, but it is
+not guessed from the chain. Each sprocket must give its tooth count (`teeth`), which sets
+the gear ratio; no check uses it either. Other fields that the layout checks do not need are ignored. -/
+
+def driveTypes : List String := ["RWD", "FWD", "AWD"]
+
+/-- A tooth count: a whole number above 0. -/
+def checkTeeth (path : String) (j : Json) : M Unit := do
+  let r ← asRat path j
+  unless 0 < r && r.den == 1 do throw s!"{path}: must be a whole number above 0"
 
 def parseSprocket (path : String) (j : Json) : M Sprocket := do
   let kvs ← fields path j
-  expectKeys path kvs ["center", "radius"]
+  expectKeys path kvs ["center", "radius", "teeth"]
+  field path kvs "teeth" checkTeeth
   return { center := ← field path kvs "center" parseVec,
            radius := ← field path kvs "radius" (asRat ·) }
 
@@ -269,6 +279,11 @@ def parseSuspensionJson (j : Json) : Except String (Option ChainData × List Whe
   let kvs ← match j with
     | .obj o => pure o.toList
     | _ => throw "suspension.json: expected a JSON object"
+  match kvs.lookup "drive" with
+  | some (.str s) => unless driveTypes.contains s do
+      throw s!"drive: unknown value {quote s} (expected RWD, FWD or AWD)"
+  | some _ => throw "drive: expected a string (RWD, FWD or AWD)"
+  | none => throw "drive: missing; say which wheels are driven (RWD, FWD or AWD)"
   let chain ← match kvs.lookup "chain" with
     | some cj => match parseChain "chain" cj with
       | .ok c => pure (some c)
