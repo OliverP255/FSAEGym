@@ -56,6 +56,13 @@ An internal-combustion car for a USD 20,000 budget: a 48-tube 4130 steel frame, 
 [examples/README.md](examples/README.md) walks through the car's files in the order they
 were designed.
 
+## Experimental lap-time simulation
+
+The optional [racing package](racing/README.md) uses the reference car’s mass,
+geometry, engine and brake estimates to run Fastest-lap or a Python quasi-steady
+centerline solver. These are uncalibrated performance estimates, separate from
+the formally verified rule verdicts.
+
 ## Quick start
 
 Needs [elan](https://lean-lang.org/install/), which installs the Lean version pinned in `lean-toolchain`, and Python 3 with `pytest` and `jsonschema` for the tests.
