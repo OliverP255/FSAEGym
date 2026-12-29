@@ -24,14 +24,24 @@ G = 9.80665
 # The lap must start where the car is accelerating, so that no braking zone
 # crosses the start line. The lap time does not depend on which point is used.
 START_M = (1614, 1620, 1630, 1640)
+# Wings are not allowed, so every car has the same aerodynamics: the 2003 Monash
+# car without wings, in a wind tunnel (Wordley and Saunders, SAE 2006-01-0806)
+DRAG_COEFF = 0.83
+FRONTAL_AREA = 0.9  # m^2
+DOWNFORCE_COEFF = 0.0
+FIXED = ("clt", "cx", "afrcar", "rear_downforce")
 
 
 class CombustionCar(Car):
     """TUM's car with an engine given by a torque curve."""
 
     def __init__(self, c):
+        given = [k for k in FIXED if k in c]
+        if given:
+            raise ValueError("aerodynamics are the same for every car; "
+                             f"remove {', '.join(given)} from the car")
         rear = c["rear_weight"]
-        downforce = c["clt"] * c["afrcar"]
+        axle_downforce = DOWNFORCE_COEFF * FRONTAL_AREA / 2
         # loadEff is the grip lost per 10 kN on the whole car, so a tyre
         # carrying a quarter of the load loses it four times as fast
         tyre = {
@@ -53,9 +63,9 @@ class CombustionCar(Car):
                 "sr": c["track_rear"],
                 "m": c["mcar"],
                 "f_roll": c["f_roll"],
-                "c_w_a": c["cx"] * c["afrcar"],
-                "c_z_a_f": downforce * (1 - c["rear_downforce"]),
-                "c_z_a_r": downforce * c["rear_downforce"],
+                "c_w_a": DRAG_COEFF * FRONTAL_AREA,
+                "c_z_a_f": axle_downforce,
+                "c_z_a_r": axle_downforce,
                 "g": G,
                 "rho_air": c["rho"],
                 "drs_factor": 0.0,

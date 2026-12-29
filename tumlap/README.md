@@ -18,24 +18,35 @@ python -m unittest test_endurance
 | `car.py` | TUM's tyre loads, tyre grip and gearbox |
 | `lap.py` | TUM's solver: the speed along the track |
 | `endurance_track_mis2024.txt` | distance [m] and curvature [1/m] of the centreline, traced from the 2024 Michigan endurance map |
-| `example_car.json` | example car; it also runs in `openlap/` |
+| `example_car.json` | example car |
 
 ## Car parameters
 
-The parameters in [`openlap/README.md`](../openlap/README.md#car-parameters), except `mbrk`, and these:
-
 | key | meaning |
 |---|---|
+| `mcar` | mass with driver, kg |
+| `gripx`, `gripy` | tyre friction coefficients, longitudinal and lateral |
+| `loadEff` | fraction of grip lost per 10 kN of vertical load on the whole car |
+| `rtyre` | tyre radius, m |
+| `rGearRat`, `reff` | overall gear ratios, driveline efficiency |
+| `EngNm`, `EngRpm` | engine torque curve |
+| `rho` | air density, kg/m³ |
 | `drive` | driven wheels: `RWD`, `FWD` or `AWD` |
 | `wheelbase`, `track_front`, `track_rear` | m |
 | `rear_weight` | share of the weight on the rear axle |
 | `h_cog` | height of the centre of gravity, m |
-| `rear_downforce` | share of the downforce on the rear axle |
 | `f_roll` | rolling resistance coefficient |
 | `driver_margin` | m/s by which the driver stays below the cornering limit |
 
+`setupName` and `mbrk` in the example file are not used.
+
+Wings are not allowed for now, so the aerodynamics are fixed in `endurance.py` and a car file that sets them
+(`clt`, `cx`, `afrcar`, `rear_downforce`) is refused. Every car has no downforce, a drag coefficient of 0.83 and a
+frontal area of 0.9 m²: the 2003 Monash car without wings, measured in a wind tunnel (Wordley and Saunders,
+*Aerodynamics for Formula SAE: Initial design and performance prediction*, SAE 2006-01-0806).
+
 In `example_car.json` the wheelbase, track widths, weight distribution and centre of gravity are the reference
-car's. The rest, including mass, grip, downforce, `f_roll` and `driver_margin`, are illustrative.
+car's. The rest, including mass, grip, `f_roll` and `driver_margin`, are illustrative.
 
 ## Limits of the model
 

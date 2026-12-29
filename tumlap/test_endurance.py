@@ -7,19 +7,25 @@ from endurance import EXAMPLE_CAR, G, CombustionCar, simulate
 
 with open(EXAMPLE_CAR) as f:
     CAR = json.load(f)
-# no aero and no load sensitivity, so results have simple formulas
-PLAIN = dict(CAR, clt=0, cx=0, loadEff=0, f_roll=0)
+# no load sensitivity or rolling resistance, so results have simple formulas
+PLAIN = dict(CAR, loadEff=0, f_roll=0)
+
+
+def plain_car():
+    car = CombustionCar(PLAIN)
+    car.pars_general["c_w_a"] = 0.0  # no drag either
+    return car
 
 
 class TestHandCalculations(unittest.TestCase):
 
     def test_cornering_speed(self):
         R = 9.125  # skidpad driving line
-        v = CombustionCar(PLAIN).v_max_cornering(1 / R, 1.0, 0.0)
+        v = plain_car().v_max_cornering(1 / R, 1.0, 0.0)
         self.assertAlmostEqual(v, math.sqrt(PLAIN["gripy"] * G * R), places=2)
 
     def test_rear_wheel_traction(self):
-        car, a = CombustionCar(PLAIN), 0.0
+        car, a = plain_car(), 0.0
         for _ in range(200):  # load transfer depends on the acceleration
             fx_fl, fy_fl, _, fx_fr, fy_fr, _, fx_rl, fy_rl, _, fx_rr, fy_rr, _ = \
                 car.tire_force_pots(0.01, a, 0.0, 1.0)
@@ -31,10 +37,26 @@ class TestHandCalculations(unittest.TestCase):
         self.assertAlmostEqual(a, hand, places=4)
 
     def test_lateral_load_transfer(self):
-        loads = CombustionCar(PLAIN).tire_force_pots(0.01, 0.0, G, 1.0)
+        loads = plain_car().tire_force_pots(0.01, 0.0, G, 1.0)
         front = PLAIN["mcar"] * (1 - PLAIN["rear_weight"])
         hand = front * G * PLAIN["h_cog"] / PLAIN["track_front"]
         self.assertAlmostEqual((loads[5] - loads[2]) / 2, hand, places=3)
+
+
+class TestFixedAerodynamics(unittest.TestCase):
+
+    def test_no_downforce(self):
+        car = CombustionCar(CAR)
+        slow, fast = (car.tire_force_pots(v, 0.0, 0.0, 1.0) for v in (1.0, 30.0))
+        self.assertEqual(slow, fast)
+
+    def test_drag(self):  # 0.5 * 1.2 * 0.83 * 0.9 * 20^2
+        self.assertAlmostEqual(CombustionCar(CAR).air_res(20.0, False), 179.28)
+
+    def test_car_cannot_set_its_own(self):
+        for key in ("clt", "cx", "afrcar", "rear_downforce"):
+            with self.assertRaises(ValueError):
+                CombustionCar(dict(CAR, **{key: 1.0}))
 
 
 class TestLap(unittest.TestCase):
@@ -44,7 +66,7 @@ class TestLap(unittest.TestCase):
         cls.base = simulate(CAR)
 
     def test_example_car(self):
-        self.assertAlmostEqual(self.base["lap_s"], 134.328, places=3)
+        self.assertAlmostEqual(self.base["lap_s"], 140.587, places=3)
         self.assertAlmostEqual(self.base["event_s"],
                                self.base["lap_s"] * 22000 / 2146.5, places=6)
 
