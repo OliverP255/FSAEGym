@@ -59,14 +59,16 @@ theorem linkTri_yes {R : List RealPart} {d : Design} {r : RealPart} {own : Wheel
       θ ≤ (sc.aL : ℝ) * Real.pi / 180 → (sc.hlo : ℝ) ≤ t → t ≤ sc.hhi → RackAt sc m θ t s → ∀ b ∈ r.cover, ∀ x y z : ℝ, InBoxR b x y z →
       ∀ p, OnWheel sc.c (rimOf R own ++ tyreOf R own) p →
         m.place sc θ t s ⟨x, y, z⟩ ≠ rotAbout sc.o.toR sc.k.toR θ p + ⟨0, 0, t⟩ := by
-  unfold linkTri at h
-  dsimp only at h
+  unfold linkTri linkTriOf at h
   split_ifs at h with hc
   rw [Bool.and_eq_true] at hc
-  have hw' := List.all_eq_true.mp hc.2 w hw
-  split at hw'
-  · simp at hw'
-  · rename_i sc hsc
+  have hw' := List.all_eq_true.mp hc.2 _ (List.mem_map_of_mem hw)
+  unfold rimAt at hw'
+  cases hsc : steerCorner? d w with
+  | none => rw [hsc] at hw'; simp at hw'
+  | some sc =>
+    rw [hsc] at hw'
+    simp only [Option.map_some] at hw'
     rw [if_pos (by simp [ho])] at hw'
     unfold linkOwnClear at hw'
     rw [Bool.and_eq_true] at hw'
@@ -74,23 +76,26 @@ theorem linkTri_yes {R : List RealPart} {d : Design} {r : RealPart} {own : Wheel
     split at h2
     · rename_i m hm
       obtain ⟨hk, _, hL0, hL, hR0, hR9⟩ := steerCorner_ok hsc
-      exact ⟨sc, m, hsc, hm, fun θ t s a1 a2 a3 a4 a5 b hb x y z hq p hp => linkClear_sound hk hL0 hL hR0 hR9 h2 a1 a2 a3 a4 a5 hb hq hp⟩
+      subst ho
+      exact ⟨sc, m, rfl, hm, fun θ t s a1 a2 a3 a4 a5 b hb x y z hq p hp => linkClear_sound hk hL0 hL hR0 hR9 h2 a1 a2 a3 a4 a5 hb hq hp⟩
     · simp at h2
 
 /-- At the other front wheel no point of its cover meets the solid cylinder. -/
 theorem linkTri_other {R : List RealPart} {d : Design} {r : RealPart} {own : WheelPosition} (h : linkTri R d r own = .yes) {w : Wheel}
     (hw : w ∈ d.wheels.filter isFront) (ho : w.position ≠ own) :
     ∃ sc, steerCorner? d w = some sc ∧ stepsClear sc (r.cover.map fun b => Obs.box r.name b.lo b.hi) (steerUs sc) = true := by
-  unfold linkTri at h
-  dsimp only at h
+  unfold linkTri linkTriOf at h
   split_ifs at h with hc
   rw [Bool.and_eq_true] at hc
-  have hw' := List.all_eq_true.mp hc.2 w hw
-  split at hw'
-  · simp at hw'
-  · rename_i sc hsc
+  have hw' := List.all_eq_true.mp hc.2 _ (List.mem_map_of_mem hw)
+  unfold rimAt at hw'
+  cases hsc : steerCorner? d w with
+  | none => rw [hsc] at hw'; simp at hw'
+  | some sc =>
+    rw [hsc] at hw'
+    simp only [Option.map_some] at hw'
     rw [if_neg (by simpa using ho)] at hw'
-    exact ⟨sc, hsc, hw'⟩
+    exact ⟨sc, rfl, hw'⟩
 
 theorem T_1_1.carry (h : Easier [] d₂ d₁) (H : T_1_1.Spec d₁) : T_1_1.Spec d₂ := by
   obtain ⟨x0, zf, h1, h2, h3⟩ := H

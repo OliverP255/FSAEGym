@@ -47,6 +47,57 @@ theorem has_iff {c : Vec3} {s : ℚ} {z : Hollow} {p : Vec3} (h : z.has c s p = 
   simp only [Vec3.toR_x, Vec3.toR_z]
   exact_mod_cast h2
 
+theorem free_of_freeOf {c : Vec3} {s : ℚ} {bs : List Box} {ds : List (ℚ × ℚ)} {z : Hollow} (hd : ∀ b ∈ bs, (innerY s b, axleGap2 c b) ∈ ds)
+    (h : z.freeOf ds = true) : z.free c s bs = true := by
+  unfold Hollow.freeOf at h
+  unfold Hollow.free
+  rw [List.all_eq_true] at h ⊢
+  intro b hb
+  have := h _ (hd b hb)
+  generalize innerY s b = i at this ⊢
+  generalize axleGap2 c b = g at this ⊢
+  exact this
+
+theorem hollows_free {sc : SteerCorner} {bs : List Box} {z : Hollow} (h : z ∈ hollows sc bs) : z.free sc.c (outSide sc.c) bs = true := by
+  unfold hollows at h
+  dsimp only at h
+  exact free_of_freeOf (fun b hb => List.mem_mergeSort.mpr (List.mem_map.mpr ⟨b, hb, rfl⟩)) (List.mem_filter.mp h).2
+
+theorem le_foldMax (f : Vec3 → ℚ) : ∀ (ps : List Vec3) (m : ℚ), m ≤ ps.foldl (fun m q => max m (f q)) m ∧
+    ∀ p ∈ ps, f p ≤ ps.foldl (fun m q => max m (f q)) m
+  | [], m => ⟨le_refl _, fun p hp => absurd hp List.not_mem_nil⟩
+  | q :: ps, m => by
+    obtain ⟨h1, h2⟩ := le_foldMax f ps (max m (f q))
+    refine ⟨(le_max_left _ _).trans h1, fun p hp => ?_⟩
+    rcases List.mem_cons.mp hp with rfl | hp
+    · exact (le_max_right _ _).trans h1
+    · exact h2 p hp
+
+theorem le_mostOf (f : Vec3 → ℚ) {ps : List Vec3} {p : Vec3} (hp : p ∈ ps) : f p ≤ mostOf f ps := by
+  cases ps with
+  | nil => exact absurd hp List.not_mem_nil
+  | cons q ps =>
+    rcases List.mem_cons.mp hp with rfl | hp
+    · exact (le_foldMax f ps _).1
+    · exact (le_foldMax f ps _).2 p hp
+
+theorem holds_all {c : Vec3} {s : ℚ} {z : Hollow} {ps : List Vec3} (h : z.holds (mostOf (fun p => s * p.y) ps) (mostOf (axleDist2 c) ps) = true) :
+    ps.all (z.has c s) = true := by
+  refine List.all_eq_true.mpr fun p hp => ?_
+  have hy := le_mostOf (fun p => s * p.y) hp
+  have hd := le_mostOf (axleDist2 c) hp
+  unfold Hollow.holds at h
+  unfold Hollow.has
+  rw [Bool.and_eq_true, decide_eq_true_eq] at h ⊢
+  refine ⟨lt_of_le_of_lt hy h.1, ?_⟩
+  have h2 := h.2
+  cases hz : z.r2 with
+  | none => rfl
+  | some r2 =>
+    rw [hz] at h2
+    simp only [decide_eq_true_eq] at h2 ⊢
+    exact lt_of_le_of_lt hd h2
+
 theorem gapTo_le {lo hi m : ℚ} {x : ℝ} (h1 : (lo : ℝ) ≤ x) (h2 : x ≤ hi) : ((gapTo lo hi m : ℚ) : ℝ) ^ 2 ≤ (x - m) ^ 2 := by
   have e : ((gapTo lo hi m : ℚ) : ℝ) = max 0 (max ((lo : ℝ) - m) (m - hi)) := by unfold gapTo; push_cast; ring_nf
   rw [e]
@@ -293,6 +344,7 @@ theorem stepInside_sound {sc : SteerCorner} (hk : 0 < sc.k.z) {m : LinkMotion} {
   unfold stepInside at H
   dsimp only at H
   obtain ⟨z, hz, H⟩ := List.any_eq_true.mp H
+  replace H := holds_all H
   refine ⟨z, hz, ?_⟩
   obtain ⟨x1, x2, y1, y2, z1, z2⟩ := hq
   set α := alQ (RV.normSq sc.k.toR) u u
@@ -553,6 +605,6 @@ theorem linkClear_sound {sc : SteerCorner} (hk : 0 < sc.k.z) (hL0 : 0 ≤ sc.aL)
   have := seen_of_place hk e
   rw [hcos, hsin] at this
   rw [← this] at hin
-  exact free_sound (List.mem_filter.mp hw).2 hp hin
+  exact free_sound (hollows_free hw) hp hin
 
 end Fsae

@@ -213,8 +213,9 @@ Not proved: that T.2.8.3 carries over from a box to what is inside it (it does, 
 of the ten rules that need more than one bound (F.8.2.1 to T.7.2.4), which are plain computations on the boxes. So are the test that a part fills
 a hole, the search for a guard closed round the chain, and the test that a rim is given whole.
 
-`joinBoxes_within`, `growBoxes_same`: the joined and the grown boxes hold exactly the points of the listed ones. `lookReal_eq`: the verdict
-in the report is the one the theorems are about.
+`joinBoxes_within`, `growBoxes_same`: the joined and the grown boxes hold exactly the points of the listed ones. `inCover_eq`: the index that
+finds a point's cover box gives what a search of the whole cover gives. `lookReal_eq`: the verdict in the report is the one the theorems are
+about.
 
 Trusted, from the script that writes `parts.json`: the solid is inside its extent and its cover, the filled boxes are inside the solid, the
 points are on it, it is placed where it will be on the car, and `moves` gives its real pivots. The parser checks only that these agree with each other.

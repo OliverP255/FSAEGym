@@ -1,3 +1,4 @@
+import Std.Data.HashMap
 import Fsae.Report
 import Fsae.Rules.IdentificationSystems
 import Fsae.Rules.Hollow
@@ -353,47 +354,64 @@ def motionOf (sc : SteerCorner) (r : RealPart) : Option LinkMotion :=
 def clearOfSolid (sc : SteerCorner) (r : RealPart) : Bool :=
   stepsClear sc (r.cover.map fun b => Obs.box r.name b.lo b.hi) (steerUs sc)
 
+/-- A front wheel as V.3.2.4.a reads the links there. Worked out once for all of them. -/
+structure RimAt where
+  own : WheelPosition
+  sc : SteerCorner
+  /-- Why the hollow cannot be read, or none. -/
+  missing : Option String
+  zs : List Hollow
+
+def rimAt (R : List RealPart) (d : Design) (w : Wheel) : Option RimAt := (steerCorner? d w).map fun sc =>
+  let rim := rimOf R w.position
+  let tyre := tyreOf R w.position
+  { own := w.position, sc, missing := rimMissing sc rim tyre, zs := hollows sc (rim ++ tyre) }
+
+def rimsAt (R : List RealPart) (d : Design) : List (Option RimAt) := (d.wheels.filter isFront).map (rimAt R d)
+
 /-- The part is clear of the rim and tyre at its own wheel: as it moves, its cover is in the wheel's hollow or inboard of the wheel. -/
-def linkOwnClear (R : List RealPart) (sc : SteerCorner) (r : RealPart) (own : WheelPosition) : Bool :=
-  (rimMissing sc (rimOf R own) (tyreOf R own)).isNone && match motionOf sc r with
-    | some m => linkClear sc (rimOf R own ++ tyreOf R own) m r.cover
+def linkOwnClear (c : RimAt) (r : RealPart) : Bool :=
+  c.missing.isNone && match motionOf c.sc r with
+    | some m => linkClearIn c.sc c.zs m r.cover
     | none => false
 
-def linkTri (R : List RealPart) (d : Design) (r : RealPart) (own : WheelPosition) : Tri :=
-  let ws := d.wheels.filter isFront
-  if !ws.isEmpty && ws.all fun w => match steerCorner? d w with
+def linkTriOf (cs : List (Option RimAt)) (r : RealPart) (own : WheelPosition) : Tri :=
+  if !cs.isEmpty && cs.all fun
     | none => false
-    | some sc => if w.position == own then linkOwnClear R sc r own else clearOfSolid sc r
+    | some c => if c.own == own then linkOwnClear c r else clearOfSolid c.sc r
   then .yes else .unknown
 
-def linkFinding (R : List RealPart) (d : Design) (r : RealPart) (own : WheelPosition) : Finding :=
-  let v := linkTri R d r own
+def linkTri (R : List RealPart) (d : Design) (r : RealPart) (own : WheelPosition) : Tri := linkTriOf (rimsAt R d) r own
+
+/-- `cs` is `rimsAt R d`. -/
+def linkFinding (cs : List (Option RimAt)) (r : RealPart) (own : WheelPosition) : Finding :=
+  let v := linkTriOf cs r own
   { subject := r.name, verdict := v, detail :=
       (match r.moves with
         | none => s!"with one end on the car and one at wheel {own.toString}: "
         | some m => s!"moves with wheel {own.toString} at {vecStr m.wheel}{if m.steers then ", which steers" else ""}, and with the " ++
             s!"{if m.rack then "rack" else "car"} at {" and ".intercalate (m.body.map vecStr)}: ") ++
-      match v, (d.wheels.find? (·.position == own)).bind (steerCorner? d) with
+      match v, (cs.filterMap id).find? (·.own == own) with
       | .yes, _ => "clear of the rim and tyre at every steer angle and height"
       | _, none => "that wheel has no steering data"
-      | _, some sc =>
-        let rim := rimOf R own
-        let tyre := tyreOf R own
-        match rimMissing sc rim tyre, motionOf sc r with
+      | _, some c =>
+        match c.missing, motionOf c.sc r with
         | some why, _ => why
         | _, none => "needs moves, which says how it moves with the wheel"
         | none, some m =>
-          match linkBlocked sc (rim ++ tyre) m r.cover with
+          match linkBlocked c.sc c.zs m r.cover with
           | [] => "not shown clear of the other front wheel"
           | b :: bs => s!"{bs.length + 1} of {r.cover.length} cover boxes not shown clear of the rim and tyre, such as the one from " ++
-              s!"{vecStr b.lo} to {vecStr b.hi}; the wheel is hollow to " ++ ", ".intercalate ((hollows sc (rim ++ tyre)).filterMap fun z =>
-                z.r2.map fun r2 => s!"{fmt3 (sqrtDown r2)} mm from the axle up to y {fmt3 (outSide sc.c * z.Y)}") }
+              s!"{vecStr b.lo} to {vecStr b.hi}; the wheel is hollow to " ++ ", ".intercalate (c.zs.filterMap fun z =>
+                z.r2.map fun r2 => s!"{fmt3 (sqrtDown r2)} mm from the axle up to y {fmt3 (outSide c.sc.c * z.Y)}") }
 
 /-- The parts at a wheel, for the rules in `ownWheelRules`. -/
 def wheelReading (id : String) (R : List RealPart) (d : Design) : List Finding :=
-  if id = "V.3.2.4.a" then R.filterMap fun r => match r.wheel with
-    | some own => if r.body && (own == .FL || own == .FR) then some (linkFinding R d r own) else none
-    | none => none
+  if id = "V.3.2.4.a" then
+    let cs := rimsAt R d
+    R.filterMap fun r => match r.wheel with
+      | some own => if r.body && (own == .FL || own == .FR) then some (linkFinding cs r own) else none
+      | none => none
   else if ownWheelRules.contains id then R.filterMap fun r => r.wheel.map (wheelFinding id d r) else []
 
 /-! ## Rules that need more than one bound at once -/
@@ -765,6 +783,37 @@ def pointsHull (vs : List Vec3) : Box :=
 def boxInside (g : Rat) (b out : Box) : Bool :=
   decide (out.lo.x - g ≤ b.lo.x ∧ b.hi.x ≤ out.hi.x + g ∧ out.lo.y - g ≤ b.lo.y ∧ b.hi.y ≤ out.hi.y + g ∧
     out.lo.z - g ≤ b.lo.z ∧ b.hi.z ≤ out.hi.z + g)
+
+/-! ### Finding a point's cover box
+
+Every point is looked up among up to 5000 cover boxes. An index of places in the list says which to try first; the answer does not depend
+on it (`inCover_eq`). -/
+
+def gridCell : Rat := 16
+
+def cellOf (v : Vec3) : Int × Int × Int := ((v.x / gridCell).floor, (v.y / gridCell).floor, (v.z / gridCell).floor)
+
+/-- Places of boxes by the cells they are in, and those of boxes in more than 64 cells. -/
+structure CoverIndex where
+  near : Std.HashMap (Int × Int × Int) (List Nat) := {}
+  large : List Nat := []
+
+def coverIndex (bs : Array Box) : CoverIndex :=
+  (List.range bs.size).foldl (fun ix i => match bs[i]? with
+    | none => ix
+    | some b =>
+      let (x, y, z) := cellOf b.lo
+      let (x', y', z') := cellOf b.hi
+      let (nx, ny, nz) := ((x' - x + 1).toNat, (y' - y + 1).toNat, (z' - z + 1).toNat)
+      if 64 < nx * ny * nz then { ix with large := i :: ix.large }
+      else { ix with near := (List.range nx).foldl (fun m a => (List.range ny).foldl (fun m b => (List.range nz).foldl (fun m c =>
+        m.alter (x + (a : Nat), y + (b : Nat), z + (c : Nat)) fun l => some (i :: l.getD [])) m) m) ix.near }) {}
+
+/-- The point is in a cover box, or within `g` of one. -/
+def inCover (g : Rat) (cover : List Box) (bs : Array Box) (ix : CoverIndex) (v : Vec3) : Bool :=
+  let ok := boxInside g (pointBox "" v)
+  let at_ (i : Nat) : Bool := match bs[i]? with | some b => ok b | none => false
+  (ix.near.getD (cellOf v) []).any at_ || ix.large.any at_ || cover.any ok
 
 def tubePrefix : String := "frame "
 

@@ -152,4 +152,23 @@ theorem growBoxes_same (bs : List Box) (q : Pt) : (∃ b ∈ growBoxes bs, InBox
     · rintro ⟨b, hb, hq⟩
       exact ⟨b, by rw [List.nil_append, List.mem_mergeSort]; exact List.mem_append_right _ hb, hq⟩
 
+/-! ## The index of cover boxes -/
+
+/-- Looking a point up through the index gives what the search of the whole cover gives, whatever the index holds. -/
+theorem inCover_eq (g : ℚ) (cover : List Box) (ix : CoverIndex) (v : Vec3) :
+    inCover g cover cover.toArray ix v = cover.any (boxInside g (pointBox "" v)) := by
+  have key : ∀ l : List ℕ, l.any (fun i => match cover.toArray[i]? with | some b => boxInside g (pointBox "" v) b | none => false) = true →
+      cover.any (boxInside g (pointBox "" v)) = true := by
+    intro l h
+    obtain ⟨i, _, hi⟩ := List.any_eq_true.mp h
+    split at hi
+    · rename_i b hb
+      rw [List.getElem?_toArray] at hb
+      exact List.any_eq_true.mpr ⟨b, List.mem_of_getElem? hb, hi⟩
+    · exact Bool.noConfusion hi
+  unfold inCover
+  dsimp only
+  rw [Bool.eq_iff_iff, Bool.or_eq_true, Bool.or_eq_true]
+  exact ⟨fun h => h.elim (fun h => h.elim (key _) (key _)) id, Or.inr⟩
+
 end Fsae

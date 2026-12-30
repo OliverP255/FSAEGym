@@ -44,6 +44,7 @@ import FsaeProofs
 #print axioms Fsae.lookReal_eq
 #print axioms Fsae.joinBoxes_within
 #print axioms Fsae.growBoxes_same
+#print axioms Fsae.inCover_eq
 #print axioms Fsae.linkClear_sound
 #print axioms Fsae.linkTri_yes
 LEAN

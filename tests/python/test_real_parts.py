@@ -787,3 +787,18 @@ def test_a_rod_that_does_not_steer_really_meets_the_rim():
     """The by-hand motion agrees with test_links_not_shown_clear and test_links_in_a_hollow_rim on what steering changes."""
     assert deepest(RACK, TIE, moves([RACK], TIE), whole_wheel(NARROW), 25) > 0
     assert deepest(RACK, TIE, moves([RACK], TIE, True, rack=True), whole_wheel(NARROW), 25) < 0
+
+
+def test_every_point_must_be_in_the_cover(go, car):
+    """Whatever the size and place of the boxes: small ones, one over many cells of the index, a point on a face, one 1 mm outside."""
+    small = [([-300 + 7 * i, 0, 300], [-300 + 7 * i + 7, 5, 305]) for i in range(20)]
+    large = ([-300, 0, 400], [-100, 200, 500])
+    on = [[-300, 0, 300], [-297, 3, 302], [-160, 5, 305], [-200, 100, 450], [-100, 200, 500]]
+    for extra, bad in ([], None), ([[-230, 6, 302]], "6.000"), ([[-200, 100, 399]], "399.000"):
+        p = block(*small, large, body=True, filled=None)
+        p["points"] = on + extra
+        code, obj, err = go(car, full(car) | {"bracket": p})
+        if bad is None:
+            assert obj is not None, err
+        else:
+            assert code == 3 and "is in no cover box" in err and bad in err, err

@@ -43,6 +43,12 @@ def Hollow.free (c : Vec3) (s : Rat) (bs : List Box) (z : Hollow) : Bool :=
     | none => false
     | some r2 => decide (r2 ≤ axleGap2 c b)
 
+/-- `Hollow.free`, with each box's inner side and its distance from the axle already worked out. -/
+def Hollow.freeOf (ds : List (Rat × Rat)) (z : Hollow) : Bool :=
+  ds.all fun q => decide (z.Y ≤ q.1) || match z.r2 with
+    | none => false
+    | some r2 => decide (r2 ≤ q.2)
+
 /-- The space inboard of the wheel the layout has, and for each depth at which the hollow gets narrower the hollow up to there. -/
 def hollows (sc : SteerCorner) (bs : List Box) : List Hollow :=
   let s := outSide sc.c
@@ -50,7 +56,7 @@ def hollows (sc : SteerCorner) (bs : List Box) : List Hollow :=
   let go := ds.foldl (fun (acc : List Hollow × Option Rat) (y, g) => match acc.2 with
     | none => (acc.1, some g)
     | some m => if g < m then (⟨y, some m⟩ :: acc.1, some g) else acc) ([], none)
-  (⟨s * sc.c.y - sc.W / 2, none⟩ :: go.1.reverse).filter (·.free sc.c s bs)
+  (⟨s * sc.c.y - sc.W / 2, none⟩ :: go.1.reverse).filter (·.freeOf ds)
 
 /-! ## The motion of a link -/
 
@@ -145,13 +151,28 @@ def turnsOf (sc : SteerCorner) (u1 u2 : Rat) : List Turn := [(u1, u1), (u2, u2),
 /-- The two ends, or the one. -/
 def endsOf (a b : Rat) : List Rat := if a = b then [a] else [a, b]
 
+/-- The greatest value of `f` on the points. -/
+def mostOf (f : Vec3 → Rat) : List Vec3 → Rat
+  | [] => 0
+  | p :: ps => ps.foldl (fun m q => max m (f q)) (f p)
+
+def axleDist2 (c p : Vec3) : Rat := (p.x - c.x) ^ 2 + (p.z - c.z) ^ 2
+
+/-- Points at most this far outboard and this far from the axle are in the hollow. -/
+def Hollow.holds (z : Hollow) (y d2 : Rat) : Bool :=
+  decide (y < z.Y) && match z.r2 with
+    | none => true
+    | some r2 => decide (d2 < r2)
+
 /-- Over the step the whole box, as it moves, is in one hollow. -/
 def stepInside (sc : SteerCorner) (zs : List Hollow) (m : LinkMotion) (ts : List Turn) (rs : Rat × Rat) (b : Box) : Bool :=
   let s := outSide sc.c
   let hs := endsOf sc.hlo sc.hhi
   let rs := endsOf rs.1 rs.2
   let ps := (boxCorners b).flatMap fun q => hs.flatMap fun h => rs.flatMap fun r => ts.map fun t => seenFrom sc m t h r q
-  zs.any fun z => ps.all (z.has sc.c s)
+  let y := mostOf (fun p => s * p.y) ps
+  let d2 := mostOf (axleDist2 sc.c) ps
+  zs.any (·.holds y d2)
 
 def joinTwo (a b : Box) : Box :=
   ⟨a.name, ⟨min a.lo.x b.lo.x, min a.lo.y b.lo.y, min a.lo.z b.lo.z⟩, ⟨max a.hi.x b.hi.x, max a.hi.y b.hi.y, max a.hi.z b.hi.z⟩⟩
@@ -186,13 +207,16 @@ def stepsInside (sc : SteerCorner) (zs : List Hollow) (m : LinkMotion) (bs : Lis
 /-- From one end of the link to the other, so that neighbours are together. -/
 def alongY (bs : List Box) : List Box := bs.mergeSort fun a b => decide (a.lo.y ≤ b.lo.y)
 
+/-- `linkClear`, with the wheel's hollows given. -/
+def linkClearIn (sc : SteerCorner) (zs : List Hollow) (m : LinkMotion) (bs : List Box) : Bool :=
+  stepsInside sc zs m (alongY bs) (hollowUs sc m)
+
 /-- The boxes `bs` of a part that moves as `m` stay clear of the wheel, whose rim and tyre are in the boxes `wheel`. -/
 def linkClear (sc : SteerCorner) (wheel : List Box) (m : LinkMotion) (bs : List Box) : Bool :=
-  stepsInside sc (hollows sc wheel) m (alongY bs) (hollowUs sc m)
+  linkClearIn sc (hollows sc wheel) m bs
 
 /-- The boxes not shown clear in some step, for the report. -/
-def linkBlocked (sc : SteerCorner) (wheel : List Box) (m : LinkMotion) (bs : List Box) : List Box :=
-  let zs := hollows sc wheel
+def linkBlocked (sc : SteerCorner) (zs : List Hollow) (m : LinkMotion) (bs : List Box) : List Box :=
   let us := hollowUs sc m
   let steps := (us.zip (us.drop 1)).map fun (a, b) => (turnsOf sc a b, rackRange sc m a b)
   steps.foldl (fun bad (ts, rs) => bad ++ notHeld (stepInside sc zs m ts rs) 13 ((alongY bs).filter fun b => !bad.any fun c => c.lo == b.lo && c.hi == b.hi)) []

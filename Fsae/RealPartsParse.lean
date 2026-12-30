@@ -120,7 +120,9 @@ def parseRealPart (d : Design) (name : String) (j : Json) : M RealPart := do
     throw s!"{path}.filled: the box from {vecStr b.lo} to {vecStr b.hi} is not inside the extent"
   if let some v := points.find? fun v => !boxInside onTol (pointBox "" v) extent then
     throw s!"{path}.points: {vecStr v} is not inside the extent"
-  if let some v := points.find? fun v => !cover.any (boxInside onTol (pointBox "" v)) then
+  let boxes := cover.toArray
+  let index := coverIndex boxes
+  if let some v := points.find? fun v => !inCover onTol cover boxes index v then
     throw s!"{path}.points: {vecStr v} is in no cover box, so the cover does not contain the part"
   unless boxInside tol extent (pointsHull points) do
     throw s!"{path}.points: they must come within coverToleranceMm of all six faces of the extent"
