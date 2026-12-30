@@ -1032,7 +1032,8 @@ SHORT_WALL = {"min": [-21, -290, 100], "max": [-20, 290, 850], "role": "firewall
     ({"f": panel(hi=(1440, 272.7, 75))}, {"T.1.7.2": "fail"}),                     # a hole under the pedals
     ({"f": panel(lo=(-20.9, -272.7, 73.8))}, {"T.1.7.2": "undetermined"}),         # 0.1 mm short of the rear face
     ({"f": panel(lo=(0, -272.7, 73.8))}, {"T.1.7.2": "undetermined"}),             # meets no firewall
-    ({"f": panel(hi=(1512.7, 272.6, 75))}, {"T.1.7.2": "undetermined"}),           # 0.1 mm short of the tubes' side
+    ({"f": panel(hi=(1512.7, 269.7, 75))}, {}),                                    # 3 mm short of the tubes' side
+    ({"f": panel(hi=(1512.7, 269.6, 75))}, {"T.1.7.2": "undetermined"}),           # 3.1 mm short
     ({"l": panel(lo=(-21, 10, 73.8)), "r": panel(hi=(1512.7, -10, 75))},           # a 20 mm slot along the car
      {"T.1.7.2": "fail", "T.1.7.4": "fail"}),
     ({"f": panel(hi=(1512.7, 272.7, 100.1))}, {"T.1.7.2": "undetermined"}),        # reaches above the pedals' underside

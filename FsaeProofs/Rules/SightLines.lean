@@ -437,28 +437,36 @@ theorem cellHidden_sound {ws : List Box} {ps : List Planes} {n : ℕ} {A : Box} 
     · exact hidden_sound ws ps 1 A _ h a q ha hs
     · exact hiddenAny_sound h a q ha hs
 
-theorem cover_sound (ws : List Box) (ps : List Planes) : ∀ (n : ℕ) (A : Box) (c : SightCell), cover ws ps n A c = true → c.ok = true →
-    ∀ a q, InBoxP A a → c.Has q → SightBlockedP ws a q
-  | 0, A, c, h, hc => cellHidden_sound (by simpa [cover] using h) hc
-  | n + 1, A, c, h, hc => by
+theorem cover_sound (ws : List Box) (ps : List Planes) : ∀ (n m : ℕ) (A : Box) (c : SightCell), (cover ws ps n m A c).isSome = true →
+    c.ok = true → ∀ a q, InBoxP A a → c.Has q → SightBlockedP ws a q
+  | 0, m, A, c, h, hc => by
+    rw [cover] at h
+    split at h
+    · rename_i h'; exact cellHidden_sound h' hc
+    · exact nomatch h
+  | n + 1, m, A, c, h, hc => by
     intro a q ha hq
-    simp only [cover, Bool.and_eq_true, Bool.or_eq_true] at h
-    replace h := h.2
-    rcases h with h | h
-    · exact cellHidden_sound h hc a q ha hq
+    rw [cover] at h
+    split at h
+    · exact nomatch h
+    split at h
+    · rename_i h'; exact cellHidden_sound h' hc a q ha hq
     · split at h
-      · simp only [Bool.and_eq_true] at h
-        rcases halves_box A (widest A).1 ((A.lo.on (widest A).1 + A.hi.on (widest A).1) / 2) ha with h1 | h1
-        · exact cover_sound ws ps n _ c h.1 hc a q h1 hq
-        · exact cover_sound ws ps n _ c h.2 hc a q h1 hq
+      · dsimp only at h
+        obtain ⟨_, h⟩ := Option.isSome_iff_exists.mp h
+        obtain ⟨m', h1, h2⟩ := Option.bind_eq_some_iff.mp h
+        rcases halves_box A (widest A).1 ((A.lo.on (widest A).1 + A.hi.on (widest A).1) / 2) ha with e | e
+        · exact cover_sound ws ps n _ _ c (by rw [h1]; rfl) hc a q e hq
+        · exact cover_sound ws ps n _ _ c (by rw [h2]; rfl) hc a q e hq
       · split at h
         · rename_i c1 c2 he
-          simp only [Bool.and_eq_true] at h
+          obtain ⟨_, h⟩ := Option.isSome_iff_exists.mp h
+          obtain ⟨m', h1, h2⟩ := Option.bind_eq_some_iff.mp h
           obtain ⟨o1, o2, hs⟩ := halves_sound he hc
-          rcases hs q hq with h1 | h1
-          · exact cover_sound ws ps n A c1 h.1 o1 a q ha h1
-          · exact cover_sound ws ps n A c2 h.2 o2 a q ha h1
-        · simp at h
+          rcases hs q hq with e | e
+          · exact cover_sound ws ps n _ A c1 (by rw [h1]; rfl) o1 a q ha e
+          · exact cover_sound ws ps n _ A c2 (by rw [h2]; rfl) o2 a q ha e
+        · exact nomatch h
 
 /-! ## A segment that misses every panel -/
 
@@ -526,49 +534,105 @@ theorem SightBlockedP.mono {ws vs : List Box} {a q : Pt} (h : ∀ w ∈ ws, w �
   obtain ⟨w, hw, rest⟩ := H
   exact ⟨w, h w hw, rest⟩
 
-theorem witness_no {ws : List Box} {A : Box} {c : SightCell} (h : (sightWitness ws A c).isSome = true) : ¬ HiddenP ws A c := by
+theorem firstClear_mem {ws : List Box} {l : List (Vec3 × Vec3)} {last : Option Box} {s : Vec3 × Vec3}
+    (h : firstClear ws last l = some s) : s ∈ l := by
+  induction l generalizing last with
+  | nil => exact nomatch h
+  | cons a l ih =>
+    rw [firstClear] at h
+    split at h
+    · exact List.mem_cons_of_mem _ (ih h)
+    · split at h
+      · exact List.mem_cons_of_mem _ (ih h)
+      · cases h; exact List.mem_cons_self
+
+theorem somePoints_sub {few : Bool} {c : SightCell} {q : Vec3} (h : q ∈ c.somePoints few) : q ∈ c.points := by
+  unfold SightCell.somePoints at h
+  split at h
+  · exact List.mem_of_getLast? (Option.mem_toList.mp h)
+  · exact h
+
+theorem witness_no {ws : List Box} {few : Bool} {A : Box} {c : SightCell} (h : (sightWitness ws few A c).isSome = true) :
+    ¬ HiddenP ws A c := by
   intro hp
   obtain ⟨⟨p, q⟩, hs⟩ := Option.isSome_iff_exists.mp h
-  have h1 := List.mem_of_find?_eq_some hs
-  have h2 := List.find?_some hs
+  obtain ⟨h1, h2⟩ := Option.filter_eq_some_iff.mp hs
+  have h1 := firstClear_mem h1
   simp only [List.mem_flatMap, List.mem_map, Prod.mk.injEq] at h1
   obtain ⟨p', hp', q', hq', rfl, rfl⟩ := h1
   simp only [List.all_eq_true] at h2
-  obtain ⟨w, hw, t, t0, t1, ht⟩ := hp _ _ (boxPoints_sound hp') (points_sound hq')
+  obtain ⟨w, hw, t, t0, t1, ht⟩ := hp _ _ (boxPoints_sound hp') (points_sound (somePoints_sub hq'))
   exact missesBox_sound (h2 w hw) t0 t1 ht
 
-theorem sight_decides (ws : List Box) (A : Box) (c : SightCell) : Decides (sightTri ws A c) (HiddenP ws A c) := by
+theorem hiddenIn_sound {most : ℕ} {ws : List Box} {A : Box} {c : SightCell} (h : hiddenIn most ws A c = true) : HiddenP ws A c := by
+  unfold hiddenIn at h
+  dsimp only at h
+  generalize planesOf _ = ps at h          -- any planes will do
+  rw [Bool.and_eq_true] at h
+  exact fun a q ha hq => (cover_sound _ _ _ _ A c h.2 h.1 a q ha hq).mono fun w hw => List.mem_of_mem_filter hw
+
+theorem allHidden_sound {ws : List Box} {A : Box} : ∀ (n : ℕ) (cs : List SightCell), allHidden ws A n cs = true → ∀ c ∈ cs, HiddenP ws A c
+  | 0, cs, h, c, hc => hiddenIn_sound (List.all_eq_true.mp h c hc)
+  | n + 1, cs, h, c, hc => by
+    rw [allHidden] at h
+    split at h
+    · exact hiddenIn_sound (List.all_eq_true.mp h c hc)
+    · dsimp only at h
+      rw [Bool.or_eq_true, Bool.and_eq_true, Bool.and_eq_true] at h
+      rcases h with ⟨h, hh⟩ | ⟨h1, h2⟩
+      · have h := List.all_eq_true.mp h c hc
+        rw [Bool.and_eq_true] at h
+        obtain ⟨ho, hi⟩ := h
+        intro a q ha hq
+        refine hiddenIn_sound hh a q ha fun k => ?_
+        have hs := shell_sound ho hq k
+        have hk := of_decide_eq_true (List.all_eq_true.mp hi k (mem_coords k))
+        exact ⟨le_trans (by exact_mod_cast hk.1) hs.1, hs.2.trans (by exact_mod_cast hk.2)⟩
+      · rw [← List.take_append_drop (cs.length / 2) cs] at hc
+        rcases List.mem_append.mp hc with e | e
+        · exact allHidden_sound n _ h1 c e
+        · exact allHidden_sound n _ h2 c e
+
+theorem sight_decides (ws As : List Box) (qs : List (List SightCell)) :
+    Decides (sightTri ws As qs) (∀ cs ∈ qs, ∀ A ∈ As, ∀ c ∈ cs, HiddenP ws A c) := by
+  have yes : (qs.all fun cs => As.all fun A => allHidden ws A 12 cs) = true → ∀ cs ∈ qs, ∀ A ∈ As, ∀ c ∈ cs, HiddenP ws A c := by
+    simp only [List.all_eq_true]
+    exact fun h cs hcs A hA c hc => allHidden_sound _ cs (h cs hcs A hA) c hc
+  have no : (qs.any fun cs => As.any fun A => cs.any fun c => (sightWitness ws (manyCells cs) A c).isSome) = true →
+      ¬ ∀ cs ∈ qs, ∀ A ∈ As, ∀ c ∈ cs, HiddenP ws A c := by
+    simp only [List.any_eq_true]
+    rintro ⟨cs, hcs, A, hA, c, hc, h⟩ H
+    exact witness_no h (H cs hcs A hA c hc)
   unfold sightTri
   dsimp only
-  generalize planesOf _ = ps          -- any planes will do
-  split
-  · rename_i h
-    simp only [Bool.and_eq_true] at h
-    exact ⟨(fun e => nomatch e), fun _ => witness_no h.2⟩
-  · split
-    · rename_i h
-      simp only [Bool.and_eq_true] at h
-      exact ⟨fun _ a q ha hq => (cover_sound _ _ _ A c h.2 h.1 a q ha hq).mono fun w hw => List.mem_of_mem_filter hw, fun e => nomatch e⟩
-    · split
-      · rename_i h
-        exact ⟨(fun e => nomatch e), fun _ => witness_no h⟩
-      · exact Decides.unknown _
+  split_ifs with _ a b b a
+  · exact ⟨(fun e => nomatch e), fun _ => no a⟩
+  · exact ⟨fun _ => yes b, fun e => nomatch e⟩
+  · exact Decides.unknown _
+  · exact ⟨fun _ => yes b, fun e => nomatch e⟩
+  · exact ⟨(fun e => nomatch e), fun _ => no a⟩
+  · exact Decides.unknown _
+
+theorem sightGroups_all (d : Design) (P : SightCell → Prop) :
+    (∀ cs ∈ (sightGroups d).map (·.2), ∀ c ∈ cs, P c) ↔ ∀ q ∈ sightParts d, ∀ c ∈ q.2, P c := by
+  constructor
+  · intro h q hq c hc
+    refine h (((sightParts d).filter (·.1 == q.1)).flatMap (·.2)) ?_ c ?_
+    · exact List.mem_map.mpr ⟨_, List.mem_map.mpr ⟨q.1, List.mem_eraseDups.mpr (List.mem_map.mpr ⟨q, hq, rfl⟩), rfl⟩, rfl⟩
+    · exact List.mem_flatMap.mpr ⟨q, List.mem_filter.mpr ⟨hq, beq_self_eq_true _⟩, hc⟩
+  · intro h cs hcs c hc
+    obtain ⟨g, hg, rfl⟩ := List.mem_map.mp hcs
+    obtain ⟨n, _, rfl⟩ := List.mem_map.mp hg
+    obtain ⟨q, hq, hc⟩ := List.mem_flatMap.mp hc
+    exact h q (List.mem_filter.mp hq).1 c hc
 
 /-- Every segment from a driver box to a listed part meets a firewall or Floor Closeout box. -/
 def L_T_1_8_2.Spec (d : Design) : Prop := ∃ t, d.driverTemplate = some t ∧ partsWith d .firewall ≠ [] ∧ sightParts d ≠ [] ∧
   ∀ q ∈ sightParts d, ∀ A ∈ driverBoxes d t, ∀ c ∈ q.2, HiddenP (sightPanels d) A c
 
-theorem allStop_eq (l : List α) (f : α → Tri) : allStop l f = Tri.all l f := by
-  induction l with
-  | nil => rfl
-  | cons x xs ih =>
-    have e : Tri.all (x :: xs) f = (f x).and (Tri.all xs f) := rfl
-    rw [e, allStop, ih]
-    cases f x <;> cases Tri.all xs f <;> rfl
-
 theorem L_T_1_8_2.decides (d : Design) : Decides (L_T_1_8_2.decide d) (L_T_1_8_2.Spec d) := by
   unfold L_T_1_8_2.Spec
-  simp only [L_T_1_8_2, seenTri, allStop_eq]
+  simp only [L_T_1_8_2]
   split
   · exact Decides.unknown _
   · rename_i t ht
@@ -576,8 +640,12 @@ theorem L_T_1_8_2.decides (d : Design) : Decides (L_T_1_8_2.decide d) (L_T_1_8_2
     · exact Decides.unknown _
     · rename_i he
       simp only [Bool.or_eq_true, List.isEmpty_iff, not_or] at he
-      refine (Decides.all fun q _ => Decides.all fun A _ => Decides.all fun c _ => sight_decides (sightPanels d) A c).congr ?_
-      exact ⟨fun h => ⟨t, ht, he.1, he.2, h⟩, fun ⟨t', ht', _, _, h⟩ => by
-        rw [ht] at ht'; cases ht'; exact h⟩
+      refine (sight_decides (sightPanels d) (driverBoxes d t) ((sightGroups d).map (·.2))).congr ?_
+      constructor
+      · exact fun h => ⟨t, ht, he.1, he.2, fun q hq A hA =>
+          (sightGroups_all d (HiddenP (sightPanels d) A)).mp (fun cs hcs => h cs hcs A hA) q hq⟩
+      · rintro ⟨t', ht', _, _, h⟩ cs hcs A hA
+        rw [ht] at ht'; cases ht'
+        exact (sightGroups_all d (HiddenP (sightPanels d) A)).mpr (fun q hq => h q hq A hA) cs hcs
 
 end Fsae

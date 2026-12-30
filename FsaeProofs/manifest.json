@@ -7243,24 +7243,24 @@
    "spec": {
     "axioms": [],
     "doc": "",
-    "endLine": 215,
+    "endLine": 444,
     "file": "FsaeProofs/Rules/Floor.lean",
     "kind": "def",
-    "line": 215,
+    "line": 444,
     "name": "Fsae.T_1_7_1.Spec",
     "source": "def T_1_7_1.Spec (_ : Design) : Prop := True",
-    "startLine": 215
+    "startLine": 444
    },
    "specArgs": "",
    "theorem": {
     "axioms": [],
     "doc": "",
-    "endLine": 216,
+    "endLine": 445,
     "file": "FsaeProofs/Rules/Floor.lean",
     "kind": "theorem",
-    "line": 216,
+    "line": 445,
     "name": "Fsae.T_1_7_1.decides",
-    "startLine": 216
+    "startLine": 445
    },
    "via": null
   },
@@ -7275,13 +7275,13 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 119,
+    "endLine": 348,
     "file": "FsaeProofs/Rules/Floor.lean",
     "kind": "def",
-    "line": 117,
+    "line": 346,
     "name": "Fsae.T_1_7_2.Spec",
     "source": "def T_1_7_2.Spec (d : Design) : Prop :=\n  ∃ seat pedals plate, d.part? .seat = some seat ∧ d.part? .pedalBox = some pedals ∧\n    d.part? .antiIntrusionPlate = some plate ∧ ∃ w ∈ closers d seat, ExtendsP d seat pedals plate w",
-    "startLine": 117
+    "startLine": 346
    },
    "specArgs": "",
    "theorem": {
@@ -7291,12 +7291,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 132,
+    "endLine": 361,
     "file": "FsaeProofs/Rules/Floor.lean",
     "kind": "theorem",
-    "line": 121,
+    "line": 350,
     "name": "Fsae.T_1_7_2.decides",
-    "startLine": 121
+    "startLine": 350
    },
    "via": null
   },
@@ -7307,13 +7307,13 @@
    "spec": {
     "axioms": [],
     "doc": "",
-    "endLine": 163,
+    "endLine": 392,
     "file": "FsaeProofs/Rules/Floor.lean",
     "kind": "def",
-    "line": 163,
+    "line": 392,
     "name": "Fsae.T_1_7_3.Spec",
     "source": "def T_1_7_3.Spec (d : Design) : Prop := floors d ≠ [] ∧ ∀ f ∈ floors d, SolidDuctile f",
-    "startLine": 163
+    "startLine": 392
    },
    "specArgs": "",
    "theorem": {
@@ -7322,12 +7322,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 166,
+    "endLine": 395,
     "file": "FsaeProofs/Rules/Floor.lean",
     "kind": "theorem",
-    "line": 165,
+    "line": 394,
     "name": "Fsae.T_1_7_3.decides",
-    "startLine": 165
+    "startLine": 394
    },
    "via": null
   },
@@ -7342,13 +7342,13 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 171,
+    "endLine": 400,
     "file": "FsaeProofs/Rules/Floor.lean",
     "kind": "def",
-    "line": 170,
+    "line": 399,
     "name": "Fsae.T_1_7_4.Spec",
     "source": "def T_1_7_4.Spec (d : Design) : Prop :=\n  floors d ≠ [] ∧ ((floors d).length ≤ 1 ∨ ∀ f ∈ floors d, ∃ q ∈ floors d, q ≠ f ∧ boxGap2 f q ≤ 3 ^ 2)",
-    "startLine": 170
+    "startLine": 399
    },
    "specArgs": "",
    "theorem": {
@@ -7358,12 +7358,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 184,
+    "endLine": 413,
     "file": "FsaeProofs/Rules/Floor.lean",
     "kind": "theorem",
-    "line": 173,
+    "line": 402,
     "name": "Fsae.T_1_7_4.decides",
-    "startLine": 173
+    "startLine": 402
    },
    "via": null
   },
@@ -7374,24 +7374,24 @@
    "spec": {
     "axioms": [],
     "doc": "",
-    "endLine": 217,
+    "endLine": 446,
     "file": "FsaeProofs/Rules/Floor.lean",
     "kind": "def",
-    "line": 217,
+    "line": 446,
     "name": "Fsae.T_1_8_1.Spec",
     "source": "def T_1_8_1.Spec (_ : Design) : Prop := True",
-    "startLine": 217
+    "startLine": 446
    },
    "specArgs": "",
    "theorem": {
     "axioms": [],
     "doc": "",
-    "endLine": 218,
+    "endLine": 447,
     "file": "FsaeProofs/Rules/Floor.lean",
     "kind": "theorem",
-    "line": 218,
+    "line": 447,
     "name": "Fsae.T_1_8_1.decides",
-    "startLine": 218
+    "startLine": 447
    },
    "via": null
   },
@@ -7402,24 +7402,24 @@
    "spec": {
     "axioms": [],
     "doc": "",
-    "endLine": 219,
+    "endLine": 448,
     "file": "FsaeProofs/Rules/Floor.lean",
     "kind": "def",
-    "line": 219,
+    "line": 448,
     "name": "Fsae.T_1_8_3_a.Spec",
     "source": "def T_1_8_3_a.Spec (_ : Design) : Prop := True",
-    "startLine": 219
+    "startLine": 448
    },
    "specArgs": "",
    "theorem": {
     "axioms": [],
     "doc": "",
-    "endLine": 220,
+    "endLine": 449,
     "file": "FsaeProofs/Rules/Floor.lean",
     "kind": "theorem",
-    "line": 220,
+    "line": 449,
     "name": "Fsae.T_1_8_3_a.decides",
-    "startLine": 220
+    "startLine": 449
    },
    "via": null
   },
@@ -7430,24 +7430,24 @@
    "spec": {
     "axioms": [],
     "doc": "",
-    "endLine": 221,
+    "endLine": 450,
     "file": "FsaeProofs/Rules/Floor.lean",
     "kind": "def",
-    "line": 221,
+    "line": 450,
     "name": "Fsae.T_1_8_3_b.Spec",
     "source": "def T_1_8_3_b.Spec (_ : Design) : Prop := True",
-    "startLine": 221
+    "startLine": 450
    },
    "specArgs": "",
    "theorem": {
     "axioms": [],
     "doc": "",
-    "endLine": 222,
+    "endLine": 451,
     "file": "FsaeProofs/Rules/Floor.lean",
     "kind": "theorem",
-    "line": 222,
+    "line": 451,
     "name": "Fsae.T_1_8_3_b.decides",
-    "startLine": 222
+    "startLine": 451
    },
    "via": null
   },
@@ -7458,24 +7458,24 @@
    "spec": {
     "axioms": [],
     "doc": "",
-    "endLine": 223,
+    "endLine": 452,
     "file": "FsaeProofs/Rules/Floor.lean",
     "kind": "def",
-    "line": 223,
+    "line": 452,
     "name": "Fsae.T_1_8_4_a.Spec",
     "source": "def T_1_8_4_a.Spec (_ : Design) : Prop := True",
-    "startLine": 223
+    "startLine": 452
    },
    "specArgs": "",
    "theorem": {
     "axioms": [],
     "doc": "",
-    "endLine": 224,
+    "endLine": 453,
     "file": "FsaeProofs/Rules/Floor.lean",
     "kind": "theorem",
-    "line": 224,
+    "line": 453,
     "name": "Fsae.T_1_8_4_a.decides",
-    "startLine": 224
+    "startLine": 453
    },
    "via": null
   },
@@ -7486,24 +7486,24 @@
    "spec": {
     "axioms": [],
     "doc": "",
-    "endLine": 225,
+    "endLine": 454,
     "file": "FsaeProofs/Rules/Floor.lean",
     "kind": "def",
-    "line": 225,
+    "line": 454,
     "name": "Fsae.T_1_8_4_b.Spec",
     "source": "def T_1_8_4_b.Spec (_ : Design) : Prop := True",
-    "startLine": 225
+    "startLine": 454
    },
    "specArgs": "",
    "theorem": {
     "axioms": [],
     "doc": "",
-    "endLine": 226,
+    "endLine": 455,
     "file": "FsaeProofs/Rules/Floor.lean",
     "kind": "theorem",
-    "line": 226,
+    "line": 455,
     "name": "Fsae.T_1_8_4_b.decides",
-    "startLine": 226
+    "startLine": 455
    },
    "via": null
   },
@@ -7514,13 +7514,13 @@
    "spec": {
     "axioms": [],
     "doc": "",
-    "endLine": 197,
+    "endLine": 426,
     "file": "FsaeProofs/Rules/Floor.lean",
     "kind": "def",
-    "line": 196,
+    "line": 425,
     "name": "Fsae.T_1_8_6_a.Spec",
     "source": "def T_1_8_6_a.Spec (d : Design) : Prop := partsWith d .firewall ≠ [] ∧\n  ∀ w ∈ partsWith d .firewall, ∃ q ∈ floors d ++ partsWith d .firewall, q ≠ w ∧ BottomOn w q",
-    "startLine": 196
+    "startLine": 425
    },
    "specArgs": "",
    "theorem": {
@@ -7530,12 +7530,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 211,
+    "endLine": 440,
     "file": "FsaeProofs/Rules/Floor.lean",
     "kind": "theorem",
-    "line": 199,
+    "line": 428,
     "name": "Fsae.T_1_8_6_a.decides",
-    "startLine": 199
+    "startLine": 428
    },
    "via": null
   },
@@ -7546,24 +7546,24 @@
    "spec": {
     "axioms": [],
     "doc": "",
-    "endLine": 227,
+    "endLine": 456,
     "file": "FsaeProofs/Rules/Floor.lean",
     "kind": "def",
-    "line": 227,
+    "line": 456,
     "name": "Fsae.T_1_8_6_b.Spec",
     "source": "def T_1_8_6_b.Spec (_ : Design) : Prop := True",
-    "startLine": 227
+    "startLine": 456
    },
    "specArgs": "",
    "theorem": {
     "axioms": [],
     "doc": "",
-    "endLine": 228,
+    "endLine": 457,
     "file": "FsaeProofs/Rules/Floor.lean",
     "kind": "theorem",
-    "line": 228,
+    "line": 457,
     "name": "Fsae.T_1_8_6_b.decides",
-    "startLine": 228
+    "startLine": 457
    },
    "via": null
   },
@@ -7574,24 +7574,24 @@
    "spec": {
     "axioms": [],
     "doc": "",
-    "endLine": 229,
+    "endLine": 458,
     "file": "FsaeProofs/Rules/Floor.lean",
     "kind": "def",
-    "line": 229,
+    "line": 458,
     "name": "Fsae.T_1_8_6_c.Spec",
     "source": "def T_1_8_6_c.Spec (_ : Design) : Prop := True",
-    "startLine": 229
+    "startLine": 458
    },
    "specArgs": "",
    "theorem": {
     "axioms": [],
     "doc": "",
-    "endLine": 230,
+    "endLine": 459,
     "file": "FsaeProofs/Rules/Floor.lean",
     "kind": "theorem",
-    "line": 230,
+    "line": 459,
     "name": "Fsae.T_1_8_6_c.decides",
-    "startLine": 230
+    "startLine": 459
    },
    "via": null
   },
@@ -7602,24 +7602,24 @@
    "spec": {
     "axioms": [],
     "doc": "",
-    "endLine": 231,
+    "endLine": 460,
     "file": "FsaeProofs/Rules/Floor.lean",
     "kind": "def",
-    "line": 231,
+    "line": 460,
     "name": "Fsae.T_1_8_6_d.Spec",
     "source": "def T_1_8_6_d.Spec (_ : Design) : Prop := True",
-    "startLine": 231
+    "startLine": 460
    },
    "specArgs": "",
    "theorem": {
     "axioms": [],
     "doc": "",
-    "endLine": 232,
+    "endLine": 461,
     "file": "FsaeProofs/Rules/Floor.lean",
     "kind": "theorem",
-    "line": 232,
+    "line": 461,
     "name": "Fsae.T_1_8_6_d.decides",
-    "startLine": 232
+    "startLine": 461
    },
    "via": null
   },
@@ -7630,31 +7630,31 @@
    "spec": {
     "axioms": [],
     "doc": "",
-    "endLine": 233,
+    "endLine": 462,
     "file": "FsaeProofs/Rules/Floor.lean",
     "kind": "def",
-    "line": 233,
+    "line": 462,
     "name": "Fsae.T_1_8_6_e.Spec",
     "source": "def T_1_8_6_e.Spec (_ : Design) : Prop := True",
-    "startLine": 233
+    "startLine": 462
    },
    "specArgs": "",
    "theorem": {
     "axioms": [],
     "doc": "",
-    "endLine": 234,
+    "endLine": 463,
     "file": "FsaeProofs/Rules/Floor.lean",
     "kind": "theorem",
-    "line": 234,
+    "line": 463,
     "name": "Fsae.T_1_8_6_e.decides",
-    "startLine": 234
+    "startLine": 463
    },
    "via": null
   }
  ],
  "lean": "4.35.0",
  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
- "sourceDigest": "a314af1481bc364f7fefa7f09efd42e241490f4f69dcc31566ee98e1dee467e6",
+ "sourceDigest": "e191838ff882cb93f18495a555092d9179cb139acb92bdae433fee19ed79a08b",
  "systemsChecks": [
   {
    "check": "Fsae.L_T_1_6_3",
@@ -15146,13 +15146,13 @@
      "propext"
     ],
     "doc": "Every segment from a driver box to a listed part meets a firewall or Floor Closeout box.",
-    "endLine": 559,
+    "endLine": 631,
     "file": "FsaeProofs/Rules/SightLines.lean",
     "kind": "def",
-    "line": 558,
+    "line": 630,
     "name": "Fsae.L_T_1_8_2.Spec",
     "source": "/-- Every segment from a driver box to a listed part meets a firewall or Floor Closeout box. -/\ndef L_T_1_8_2.Spec (d : Design) : Prop := ∃ t, d.driverTemplate = some t ∧ partsWith d .firewall ≠ [] ∧ sightParts d ≠ [] ∧\n  ∀ q ∈ sightParts d, ∀ A ∈ driverBoxes d t, ∀ c ∈ q.2, HiddenP (sightPanels d) A c",
-    "startLine": 557
+    "startLine": 629
    },
    "specArgs": "",
    "theorem": {
@@ -15162,12 +15162,12 @@
      "propext"
     ],
     "doc": "",
-    "endLine": 581,
+    "endLine": 649,
     "file": "FsaeProofs/Rules/SightLines.lean",
     "kind": "theorem",
-    "line": 569,
+    "line": 633,
     "name": "Fsae.L_T_1_8_2.decides",
-    "startLine": 569
+    "startLine": 633
    },
    "via": null
   },

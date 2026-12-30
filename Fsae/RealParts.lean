@@ -27,6 +27,12 @@ inductive PartMatch where
   | exact | standIn | simplified
   deriving DecidableEq, Repr, Inhabited
 
+/-- A hole in a firewall or floor panel, closed round the part that passes through it. -/
+structure Sealed where
+  /-- The part in the hole: its name in `parts.json`. -/
+  filler : String
+  box : Box
+
 /-- What the layout calls the part, or what it is fixed to when the layout has no box for it. -/
 structure RealPart where
   name : String
@@ -52,6 +58,8 @@ structure RealPart where
   cover : List Box
   points : List Vec3
   filled : List Box := []
+  /-- Holes given as closed, and whether the part named is shown to fill each. -/
+  sealedHoles : List (Sealed × Bool) := []
 
 /-- No layout box: a part at a wheel or on the car's body. -/
 def RealPart.extra (r : RealPart) : Bool := r.wheel.isSome || r.body
@@ -89,6 +97,69 @@ def joinOrders : List (List Coord) := [[.x, .y, .z], [.x, .z, .y], [.y, .x, .z],
 /-- The same space in fewer boxes: the order of the axes that leaves the fewest. -/
 def joinBoxes (bs : List Box) : List Box :=
   joinOrders.foldl (fun best o => let c := (o ++ o).foldl joinAlong bs; if c.length < best.length then c else best) bs
+
+/-! ## Closed holes -/
+
+/-- The free space a seal may close on each side of the part (mm), and the widest hole it may close. -/
+def sealMargin : Rat := 10
+def sealMax : Rat := 100
+
+/-- The hole's thinnest direction, through the panel. -/
+def thinAxis (b : Box) : Coord :=
+  let size (k : Coord) := b.hi.on k - b.lo.on k
+  if size .x ≤ size .y ∧ size .x ≤ size .z then .x else if size .y ≤ size .z then .y else .z
+
+/-- The part goes right through the hole, and the hole is no wider than allowed round it. -/
+def sealGood (R : List RealPart) (s : Sealed) : Bool :=
+  match R.find? (·.name == s.filler) with
+  | none => false
+  | some q =>
+    let b := s.box
+    let ps := q.cover.filter fun c => Coord.all.all fun k => decide (c.lo.on k ≤ b.hi.on k ∧ b.lo.on k ≤ c.hi.on k)
+    let lo (k : Coord) := max (b.lo.on k) (leastOf (ps.map (·.lo.on k)))
+    let hi (k : Coord) := min (b.hi.on k) (greatestOf (ps.map (·.hi.on k)))
+    !ps.isEmpty && Coord.all.all fun k =>
+      if k = thinAxis b then decide (lo k ≤ b.lo.on k ∧ b.hi.on k ≤ hi k)
+      else decide (lo k - sealMargin ≤ b.lo.on k ∧ b.hi.on k ≤ hi k + sealMargin ∧ b.hi.on k - b.lo.on k ≤ sealMax)
+
+/-- A closed hole is solid, for a pass, if the part is shown to fill it; for a fail it may be solid in any case, and a line through it is a
+line through the panel. -/
+def closeHoles (R : List RealPart) : List RealPart :=
+  R.map fun r => if r.sealedHoles.isEmpty then r else
+    let hs := r.sealedHoles.map fun h => (h.1, sealGood R h.1)
+    { r with sealedHoles := hs, cover := joinBoxes (r.cover ++ hs.map (·.1.box)), filled := joinBoxes (r.filled ++ (hs.filter (·.2)).map (·.1.box)) }
+
+/-! ## Largest boxes
+
+A panel given in pieces has edges between them that nothing passes. Boxes that run across them leave fewer to try. -/
+
+/-- The union of the boxes covers `c`. -/
+def fillsBox (bs : List Box) (c : Box) : Bool :=
+  (minusAll (bs.filter fun b => Coord.all.all fun k => decide (b.lo.on k ≤ c.hi.on k ∧ c.lo.on k ≤ b.hi.on k)) [c]).isEmpty
+
+/-- The box as far along the axis as the union still covers it. -/
+def growAlong (bs : List Box) (b : Box) (k : Coord) : Box :=
+  let go (b : Box) (cs : List Rat) (slab : Box → Rat → Box) (put : Box → Rat → Box) : Box :=
+    (cs.foldl (fun (m : Box × Bool) c => if m.2 && fillsBox bs (slab m.1 c) then (put m.1 c, true) else (m.1, false)) (b, true)).1
+  let ups := ((bs.map (·.hi.on k)).filter fun c => decide (b.hi.on k < c)).eraseDups.mergeSort fun x y => decide (x ≤ y)
+  let downs := ((bs.map (·.lo.on k)).filter fun c => decide (c < b.lo.on k)).eraseDups.mergeSort fun x y => decide (y ≤ x)
+  let b := go b ups (fun b c => { b with lo := b.lo.put k (b.hi.on k), hi := b.hi.put k c }) fun b c => { b with hi := b.hi.put k c }
+  go b downs (fun b c => { b with hi := b.hi.put k (b.lo.on k), lo := b.lo.put k c }) fun b c => { b with lo := b.lo.put k c }
+
+/-- Leave out each box that the others cover. -/
+def dropCovered : List Box → List Box → List Box
+  | kept, [] => kept
+  | kept, b :: rest => if fillsBox (kept ++ rest) b then dropCovered kept rest else dropCovered (b :: kept) rest
+
+def spaceOf (b : Box) : Rat := (b.hi.x - b.lo.x) * (b.hi.y - b.lo.y) * (b.hi.z - b.lo.z)
+
+/-- The same space in large boxes, which may overlap. -/
+def growBoxes (bs : List Box) : List Box :=
+  if bs.length ≤ 1 || 200 < bs.length then bs else
+  let big := (bs.flatMap fun b => [[Coord.x, .y, .z], [.z, .y, .x]].map fun o => o.foldl (growAlong bs) b).filter (fillsBox bs)
+  dropCovered [] ((big ++ bs).mergeSort fun a b => decide (spaceOf a ≤ spaceOf b))
+
+def growPanel (r : RealPart) : RealPart := { r with cover := growBoxes r.cover, filled := growBoxes r.filled }
 
 def Part.withBox (p : Part) (b : Box) : Part := { p with min := b.lo, max := b.hi }
 
@@ -339,11 +410,66 @@ def guardSpanParts (R : List RealPart) (d : Design) : Tri :=
     let bs := (guards d).flatMap (coverParts R)
     if (stations bs c.xLo c.xHi).any fun x => decide (c.xLo ≤ x ∧ x ≤ c.xHi) && bs.all (!spansX · x) then .no else coverTri c gs
 
-/-- T.5.2.2.c: also a cover box that low at each end. -/
+/-! ### A guard closed round the chain
+
+Seen from the side, boxes that each touch the next, or nearly, and wind round a point of the chain without meeting it, close it in. -/
+
+/-- Directions all round, as rational unit vectors. -/
+def ringDirs : List (Rat × Rat) :=
+  ([0, 1 / 10, 1 / 5, 3 / 10, 2 / 5, 1 / 2, 2 / 3, 4 / 5, 1].map fun (t : Rat) => ((1 - t ^ 2) / (1 + t ^ 2), 2 * t / (1 + t ^ 2))).flatMap
+    fun v => [(v.1, v.2), (-v.1, v.2), (v.1, -v.2), (-v.1, -v.2)]
+
+/-- The box is wholly to one side of both sprockets, and so of the chain between them. -/
+def offChain (c : ChainData) (b : Box) : Bool :=
+  ringDirs.any fun n =>
+    let far (s : Sprocket) := s.center.x * n.1 + s.center.z * n.2 + s.radius
+    let near := min (b.lo.x * n.1) (b.hi.x * n.1) + min (b.lo.z * n.2) (b.hi.z * n.2)
+    decide (max (far c.drive) (far c.driven) < near)
+
+/-- The nearest values of two intervals. -/
+def nearest1 (alo ahi blo bhi : Rat) : Rat × Rat :=
+  if ahi < blo then (ahi, blo) else if bhi < alo then (alo, bhi) else let m := (max alo blo + min ahi bhi) / 2; (m, m)
+
+/-- How often the path crosses, upwards less downwards, the level ray forward from `o`. -/
+def crossings (o p q : Rat × Rat) : Int :=
+  let ahead := decide (o.1 < p.1 + (q.1 - p.1) * ((o.2 - p.2) / (q.2 - p.2)))
+  if p.2 < o.2 ∧ o.2 ≤ q.2 then (if ahead then 1 else 0) else if q.2 < o.2 ∧ o.2 ≤ p.2 then (if ahead then -1 else 0) else 0
+
+/-- From box `a` to box `b`, less than 3 mm away (T.5.2.5) and off the chain: how often that crosses the ray. -/
+def stepTo (o : Rat × Rat) (ok : Box → Bool) (a b : Box) : Option Int :=
+  let x := nearest1 a.lo.x a.hi.x b.lo.x b.hi.x
+  let z := nearest1 a.lo.z a.hi.z b.lo.z b.hi.z
+  if (x.2 - x.1) ^ 2 + (z.2 - z.1) ^ 2 < 9 && ok ⟨"", ⟨min x.1 x.2, 0, min z.1 z.2⟩, ⟨max x.1 x.2, 0, max z.1 z.2⟩⟩ then
+    let mid (c : Box) := ((c.lo.x + c.hi.x) / 2, (c.lo.z + c.hi.z) / 2)
+    some (crossings o (mid a) (x.1, z.1) + crossings o (x.1, z.1) (x.2, z.2) + crossings o (x.2, z.2) (mid b))
+  else none
+
+/-- Walk from box to box, noting for each the crossings on the way. Two ways to one box with different counts make a loop round `o`. -/
+def ringWalk (o : Rat × Rat) (ok : Box → Bool) : Nat → List (Box × Int) → List (Box × Int) → List Box → Bool
+  | 0, _, _, _ => false
+  | _ + 1, _, [], [] => false
+  | n + 1, done, [], b :: rest => ringWalk o ok n done [(b, 0)] rest
+  | n + 1, done, (a, w) :: todo, rest =>
+    (todo ++ done).any (fun q => match stepTo o ok a q.1 with | some k => decide (w + k ≠ q.2) | none => false) ||
+      let next := rest.filterMap fun b => (stepTo o ok a b).map fun k => (b, w + k)
+      ringWalk o ok n ((a, w) :: done) (todo ++ next) (rest.filter fun b => (stepTo o ok a b).isNone)
+
+def ringRound (c : ChainData) (ok : Box → Bool) (bs : List Box) : Bool :=
+  let us := bs.filter ok
+  decide (us.length ≤ 1500) && ringWalk (c.driven.center.x, c.driven.center.z) ok (2 * us.length + 2) [] [] us
+
+/-- The guard's filled boxes that reach over the chain's width go all the way round it. -/
+def guardRing (R : List RealPart) (c : ChainData) (gs : List Part) : Bool :=
+  ringRound c (offChain c) <| (gs.flatMap (filledParts R)).filterMap fun p =>
+    if p.min.y ≤ c.planeY - c.widthMm / 2 ∧ c.planeY + c.widthMm / 2 ≤ p.max.y then some ⟨p.name, p.min, p.max⟩ else none
+
+/-- T.5.2.2.c: also a cover box that low at each end; or no ends. A guard with ends that low has some cover that low, wherever they are. -/
 def guardEndsParts (R : List RealPart) (d : Design) : Tri :=
   onShield (extentDesign R d) fun c gs =>
     let bs := (guards d).flatMap (coverParts R)
-    Tri.ofBool (reachesLow c gs c.xLo && reachesLow c gs c.xHi && reachesLow c bs c.xLo && reachesLow c bs c.xHi)
+    if reachesLow c gs c.xLo && reachesLow c gs c.xHi && reachesLow c bs c.xLo && reachesLow c bs c.xHi then .yes
+    else if guardRing R c (guards d) then .yes
+    else if bs.any fun b => decide (b.min.z ≤ c.low) then .unknown else .no
 
 /-- The width at `x`, by the boxes over it. -/
 def widthAt (bs : List Part) (x : Rat) : Rat :=
@@ -372,7 +498,7 @@ def specials : List (String × Special) := [
   ("T.1.8.6.a", ⟨bottomParts, "a pass needs a filled box at each firewall's bottom edge that meets a filled box of another panel"⟩),
   ("T.1.8.6.d", ⟨grommetPartsTri, "a line without a grommet passes if it clears every cover box of the panel, and fails only if a point of the panel is inside it"⟩),
   ("T.5.2.2.b", ⟨guardSpanParts, "it fails where no cover box of any guard is over a station along the chain"⟩),
-  ("T.5.2.2.c", ⟨guardEndsParts, "it fails where no cover box reaches that low at an end of the chain"⟩),
+  ("T.5.2.2.c", ⟨guardEndsParts, "it fails where no cover box of any guard reaches that low; a guard whose filled boxes, each less than 3 mm from the next (T.5.2.5), go all the way round the chain has no ends and passes"⟩),
   ("T.5.2.7.b", ⟨guardWidthParts, "it fails where a guard's cover boxes over the chain are narrower than that"⟩)]
 
 /-! ## Deciding a rule on the real parts -/
@@ -600,6 +726,13 @@ def fitFindings (R : List RealPart) : List Finding :=
       (if r.fit == .standIn then "a similar part stands in for it" else "a simplified shape stands in for it") ++
         ": a pass that reads it is not a pass of the bought part" }
 
+def sealFindings (R : List RealPart) : List Finding :=
+  match R.flatMap fun r => r.sealedHoles.map (r, ·) with
+  | [] => [{ subject := "closed holes", verdict := .yes, detail := "none is given" }]
+  | hs => hs.map fun (r, h, good) => { subject := r.name, verdict := if good then .yes else .unknown, detail :=
+      s!"hole from {vecStr h.box.lo} to {vecStr h.box.hi} " ++ if good then s!"closed round {h.filler}: read as solid; its seal needs evidence"
+        else s!"is not shown to be filled by {h.filler}: read as open for a pass" }
+
 /-- Not rules of the book: what `parts.json` says about the parts, reported with every run that reads it. -/
 def partRows (R : List RealPart) (d : Design) : List RuleResult := [
   partRow "PARTS.1" "(not an FSAE rule) Every real part lies inside its layout box, and every tyre and rim inside its wheel's."
@@ -607,7 +740,10 @@ def partRows (R : List RealPart) (d : Design) : List RuleResult := [
   partRow "PARTS.2" "(not an FSAE rule) Every layout box has a real part."
     "every layout box but a jackingPoint has an entry in parts.json, and every entry named as a frame tube, or given as the steering wheel, is where design.json has it" d (coveredFindings R),
   partRow "PARTS.3" "(not an FSAE rule) Every real part is the part that will be on the car."
-    "every entry in parts.json has match exact" d fun _ => fitFindings R]
+    "every entry in parts.json has match exact" d fun _ => fitFindings R,
+  partRow "PARTS.4" "(not an FSAE rule) Every hole given as closed in a firewall or floor has the named part in it."
+    ("the named part's cover boxes go right through the hole, which is at most 10 mm larger than them on each side and at most 100 mm wide; " ++
+      "the grommet or sealant that closes the rest is taken from the entry") d fun _ => sealFindings R]
 
 /-- Add the rows about the parts, and to each rule the parts it reads that are not the exact ones. -/
 def withParts (R : List RealPart) (d : Design) (run : Run) : Run :=

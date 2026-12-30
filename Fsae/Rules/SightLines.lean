@@ -105,7 +105,10 @@ structure Planes where
 
 def thinPanel : Rat := 25
 
-/-- With more thin boxes than this on an axis (panels given in pieces), only `fewPlanes` faces each way are tried, of the largest boxes.
+/-- Panels given in pieces: a segment between them is then likely, and quicker to find than a proof that there is none. -/
+def inPieces (ws : List Box) : Bool := decide (16 < ws.length)
+
+/-- With more thin boxes than this on an axis, or panels given in pieces, only `fewPlanes` faces each way are tried, of the largest boxes.
 Any choice is sound. -/
 def maxThin : Nat := 12
 def fewPlanes : Nat := 3
@@ -115,7 +118,7 @@ def faceArea (k : Coord) (w : Box) : Rat :=
 
 def planesOf (ws : List Box) : List Planes := Coord.all.map fun k =>
   let all := ws.filter fun w => decide (w.hi.on k - w.lo.on k ≤ thinPanel)
-  let few := decide (maxThin < all.length)
+  let few := decide (maxThin < all.length) || inPieces ws
   let thin := if few then all.mergeSort fun a b => decide (faceArea k b ≤ faceArea k a) else all
   let pick (f : Box → Rat) := let cs := (thin.map f).eraseDups; if few then cs.take fewPlanes else cs
   ⟨k, (pick (·.lo.on k)).mergeSort (fun a b => decide (b ≤ a)), (pick (·.hi.on k)).mergeSort (fun a b => decide (a ≤ b))⟩
@@ -211,21 +214,27 @@ def cellHidden (ws : List Box) (ps : List Planes) (n : Nat) (A : Box) (c : Sight
   | .run _ _ _ =>
     if n < halvings ∧ shortRun < (widest c.shell).2 then hidden ws ps 1 A c.shell else hiddenAny ws ps A c.shell
 
-def cover (ws : List Box) (ps : List Planes) : Nat → Box → SightCell → Bool
-  | 0, A, c => cellHidden ws ps 0 A c
-  | n + 1, A, c => middlesBlocked ws A c.shell && (cellHidden ws ps (n + 1) A c ||
-    match planeCut ps c, cutDriver A c with
-    | none, true =>
-      let k := (widest A).1
-      let m := (A.lo.on k + A.hi.on k) / 2
-      cover ws ps n (below A k m) c && cover ws ps n (above A k m) c
-    | cut, _ =>
-      match c.halves (cut.getD (midCut c)) with
-      | some (c1, c2) => cover ws ps n A c1 && cover ws ps n A c2
-      | none => false)
+/-- The tries left of `m` if every piece is shown to be hidden; none if one is not, or the tries run out. -/
+def cover (ws : List Box) (ps : List Planes) : Nat → Nat → Box → SightCell → Option Nat
+  | 0, m, A, c => if cellHidden ws ps 0 A c then some m else none
+  | n + 1, m, A, c =>
+    if m = 0 || !middlesBlocked ws A c.shell then none
+    else if cellHidden ws ps (n + 1) A c then some (m - 1)
+    else match planeCut ps c, cutDriver A c with
+      | none, true =>
+        let k := (widest A).1
+        let v := (A.lo.on k + A.hi.on k) / 2
+        (cover ws ps n (m - 1) (below A k v) c).bind fun m => cover ws ps n m (above A k v) c
+      | cut, _ =>
+        match c.halves (cut.getD (midCut c)) with
+        | some (c1, c2) => (cover ws ps n (m - 1) A c1).bind fun m => cover ws ps n m A c2
+        | none => none
+
+/-- The most pieces to try for one cell. Any number is sound. -/
+def tries : Nat := 200
 
 /-- How often to halve: less with many panel boxes, where each try takes longer. Any number is sound. -/
-def depthFor (ws : List Box) : Nat := if ws.length ≤ 24 then halvings else 5
+def depthFor (ws : List Box) : Nat := if ws.length ≤ 12 then halvings else 5
 
 /-! ## A segment that misses every panel -/
 
@@ -240,27 +249,66 @@ def SightCell.points : SightCell → List Vec3
   | .box b => boxPoints b
   | .run a b _ => runFractions.map (lerp a b)
 
-def sightWitness (ws : List Box) (A : Box) (c : SightCell) : Option (Vec3 × Vec3) :=
-  ((boxPoints A).flatMap fun p => c.points.map fun q => (p, q)).find? fun s => ws.all fun w => missesBox w s.1 s.2
+/-- Only the middle of a box, for a part given in many: their corners lie close together. -/
+def SightCell.somePoints (few : Bool) (c : SightCell) : List Vec3 :=
+  match few, c with
+  | true, .box b => (boxPoints b).getLast?.toList
+  | _, c => c.points
+
+/-- The first segment that misses every box. The box that stopped the last one is tried first. -/
+def firstClear (ws : List Box) : Option Box → List (Vec3 × Vec3) → Option (Vec3 × Vec3)
+  | _, [] => none
+  | last, s :: rest =>
+    if (last.map fun w => !missesBox w s.1 s.2).getD false then firstClear ws last rest
+    else match ws.find? fun w => !missesBox w s.1 s.2 with
+      | some w => firstClear ws (some w) rest
+      | none => some s
 
 def SightCell.ok : SightCell → Bool
   | .box _ => true
   | .run _ _ r => decide (0 ≤ r)
-
-/-- Panels given in pieces: a segment between them is then likely, and quicker to find than a proof that there is none. -/
-def inPieces (ws : List Box) : Bool := decide (16 < ws.length)
 
 /-- The panels that touch the box round the driver box and the cell; no segment between the two meets the others. -/
 def panelsNear (ws : List Box) (A : Box) (c : SightCell) : List Box :=
   let b := c.shell
   ws.filter fun w => Coord.all.all fun k => decide (min (A.lo.on k) (b.lo.on k) ≤ w.hi.on k ∧ w.lo.on k ≤ max (A.hi.on k) (b.hi.on k))
 
-def sightTri (ws : List Box) (A : Box) (c : SightCell) : Tri :=
+/-- A segment, among the points tried, that misses every panel. -/
+def sightWitness (ws : List Box) (few : Bool) (A : Box) (c : SightCell) : Option (Vec3 × Vec3) :=
+  (firstClear (panelsNear ws A c) none ((boxPoints A).flatMap fun p => (c.somePoints few).map fun q => (p, q))).filter fun s =>
+    ws.all fun w => missesBox w s.1 s.2
+
+/-- Every segment between the two is shown to meet a panel, with so many halvings at most. -/
+def hiddenIn (most : Nat) (ws : List Box) (A : Box) (c : SightCell) : Bool :=
   let near := panelsNear ws A c
-  if inPieces near && (sightWitness near A c).isSome && (sightWitness ws A c).isSome then .no
-  else if c.ok && cover near (planesOf (if inPieces ws then near else ws)) (depthFor near) A c then .yes
-  else if (sightWitness ws A c).isSome then .no
-  else .unknown
+  c.ok && (cover near (planesOf (if inPieces ws then near else ws)) (min most (depthFor near)) tries A c).isSome
+
+def shownHidden (ws : List Box) (A : Box) (c : SightCell) : Bool := hiddenIn halvings ws A c
+
+def hullCell (cs : List SightCell) : Box :=
+  let bs := cs.map (·.shell)
+  let b := bs.headD ⟨"", ⟨0, 0, 0⟩, ⟨0, 0, 0⟩⟩
+  bs.foldl (fun h b => ⟨"", ⟨min h.lo.x b.lo.x, min h.lo.y b.lo.y, min h.lo.z b.lo.z⟩, ⟨max h.hi.x b.hi.x, max h.hi.y b.hi.y, max h.hi.z b.hi.z⟩⟩) b
+
+def holdsBox (h b : Box) : Bool := Coord.all.all fun k => decide (h.lo.on k ≤ b.lo.on k ∧ b.hi.on k ≤ h.hi.on k)
+
+/-- The cells are hidden: one box round them all is, or each half of the list. -/
+def allHidden (ws : List Box) (A : Box) : Nat → List SightCell → Bool
+  | 0, cs => cs.all (shownHidden ws A)
+  | n + 1, cs =>
+    if cs.length ≤ 1 then cs.all (shownHidden ws A) else
+    let h := hullCell cs
+    (cs.all (fun c => c.ok && holdsBox h c.shell) && hiddenIn 1 ws A (.box h)) ||
+      (allHidden ws A n (cs.take (cs.length / 2)) && allHidden ws A n (cs.drop (cs.length / 2)))
+
+def manyCells (cs : List SightCell) : Bool := decide (8 < cs.length)
+
+/-- No segment from any of the boxes to any of the parts' cells. Either search may come first: it stops at the first one found or not shown. -/
+def sightTri (ws As : List Box) (qs : List (List SightCell)) : Tri :=
+  let clear := fun (_ : Unit) => qs.any fun cs => As.any fun A => cs.any fun c => (sightWitness ws (manyCells cs) A c).isSome
+  let hid := fun (_ : Unit) => qs.all fun cs => As.all fun A => allHidden ws A 12 cs
+  if inPieces ws then (if clear () then .no else if hid () then .yes else .unknown)
+  else if hid () then .yes else if clear () then .no else .unknown
 
 /-! ## The driver, the parts and the entry -/
 
@@ -305,25 +353,25 @@ def sightParts (d : Design) : List (String × List SightCell) :=
   ((d.parts.filter (sightRole d)).map fun p => (p.name, [.box (pedalBoxOf p)])) ++
   ((linesOf d firewallSystems).map fun l => (s!"line {l.id}", l.runs.map fun s => .run s.1 s.2 l.r))
 
+/-- The parts named, each with all its boxes: a real part may be given in many. -/
+def sightGroups (d : Design) : List (String × List SightCell) :=
+  ((sightParts d).map (·.1)).eraseDups.map fun n => (n, ((sightParts d).filter (·.1 == n)).flatMap (·.2))
+
 def sightPanels (d : Design) : List Box := (partsWith d .firewall ++ partsWith d .floorCloseout).map pedalBoxOf
 
-/-- `Tri.all`, but it stops at the first no. -/
-def allStop (l : List α) (f : α → Tri) : Tri :=
-  match l with
-  | [] => .yes
-  | x :: xs => match f x with
-    | .no => .no
-    | .yes => allStop xs f
-    | .unknown => match allStop xs f with
-      | .no => .no
-      | _ => .unknown
+def sightRow (ws : List Box) (n : String) (A : Box) (cs : List SightCell) : Finding :=
+  match cs.findSome? (sightWitness ws (manyCells cs) A) with
+  | some s => { subject := s!"{n} from {A.name}", verdict := .no,
+                detail := s!"visible: the segment from {vecStr s.1} to {vecStr s.2} meets no firewall or floor closeout" }
+  | none => { subject := s!"{n} from {A.name}", verdict := .unknown, detail := "not shown to be hidden; no visible segment among the points tried" }
 
-def seenTri (d : Design) (A : Box) (cs : List SightCell) : Tri := allStop cs (sightTri (sightPanels d) A)
-
-def sightDetail (ws : List Box) (A : Box) (cs : List SightCell) (v : Tri) : String :=
-  match (if v == .no then cs.findSome? (sightWitness ws A) else none) with
-  | some s => s!"visible: the segment from {vecStr s.1} to {vecStr s.2} meets no firewall or floor closeout"
-  | none => "not shown to be hidden; no visible segment among the points tried"
+/-- The driver boxes a part is not hidden from. With many panel boxes, it is listed from where it is seen or, if from nowhere, once. -/
+def sightRows (ws As : List Box) (n : String) (cs : List SightCell) : List Finding :=
+  let seen := if inPieces ws then (As.map fun A => sightRow ws n A cs).filter (·.verdict == .no) else []
+  let rows := if !seen.isEmpty then seen
+    else if inPieces ws then ((As.find? fun A => !allHidden ws A 12 cs).map fun A => sightRow ws n A cs).toList
+    else (As.filter fun A => !allHidden ws A 12 cs).map fun A => sightRow ws n A cs
+  if rows.isEmpty then [{ subject := n, verdict := .yes, detail := "hidden from the whole driver region" }] else rows
 
 def L_T_1_8_2 : CheckEntry where
   id := "T.1.8.2"
@@ -337,24 +385,14 @@ def L_T_1_8_2 : CheckEntry where
     | none => .unknown
     | some t =>
       if (partsWith d .firewall).isEmpty || (sightParts d).isEmpty then .unknown
-      else allStop (sightParts d) fun q => allStop (driverBoxes d t) fun A => seenTri d A q.2
+      else sightTri (sightPanels d) (driverBoxes d t) ((sightGroups d).map (·.2))
   explain d := match d.driverTemplate with
     | none => [{ subject := "driver", verdict := .unknown, detail := "no driver95 template in the layout" }]
     | some t =>
       if (partsWith d .firewall).isEmpty then [{ subject := "firewall", verdict := .unknown, detail := "no part is tagged firewall" }]
       else if (sightParts d).isEmpty then [{ subject := "parts", verdict := .unknown, detail := "no part named in T.1.8.1.a is drawn" }]
       else
-        let ws := sightPanels d
-        (sightParts d).flatMap fun q =>
-          -- With many panel boxes, a part that is plainly visible is listed only from where it is seen.
-          let seen := if inPieces ws then
-              (driverBoxes d t).filter fun A => q.2.any fun c => c.points.any fun p => (panelsNear ws A c).all fun w => missesBox w A.mid p
-            else []
-          let rows := (if seen.isEmpty then driverBoxes d t else seen).filterMap fun A =>
-            match (if seen.isEmpty then seenTri d A q.2 else .no : Tri) with
-            | .yes => none
-            | v => some { subject := s!"{q.1} from {A.name}", verdict := v, detail := sightDetail ws A q.2 v }
-          if rows.isEmpty then [{ subject := q.1, verdict := .yes, detail := "hidden from the whole driver region" }] else rows
+        (sightGroups d).flatMap fun q => sightRows (sightPanels d) (driverBoxes d t) q.1 q.2
 
 def sightChecks : List CheckEntry := [L_T_1_8_2]
 

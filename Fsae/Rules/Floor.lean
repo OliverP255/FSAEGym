@@ -49,14 +49,14 @@ def cellMids (vs : List Rat) : List Rat :=
   let s := vs.mergeSort (fun a b => decide (a ≤ b))
   (s.zip s.tail).map fun p => (p.1 + p.2) / 2
 
-/-- A point of `core` (and of `r`) more than 1.5 mm, along x or y, from every box: a hole, not a gap of
+/-- A point of `core` where `ok` holds, more than 1.5 mm, along x or y, from every box: a hole, not a gap of
 at most 3 mm between panels (T.1.7.4). -/
-def holeIn (fs : List Part) (r core : PlanRect) : Option (Rat × Rat) :=
+def holeIn (fs : List Part) (ok : Rat → Rat → Bool) (core : PlanRect) : Option (Rat × Rat) :=
   let g : Rat := 3 / 2
   let xs := cellMids ([core.xlo, core.xhi] ++ fs.flatMap fun f => [f.min.x - g, f.max.x + g])
   let ys := cellMids ([core.ylo, core.yhi] ++ fs.flatMap fun f => [f.min.y - g, f.max.y + g])
   (xs.eraseDups.flatMap fun x => ys.eraseDups.map (x, ·)).find? fun p =>
-    inPlanRect r p.1 p.2 && inPlanRect core p.1 p.2 && fs.all fun f => !underGrown g f p.1 p.2
+    ok p.1 p.2 && inPlanRect core p.1 p.2 && fs.all fun f => !underGrown g f p.1 p.2
 
 /-! ## T.1.7.2 extent -/
 
@@ -92,19 +92,58 @@ def closers (d : Design) (seat : Part) : List Part := (partsWith d .firewall).fi
 def lowFloors (d : Design) (seat pedals : Part) : List Part :=
   (floors d).filter fun f => decide (f.max.z ≤ seat.min.z) && decide (f.max.z ≤ pedals.min.z)
 
-/-- What the floor covers for a pass: the firewall's rear face to the plate's rear face, over the
-chassis's width there. -/
-def floorArea (d : Design) (plate w : Part) : PlanRect :=
-  let e := sideEdges d w.min.x plate.min.x
-  ⟨w.min.x, plate.min.x, leastOf e, greatestOf e⟩
+/-- The y of the segment from `a` to `b` where it is at `x`. -/
+def segY (a b : Vec3) (x : Rat) : Rat := a.y + (b.y - a.y) * ((x - a.x) / (b.x - a.x))
+
+/-- The x of the segment's centreline nearest to `x`. -/
+def nearX (a b : Vec3) (x : Rat) : Rat := max (min a.x b.x) (min (max a.x b.x) x)
+
+/-- The tubes' side edges over `[lo, hi]`: of each segment only the stretch in that range, half a tube diameter to either side, and as far
+past its ends along the car. -/
+def edgesOver (d : Design) (lo hi : Rat) : List Rat :=
+  d.members.flatMap fun m => m.segments.flatMap fun s =>
+    let a := d.pos s.start
+    let b := d.pos s.stop
+    if decide (0 ≤ m.profile.od) && decide (min a.x b.x - m.profile.od / 2 ≤ hi) && decide (lo ≤ max a.x b.x + m.profile.od / 2) then
+      (if a.x = b.x then [a.y, b.y] else [segY a b (nearX a b lo), segY a b (nearX a b hi)]).flatMap fun y =>
+        [y - m.profile.od / 2, y + m.profile.od / 2]
+    else []
+
+/-- The gap allowed at the frame's side edge (mm): that of T.1.7.4 between panels. -/
+def edgeGap : Rat := 3
+
+/-- The holes T.5.5.4 asks for: at most four (two sets) `drainHole` points of at most 50 mm, level with a floor panel. Each is a square
+round the hole. -/
+def drainBoxes (d : Design) : List Part :=
+  (((d.points.filter fun p => p.role == .drainHole).filterMap fun p => p.diameterMm.bind fun D =>
+    if 0 < D ∧ D ≤ 50 then
+      some ({ name := p.name, role := .floorCloseout, min := ⟨p.at_.x - D / 2, p.at_.y - D / 2, p.at_.z⟩,
+              max := ⟨p.at_.x + D / 2, p.at_.y + D / 2, p.at_.z⟩ } : Part)
+    else none).take 4).filter fun h => (floors d).any fun f => decide (f.min.z - 1 ≤ h.min.z ∧ h.min.z ≤ f.max.z + 1)
+
+def stripOk (d : Design) (fs : List Part) (lo hi : Rat) : Bool :=
+  let e := edgesOver d lo hi
+  planCover (fs.filter fun f => decide (f.min.x ≤ hi ∧ lo ≤ f.max.x)) ⟨lo, hi, leastOf e + edgeGap, greatestOf e - edgeGap⟩
+
+/-- Covered from `lo` to `hi`, in strips of 5 mm, each over the greatest width of the frame in it. -/
+def stripsOk (d : Design) (fs : List Part) (hi : Rat) : Nat → Rat → Bool
+  | 0, lo => decide (hi < lo)
+  | n + 1, lo => decide (hi < lo) || (stripOk d fs lo (min hi (lo + 5)) && stripsOk d fs hi n (lo + 5))
+
+def floorCovers (d : Design) (fs : List Part) (lo hi : Rat) : Bool := stripsOk d fs hi (((hi - lo) / 5).ceil.toNat + 1) lo
+
+/-- `(x, y)` is where the floor must be: `x` from `lo` to `hi`, `y` between the frame's side edges there. -/
+def inFloor (d : Design) (lo hi x y : Rat) : Bool :=
+  let e := edgesOver d x x
+  !e.isEmpty && decide (lo ≤ x ∧ x ≤ hi ∧ leastOf e + edgeGap ≤ y ∧ y ≤ greatestOf e - edgeGap)
 
 /-- Where a hole is a fail: the firewall's front face to the front of the pedals, over the pedals' width. -/
 def floorCore (pedals w : Part) : PlanRect := ⟨w.max.x, pedals.max.x, pedals.min.y, pedals.max.y⟩
 
 def extentTri (d : Design) (seat pedals plate w : Part) : Tri :=
   if (sideEdges d w.min.x plate.min.x).isEmpty then .unknown
-  else if planCover (lowFloors d seat pedals) (floorArea d plate w) then .yes
-  else if (holeIn (floors d) (floorArea d plate w) (floorCore pedals w)).isSome then .no
+  else if floorCovers d (lowFloors d seat pedals ++ drainBoxes d) w.min.x plate.min.x then .yes
+  else if (holeIn (floors d ++ drainBoxes d) (inFloor d w.min.x plate.min.x) (floorCore pedals w)).isSome then .no
   else .unknown
 
 def floorExtentTri (d : Design) : Tri :=
@@ -117,8 +156,9 @@ def floorExtentTri (d : Design) : Tri :=
 def T_1_7_2 : CheckEntry where
   id := "T.1.7.2"
   statement := "in plan, the union of the floorCloseout boxes that lie below the seat and the pedal box covers the " ++
-    "rectangle from the rear face of a firewall to the rear face of the Anti Intrusion Plate (the whole footwell is " ++
-    "the foot area), over the full width of the chassis tubes there; the firewall is behind the seat, at least as wide " ++
+    "area from the rear face of a firewall to the rear face of the Anti Intrusion Plate (the whole footwell is " ++
+    "the foot area), at each x between the outermost sides of the chassis tubes there less 3 mm (T.1.7.4), except up to " ++
+    "four declared drain holes of at most 50 mm (T.5.5.4); the firewall is behind the seat, at least as wide " ++
     "as it, and its bottom edge is on a floor box. A hole between that firewall and the front of the pedal box, " ++
     "within the pedal box's width, fails; anything between the two readings, or no such firewall, is undetermined"
   decide := floorExtentTri
@@ -130,10 +170,9 @@ def T_1_7_2 : CheckEntry where
         [{ subject := "firewall", verdict := .unknown,
            detail := "no firewall behind the seat, as wide as the seat, has its bottom edge on a floor box" }]
       else (closers d seat).map fun w =>
-        let r := floorArea d plate w
-        let area := s!"x [{fmt3 r.xlo}, {fmt3 r.xhi}], y [{fmt3 r.ylo}, {fmt3 r.yhi}]"
+        let area := s!"x [{fmt3 w.min.x}, {fmt3 plate.min.x}], between the frame's sides at each x"
         { subject := s!"floor to {w.name}", verdict := extentTri d seat pedals plate w,
-          detail := match extentTri d seat pedals plate w, holeIn (floors d) r (floorCore pedals w) with
+          detail := match extentTri d seat pedals plate w, holeIn (floors d ++ drainBoxes d) (inFloor d w.min.x plate.min.x) (floorCore pedals w) with
             | .yes, _ => s!"covers {area}"
             | .no, some p => s!"hole at x {fmt3 p.1}, y {fmt3 p.2} (to cover: {area})"
             | _, _ => s!"not shown to cover {area}" }

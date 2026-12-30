@@ -69,14 +69,13 @@ theorem planCover_sound : ∀ (fs : List Part) (r : PlanRect), planCover fs r = 
           by push_cast; exact max_le c y2.le, e⟩
     exact ⟨f, List.mem_cons_self, ⟨x1', x2'⟩, not_lt.mp y1, not_lt.mp y2⟩
 
-/-- A point `holeIn` returns is in the rectangle and under none of the boxes. -/
-theorem holeIn_spec {fs : List Part} {r core : PlanRect} {p : ℚ × ℚ} (h : holeIn fs r core = some p) :
-    InRectR r p.1 p.2 ∧ ∀ f ∈ fs, ¬UnderPlan f p.1 p.2 := by
+/-- A point `holeIn` returns is one where `ok` holds, and is under none of the boxes. -/
+theorem holeIn_spec {fs : List Part} {ok : ℚ → ℚ → Bool} {core : PlanRect} {p : ℚ × ℚ} (h : holeIn fs ok core = some p) :
+    ok p.1 p.2 = true ∧ ∀ f ∈ fs, ¬UnderPlan f p.1 p.2 := by
   have hp := List.find?_some h
   simp only [Bool.and_eq_true, List.all_eq_true, Bool.not_eq_true'] at hp
   obtain ⟨⟨hr, _⟩, hf⟩ := hp
-  simp only [inPlanRect, Bool.and_eq_true, decide_eq_true_eq] at hr
-  refine ⟨⟨⟨by exact_mod_cast hr.1.1.1, by exact_mod_cast hr.1.1.2⟩, by exact_mod_cast hr.1.2, by exact_mod_cast hr.2⟩, ?_⟩
+  refine ⟨hr, ?_⟩
   rintro f hm ⟨⟨a, b⟩, c, e⟩
   have a' : f.min.x ≤ p.1 := by exact_mod_cast a
   have b' : p.1 ≤ f.max.x := by exact_mod_cast b
@@ -91,10 +90,239 @@ theorem holeIn_spec {fs : List Part} {r core : PlanRect} {p : ℚ × ℚ} (h : h
 
 /-! ## T.1.7.2 -/
 
-/-- The floor runs from the firewall `w` to the plate, over the chassis's width, below the seat and pedals. -/
+/-- The x on the segment nearest to `x`. -/
+noncomputable def nearXR (a b : Vec3) (x : ℝ) : ℝ := max (min (a.x : ℝ) b.x) (min (max (a.x : ℝ) b.x) x)
+
+/-- `e` is the y of a side of a chassis tube at `x`: its centreline at the nearest x it reaches, which is at most half its diameter away,
+and half its diameter to either side. -/
+def EdgeAt (d : Design) (x e : ℝ) : Prop :=
+  ∃ m ∈ d.members, ∃ s ∈ m.segments, |x - nearXR (d.pos s.start) (d.pos s.stop) x| ≤ (m.profile.od : ℝ) / 2 ∧ ∃ t : ℝ, (0 ≤ t ∧ t ≤ 1) ∧
+    nearXR (d.pos s.start) (d.pos s.stop) x = (d.pos s.start).x + t * ((d.pos s.stop).x - (d.pos s.start).x) ∧
+    (e = (d.pos s.start).y + t * ((d.pos s.stop).y - (d.pos s.start).y) - m.profile.od / 2 ∨
+     e = (d.pos s.start).y + t * ((d.pos s.stop).y - (d.pos s.start).y) + m.profile.od / 2)
+
+/-- `(x, y)` is where the floor must be: `x` from `lo` to `hi`, and `y` between two tubes' sides at `x`, 3 mm in from each. -/
+def FloorAt (d : Design) (lo hi : ℚ) (x y : ℝ) : Prop :=
+  ((lo : ℝ) ≤ x ∧ x ≤ hi) ∧ ∃ a b, EdgeAt d x a ∧ EdgeAt d x b ∧ a + edgeGap ≤ y ∧ y ≤ b - edgeGap
+
+theorem floorMin_le (l : List ℚ) (a : ℚ) : l.foldl min a ≤ a ∧ ∀ x ∈ l, l.foldl min a ≤ x := by
+  induction l generalizing a with
+  | nil => exact ⟨le_refl _, fun _ h => absurd h List.not_mem_nil⟩
+  | cons b l ih =>
+    obtain ⟨h1, h2⟩ := ih (min a b)
+    refine ⟨h1.trans (min_le_left _ _), fun x hx => ?_⟩
+    rcases List.mem_cons.mp hx with rfl | hx
+    · exact h1.trans (min_le_right _ _)
+    · exact h2 x hx
+
+theorem le_floorMax (l : List ℚ) (a : ℚ) : a ≤ l.foldl max a ∧ ∀ x ∈ l, x ≤ l.foldl max a := by
+  induction l generalizing a with
+  | nil => exact ⟨le_refl _, fun _ h => absurd h List.not_mem_nil⟩
+  | cons b l ih =>
+    obtain ⟨h1, h2⟩ := ih (max a b)
+    refine ⟨(le_max_left _ _).trans h1, fun x hx => ?_⟩
+    rcases List.mem_cons.mp hx with rfl | hx
+    · exact (le_max_right _ _).trans h1
+    · exact h2 x hx
+
+theorem floorPick (f : ℚ → ℚ → ℚ) (hf : ∀ a b, f a b = a ∨ f a b = b) (l : List ℚ) (a : ℚ) : l.foldl f a = a ∨ l.foldl f a ∈ l := by
+  induction l generalizing a with
+  | nil => exact .inl rfl
+  | cons b l ih =>
+    rcases ih (f a b) with h | h
+    · rcases hf a b with e | e
+      · exact .inl (by rw [List.foldl_cons, h, e])
+      · exact .inr (by rw [List.foldl_cons, h, e]; exact List.mem_cons_self)
+    · exact .inr (List.mem_cons_of_mem _ h)
+
+theorem floorPick_mem (f : ℚ → ℚ → ℚ) (hf : ∀ a b, f a b = a ∨ f a b = b) {l : List ℚ} (hl : l ≠ []) : l.foldl f (l.headD 0) ∈ l := by
+  rcases floorPick f hf l (l.headD 0) with h | h
+  · rw [h]
+    cases l with
+    | nil => exact absurd rfl hl
+    | cons a l => exact List.mem_cons_self
+  · exact h
+
+theorem nearX_cast (a b : Vec3) (x : ℚ) : ((nearX a b x : ℚ) : ℝ) = nearXR a b x := by unfold nearX nearXR; push_cast; rfl
+
+theorem nearXR_mono (a b : Vec3) {x y : ℝ} (h : x ≤ y) : nearXR a b x ≤ nearXR a b y := max_le_max le_rfl (min_le_min le_rfl h)
+
+theorem nearXR_mem (a b : Vec3) (x : ℝ) : min (a.x : ℝ) b.x ≤ nearXR a b x ∧ nearXR a b x ≤ max (a.x : ℝ) b.x :=
+  ⟨le_max_left _ _, max_le (min_le_max) (min_le_left _ _)⟩
+
+/-- Every tube side at a point of `[lo, hi]` lies between two of the listed ones. -/
+theorem edgesOver_span {d : Design} {lo hi : ℚ} {x e : ℝ} (h1 : (lo : ℝ) ≤ x) (h2 : x ≤ hi) (h : EdgeAt d x e) :
+    ∃ p ∈ edgesOver d lo hi, ∃ q ∈ edgesOver d lo hi, (p : ℝ) ≤ e ∧ e ≤ q := by
+  obtain ⟨m, hm, s, hs, hr, t, ⟨t0, t1⟩, hx, he⟩ := h
+  obtain ⟨hr1, hr2⟩ := abs_le.mp hr
+  have c0 : 0 ≤ m.profile.od := by
+    have : (0 : ℝ) ≤ m.profile.od := by linarith
+    exact_mod_cast this
+  obtain ⟨hlo', hhi'⟩ := nearXR_mem (d.pos s.start) (d.pos s.stop) x
+  have hL' := nearXR_mono (d.pos s.start) (d.pos s.stop) h1
+  have hH' := nearXR_mono (d.pos s.start) (d.pos s.stop) h2
+  have c1 : min (d.pos s.start).x (d.pos s.stop).x - m.profile.od / 2 ≤ hi := by
+    have : ((min (d.pos s.start).x (d.pos s.stop).x - m.profile.od / 2 : ℚ) : ℝ) ≤ hi := by push_cast; linarith
+    exact_mod_cast this
+  have c2 : lo ≤ max (d.pos s.start).x (d.pos s.stop).x + m.profile.od / 2 := by
+    have : (lo : ℝ) ≤ ((max (d.pos s.start).x (d.pos s.stop).x + m.profile.od / 2 : ℚ) : ℝ) := by push_cast; linarith
+    exact_mod_cast this
+  set x' := nearXR (d.pos s.start) (d.pos s.stop) x
+  have key : ∃ u v : ℚ, (∀ w, w = u ∨ w = v → w - m.profile.od / 2 ∈ edgesOver d lo hi ∧ w + m.profile.od / 2 ∈ edgesOver d lo hi) ∧
+      (min u v : ℝ) ≤ (d.pos s.start).y + t * ((d.pos s.stop).y - (d.pos s.start).y) ∧
+      (d.pos s.start).y + t * ((d.pos s.stop).y - (d.pos s.start).y) ≤ (max u v : ℝ) := by
+    by_cases hv : (d.pos s.start).x = (d.pos s.stop).x
+    · refine ⟨(d.pos s.start).y, (d.pos s.stop).y, fun w hw => ?_, ?_, ?_⟩
+      · have : ∀ z, z = w - m.profile.od / 2 ∨ z = w + m.profile.od / 2 → z ∈ edgesOver d lo hi := fun z hz => by
+          refine List.mem_flatMap.mpr ⟨m, hm, List.mem_flatMap.mpr ⟨s, hs, ?_⟩⟩
+          simp only [c0, c1, c2, decide_true, Bool.and_self, if_true, if_pos hv]
+          refine List.mem_flatMap.mpr ⟨w, by simpa using hw, by simpa using hz⟩
+        exact ⟨this _ (.inl rfl), this _ (.inr rfl)⟩
+      · rcases le_total ((d.pos s.start).y : ℝ) (d.pos s.stop).y with c | c
+        · rw [min_eq_left c]; nlinarith
+        · rw [min_eq_right c]; nlinarith
+      · rcases le_total ((d.pos s.start).y : ℝ) (d.pos s.stop).y with c | c
+        · rw [max_eq_right c]; nlinarith
+        · rw [max_eq_left c]; nlinarith
+    · let L := nearX (d.pos s.start) (d.pos s.stop) lo
+      let H := nearX (d.pos s.start) (d.pos s.stop) hi
+      have hL : (L : ℝ) ≤ x' := by simp only [L]; rw [nearX_cast]; exact hL'
+      have hH : x' ≤ (H : ℝ) := by simp only [H]; rw [nearX_cast]; exact hH'
+      have hne : ((d.pos s.stop).x : ℝ) - (d.pos s.start).x ≠ 0 := by
+        intro h0; exact hv (by exact_mod_cast (sub_eq_zero.mp h0).symm)
+      have ht : t = (x' - (d.pos s.start).x) / ((d.pos s.stop).x - (d.pos s.start).x) := by
+        rw [hx]; field_simp; ring
+      let k : ℝ := ((d.pos s.stop).y - (d.pos s.start).y) / ((d.pos s.stop).x - (d.pos s.start).x)
+      have hy : (d.pos s.start).y + t * ((d.pos s.stop).y - (d.pos s.start).y) = (d.pos s.start).y + k * (x' - (d.pos s.start).x) := by
+        rw [ht]; simp only [k]; ring
+      have hc : ∀ c : ℚ, ((segY (d.pos s.start) (d.pos s.stop) c : ℚ) : ℝ) = (d.pos s.start).y + k * (c - (d.pos s.start).x) := by
+        intro c; simp only [segY, k]; push_cast; ring
+      refine ⟨segY (d.pos s.start) (d.pos s.stop) L, segY (d.pos s.start) (d.pos s.stop) H, fun w hw => ?_, ?_, ?_⟩
+      · have : ∀ z, z = w - m.profile.od / 2 ∨ z = w + m.profile.od / 2 → z ∈ edgesOver d lo hi := fun z hz => by
+          refine List.mem_flatMap.mpr ⟨m, hm, List.mem_flatMap.mpr ⟨s, hs, ?_⟩⟩
+          simp only [c0, c1, c2, decide_true, Bool.and_self, if_true, if_neg hv]
+          refine List.mem_flatMap.mpr ⟨w, by simpa using hw, by simpa using hz⟩
+        exact ⟨this _ (.inl rfl), this _ (.inr rfl)⟩
+      · rw [hy, hc, hc]
+        rcases le_total 0 k with c | c
+        · exact (min_le_left _ _).trans (by nlinarith)
+        · exact (min_le_right _ _).trans (by nlinarith)
+      · rw [hy, hc, hc]
+        rcases le_total 0 k with c | c
+        · exact le_trans (by nlinarith) (le_max_right _ _)
+        · exact le_trans (by nlinarith) (le_max_left _ _)
+  obtain ⟨u, v, hw, l1, l2⟩ := key
+  have pick : ∀ g : ℚ, g = - (m.profile.od / 2) ∨ g = m.profile.od / 2 →
+      e = (d.pos s.start).y + t * ((d.pos s.stop).y - (d.pos s.start).y) + g →
+      ∃ p ∈ edgesOver d lo hi, ∃ q ∈ edgesOver d lo hi, (p : ℝ) ≤ e ∧ e ≤ q := by
+    intro g hg heg
+    have mem : ∀ w, w = u ∨ w = v → w + g ∈ edgesOver d lo hi := fun w h => by
+      rcases hg with rfl | rfl
+      · rw [← sub_eq_add_neg]; exact (hw w h).1
+      · exact (hw w h).2
+    refine ⟨min u v + g, mem _ (min_choice u v), max u v + g, mem _ (max_choice u v), ?_, ?_⟩ <;> push_cast <;> linarith
+  rcases he with he | he
+  · exact pick _ (.inl rfl) (by rw [he]; push_cast; ring)
+  · exact pick _ (.inr rfl) (by rw [he]; push_cast; ring)
+
+/-- Every side listed for the single value `x` is a tube's side there. -/
+theorem edgesOver_at {d : Design} {x e : ℚ} (h : e ∈ edgesOver d x x) : EdgeAt d x e := by
+  obtain ⟨m, hm, h⟩ := List.mem_flatMap.mp h
+  obtain ⟨s, hs, h⟩ := List.mem_flatMap.mp h
+  dsimp only at h
+  split at h
+  swap
+  · exact absurd h List.not_mem_nil
+  rename_i c
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at c
+  obtain ⟨⟨c0, c1⟩, c2⟩ := c
+  have c0R : (0 : ℝ) ≤ m.profile.od := by exact_mod_cast c0
+  have c1R : min ((d.pos s.start).x : ℝ) (d.pos s.stop).x - (m.profile.od : ℝ) / 2 ≤ x := by exact_mod_cast c1
+  have c2R : (x : ℝ) ≤ max ((d.pos s.start).x : ℝ) (d.pos s.stop).x + (m.profile.od : ℝ) / 2 := by exact_mod_cast c2
+  have near : |(x : ℝ) - nearXR (d.pos s.start) (d.pos s.stop) x| ≤ (m.profile.od : ℝ) / 2 := by
+    unfold nearXR
+    set A := min ((d.pos s.start).x : ℝ) (d.pos s.stop).x
+    set B := max ((d.pos s.start).x : ℝ) (d.pos s.stop).x
+    have hAB : A ≤ B := min_le_max
+    rw [abs_le]
+    rcases le_total B x with g | g
+    · rw [min_eq_left g, max_eq_right hAB]; constructor <;> linarith
+    · rw [min_eq_right g]
+      rcases le_total A x with g' | g'
+      · rw [max_eq_right g']; constructor <;> linarith
+      · rw [max_eq_left g']; constructor <;> linarith
+  refine ⟨m, hm, s, hs, near, ?_⟩
+  obtain ⟨w, hw, hz⟩ := List.mem_flatMap.mp h
+  have fin : ∀ t : ℝ, 0 ≤ t → t ≤ 1 → nearXR (d.pos s.start) (d.pos s.stop) x = (d.pos s.start).x + t * ((d.pos s.stop).x - (d.pos s.start).x) →
+      (w : ℝ) = (d.pos s.start).y + t * ((d.pos s.stop).y - (d.pos s.start).y) → _ := fun t t0 t1 e1 e2 =>
+    (⟨t, ⟨t0, t1⟩, e1, by
+      rcases List.mem_cons.mp hz with rfl | hz
+      · exact .inl (by push_cast; rw [e2])
+      · rw [List.mem_singleton.mp hz]; exact .inr (by push_cast; rw [e2])⟩ : ∃ t : ℝ, (0 ≤ t ∧ t ≤ 1) ∧
+    nearXR (d.pos s.start) (d.pos s.stop) x = (d.pos s.start).x + t * ((d.pos s.stop).x - (d.pos s.start).x) ∧
+    ((e : ℝ) = (d.pos s.start).y + t * ((d.pos s.stop).y - (d.pos s.start).y) - m.profile.od / 2 ∨
+     (e : ℝ) = (d.pos s.start).y + t * ((d.pos s.stop).y - (d.pos s.start).y) + m.profile.od / 2))
+  by_cases hv : (d.pos s.start).x = (d.pos s.stop).x
+  · rw [if_pos hv] at hw
+    have hx : nearXR (d.pos s.start) (d.pos s.stop) x = (d.pos s.start).x := by
+      unfold nearXR; rw [← hv, min_self, max_self]; exact max_eq_left (min_le_left _ _)
+    have hv' : ((d.pos s.stop).x : ℝ) = (d.pos s.start).x := by exact_mod_cast hv.symm
+    rcases List.mem_cons.mp hw with rfl | hw
+    · exact fin 0 (le_refl _) zero_le_one (by rw [hx]; ring) (by ring)
+    · rw [List.mem_singleton] at hw
+      subst hw
+      exact fin 1 zero_le_one (le_refl _) (by rw [hx, hv']; ring) (by ring)
+  · rw [if_neg hv] at hw
+    have hw : w = segY (d.pos s.start) (d.pos s.stop) (nearX (d.pos s.start) (d.pos s.stop) x) := by simpa using hw
+    have hne : ((d.pos s.stop).x : ℝ) - (d.pos s.start).x ≠ 0 := by
+      intro h0; exact hv (by exact_mod_cast (sub_eq_zero.mp h0).symm)
+    obtain ⟨c1', c2'⟩ := nearXR_mem (d.pos s.start) (d.pos s.stop) x
+    have ht : 0 ≤ (nearXR (d.pos s.start) (d.pos s.stop) x - (d.pos s.start).x) / ((d.pos s.stop).x - (d.pos s.start).x) ∧
+        (nearXR (d.pos s.start) (d.pos s.stop) x - (d.pos s.start).x) / ((d.pos s.stop).x - (d.pos s.start).x) ≤ 1 := by
+      rcases lt_or_gt_of_ne hne with c | c
+      · have c' : ((d.pos s.stop).x : ℝ) ≤ (d.pos s.start).x := by linarith
+        rw [min_eq_right c'] at c1'; rw [max_eq_left c'] at c2'
+        exact ⟨div_nonneg_of_nonpos (by linarith) c.le, by rw [div_le_one_of_neg c]; linarith⟩
+      · have c' : ((d.pos s.start).x : ℝ) ≤ (d.pos s.stop).x := by linarith
+        rw [min_eq_left c'] at c1'; rw [max_eq_right c'] at c2'
+        exact ⟨div_nonneg (by linarith) c.le, by rw [div_le_one c]; linarith⟩
+    exact fin _ ht.1 ht.2 (by field_simp; ring) (by rw [hw]; simp only [segY]; push_cast; rw [nearX_cast]; ring)
+
+theorem inFloor_spec {d : Design} {lo hi x y : ℚ} (h : inFloor d lo hi x y = true) : FloorAt d lo hi x y := by
+  simp only [inFloor, Bool.and_eq_true, Bool.not_eq_true', decide_eq_true_eq] at h
+  obtain ⟨hne, h1, h2, h3, h4⟩ := h
+  have hne : edgesOver d x x ≠ [] := by intro e; rw [e] at hne; exact absurd hne (by decide)
+  have cc := fun {a b : ℚ} (h : a ≤ b) => (by exact_mod_cast h : (a : ℝ) ≤ b)
+  exact ⟨⟨cc h1, cc h2⟩, _, _, edgesOver_at (floorPick_mem min min_choice hne), edgesOver_at (floorPick_mem max max_choice hne),
+    by have := cc h3; push_cast at this; exact this, by have := cc h4; push_cast at this; exact this⟩
+
+theorem stripOk_sound {d : Design} {fs : List Part} {lo hi : ℚ} (h : stripOk d fs lo hi = true) {x y : ℝ} (h1 : (lo : ℝ) ≤ x) (h2 : x ≤ hi)
+    {a b : ℝ} (ha : EdgeAt d x a) (hb : EdgeAt d x b) (h3 : a + edgeGap ≤ y) (h4 : y ≤ b - edgeGap) : ∃ f ∈ fs, UnderPlan f x y := by
+  obtain ⟨p, hp, _, _, hpa, _⟩ := edgesOver_span h1 h2 ha
+  obtain ⟨_, _, q, hq, _, hqb⟩ := edgesOver_span h1 h2 hb
+  have e1 : (leastOf (edgesOver d lo hi) : ℝ) ≤ p := by exact_mod_cast (floorMin_le _ _).2 p hp
+  have e2 : (q : ℝ) ≤ greatestOf (edgesOver d lo hi) := by exact_mod_cast (le_floorMax _ _).2 q hq
+  obtain ⟨f, hf, hu⟩ := planCover_sound _ _ h x y ⟨⟨h1, h2⟩, by push_cast; linarith, by push_cast; linarith⟩
+  exact ⟨f, (List.mem_filter.mp hf).1, hu⟩
+
+theorem stripsOk_sound {d : Design} {fs : List Part} {hi : ℚ} : ∀ (n : ℕ) (lo : ℚ), stripsOk d fs hi n lo = true →
+    ∀ x y : ℝ, FloorAt d lo hi x y → ∃ f ∈ fs, UnderPlan f x y
+  | 0, lo, h, x, y, ⟨⟨h1, h2⟩, _⟩ => by
+    have : (hi : ℝ) < lo := by exact_mod_cast of_decide_eq_true h
+    linarith
+  | n + 1, lo, h, x, y, ⟨⟨h1, h2⟩, a, b, ha, hb, h3, h4⟩ => by
+    rw [stripsOk, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq] at h
+    rcases h with h | ⟨h, hr⟩
+    · have : (hi : ℝ) < lo := by exact_mod_cast h
+      linarith
+    · by_cases c : x ≤ (lo : ℝ) + 5
+      · exact stripOk_sound h h1 (by push_cast; exact le_min h2 c) ha hb h3 h4
+      · exact stripsOk_sound n (lo + 5) hr x y ⟨⟨by push_cast; linarith, h2⟩, a, b, ha, hb, h3, h4⟩
+
+/-- The floor runs from the firewall `w` to the plate, over the chassis's width, below the seat and pedals, but for the drain holes. -/
 def ExtendsP (d : Design) (seat pedals plate w : Part) : Prop :=
   sideEdges d w.min.x plate.min.x ≠ [] ∧
-    ∀ x y : ℝ, InRectR (floorArea d plate w) x y → ∃ f ∈ lowFloors d seat pedals, UnderPlan f x y
+    ∀ x y : ℝ, FloorAt d w.min.x plate.min.x x y → ∃ f ∈ lowFloors d seat pedals ++ drainBoxes d, UnderPlan f x y
 
 theorem extent_decides (d : Design) (seat pedals plate w : Part) :
     Decides (extentTri d seat pedals plate w) (ExtendsP d seat pedals plate w) := by
@@ -104,14 +332,15 @@ theorem extent_decides (d : Design) (seat pedals plate w : Part) :
   · rename_i he
     split
     · rename_i hc
-      exact ⟨fun _ => ⟨by simpa using he, planCover_sound _ _ hc⟩, fun e => nomatch e⟩
+      exact ⟨fun _ => ⟨by simpa using he, stripsOk_sound _ _ hc⟩, fun e => nomatch e⟩
     · split
       · rename_i hh
         obtain ⟨p, hp⟩ := Option.isSome_iff_exists.mp hh
         obtain ⟨hr, hn⟩ := holeIn_spec hp
         refine ⟨(fun e => nomatch e), fun _ ⟨_, hall⟩ => ?_⟩
-        obtain ⟨f, hf, hu⟩ := hall _ _ hr
-        exact hn f (List.mem_filter.mp hf).1 hu
+        obtain ⟨f, hf, hu⟩ := hall _ _ (inFloor_spec hr)
+        refine hn f (List.mem_append.mpr ?_) hu
+        exact (List.mem_append.mp hf).imp (fun h => (List.mem_filter.mp h).1) id
       · exact Decides.unknown _
 
 def T_1_7_2.Spec (d : Design) : Prop :=

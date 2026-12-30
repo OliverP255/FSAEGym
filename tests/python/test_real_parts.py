@@ -11,7 +11,8 @@ import subprocess
 
 import pytest
 
-from test_layout_frame import CHECK as LAYOUT_CHECK, PLATE, frame, layout, panel, rule, with_fluids   # noqa: F401
+from test_layout_frame import (CHAIN, CHECK as LAYOUT_CHECK, PLATE, frame, guard, hole, layout, panel, rule,   # noqa: F401
+                               travel_suspension, with_fluids)
 from test_sight_lines import BIG, PART, bare, box as lbox
 from test_systems import CHECK as SYSTEMS_CHECK, line   # noqa: F401
 
@@ -51,14 +52,14 @@ def go(frame, tmp_path_factory):
                    cwd=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
     d = tmp_path_factory.mktemp("parts")
 
-    def run(lay, parts, systems=False, head=None, with_frame=False):
-        files = {"lay": lay, "frame": frame, "sys": SYSTEMS}
+    def run(lay, parts, systems=False, head=None, with_frame=False, susp=None):
+        files = {"lay": lay, "frame": frame, "sys": SYSTEMS, "susp": susp}
         if parts is not None:
             files["parts"] = {"format": "fsae-car-parts", "formatVersion": 1, "units": "mm", "parts": parts, **(head or {})}
         for k, v in files.items():
             (d / k).write_text(json.dumps(v))
         cmd = [SYSTEMS_CHECK, d / "sys", "--layout", d / "lay"] if systems else [LAYOUT_CHECK, d / "lay"]
-        p = subprocess.run([*cmd, *(["--frame", d / "frame"] if systems or with_frame else []), "--json", *(["--parts", d / "parts"] if parts is not None else [])],
+        p = subprocess.run([*cmd, *(["--frame", d / "frame"] if systems or with_frame else []), "--json", *(["--suspension", d / "susp"] if susp else []), *(["--parts", d / "parts"] if parts is not None else [])],
                            capture_output=True, text=True, timeout=120)
         return p.returncode, (json.loads(p.stdout) if p.stdout.strip() else None), p.stderr
     return run
@@ -83,7 +84,7 @@ def test_blocks_that_fill_their_boxes_change_nothing(go, car, systems):
     assert not any(r["id"].startswith("PARTS") for r in a["rules"])
     for r in a["rules"]:
         assert (r["status"], verdict(a, r["id"])) == (rule(b, r["id"])["status"], verdict(b, r["id"])), r["id"]
-    assert [rule(b, f"PARTS.{i}")["status"] for i in (1, 2, 3)] == ["pass"] * 3
+    assert [rule(b, f"PARTS.{i}")["status"] for i in (1, 2, 3, 4)] == ["pass"] * 4
     assert not any(r.get("parts") for r in b["rules"])
 
 
@@ -385,6 +386,200 @@ def test_a_hole_in_the_floor(go, car):
     P["floor"] = block(*halves(car["boxes"]["floor"], 0, 50))
     holed = verdict(ok(go(car, P, with_frame=True)), "T.1.7.2")
     assert (base, holed) == (["yes"], ["no"])
+
+
+# ---------------------------------------------------------------- holes closed round a line or tube
+
+X0, X1 = BIG["min"][0], BIG["max"][0]
+Y, Z = 0, 300                                                  # the hole's middle
+
+
+def cut(b, lo, hi):
+    """Box `b` with a rectangular hole through it along x, as four pieces."""
+    (x0, y0, z0), (x1, y1, z1) = b["min"], b["max"]
+    return [((x0, y0, z0), (x1, lo[0], z1)), ((x0, hi[0], z0), (x1, y1, z1)),
+            ((x0, lo[0], z0), (x1, hi[0], lo[1])), ((x0, lo[0], hi[1]), (x1, hi[0], z1))]
+
+
+def holed(layout, half=20, pipe=10, x=(X0 - 30, X1 + 30), at=(Y, Z), seal="pipe"):
+    lay = bare(layout, wall=BIG, engine=lbox(*PART, "engine"))
+    P = full(lay)
+    P["wall"] = block(*cut(BIG, (Y - half, Z - half), (Y + half, Z + half)))
+    P["pipe"] = block(([x[0], at[0] - pipe, at[1] - pipe], [x[1], at[0] + pipe, at[1] + pipe]), body=True)
+    if seal:
+        P["wall"]["sealed"] = [{"box": box([X0, Y - half, Z - half], [X1, Y + half, Z + half]), "by": seal}]
+    return lay, P
+
+
+def test_a_closed_hole_is_solid(go, layout):
+    lay, P = holed(layout, seal=None)
+    assert verdict(ok(go(lay, P, True)), "T.1.8.2") == ["no"]
+    lay, P = holed(layout)
+    obj = ok(go(lay, P, True))
+    assert verdict(obj, "T.1.8.2") == ["yes"]
+    assert rule(obj, "PARTS.4")["status"] == "pass"
+    assert "closed round pipe: read as solid; its seal needs evidence" in details(obj, "PARTS.4")["wall"]["detail"]
+    assert verdict(ok(go(lay, P, with_frame=True)), "T.1.8") == ["yes"]
+
+
+@pytest.mark.parametrize("change", [
+    {"at": (Y + 200, Z)},                                      # the pipe is somewhere else
+    {"at": (Y + 1, Z)},                                        # 11 mm free on one side
+    {"half": 20.1},                                            # 10.1 mm free on each side
+    {"half": 50.1, "pipe": 50},                                # too wide a hole
+    {"x": (X0 - 30, X1 - 0.5)}, {"x": (X0 + 0.5, X1 + 30)},    # it stops in the hole
+    {"seal": "engine"}])
+def test_a_hole_the_part_does_not_fill_stays_open(go, layout, change):
+    lay, P = holed(layout, **change)
+    obj = ok(go(lay, P, True))
+    assert verdict(obj, "T.1.8.2") == ["unknown"]
+    assert rule(obj, "PARTS.4")["status"] == "undetermined"
+
+
+@pytest.mark.parametrize("name, change, text", [
+    ("engine", lambda s: None, "only a firewall or floorCloseout box may have it"),
+    ("wall", lambda s: s.update(by="wall"), "must be the name of another entry"),
+    ("wall", lambda s: s.update(by="nobody"), "must be the name of another entry"),
+    ("wall", lambda s: s["box"]["max"].__setitem__(0, X1 + 1), "is not inside the extent"),
+    ("wall", lambda s: s.update(grommet=True), "grommet")])
+def test_rejected_seals(go, layout, name, change, text):
+    lay, P = holed(layout)
+    s = P["wall"].pop("sealed")
+    change(s[0])
+    P[name]["sealed"] = s
+    code, obj, err = go(lay, P)
+    assert code == 3 and text in err
+
+
+# ---------------------------------------------------------------- the floor follows the frame
+
+def width(frame, x0, x1):
+    """The farthest side of any tube over [x0, x1], to one side."""
+    at = {n["id"]: n for n in frame["nodes"]}
+    out = [0]
+    for m in frame["members"]:
+        od = m["section"].get("od") or max(m["section"].get(k, 0) for k in ("width", "height", "side"))
+        for s in m["segments"]:
+            a, b = at[s["from"]], at[s["to"]]
+            lo, hi = max(x0, min(a["x"], b["x"])), min(x1, max(a["x"], b["x"]))
+            if lo > hi:
+                continue
+            for x in (lo, hi):
+                ys = [a["y"], b["y"]] if a["x"] == b["x"] else [a["y"] + (b["y"] - a["y"]) * (x - a["x"]) / (b["x"] - a["x"])]
+                out += [abs(y) + od / 2 for y in ys]
+    return max(out)
+
+
+def shaped(car, frame, less, step=20):
+    b = car["boxes"]["floor"]
+    (x0, _, z0), (x1, _, z1) = b["min"], b["max"]
+    xs = [x0 + (x1 - x0) * i / round((x1 - x0) / step) for i in range(round((x1 - x0) / step) + 1)]
+    out = []
+    for a, c in zip(xs, xs[1:]):
+        w = max(width(frame, a - 5, c + 5) - less, 1)
+        w = min(w, b["max"][1])
+        out.append(((a, -w, z0), (c, w, z1)))
+    return out
+
+
+def test_the_floor_follows_the_frame(go, car, frame):
+    """Cut to the frame's outline it covers what is asked; the outline is narrower than the box."""
+    P = full(car)
+    P["floor"] = block(*shaped(car, frame, 2.9))
+    assert min(b["max"][1] for b in P["floor"]["filled"]) < car["boxes"]["floor"]["max"][1] - 20
+    assert verdict(ok(go(car, P, with_frame=True)), "T.1.7.2") == ["yes"]
+    P["floor"] = block(*shaped(car, frame, 6))
+    assert verdict(ok(go(car, P, with_frame=True)), "T.1.7.2") != ["yes"]
+
+
+def floor_with_holes(car, holes):
+    b = car["boxes"]["floor"]
+    pieces = [(b["min"], b["max"])]
+    for x, y, h in holes:
+        out = []
+        for lo, hi in pieces:
+            if lo[0] <= x - h and x + h <= hi[0] and lo[1] <= y - h and y + h <= hi[1]:
+                out += [(lo, [x - h, hi[1], hi[2]]), ([x + h, lo[1], lo[2]], hi),
+                        ([x - h, lo[1], lo[2]], [x + h, y - h, hi[2]]), ([x - h, y + h, lo[2]], [x + h, hi[1], hi[2]])]
+            else:
+                out.append((lo, hi))
+        pieces = out
+    return block(*pieces)
+
+
+DRAINS = [(500, -100), (500, 100), (900, -100), (900, 100), (1100, 0)]
+
+
+@pytest.mark.parametrize("n, d, cut_, z, v", [
+    (2, 25, 25, 73.8, "yes"), (4, 50, 50, 75, "yes"),
+    (2, 25, 60, 73.8, "no"),                                   # cut wider than the drain hole
+    (2, 60, 60, 73.8, "no"),                                   # too large for a drain hole
+    (2, 25, 25, 90, "no"),                                     # not in the floor
+    (5, 25, 25, 73.8, "no")])                                  # one more than two sets
+def test_drain_holes_in_the_floor(go, car, n, d, cut_, z, v):
+    lay = copy.deepcopy(car)
+    lay["points"] = {k: p for k, p in lay["points"].items() if p.get("role") != "drainHole"}
+    lay["points"].update({f"drain {i}": hole(x, y, z, d) for i, (x, y) in enumerate(DRAINS[:n])})
+    P = full(lay)
+    P["floor"] = floor_with_holes(lay, [(x, y, cut_ / 2) for x, y in DRAINS[:n]])
+    assert verdict(ok(go(lay, P, with_frame=True)), "T.1.7.2") == [v]
+
+
+# ---------------------------------------------------------------- a guard closed round the chain
+
+def ring(z0=95, z1=320, x0=-765, x1=-345, t=3, gap=0.0):
+    """Four sheets round the chain, 60 mm wide; `gap` is between the bottom one and the rear one."""
+    a, b = 870, 930
+    return [((x0, a, z1), (x1, b, z1 + t)), ((x0, a, z0), (x0 + t, b, z1)), ((x1 - t, a, z0), (x1, b, z1)),
+            ((x0 + t + gap, a, z0), (x1 - t, b, z0 + t))]
+
+
+def guarded(go, layout, pieces, z0=95):
+    lay = copy.deepcopy(layout)
+    lo = [min(p[0][k] for p in pieces) for k in range(3)]
+    hi = [max(p[1][k] for p in pieces) for k in range(3)]
+    lay["boxes"]["g"] = guard(lo=lo, hi=hi)
+    P = full(lay)
+    P["g"] = block(*pieces)
+    return verdict(ok(go(lay, P, with_frame=True, susp={**travel_suspension(), "chain": CHAIN})), "T.5.2.2.c")
+
+
+HIGH = 150                                                     # above the sprockets' lowest point, 110
+
+
+@pytest.mark.parametrize("pieces, v", [
+    (ring(), "yes"),
+    (ring(gap=2.9), "yes"),
+    (ring()[:3], "unknown"),                                   # no bottom: its ends are low, but beyond the chain's tips
+    ([((-765, 870, 320), (-345, 930, 323))], "no"),            # a lid
+    (ring(z0=HIGH)[:3], "no"),                                 # its ends are too high
+])
+def test_a_closed_guard_has_no_ends(go, layout, pieces, v):
+    assert guarded(go, layout, pieces) == [v]
+
+
+def tucked(gap=0.0, half=30):
+    """Drawn in under the driven sprocket: at the chain's rear end the sheet is 20 mm above the sprockets' lowest point, 110."""
+    a, b = 870, 930
+    return [((-765, a, 320), (-345, b, 323)), ((-348, a, 95), (-345, b, 320)), ((-765, a, 130), (-762, b, 320)),
+            ((-762, a, 130), (-715, b, 133)), ((-718, 900 - half, 95 + gap), (-715, 900 + half, 130 - gap)),
+            ((-715, a, 95), (-348, b, 98))]
+
+
+def test_a_ring_that_is_drawn_in(go, layout):
+    assert guarded(go, layout, tucked()) == ["yes"]
+    assert guarded(go, layout, tucked(gap=2.9)) == ["yes"]
+    assert guarded(go, layout, tucked(gap=3)) == ["unknown"]                       # T.5.2.5: less than 3 mm
+    assert guarded(go, layout, tucked(half=8)) == ["unknown"]                      # narrower than the chain, 17 mm
+
+
+def test_a_ring_beside_or_across_the_chain_is_no_guard(go, layout):
+    """Closed, but round nothing: a tube beyond the driven sprocket. And one whose bottom sheet runs through the sprocket."""
+    lid = ((-765, 870, 320), (-345, 930, 323))
+    beside = [((-840, 870, 95), (-837, 930, 320)), ((-790, 870, 95), (-787, 930, 320)), ((-840, 870, 95), (-787, 930, 98)),
+              ((-840, 870, 320), (-787, 930, 323))]
+    assert guarded(go, layout, [lid, *beside]) == ["unknown"]
+    assert guarded(go, layout, [*ring(z0=HIGH), ((-600, 870, 95), (-597, 930, 98))]) == ["unknown"]
 
 
 # ---------------------------------------------------------------- parts at a wheel

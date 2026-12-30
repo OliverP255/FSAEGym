@@ -34,15 +34,17 @@ Without `--parts` nothing changes. The checks are in `Fsae/RealParts.lean`, the 
 | `coverToleranceMm` | 0 to 5: how closely the points reach the six faces of the extent |
 | `points` | points on the solid, with the farthest in each of the six directions, and about one for each cover box |
 | `filled` | boxes wholly inside the solid. Needed for a pass of the rules that need material somewhere |
+| `sealed` | only for a `firewall` or `floorCloseout` box: holes closed round a line or tube, see [Closed holes](#closed-holes) |
 | `wheel` | moves with this wheel (no layout box): hub, upright, rotor, caliper |
 | `body` | fixed to the car (no layout box): brackets. With `wheel`, a part with an end on each, such as a half shaft |
 | `tyre` | the tyre itself, or the rim: the wheel, which the rules read from the layout |
 | `role`, `material` | only for a part without a layout box; the layout's words, or `steeringWheel`. Default `other` |
 | `note` | text |
 
-The parser joins cover boxes, and filled boxes, that share a whole face, so a flat panel may be given as a grid of tiles. T.1.8 needs one
-joined box to cover all of what it hides, and T.1.7.2 and T.1.8.2 need the joined boxes to leave no gap. Where a panel has rounded or cut
-corners, give one large filled box and small ones at the edges, rather than an even grid: it shows more and runs faster. At most 5000
+The parser joins cover boxes, and filled boxes, that share a whole face, so a flat panel may be given as a grid of tiles. In a firewall or
+floor panel (up to 200 boxes) it also grows each box as far as the others reach. T.1.8 needs one such box to cover all of what it hides, and
+T.1.7.2 and T.1.8.2 need the boxes to leave no gap. Where a panel has rounded or cut corners, give one large filled box and small ones at
+the edges, rather than an even grid: it shows more and runs faster. At most 5000
 cover boxes, 5000 filled boxes and 5000 points for each part.
 
 A part without a layout box may have these roles: `other`, `nonCrushable`, `exhaust`, `engine`, `coolant`, `fuelSystem`,
@@ -61,6 +63,7 @@ code 3), as is a point outside the extent or the cover, or a filled box outside 
 | `PARTS.1` | the extent is inside the layout box, a tyre's or rim's inside the box round its wheel | fail beyond 0.001 mm: names the part, each side and the distance |
 | `PARTS.2` | every layout box has an entry; every frame tube and steering wheel is where `design.json` has it | undetermined, naming each box without one, whose box the rules go on reading, and each entry not in place, which they read as any other part |
 | `PARTS.3` | every entry has `match` `exact` | undetermined, naming each stand-in and simplified part |
+| `PARTS.4` | every hole in `sealed` has the named part in it | undetermined, naming each that is not shown to |
 
 These are not rules of the book. Each rule that reads boxes also gets a `parts` field (a line in the text report) with the stand-ins, the
 simplified parts and the boxes without an entry among the roles it reads.
@@ -90,7 +93,7 @@ movement, enlarged to hold the solid.
 | T.5.6.2.b | clear, behind the firewall's extent |
 | T.7.5, T.7.6, T.7.7.1, T.7.7.2 | clear, with the head restraint plane at its extent |
 | F.8.5.3.b, F.8.5.6.a, F.8.5.7.a, F.8.5.7.b, F.8.6.3.a, T.1.5.1, T.2.8.5, T.5.2.7.c, T.5.5.4, T.5.6.1, T.5.6.3, T.5.6.4, T.5.6.5, IC.5.4.2.a, IC.5.4.3, IC.5.6.3 | extent |
-| T.1.7.2 | floor solid: a hole in the cover fails; firewall, seat and plate by their extent |
+| T.1.7.2 | floor solid: a hole in the cover fails; firewall, seat and plate by their extent. See [The floor](#the-floor) |
 | T.1.8 | firewall solid, hazards clear; the seat's space; the driver region goes down to the lowest top of any floor box |
 | T.1.8.1.a | floor solid, hazards clear, firewall and seat by their extent |
 | T.1.8.2 | firewall and floor solid, hazards clear; no pass if a floor panel has no filled box |
@@ -100,11 +103,39 @@ movement, enlarged to hold the solid.
 | T.1.8.6.a | by the extent. A pass also needs a filled box at the firewall's bottom edge that meets a filled box of another panel |
 | T.1.8.6.d | a line that clears every cover box needs no grommet; without one it fails only if a point of the panel is inside the line |
 | T.2.8 | by the extent. A pass also needs one filled box that meets every dimension by itself |
-| T.5.2.2.b, T.5.2.2.c, T.5.2.7.b | by the extent, and they fail where the cover boxes over the chain leave a gap, do not reach low enough at an end, or are too narrow |
+| T.5.2.2.b, T.5.2.7.b | by the extent, and they fail where the cover boxes over the chain leave a gap, or are too narrow |
+| T.5.2.2.c | by the extent and the cover boxes, or as a guard closed round the chain; it fails where no cover box reaches that low. See [A closed chain guard](#a-closed-chain-guard) |
 | T.7.2.4 | no edge is excused as shielded by other bodywork |
 
 F.8.6.3.b and T.1.4.4 read only boxes that keep their space. Every other rule reads attributes, points, the frame or the wheels, so
 `--parts` does not change it.
+
+### Closed holes
+
+```json
+"firewall main hoop": {"...": "...", "filled": ["..."],
+  "sealed": [{"box": {"min": [-21, 90, 240], "max": [-20, 114, 264]}, "by": "line coolant top hose"}]}
+```
+
+`box` is the hole, inside the panel's extent, and `by` the entry in `parts.json` that passes through it: a line, a frame tube, a cable. The
+hole is read as solid if the cover boxes of that entry, where they meet it, go right through it along its thinnest direction, and it is at
+most 10 mm larger than them on each side and at most 100 mm wide. The 10 mm are for the grommet or sealant, which is taken from the entry:
+T.1.8.6.a and T.1.8.6.d ("Grommets must be used to seal any pass through") still need their evidence, and a line still needs its `grommets`
+in `systems.json`. A hole that is not shown to be filled stays open for a pass, and is not held to be open for a fail.
+
+### The floor
+
+T.1.7.2 gives no width. The floor is asked for at each x between the outermost sides of the frame's tubes there (at any height), less the
+3 mm that T.1.7.4 allows, so it may be cut to the frame's outline. A cross tube counts over its whole diameter along the car. Where it is checked in strips 5 mm long, each has the width of the widest
+place in it. `drainHole` points of the layout (T.5.5.4) are left out: at most four, of at most 50 mm, within 1 mm of the height of a floor
+panel. Each frees the square round its circle, so the filled boxes must reach that square. This is the reading without `--parts` too.
+
+### A closed chain guard
+
+T.5.2.2.c is about where the shield starts and ends; one closed round the chain does neither. It passes if filled boxes go all the way round
+both sprockets in side view, each reaching over the chain's whole width, clear of the chain, and less than 3 mm from the next (T.5.2.5). It
+needs no entry of its own, but it needs `filled` boxes: cover boxes cannot show it. Otherwise it is undetermined, or a fail if no cover box
+of any guard reaches down to the sprockets' lowest point.
 
 ### Parts at a wheel
 
@@ -137,12 +168,13 @@ itself; a wheel cover does, so give that as a part with `wheel`.
 
 `CarriedRule.sound` and `CarriedRule.refute`: for the 36 checks in `carried`, a pass or a fail with `--parts` holds for every way the parts
 can be between their bounds, given as finitely many boxes (points included). T.1.7.2 has its own two theorems. T.1.8 and T.1.8.2 take the
-driver's region as the reading draws it. For parts at a wheel, `regionTri_yes` and `regionTri_no`.
+driver's region as the reading draws it. For parts at a wheel, `regionTri_yes` and `regionTri_no`. A panel here is the panel with its closed
+holes.
 
 Not proved: that T.2.8.3 carries over from a box to what is inside it (it does, since the envelope is convex), and the extra conditions
-of the ten rules that need more than one bound (F.8.2.1 to T.7.2.4), which are plain computations on the boxes.
+of the ten rules that need more than one bound (F.8.2.1 to T.7.2.4), which are plain computations on the boxes. So are the test that a part fills a hole and the search for a guard closed round the chain.
 
-`joinBoxes_within`: the joined boxes hold exactly the points of the listed ones. `lookReal_eq`: the verdict in the report is the one the
+`joinBoxes_within`, `growBoxes_same`: the joined and the grown boxes hold exactly the points of the listed ones. `lookReal_eq`: the verdict in the report is the one the
 theorems are about.
 
 Trusted, from the script that writes `parts.json`: the solid is inside its extent and its cover, the filled boxes are inside the solid, the

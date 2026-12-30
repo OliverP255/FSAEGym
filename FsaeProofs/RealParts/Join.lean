@@ -1,4 +1,5 @@
 import FsaeProofs.RealParts.Basic
+import FsaeProofs.Rules.SightLines
 
 /-!
 # Joined boxes fill the same space
@@ -97,5 +98,58 @@ theorem joinBoxes_within (bs : List Box) (v : Vec3) : InBoxes (joinBoxes bs) v �
       · exact joinAll_within _ _ _
       · exact h
   exact key _ _ Iff.rfl
+
+/-! ## Largest boxes -/
+
+theorem fillsBox_sound {bs : List Box} {c : Box} (h : fillsBox bs c = true) (q : Pt) (hq : InBoxP c q) : ∃ b ∈ bs, InBoxP b q := by
+  unfold fillsBox at h
+  rcases minusAll_sound q (bs.filter _) [c] ⟨c, List.mem_singleton.mpr rfl, hq⟩ with ⟨b, hb, hbq⟩ | ⟨b, hb, _⟩
+  · exact ⟨b, (List.mem_filter.mp hb).1, hbq⟩
+  · rw [List.isEmpty_iff.mp h] at hb
+    exact absurd hb List.not_mem_nil
+
+theorem dropCovered_same (q : Pt) (l kept : List Box) : (∃ b ∈ dropCovered kept l, InBoxP b q) ↔ ∃ b ∈ kept ++ l, InBoxP b q := by
+  induction l generalizing kept with
+  | nil => rw [dropCovered, List.append_nil]
+  | cons a l ih =>
+    rw [dropCovered]
+    split
+    · rename_i h
+      rw [ih]
+      constructor
+      · rintro ⟨b, hb, hq⟩
+        exact ⟨b, (List.mem_append.mp hb).elim (List.mem_append_left _) fun h => List.mem_append_right _ (List.mem_cons_of_mem _ h), hq⟩
+      · rintro ⟨b, hb, hq⟩
+        rcases List.mem_append.mp hb with hb | hb
+        · exact ⟨b, List.mem_append_left _ hb, hq⟩
+        · rcases List.mem_cons.mp hb with rfl | hb
+          · exact fillsBox_sound h q hq
+          · exact ⟨b, List.mem_append_right _ hb, hq⟩
+    · rw [ih]
+      constructor
+      · rintro ⟨b, hb, hq⟩
+        refine ⟨b, ?_, hq⟩
+        simp only [List.cons_append, List.mem_cons, List.mem_append] at hb ⊢
+        tauto
+      · rintro ⟨b, hb, hq⟩
+        refine ⟨b, ?_, hq⟩
+        simp only [List.cons_append, List.mem_cons, List.mem_append] at hb ⊢
+        tauto
+
+/-- **The large boxes hold exactly the points of the listed ones.** -/
+theorem growBoxes_same (bs : List Box) (q : Pt) : (∃ b ∈ growBoxes bs, InBoxP b q) ↔ ∃ b ∈ bs, InBoxP b q := by
+  unfold growBoxes
+  split
+  · exact Iff.rfl
+  · dsimp only
+    rw [dropCovered_same]
+    constructor
+    · rintro ⟨b, hb, hq⟩
+      rw [List.nil_append, List.mem_mergeSort] at hb
+      rcases List.mem_append.mp hb with hb | hb
+      · exact fillsBox_sound (List.mem_filter.mp hb).2 q hq
+      · exact ⟨b, hb, hq⟩
+    · rintro ⟨b, hb, hq⟩
+      exact ⟨b, by rw [List.nil_append, List.mem_mergeSort]; exact List.mem_append_right _ hb, hq⟩
 
 end Fsae

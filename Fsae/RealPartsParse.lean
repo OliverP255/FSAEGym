@@ -46,6 +46,12 @@ def listAt (path : String) (kvs : List (String × Json)) (k : String) (f : Strin
     let xs ← arr s!"{path}.{k}" j
     ((List.range xs.length).zip xs).mapM fun (i, x) => f s!"{path}.{k}[{i}]" x
 
+/-- A closed hole: `box`, and `by`, the name of the part in it. -/
+def parseSealed (path : String) (j : Json) : M Sealed := do
+  let kvs ← fields path j
+  expectKeys path kvs ["box", "by"]
+  return { filler := ← field path kvs "by" asString, box := ← field path kvs "box" parseBox }
+
 def optWheel (path : String) (kvs : List (String × Json)) (k : String) : M (Option WheelPosition) := do
   match kvs.lookup k with
   | none => pure none
@@ -55,7 +61,7 @@ def parseRealPart (d : Design) (name : String) (j : Json) : M RealPart := do
   let path := s!"$.parts[{quote name}]"
   let kvs ← fields path j
   expectKeys path kvs ["geometry", "match", "coverToleranceMm", "extent", "cover", "points"]
-    ["wheel", "body", "tyre", "role", "material", "filled", "note"]
+    ["wheel", "body", "tyre", "role", "material", "filled", "sealed", "note"]
   if let some n := kvs.lookup "note" then discard <| asString s!"{path}.note" n
   let wheel ← optWheel path kvs "wheel"
   let tyre ← optWheel path kvs "tyre"
@@ -82,6 +88,12 @@ def parseRealPart (d : Design) (name : String) (j : Json) : M RealPart := do
   let cover := ((← listAt path kvs "cover" parseBox).map (cutTo extent)).filter (·.nonempty)
   let points ← listAt path kvs "points" parseVec
   let filled ← listAt path kvs "filled" parseBox
+  let holes ← listAt path kvs "sealed" parseSealed
+  if !holes.isEmpty && !(d.parts.any fun p => p.name == name && [PartRole.firewall, .floorCloseout].contains p.role) then
+    throw s!"{path}.sealed: only a firewall or floorCloseout box may have it"
+  if let some h := holes.find? (!boxInside onTol ·.box extent) then
+    throw s!"{path}.sealed: the box from {vecStr h.box.lo} to {vecStr h.box.hi} is not inside the extent"
+  if holes.length > 100 then throw s!"{path}.sealed: at most 100 holes"
   if cover.isEmpty then throw s!"{path}.cover: needs at least one box that meets the extent"
   if points.isEmpty then throw s!"{path}.points: needs at least one point"
   if cover.length > 5000 || points.length > 5000 || filled.length > 5000 then throw s!"{path}: at most 5000 boxes and points each"
@@ -96,7 +108,8 @@ def parseRealPart (d : Design) (name : String) (j : Json) : M RealPart := do
   return { name, wheel, body, tyre, steering, role := role.getD .other, material,
            geometry := ← field path kvs "geometry" (asEnum · "geometry" (enumOf geometries) (geometries.map (·.1))),
            fit := ← field path kvs "match" (asEnum · "match" (enumOf fits) (fits.map (·.1))),
-           tol, extent := named extent, cover := joinBoxes (cover.map named), points, filled := joinBoxes (filled.map named) }
+           tol, extent := named extent, cover := joinBoxes (cover.map named), points, filled := joinBoxes (filled.map named),
+           sealedHoles := holes.map fun h => ({ h with box := named h.box }, false) }
 
 def parsePartsJson (d : Design) (j : Json) : M (List RealPart) := do
   let kvs ← fields "$" j
@@ -104,7 +117,12 @@ def parsePartsJson (d : Design) (j : Json) : M (List RealPart) := do
   unless (← field "$" kvs "format" asString) == "fsae-car-parts" do throw "$.format: expected \"fsae-car-parts\""
   unless (← field "$" kvs "formatVersion" (asRat ·)) == 1 do throw "$.formatVersion: this checker reads version 1"
   unless (← field "$" kvs "units" asString) == "mm" do throw "$.units: must be \"mm\""
-  (← fields "$.parts" (← get "$" kvs "parts")).mapM fun (k, pj) => parseRealPart d k pj
+  let R ← (← fields "$.parts" (← get "$" kvs "parts")).mapM fun (k, pj) => parseRealPart d k pj
+  for r in R do
+    if let some h := r.sealedHoles.find? fun h => h.1.filler == r.name || !R.any (·.name == h.1.filler) then
+      throw s!"$.parts[{quote r.name}].sealed: by {quote h.1.filler} must be the name of another entry"
+  return (closeHoles R).map fun r =>
+    if d.parts.any fun p => p.name == r.name && [PartRole.firewall, .floorCloseout].contains p.role then growPanel r else r
 
 /-- Read `parts.json` against the layout it describes. Every problem part is named. -/
 def parsePartsText (d : Design) (text : String) : Except (List String) (List RealPart) := do
