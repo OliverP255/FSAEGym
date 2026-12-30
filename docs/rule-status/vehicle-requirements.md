@@ -4,10 +4,12 @@ This page covers a combustion (IC) car with no wings or other Aerodynamic Device
 
 | Label | Rules | Meaning |
 |---|--:|---|
-| Full | 7 | Every part of the rule is about the design, and a Lean check decides all of it from the design files. It can pass and it can fail. A rule is never Full if any part of it cannot be formalised because it is not about the design, such as conduct at the event or an official's decision. |
-| Partial | 14 | A Lean check decides part of the rule, or only some designs, or can only pass. This includes a rule whose design part is fully decided but whose other parts are not about the design. |
+| Full | 10 | Every part of the rule that is about the design is decided by a Lean check from the design files. It can pass and it can fail. Parts that are not about the design, such as conduct at the event or an official's decision, are exempt: a rule can be Full without a check of them, and a rule that is only about them is Full. |
+| Partial | 13 | A Lean check decides part of the rule, or only some designs, or can only pass. |
 | Declared only | 9 | The check fails if the design file admits a breach. It never passes. |
-| Not formalised | 6 | Nothing is decided. |
+| Not formalised | 4 | Nothing is decided. |
+
+Two Full rules have exempt parts. V.4.3.3 is only about the tyre sets shown at inspection, so it has no check. In V.1.4.3 the penalties and the officials' opinion of damage are exempt; the check covers contact with the track.
 
 What each partial check leaves out is in [rules-not-formalised.md](../rules-not-formalised.md).
 
@@ -21,7 +23,7 @@ What each partial check leaves out is in [rules-not-formalised.md](../rules-not-
 | V.1.3.2 | The smaller track of the vehicle (front or rear) must be no less than 75% of the larger track. | Full |
 | V.1.4.1 | Ground clearance must be sufficient to prevent any portion of the vehicle except the tires from touching the ground during dynamic events | Partial |
 | V.1.4.2 | The distance to the ground below the Lower Side Impact Structure ( F.6.4.5, F.7.5.1 ) at its lowest point must be 90 mm or less and the distance to the ground should be 75 mm or less.<br>a. There must be an opening for measuring the ride height at that point without removing aerodynamic devices | Partial |
-| V.1.4.3 | Intentional or excessive ground contact of any portion of the vehicle other than the tires will forfeit a run or an entire dynamic event<br>The intent is that sliding skirts or other devices that by design, fabrication or as a consequence of moving, contact the track surface are prohibited and any unintended contact with the ground which causes damage, or in the opinion of the Dynamic Event Officials could result in damage to the track, will result in forfeit of a run or an entire dynamic event | Not formalised |
+| V.1.4.3 | Intentional or excessive ground contact of any portion of the vehicle other than the tires will forfeit a run or an entire dynamic event<br>The intent is that sliding skirts or other devices that by design, fabrication or as a consequence of moving, contact the track surface are prohibited and any unintended contact with the ground which causes damage, or in the opinion of the Dynamic Event Officials could result in damage to the track, will result in forfeit of a run or an entire dynamic event | Full |
 
 The opening text of V.1 is not a numbered rule of its own. It asks for an open wheeled, open cockpit car with four wheels; only the wheels are checked.
 
@@ -65,6 +67,6 @@ The opening text of V.1 is not a numbered rule of its own. It asks for an open w
 | V.4.2.2 | Teams using modified lug bolts or custom designs must provide proof that Good Engineering Practices have been followed in their design. | Partial |
 | V.4.2.3 | If used, aluminum wheel nuts must be hard anodized and in pristine condition. | Partial |
 | V.4.3.2 | Wet Tires<br>Any size or type of treaded or grooved tire where:<br>• The tread pattern or grooves were molded in by the tire manufacturer, or were cut by the tire manufacturer or appointed agent. Any grooves that have been cut must have documented proof that this rule was met<br>• There is a minimum tread depth of 2.4 mm | Partial |
-| V.4.3.3 | Tire Set<br>a. All four Dry Tires and Wheels or all four Wet Tires and Wheels do not have to be identical<br>b. Once each tire set has been presented for Technical Inspection, any tire compound or size, or wheel type or size must not be changed | Not formalised |
-| V.4.3.4 | Tire Pressure<br>a. Tire Pressure must be in the range permitted by the manufacturer at all times<br>b. Tire Pressure may be inspected at any time | Partial |
+| V.4.3.3 | Tire Set<br>a. All four Dry Tires and Wheels or all four Wet Tires and Wheels do not have to be identical<br>b. Once each tire set has been presented for Technical Inspection, any tire compound or size, or wheel type or size must not be changed | Full |
+| V.4.3.4 | Tire Pressure<br>a. Tire Pressure must be in the range permitted by the manufacturer at all times<br>b. Tire Pressure may be inspected at any time | Full |
 | V.4.3.5 | Requirements for All Tires<br>a. Teams must not do any hand cutting, grooving or modification of the tires<br>b. Tire warmers are not permitted<br>c. No traction enhancers may be applied to the tires at any time onsite at the competition | Declared only |

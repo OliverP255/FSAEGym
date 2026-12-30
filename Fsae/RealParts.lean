@@ -252,7 +252,7 @@ def liquids : Uses := liquidRoles.map (·, .extent)
 
 /-- Rules whose own check runs on the reshaped design. Roles not named are read as `clear`. -/
 def partReadings : List (String × Uses) := [
-  ("V.1.1.a", []), ("V.1.1.b", []), ("V.1.1.c", []), ("V.1.4.1", []), ("V.3.2.4.a", []),
+  ("V.1.1.a", []), ("V.1.1.b", []), ("V.1.1.c", []), ("V.1.4.1", []), ("V.1.4.3", []), ("V.3.2.4.a", []),
   ("F.8.5.6.a", [(.impactAttenuator, .extent)]),
   ("F.8.5.7.a", [(.impactAttenuator, .extent), (.antiIntrusionPlate, .extent)]), ("F.8.5.7.b", [(.impactAttenuator, .extent)]),
   ("F.8.5.3.b", [(.impactAttenuator, .extent)]),
@@ -277,7 +277,7 @@ def partReadings : List (String × Uses) := [
 /-! ## Parts at a wheel -/
 
 /-- Rules in which a part at a wheel is read against its own wheel by `wheelReading`. -/
-def ownWheelRules : List String := ["V.1.1.a", "V.1.1.c", "V.1.4.1", "V.3.2.4.a"]
+def ownWheelRules : List String := ["V.1.1.a", "V.1.1.c", "V.1.4.1", "V.1.4.3", "V.3.2.4.a"]
 
 /-- "No part of the vehicle": these read the frame tubes too. Every other rule about the frame reads it from `design.json`. -/
 def openWheelRules : List String := ["V.1.1.a", "V.1.1.b", "V.1.1.c"]
@@ -289,6 +289,7 @@ def extrasFor (id : String) (R : List RealPart) : List RealPart :=
     !(r.tube && !openWheelRules.contains id) && !(r.steeringAt && (id == "T.1.1" || id == "T.1.2"))
   if id = "V.1.1.a" || id = "V.1.1.c" then ex.filter (·.wheel.isNone)
   else if id = "V.1.4.1" then ex.filter (·.body)
+  else if id = "V.1.4.3" then ex.filter fun r => r.body && r.wheel.isNone
   else if id = "V.3.2.4.a" then ex.filter fun r => r.wheel != some .FL && r.wheel != some .FR
   else ex
 
@@ -311,16 +312,30 @@ def wheelGroundTri (d : Design) (r : RealPart) : Tri :=
   | some g => Tri.ofBool (decide (g < r.extent.lo.z))
   | none => .unknown
 
+/-- V.1.4.3 for a part at a wheel. The wheel's comes down as its tyre flattens. One with an end on the car too is passed only if it would
+also clear the ground moving with the body, and is failed only where it is. -/
+def wheelContactTri (d : Design) (r : RealPart) : Tri :=
+  match ground? d with
+  | none => .unknown
+  | some g =>
+    if r.extent.lo.z ≤ g then .no else
+    match travelCorners? d, allowance? (groundOf d).tyreFlattenMm, allowance? (groundOf d).flexMm with
+    | some cs, some t, some f =>
+      if g + f < r.extent.lo.z - t ∧ (r.body → obsAbove (withTyre t cs) (g + f) (.box r.name r.extent.lo r.extent.hi)) then .yes
+      else if !r.body ∧ r.extent.lo.z - t ≤ g then .no else .unknown
+    | _, _, _ => .unknown
+
 def wheelTri (id : String) (d : Design) (r : RealPart) (own : WheelPosition) : Tri :=
   if d.wheels.isEmpty then .unknown
   else if id = "V.1.1.a" then regionTri overTyre d r own
   else if id = "V.1.1.c" then regionTri (fun b w => enters b (tyreZone w)) d r own
+  else if id = "V.1.4.3" then wheelContactTri d r
   else wheelGroundTri d r
 
 def wheelFinding (id : String) (d : Design) (r : RealPart) (own : WheelPosition) : Finding :=
   let v := wheelTri id d r own
   { subject := r.name, verdict := v, detail :=
-      if id = "V.1.4.1" then s!"moves with wheel {own.toString}; lowest point z {fmt3 r.extent.lo.z}"
+      if id = "V.1.4.1" || id = "V.1.4.3" then s!"moves with wheel {own.toString}; lowest point z {fmt3 r.extent.lo.z}"
       else s!"at wheel {own.toString}: " ++ match v with
         | .yes => "within the tyre's outer diameter wherever it is between the wheel's planes, and clear of the other tyres"
         | .no => "a point of it is in a tyre's zone, outside its own tyre's outer diameter"

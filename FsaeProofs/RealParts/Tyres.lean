@@ -1,3 +1,4 @@
+import FsaeProofs.Rules.GroundContact
 import FsaeProofs.RealParts.Basic
 import FsaeProofs.Rules.Ground
 import FsaeProofs.Rules.Steering
@@ -41,6 +42,15 @@ theorem V_1_4_1.carry (h : Easier [] d₂ d₁) (H : V_1_4_1.Spec d₁) : V_1_4_
   · intro a b c hf
     exact h.clear (fun _ _ _ => rfl) (fun p _ => useOf_nil _) (H a b c hf)
   · exact H.elim
+
+theorem L_V_1_4_3.carry (h : Easier [] d₂ d₁) (H : L_V_1_4_3.Spec d₁) : L_V_1_4_3.Spec d₂ := by
+  have e1 : ground? d₂ = ground? d₁ := by rw [h.rest]; rfl
+  have e2 : travelCorners? d₂ = travelCorners? d₁ := by rw [h.rest]; rfl
+  have e3 : groundOf d₂ = groundOf d₁ := by rw [h.rest]; rfl
+  obtain ⟨dev, g, hg, rest, cs, t, f, hc, ht, hf, H⟩ := H
+  exact ⟨by rw [e3]; exact dev, g, by rw [e1]; exact hg, h.clear (fun _ _ _ => rfl) (fun p _ => useOf_nil _) rest, cs, t, f,
+    by rw [e2]; exact hc, by rw [e3]; exact ht, by rw [e3]; exact hf,
+    fun a b c k => h.clear (fun _ _ _ => rfl) (fun p _ => useOf_nil _) (H a b c k)⟩
 
 theorem V_3_2_4_a.carry (h : Easier [] d₂ d₁) (H : V_3_2_4_a.Spec d₁) : V_3_2_4_a.Spec d₂ := by
   obtain ⟨h1, h2⟩ := H

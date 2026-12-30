@@ -85,9 +85,10 @@ Every key is optional; a missing one leaves its rule undetermined. Other keys in
 | `harness` | `points`, `specification` (`SFI 16.1`, `SFI 16.5`, `FIA 8853/2016`, `other`), `labelled`, `expiryYear`, `modified`, `lapAdjuster` and `antiSubmarineAdjuster` (`tiltLock`, `other`), `antiSubmarineSets`, `shoulderType` (`separateStraps`, `hType`, `yType`, `other`), `lapPivotsFreely`, `antiSubmarineTube` (a frame member's id), `antiSubmarineBeltCanTouchGround`, `touchesSeatOrStructure`, `seatOpeningsRolled` |
 | `headRestraint` | `foam` (`CONFOR CF45`, `CONFOR CF45M`, `SFI 45.2`, `other`), `nearVertical`, `itemsAttached`, `lateralLoadEccentricityMm`, `struts.members` (frame members' ids; their length and size come from the frame) |
 | `steering` | `actuation` (`mechanical`, `other`), `electricallyOperated`, `rigidLinkage`, `bondedJoints`, `jointsVisible`, `rearWheelSteering`, `wheel`: `quickDisconnect`, `operableWithGloves`, `perimeter` (`nearRound`, `nearOval`, `other`), `concaveSections`, `continuousPerimeter` |
-| `suspension` | `mountingPointsVisible`, `coversRemovable`, `springs[]`, one per axle: `axle` (`front`, `rear`), `springRateNPerMm`, `preloadMm`, `motionRatio` (damper travel per wheel travel), `axleMassWithDriverKg`, `unsprungPerCornerKg`. A `sagMm` is ignored: the check works it out |
+| `suspension` | `mountingPointsVisible`, `coversRemovable`, `springs[]`, one per axle: `axle` (`front`, `rear`), `springRateNPerMm`, `preloadMm`, `motionRatio` (damper travel per wheel travel), `axleMassWithDriverKg`, `unsprungPerCornerKg`, and `rollCentreMinMm` and `rollCentreMaxMm` (the lowest and highest height of the axle's roll centre above the ground over the whole travel). A `sagMm` is ignored: the check works it out |
 | `wheels` | `rimDiameterMm`, `lugsPerWheel`, `lugNutMaterial` (`steel`, `aluminum`, `titanium`, `other`), `customLugBolts` |
-| `tyres` | `wet` (`null` for no wet set, or `{"treadDepthMm": …}`), `dry.modified`, `warmers`, `tractionEnhancers`, `pressureKPa`, `pressureMinKPa`, `pressureMaxKPa` (the maker's range) |
+| `tyres` | `wet` (`null` for no wet set, or `{"treadDepthMm": …}`), `dry.modified`, `warmers`, `tractionEnhancers`, `pressureKPa`, `pressureMinKPa`, `pressureMaxKPa` (the maker's range), `verticalStiffnessNPerMm` and `lateralStiffnessNPerMm` (the lowest of any one tyre, at the pressure and loads of the tilt test) |
+| `groundClearance` | `tyreFlattenMm` (how much further any tyre flattens than at rest, at most, with its wheel at full bump), `flexMm` (how far below its drawn place any part can come by flex, wear or build tolerance), `touchingDevices` (true if a skirt or other device touches the track) |
 | `cockpit` | `accelerator`: `returnsToZero`, `positiveStop`, `jammableMechanismCovered`; `movingPartsShielded.shieldsRemovable` |
 
 ### Intake, fuel, cooling, exhaust, scatter shield, electrical system, firewall
@@ -137,13 +138,36 @@ A line is every point within `odMm`/2 of its centreline. The distance from a str
 
 The check adds up the mass and finds the CG. With the car tilted 60°, the resultant through the CG meets the ground plane √3 times the CG's height towards the downhill side. The car stands while that point is inside the line that joins the two downhill tyres' contact centres. Both directions are tried.
 
-The body also rolls on its springs. At the point of tipping the uphill wheels carry nothing, so the body is turned about the downhill contact line until the uphill side is at full droop (`wheelZStatic` in the layout less `wheelZFullDroop` in `suspension.json`, over the track; the larger of the two axles). The full droop travel counts even if the sag is smaller, because a loose spring gives no support before the stop.
+The car also moves on its springs and tyres. The check does not work out where it comes to rest. It bounds every pose the car can have as its uphill tyres come off the ground, and requires the car to stand in all of them, at every tilt from 0 to 60°:
 
-- **Yes** when the car stands both as a rigid body and with that roll.
-- **Fails** when it rolls over as a rigid body.
-- **Undetermined** between the two, or without the masses or the droop travel.
+| Movement | Bound |
+|---|---|
+| Lean | uphill wheels at full droop, plus those tyres' static squash, over the track; the larger of the two axles |
+| Rise of the downhill side | the links' lift, which is the side force times twice the highest roll centre height over the track, and any load that side loses, over the wheel rate and tyre stiffness; at most the droop travel for the springs |
+| Sink of the downhill side | all of its bump travel, and the whole axle's load on one tyre. It leans the body more, and lowers at least the sprung part of the mass |
+| Shift downhill | the tyres' sideways deflection under the side force, and the lean about a roll centre that is below the ground |
 
-Tyre width would help and is not counted. Tyre deflection and lift from the links' angles are not modelled. A yes is reported as needs evidence, since only weighing settles the masses. `FsaeProofs/Rules/Stability.lean` proves the verdicts for the true rotation and the real √3.
+The full droop travel counts even if the sag is smaller, because a loose spring gives no support before the stop. An anti-roll bar can only reduce the lean.
+
+- **Yes** when the car stands as a rigid body and in every pose within the bounds.
+- **Fails** when it rolls over as a rigid body. No roll, rise or sideways movement of the tyres can then balance it (`no_balance`).
+- **Undetermined** between the two, or without the masses, wheel travel, springs, roll centres or tyre stiffnesses.
+
+Tyre width would help and is not counted. The tilt is taken as slow, so the body does not swing. A yes is reported as needs evidence, since only weighing and tests settle the masses and stiffnesses.
+
+`FsaeProofs/Rules/Stability.lean` proves the verdicts for the true rotation, the real √3 and every tilt: `BoundsOk_sound` shows that the two poses the check tries are worse than all others within the bounds. The bounds in the table are mechanics and are not proved in Lean. `tests/python/tilt_solver.py` tests them: it solves the balance of random sprung cars by numbers, and every yes must stand past 60° and every no must fall before.
+
+### Contact with the track (V.1.4.3)
+
+The check reads the part of the rule that is about the design: nothing but the tyres may touch the track "by design, fabrication or as a consequence of moving". The penalties and the officials' opinion of damage are exempt.
+
+The body moves as a rigid body over the wheels, each wheel anywhere in its travel, with any heave, pitch and roll that allows. Each tyre can flatten by `tyreFlattenMm` more, and any part can come `flexMm` lower.
+
+- **Yes** when no device is declared to touch, and every frame tube, drawn part and drawn point is off the ground at rest and in every such pose, with the flex.
+- **Fails** when a device is declared to touch, or a drawn point is on or below the ground in one of those poses, without the flex. The report gives the point and how far the body is down there.
+- **Undetermined** when only the flex, or the rounding of drawn boxes to a whole mm, brings a part to the ground, or when a value is missing.
+
+A tube is tried at the ends of its straight pieces, so a bend that hangs lower than its ends is never failed there, only left undetermined. `FsaeProofs/Rules/GroundContact.lean` proves both verdicts.
 
 ### Lines of sight (T.1.8.2)
 

@@ -54,8 +54,8 @@ def go(frame, tmp_path_factory):
                    cwd=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
     d = tmp_path_factory.mktemp("parts")
 
-    def run(lay, parts, systems=False, head=None, with_frame=False, susp=None):
-        files = {"lay": lay, "frame": frame, "sys": SYSTEMS, "susp": susp}
+    def run(lay, parts, systems=False, head=None, with_frame=False, susp=None, extra=None):
+        files = {"lay": lay, "frame": frame, "sys": {**SYSTEMS, **(extra or {})}, "susp": susp}
         if parts is not None:
             files["parts"] = {"format": "fsae-car-parts", "formatVersion": 1, "units": "mm", "parts": parts, **(head or {})}
         for k, v in files.items():
@@ -634,6 +634,23 @@ def test_a_wheel_part_on_the_ground(go, car):
     obj = ok(go(car, P, with_frame=True))
     assert details(obj, "V.1.4.1")["hub"]["verdict"] == "no"
     assert rule(obj, "V.1.4.1")["status"] == "fail"
+
+
+def test_wheel_parts_near_the_track(go, car):
+    """V.1.4.3: a wheel part comes down as its tyre flattens (10 mm), not with the body's 25 mm of bump. One fixed to the car too is
+    passed only where it would clear the ground on the body, and failed only where it touches at rest."""
+    r = car["wheels"]["FL"]["radius"]
+    z = {p: w["center"][2] for p, w in car["wheels"].items()}
+    susp = {"format": "fsae-suspension", "formatVersion": 1, "drive": "RWD", "corners": {
+        p: {"wheelZStatic": z[p], "wheelZFullBump": z[p] + 25, "wheelZFullDroop": z[p] - 25} for p in z}}
+    ground = {"groundClearance": {"tyreFlattenMm": 10, "flexMm": 5, "touchingDevices": False}}
+    for body, low, want in ((False, 16, "yes"), (False, 14, "unknown"), (False, 9, "no"), (True, 60, "yes"), (True, 16, "unknown"),
+                            (True, 9, "unknown"), (True, -1, "no")):
+        P = full(car)
+        P["hub"] = hub(car, lo=(-1, -80, low - r), **({"body": True} if body else {}))
+        obj = ok(go(car, P, systems=True, susp=susp, extra=ground))
+        assert details(obj, "V.1.4.3")["hub"]["verdict"] == want, (body, low)
+        assert (rule(obj, "V.1.4.3")["status"] == "fail") == (want == "no"), (body, low)
 
 
 # ---------------------------------------------------------------- links that end inside a front rim (V.3.2.4.a)

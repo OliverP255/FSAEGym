@@ -1,14 +1,18 @@
 """systems-check: tilt test (V.1.3.1, IN.11.2.2), welded plate outline (F.8.2.2.a), tank protection (F.9.2), vision (V.2.2).
 
 The tilt's expected numbers are worked out here with trigonometry on the true rotation; the checker uses rational bounds,
-which are up to 1 mm of CG height stricter.
+which are up to 1 mm of CG height stricter. `tilt_solver.py` finds the tilt at which a sprung car falls by solving its balance, and must
+agree with every yes and every no.
 """
 
 import copy
 import math
+import random
+from concurrent.futures import ProcessPoolExecutor
 
 import pytest
 
+import tilt_solver
 from test_layout_frame import frame, layout, panel, rule, PLATE, with_fluids   # noqa: F401
 from test_systems import check, status                                         # noqa: F401
 
@@ -35,10 +39,19 @@ def middle(lay):
     return (lay["wheels"]["FL"]["center"][0] + lay["wheels"]["RL"]["center"][0]) / 2
 
 
-def susp(lay, droop=30, corners=POS):
+def susp(lay, droop=30, corners=POS, bump=0):
     z = {p: lay["wheels"][p]["center"][2] for p in POS}
     return {"format": "fsae-suspension", "formatVersion": 1, "drive": "RWD", "corners": {
-        p: {"wheelZStatic": z[p], "wheelZFullBump": z[p] + 30, "wheelZFullDroop": z[p] - droop} for p in corners}}
+        p: {"wheelZStatic": z[p], "wheelZFullBump": z[p] + bump, "wheelZFullDroop": z[p] - droop} for p in corners}}
+
+
+def stiffness(kt=1e9, kl=1e9, kw=(1e9, 1e9), rc=((0, 0), (0, 0)), unsprung=10, axle_kg=(150, 150), motion_ratio=1):
+    """Tyres and springs, rigid unless given."""
+    return {"tyres": {"verticalStiffnessNPerMm": kt, "lateralStiffnessNPerMm": kl},
+            "suspension": {"springs": [
+                {"axle": a, "springRateNPerMm": k / motion_ratio ** 2, "preloadMm": 0, "motionRatio": motion_ratio,
+                 "axleMassWithDriverKg": m, "unsprungPerCornerKg": unsprung, "rollCentreMinMm": r[0], "rollCentreMaxMm": r[1]}
+                for a, k, r, m in zip(("front", "rear"), kw, rc, axle_kg)]}}
 
 
 def masses(cg, **kw):
@@ -58,8 +71,9 @@ def margin(half, h, droop, track):
 
 @pytest.fixture(scope="session")
 def tilt(check, frame):
-    def go(lay, cg, droop=30, corners=POS, **kw):
-        code, obj, err = check([], lay, frame, masses(cg, **kw), susp(lay, droop, corners) if corners else None)
+    def go(lay, cg, droop=30, corners=POS, bump=0, stiff=None, **kw):
+        code, obj, err = check([], lay, frame, {**(stiffness() if stiff is None else stiff), **masses(cg, **kw)},
+                               susp(lay, droop, corners, bump) if corners else None)
         assert obj is not None, err
         a, b = (result(obj, r) for r in TILT)
         assert a == b
@@ -116,7 +130,7 @@ def test_the_larger_lean_of_the_two_axles_counts(tilt, layout, check, frame):
         s["corners"][p]["wheelZFullDroop"] -= 20
     x = middle(lay)
     for h, want in ((height_for(600, 50, 1200) - 1, "yes"), (height_for(600, 50, 1200) + 0.5, "unknown")):
-        code, obj, err = check([], lay, frame, masses((x, 0, h)), s)
+        code, obj, err = check([], lay, frame, {**stiffness(), **masses((x, 0, h))}, s)
         assert result(obj, "V.1.3.1")[1] == want, err
 
 
@@ -131,6 +145,113 @@ def test_missing_data(tilt, layout):
         for cg in (low, high):
             assert tilt(lay, cg, **kw)[0] == "unknown", kw
     assert tilt(lay, (x + 5000, 0, 200))[0] == "unknown"      # the CG is not between the axles
+
+
+def test_missing_stiffness(tilt, layout):
+    """Without any one of the values that bound the car's movement there is no yes, and a rigid car that rolls still fails."""
+    lay = car(layout)
+    x = middle(lay)
+    assert tilt(lay, (x, 0, 200))[0] == "yes"
+    for section, key in (("tyres", "verticalStiffnessNPerMm"), ("tyres", "lateralStiffnessNPerMm"),
+                         ("springs", "rollCentreMinMm"), ("springs", "rollCentreMaxMm")):
+        s = stiffness()
+        (s["tyres"] if section == "tyres" else s["suspension"]["springs"][1]).pop(key)
+        assert tilt(lay, (x, 0, 200), stiff=s)[0] == "unknown", key
+        assert tilt(lay, (x, 0, 500), stiff=s)[0] == "no", key
+    s = stiffness()
+    del s["suspension"]["springs"][0]
+    assert tilt(lay, (x, 0, 200), stiff=s)[0] == "unknown"
+
+
+def test_bad_stiffness(check, layout, frame):
+    for s in (stiffness(kt=0), stiffness(kl=-1), stiffness(rc=((50, 40), (0, 0)))):
+        code, obj, err = check([], car(layout), frame, s)
+        assert code == 3 and err
+
+
+W = 300 * 9.81
+
+
+@pytest.mark.parametrize("change, m, h", [
+    # the tyres' sideways give: sin 60° of each axle's half of the weight, over 100 N/mm
+    ({"kl": 100}, 600 - math.sin(math.pi / 3) * W / 2 / 100, 0),
+    # the uphill tyres' static squash: a quarter of the weight over 100 N/mm leans the car; the sink pose is not worse here
+    ({"kt": 100}, None, None),
+])
+def test_tyre_give(tilt, layout, change, m, h):
+    lay = car(layout)
+    x = middle(lay)
+    if m is not None:
+        at = m / R3
+    else:
+        def worst(z):
+            squash = W / 4 / 100
+            return min(margin(600, z, squash, 1200), margin(600, z, squash + W / 2 / 100, 1200) + R3 * (1 - 40 / 300) * W / 2 / 100)
+        lo, hi = 0.0, 1000.0
+        for _ in range(80):
+            mid = (lo + hi) / 2
+            lo, hi = (mid, hi) if worst(mid) > 0 else (lo, mid)
+        at = lo
+    assert tilt(lay, (x, 0, at - 1), droop=0, stiff=stiffness(**change))[0] == "yes"
+    assert tilt(lay, (x, 0, at + 0.1), droop=0, stiff=stiffness(**change))[0] == "unknown"
+
+
+def test_link_lift(tilt, layout):
+    """A roll centre at 60 mm lifts the body by the side force's 2 x 60 / 1200 part over the wheel rate; below the ground it shifts the CG."""
+    lay = car(layout)
+    x = middle(lay)
+    up = math.sin(math.pi / 3) * W / 2 * 0.1 / 50
+    s = stiffness(kw=(50, 50), rc=((0, 60), (0, 60)))
+    lean = 30 / 1200
+    lo = 600 * math.sqrt(1 - lean ** 2) - R3 * (600 * lean + up)          # m - √3 (m s + rise), less h (s + √3 c)
+    at = lo / (lean + R3 * math.sqrt(1 - lean ** 2))
+    assert tilt(lay, (x, 0, at - 1), stiff=s)[0] == "yes"
+    assert tilt(lay, (x, 0, at + 0.2), stiff=s)[0] == "unknown"
+    s = stiffness(rc=((-100, 0), (-100, 0)))
+    at = (600 * math.sqrt(1 - lean ** 2) - R3 * 600 * lean - 100 * lean) / (lean + R3 * math.sqrt(1 - lean ** 2))
+    assert tilt(lay, (x, 0, at - 1), stiff=s)[0] == "yes"
+    assert tilt(lay, (x, 0, at + 0.2), stiff=s)[0] == "unknown"
+
+
+def falls_at(a):
+    """The lesser of the two tilts, left and right, at which this car falls."""
+    front, y, h, axles, kt, kl = a
+    return min(tilt_solver.Car(300, front, s * y, h, axles, kt, kl).tips_at()[0] for s in (1, -1))
+
+
+def test_solver_on_a_rigid_car():
+    """The solver itself: a rigid car falls at arctan(half track / height)."""
+    heights = (250, 300, 346, 400, 500)
+    with ProcessPoolExecutor(5) as pool:
+        falls = list(pool.map(falls_at, [(0.5, 0, h, [(1200, 0.05, 0.05, 300, 0, 10)] * 2, 3000, 20000) for h in heights]))
+    for h, a in zip(heights, falls):
+        assert abs(a - math.degrees(math.atan(600 / h))) < 0.1, h
+
+
+def test_against_the_solver(tilt, layout):
+    """Random sprung cars, most with the CG near the edge: a yes stands past 60°, a no falls before."""
+    rng = random.Random(7)
+    cars, said = [], []
+    for n in range(40):
+        tf, tr = rng.uniform(1100, 1300), rng.uniform(1100, 1300)
+        lay = car(layout, tf, tr)
+        f, r = (lay["wheels"][p]["center"][0] for p in ("FL", "RL"))
+        front, y = rng.uniform(0.4, 0.6), rng.uniform(-15, 15)
+        half = front * tf / 2 + (1 - front) * tr / 2 - abs(y)
+        h = half / R3 - rng.uniform(-6, 75)
+        kt, kl, kw = rng.uniform(80, 250), rng.uniform(60, 200), (rng.uniform(15, 60), rng.uniform(15, 60))
+        rc, droop, bump = (rng.uniform(-30, 80), rng.uniform(-30, 80)), rng.uniform(20, 40), rng.uniform(20, 40)
+        verdict, detail = tilt(lay, (r + front * (f - r), y, h), droop=droop, bump=bump, stiff=stiffness(
+            kt, kl, kw, tuple((q, q) for q in rc), 10, (300 * front, 300 * (1 - front))))
+        said.append((verdict, detail))
+        cars.append((front, y, h, [(t, droop, bump, k, q, 10) for t, k, q in zip((tf, tr), kw, rc)], kt, kl))
+    with ProcessPoolExecutor(6) as pool:
+        falls = list(pool.map(falls_at, cars))
+    for n, ((verdict, detail), at) in enumerate(zip(said, falls)):
+        assert verdict != "yes" or at > 60, (n, at, detail)
+        assert verdict != "no" or at < 60, (n, at, detail)
+    seen = [v for v, _ in said]
+    assert seen.count("yes") >= 5 and seen.count("no") >= 2, seen
 
 
 def test_no_mass_section(status):

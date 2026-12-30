@@ -89,7 +89,7 @@ movement, enlarged to hold the solid.
 
 | Rules | Reading with `--parts` |
 |---|---|
-| V.1.1.a, V.1.1.b, V.1.1.c, V.1.4.1, V.3.2.4.a, T.1.1, T.1.2, T.1.6.3, T.2.8.3, T.2.8.4, T.3.1.9, T.7.4, T.9.2.1, F.8.6.3.c, F.9.1.1.a, F.9.1.1.b, F.9.1.2, F.9.2, IC.1.2, IC.2.2, IC.7.1.1, IC.7.2.3, VE.2.1.2.f, VE.2.1.2.g | clear |
+| V.1.1.a, V.1.1.b, V.1.1.c, V.1.4.1, V.3.2.4.a, T.1.1, T.1.2, T.1.6.3, T.2.8.3, T.2.8.4, T.3.1.9, T.7.4, T.9.2.1, V.1.4.3, F.8.6.3.c, F.9.1.1.a, F.9.1.1.b, F.9.1.2, F.9.2, IC.1.2, IC.2.2, IC.7.1.1, IC.7.2.3, VE.2.1.2.f, VE.2.1.2.g | clear |
 | F.8.6.1, F.8.7.1 | clear, ahead of the plate's extent |
 | T.5.2.2.d | clear, below the chain guard's extent |
 | T.5.6.2.b | clear, behind the firewall's extent |
@@ -150,6 +150,7 @@ The rules give no reading for hubs, uprights, rotors, calipers and half shafts, 
 | V.1.1.b | as for any part: not outboard of the tyre |
 | V.1.2 | reads wheel centres only |
 | V.1.4.1 | its lowest point is above the ground plane; it keeps that height, as it moves with the wheel. With `body` too, also as for any part |
+| V.1.4.3 | comes down only as its tyre flattens, and by the flex. With `body` too, it passes only if it would also clear the ground moving with the body, and fails only where it is on the ground at rest |
 | V.3.2.4.a | at a front wheel it turns with the tyre, so it is left out, unless it is also on the `body`: then see the next section |
 
 ### Links inside a front rim

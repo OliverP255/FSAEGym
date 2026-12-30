@@ -43,12 +43,12 @@ exactly what is proved, what is assumed and what is out of scope.
 
 | | |
 |---|---|
-| rule ids with a proved check | **356**: F 83, T 137, IC 61, IN 1, V 31, VE 43 |
+| rule ids with a proved check | **357**: F 83, T 137, IC 61, IN 1, V 32, VE 43 |
 | rule ids that only ask for evidence | **68**: reported in every run, never passed by the checker |
 | proved checks | **380** (one rule id can have several readings) |
 | `fsae-check`, the tube frame | 198 rule entries from F.3, F.5, F.6 and V.1 |
 | `layout-check`, the whole car | 152 rule entries: layout, cockpit, floor, firewall, aero, bodywork, brakes, steering, fuel, cooling, exhaust, intake, shutdown circuit |
-| `systems-check`, lines, fasteners and brackets; brakes; harness, steering, wheels; intake, fuel, exhaust, electrical; attenuator bond, identification, equipment; lines of sight; tilt test | 252 rule entries |
+| `systems-check`, lines, fasteners and brackets; brakes; harness, steering, wheels; intake, fuel, exhaust, electrical; attenuator bond, identification, equipment; lines of sight; tilt test; contact with the track | 253 rule entries |
 | escape hatches | none: no `sorry`, no custom axioms, no `native_decide` (`tools/check_proofs.sh`) |
 
 Every rule in scope appears in every report with a status, so nothing is silently skipped. [docs/rules-covered.md](docs/rules-covered.md) lists each covered rule with its reading.

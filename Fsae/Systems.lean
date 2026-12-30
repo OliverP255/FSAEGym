@@ -306,6 +306,9 @@ structure AxleSpring where
   motionRatio : Rat
   axleMassKg : Rat
   unsprungPerCornerKg : Rat
+  /-- Lowest and highest height of the roll centre above the ground, over the whole wheel travel. -/
+  rollCentreMinMm : Option Rat := none
+  rollCentreMaxMm : Option Rat := none
   deriving DecidableEq, Repr, Inhabited
 
 inductive Metal where
@@ -332,6 +335,9 @@ structure TyreSpec where
   pressureKPa : Option Rat := none
   pressureMinKPa : Option Rat := none
   pressureMaxKPa : Option Rat := none
+  /-- Lowest stiffness of any one tyre, at the pressure and loads of the tilt test. -/
+  verticalNPerMm : Option Rat := none
+  lateralNPerMm : Option Rat := none
   deriving DecidableEq, Repr, Inhabited
 
 structure CockpitSpec where
@@ -551,6 +557,16 @@ structure MassSpec where
   items : List MassItem := []
   deriving DecidableEq, Repr, Inhabited
 
+/-- How far below its drawn place the car can come over the track (V.1.4.3), beyond the wheel travel. -/
+structure GroundSpec where
+  /-- How much further any tyre flattens than at rest, at most, with its wheel at full bump. -/
+  tyreFlattenMm : Option Rat := none
+  /-- How far below its drawn place any part can come by flex, wear or build tolerance. -/
+  flexMm : Option Rat := none
+  /-- A skirt or other device that touches the track by design or as the car moves. -/
+  touchingDevices : Option Bool := none
+  deriving DecidableEq, Repr, Inhabited
+
 structure Systems where
   lines : List SystemLine := []
   fasteners : List Fastener := []
@@ -571,6 +587,7 @@ structure Systems where
   coversRemovable : Option Bool := none
   wheelSpec : WheelSpec := {}
   tyres : TyreSpec := {}
+  ground : GroundSpec := {}
   cockpit : CockpitSpec := {}
   intake : IntakeSpec := {}
   fuel : FuelSpec := {}

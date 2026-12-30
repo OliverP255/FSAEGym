@@ -83,6 +83,10 @@ def positive (path : String) (kvs : List (String × Json)) (k : String) : M Rat 
   let r ← field path kvs k asRat
   unless 0 < r do throw s!"{path}.{k}: must be positive"
   return r
+def optPositive (path : String) (kvs : List (String × Json)) (k : String) : M (Option Rat) := do
+  let r ← optNum path kvs k
+  if let some x := r then unless 0 < x do throw s!"{path}.{k}: must be positive"
+  return r
 
 def parseFastener (path : String) (j : Json) : M Fastener := do
   let kvs ← fields path j
@@ -248,7 +252,10 @@ def parseSpring (path : String) (j : Json) : M AxleSpring := do
   let r : AxleSpring := {
     front := ← enumField path kvs "axle" axleNames, rateNPerMm := ← positive path kvs "springRateNPerMm",
     preloadMm := ← field path kvs "preloadMm" asRat, motionRatio := ← positive path kvs "motionRatio",
-    axleMassKg := ← positive path kvs "axleMassWithDriverKg", unsprungPerCornerKg := ← positive path kvs "unsprungPerCornerKg" }
+    axleMassKg := ← positive path kvs "axleMassWithDriverKg", unsprungPerCornerKg := ← positive path kvs "unsprungPerCornerKg",
+    rollCentreMinMm := ← optNum path kvs "rollCentreMinMm", rollCentreMaxMm := ← optNum path kvs "rollCentreMaxMm" }
+  if let (some a, some b) := (r.rollCentreMinMm, r.rollCentreMaxMm) then
+    unless a ≤ b do throw s!"{path}.rollCentreMinMm: must be at most rollCentreMaxMm"
   unless 0 ≤ r.preloadMm do throw s!"{path}.preloadMm: must not be negative"
   return r
 
@@ -268,7 +275,17 @@ def parseTyres (kvs : List (String × Json)) : M TyreSpec := do
       pure (some (WetTyres.set (← optNum s!"{p}.wet" w "treadDepthMm")))
   return { wet, modified := ← optBool s!"{p}.dry" dry "modified", warmers := ← optBool p kvs "warmers",
            enhancers := ← optBool p kvs "tractionEnhancers", pressureKPa := ← optNum p kvs "pressureKPa",
-           pressureMinKPa := ← optNum p kvs "pressureMinKPa", pressureMaxKPa := ← optNum p kvs "pressureMaxKPa" }
+           pressureMinKPa := ← optNum p kvs "pressureMinKPa", pressureMaxKPa := ← optNum p kvs "pressureMaxKPa",
+           verticalNPerMm := ← optPositive p kvs "verticalStiffnessNPerMm",
+           lateralNPerMm := ← optPositive p kvs "lateralStiffnessNPerMm" }
+
+def parseGround (kvs : List (String × Json)) : M GroundSpec := do
+  let p := "groundClearance"
+  let r : GroundSpec := { tyreFlattenMm := ← optNum p kvs "tyreFlattenMm", flexMm := ← optNum p kvs "flexMm",
+                          touchingDevices := ← optBool p kvs "touchingDevices" }
+  for (k, x) in [("tyreFlattenMm", r.tyreFlattenMm), ("flexMm", r.flexMm)] do
+    if let some x := x then unless 0 ≤ x do throw s!"{p}.{k}: must not be negative"
+  return r
 
 def parseCockpit (kvs : List (String × Json)) : M CockpitSpec := do
   let p := "cockpit"
@@ -429,7 +446,7 @@ def parseEquipment (kvs : List (String × Json)) : M EquipmentSpec := do
 /-- Sections that are read. Any other section is named in the output, so that none is silently ignored. -/
 def systemsSections : List String := ["lines", "fasteners", "brackets", "links", "brakes", "harness", "headRestraint", "steering", "wheels",
   "tyres", "throttle", "intake", "fuel", "cooling", "exhaust", "chainGuard", "electrical", "firewall", "attenuator", "identification", "pushBar",
-  "extinguishers", "camera", "driverEquipment", "rollBarPadding"]
+  "extinguishers", "camera", "driverEquipment", "rollBarPadding", "groundClearance"]
 /-- Sections of which only some keys are read. -/
 def partSections : List (String × List String) :=
   [("frameDetails", ["boltedPrimaryJoints", "openTubeEndsCapped", "holesAtLeast4mm", "externalItemsOnMainHoopBraces"]),
@@ -469,6 +486,7 @@ def parseSystemsJson (j : Json) : M (Systems × List String) := do
             mountingPointsVisible := ← optBool "suspension" susp "mountingPointsVisible",
             coversRemovable := ← optBool "suspension" susp "coversRemovable",
             wheelSpec := ← parseWheelSpec (← section? kvs "wheels"), tyres := ← parseTyres (← section? kvs "tyres"),
+            ground := ← parseGround (← section? kvs "groundClearance"),
             cockpit := ← parseCockpit (← section? kvs "cockpit"),
             intake := ← parseIntake (← section? kvs "throttle") (← section? kvs "intake"), fuel := ← parseFuel (← section? kvs "fuel"),
             cooling := ← parseCooling (← section? kvs "cooling"), exhaust := ← parseExhaustSpec (← section? kvs "exhaust"),

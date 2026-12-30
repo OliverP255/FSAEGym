@@ -558,6 +558,7 @@ def systemsVerified : List VerifiedRule := [
   ⟨L_VE_3_3_7_b, L_VE_3_3_7_b.Spec, L_VE_3_3_7_b.decides⟩,
   ⟨L_T_1_8_2, L_T_1_8_2.Spec, L_T_1_8_2.decides⟩,
   ⟨L_V_1_3_1, L_V_1_3_1.Spec, L_V_1_3_1.decides⟩,
+  ⟨L_V_1_4_3, L_V_1_4_3.Spec, L_V_1_4_3.decides⟩,
   ⟨L_IN_11_2_2, L_IN_11_2_2.Spec, L_IN_11_2_2.decides⟩,
   ⟨L_F_8_2_2_a, L_F_8_2_2_a.Spec, L_F_8_2_2_a.decides⟩,
   ⟨L_F_9_2, L_F_9_2.Spec, L_F_9_2.decides⟩,

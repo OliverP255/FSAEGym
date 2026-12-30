@@ -128,6 +128,7 @@ def carried : List CarriedRule := [
   { entry := V_1_1_b, Spec := _, decides := V_1_1_b.decides, us := _, reads := rfl, plain := rfl, carry := fun h _ => V_1_1_b.carry h },
   { entry := V_1_1_c, Spec := _, decides := V_1_1_c.decides, us := _, reads := rfl, plain := rfl, carry := fun h _ => V_1_1_c.carry h },
   { entry := V_1_4_1, Spec := _, decides := V_1_4_1.decides, us := _, reads := rfl, plain := rfl, carry := fun h _ => V_1_4_1.carry h },
+  { entry := L_V_1_4_3, Spec := _, decides := L_V_1_4_3.decides, us := _, reads := rfl, plain := rfl, carry := fun h _ => L_V_1_4_3.carry h },
   { entry := V_3_2_4_a, Spec := _, decides := V_3_2_4_a.decides, us := _, reads := rfl, plain := rfl, carry := fun h _ => V_3_2_4_a.carry h },
   { entry := F_8_6_1, Spec := _, decides := F_8_6_1.decides, us := _, reads := rfl, plain := rfl, carry := fun h _ => F_8_6_1.carry h },
   { entry := L_F_8_7_1, Spec := _, decides := L_F_8_7_1.decides, us := _, reads := rfl, plain := rfl, carry := fun h _ => L_F_8_7_1.carry h },
