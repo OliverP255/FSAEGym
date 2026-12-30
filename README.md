@@ -16,6 +16,15 @@ CAD model ──export──► design.json + layout.json ──fsae-check / lay
                                        every verdict backed by a proof in FsaeProofs/
 ```
 
+## Scope
+
+FSAE-Gym is narrowed to an **internal-combustion (IC) car with no wings** or other
+Aerodynamic Devices. Rules that apply only to electric cars or only to Aerodynamic Devices
+are out of scope. Some checks for Aerodynamic Devices are still in the checker and still run.
+[docs/rules-not-formalised.md](docs/rules-not-formalised.md) lists the rules in scope that are
+not fully formalised, and [docs/rule-status/](docs/rule-status/) goes section by section
+(Vehicle Requirements so far).
+
 ## What a verdict means
 
 Each rule is read as a precise statement about the design (a *reading*). For each reading
