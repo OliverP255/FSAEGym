@@ -1,5 +1,6 @@
 import Fsae.Report
 import Fsae.Rules.IdentificationSystems
+import Fsae.Rules.Hollow
 
 /-!
 # Real parts (`--parts`): checking the parts themselves instead of their layout boxes
@@ -33,6 +34,17 @@ structure Sealed where
   filler : String
   box : Box
 
+/-- How a part with an end on the car and an end at a wheel moves (A-LINK-MOTION). -/
+structure Moves where
+  /-- Its pivot on the car, or two points on the axis it swings about. -/
+  body : List Vec3
+  /-- Its end at the wheel. -/
+  wheel : Vec3
+  /-- That end turns with the wheel. -/
+  steers : Bool
+  /-- A tie rod: the pivot moves along y with the rack. -/
+  rack : Bool := false
+
 /-- What the layout calls the part, or what it is fixed to when the layout has no box for it. -/
 structure RealPart where
   name : String
@@ -40,6 +52,9 @@ structure RealPart where
   wheel : Option WheelPosition := none
   /-- Fixed to the car, at one end at least. -/
   body : Bool := false
+  /-- With `wheel`: part of the rim, which turns on the axle. -/
+  rim : Bool := false
+  moves : Option Moves := none
   /-- This is the tyre itself, or the rim: the wheel, as the rules read it from the layout. -/
   tyre : Option WheelPosition := none
   /-- Given as the steering wheel. -/
@@ -261,19 +276,19 @@ def partReadings : List (String × Uses) := [
 /-! ## Parts at a wheel -/
 
 /-- Rules in which a part at a wheel is read against its own wheel by `wheelReading`. -/
-def ownWheelRules : List String := ["V.1.1.a", "V.1.1.c", "V.1.4.1"]
+def ownWheelRules : List String := ["V.1.1.a", "V.1.1.c", "V.1.4.1", "V.3.2.4.a"]
 
 /-- "No part of the vehicle": these read the frame tubes too. Every other rule about the frame reads it from `design.json`. -/
 def openWheelRules : List String := ["V.1.1.a", "V.1.1.b", "V.1.1.c"]
 
 /-- The parts without a box that the rule's own check reads. A part that only moves with a wheel keeps its height above the ground
-(V.1.4.1) and turns with a steered wheel (V.3.2.4.a). -/
+(V.1.4.1) and turns with a steered wheel (V.3.2.4.a); one that also has an end on the car is read by `linkFinding` there. -/
 def extrasFor (id : String) (R : List RealPart) : List RealPart :=
   let ex := (R.filter (·.extra)).filter fun r =>
     !(r.tube && !openWheelRules.contains id) && !(r.steeringAt && (id == "T.1.1" || id == "T.1.2"))
   if id = "V.1.1.a" || id = "V.1.1.c" then ex.filter (·.wheel.isNone)
   else if id = "V.1.4.1" then ex.filter (·.body)
-  else if id = "V.3.2.4.a" then ex.filter fun r => r.body || (r.wheel != some .FL && r.wheel != some .FR)
+  else if id = "V.3.2.4.a" then ex.filter fun r => r.wheel != some .FL && r.wheel != some .FR
   else ex
 
 /-- In side view the whole box is within the tyre's outer diameter. -/
@@ -310,9 +325,76 @@ def wheelFinding (id : String) (d : Design) (r : RealPart) (own : WheelPosition)
         | .no => "a point of it is in a tyre's zone, outside its own tyre's outer diameter"
         | .unknown => "a cover box reaches into a tyre's zone, but no point of the part is shown there" }
 
+/-! ### V.3.2.4.a: parts with one end on the car and one at a front wheel -/
+
+/-- The rim's parts must reach this near the axle, and this near the depth of the tyre's inner side: a rim with a part left out would seem
+hollower than it is. -/
+def rimAxle : Rat := 75
+def rimEdge : Rat := 25
+
+def rimOf (R : List RealPart) (own : WheelPosition) : List Box := (R.filter fun r => r.rim && r.wheel == some own).flatMap (·.cover)
+def tyreOf (R : List RealPart) (own : WheelPosition) : List Box := (R.filter (·.tyre == some own)).flatMap (·.cover)
+
+/-- Why the wheel's hollow cannot be read, or none. -/
+def rimMissing (sc : SteerCorner) (rim tyre : List Box) : Option String :=
+  let s := outSide sc.c
+  if rim.isEmpty then some "no part of its rim is given (rim: true)"
+  else if tyre.isEmpty then some "its tyre is not given"
+  else if !rim.any fun b => decide (axleGap2 sc.c b ≤ rimAxle ^ 2) then
+    some s!"no box of its rim comes within {fmt3 rimAxle} mm of the axle, so the wheel centre is missing"
+  else if !rim.any fun b => tyre.all fun t => decide (innerY s b ≤ innerY s t + rimEdge) then
+    some s!"no box of its rim comes within {fmt3 rimEdge} mm of the depth of the tyre's inner side, so the inner half is missing"
+  else none
+
+def motionOf (sc : SteerCorner) (r : RealPart) : Option LinkMotion :=
+  r.moves.bind fun v => linkMotion v.body v.wheel (if v.steers then v.wheel else sc.o) v.rack
+
+/-- The part's cover boxes, where they are, are clear of the solid cylinder of a front wheel. -/
+def clearOfSolid (sc : SteerCorner) (r : RealPart) : Bool :=
+  stepsClear sc (r.cover.map fun b => Obs.box r.name b.lo b.hi) (steerUs sc)
+
+/-- The part is clear of the rim and tyre at its own wheel: as it moves, its cover is in the wheel's hollow or inboard of the wheel. -/
+def linkOwnClear (R : List RealPart) (sc : SteerCorner) (r : RealPart) (own : WheelPosition) : Bool :=
+  (rimMissing sc (rimOf R own) (tyreOf R own)).isNone && match motionOf sc r with
+    | some m => linkClear sc (rimOf R own ++ tyreOf R own) m r.cover
+    | none => false
+
+def linkTri (R : List RealPart) (d : Design) (r : RealPart) (own : WheelPosition) : Tri :=
+  let ws := d.wheels.filter isFront
+  if !ws.isEmpty && ws.all fun w => match steerCorner? d w with
+    | none => false
+    | some sc => if w.position == own then linkOwnClear R sc r own else clearOfSolid sc r
+  then .yes else .unknown
+
+def linkFinding (R : List RealPart) (d : Design) (r : RealPart) (own : WheelPosition) : Finding :=
+  let v := linkTri R d r own
+  { subject := r.name, verdict := v, detail :=
+      (match r.moves with
+        | none => s!"with one end on the car and one at wheel {own.toString}: "
+        | some m => s!"moves with wheel {own.toString} at {vecStr m.wheel}{if m.steers then ", which steers" else ""}, and with the " ++
+            s!"{if m.rack then "rack" else "car"} at {" and ".intercalate (m.body.map vecStr)}: ") ++
+      match v, (d.wheels.find? (·.position == own)).bind (steerCorner? d) with
+      | .yes, _ => "clear of the rim and tyre at every steer angle and height"
+      | _, none => "that wheel has no steering data"
+      | _, some sc =>
+        let rim := rimOf R own
+        let tyre := tyreOf R own
+        match rimMissing sc rim tyre, motionOf sc r with
+        | some why, _ => why
+        | _, none => "needs moves, which says how it moves with the wheel"
+        | none, some m =>
+          match linkBlocked sc (rim ++ tyre) m r.cover with
+          | [] => "not shown clear of the other front wheel"
+          | b :: bs => s!"{bs.length + 1} of {r.cover.length} cover boxes not shown clear of the rim and tyre, such as the one from " ++
+              s!"{vecStr b.lo} to {vecStr b.hi}; the wheel is hollow to " ++ ", ".intercalate ((hollows sc (rim ++ tyre)).filterMap fun z =>
+                z.r2.map fun r2 => s!"{fmt3 (sqrtDown r2)} mm from the axle up to y {fmt3 (outSide sc.c * z.Y)}") }
+
 /-- The parts at a wheel, for the rules in `ownWheelRules`. -/
 def wheelReading (id : String) (R : List RealPart) (d : Design) : List Finding :=
-  if ownWheelRules.contains id then R.filterMap fun r => r.wheel.map (wheelFinding id d r) else []
+  if id = "V.3.2.4.a" then R.filterMap fun r => match r.wheel with
+    | some own => if r.body && (own == .FL || own == .FR) then some (linkFinding R d r own) else none
+    | none => none
+  else if ownWheelRules.contains id then R.filterMap fun r => r.wheel.map (wheelFinding id d r) else []
 
 /-! ## Rules that need more than one bound at once -/
 

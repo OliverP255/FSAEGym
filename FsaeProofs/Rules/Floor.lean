@@ -74,7 +74,7 @@ theorem holeIn_spec {fs : List Part} {ok : ℚ → ℚ → Bool} {core : PlanRec
     ok p.1 p.2 = true ∧ ∀ f ∈ fs, ¬UnderPlan f p.1 p.2 := by
   have hp := List.find?_some h
   simp only [Bool.and_eq_true, List.all_eq_true, Bool.not_eq_true'] at hp
-  obtain ⟨⟨hr, _⟩, hf⟩ := hp
+  obtain ⟨⟨_, hf⟩, hr⟩ := hp
   refine ⟨hr, ?_⟩
   rintro f hm ⟨⟨a, b⟩, c, e⟩
   have a' : f.min.x ≤ p.1 := by exact_mod_cast a

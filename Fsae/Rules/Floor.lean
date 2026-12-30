@@ -55,8 +55,10 @@ def holeIn (fs : List Part) (ok : Rat → Rat → Bool) (core : PlanRect) : Opti
   let g : Rat := 3 / 2
   let xs := cellMids ([core.xlo, core.xhi] ++ fs.flatMap fun f => [f.min.x - g, f.max.x + g])
   let ys := cellMids ([core.ylo, core.yhi] ++ fs.flatMap fun f => [f.min.y - g, f.max.y + g])
-  (xs.eraseDups.flatMap fun x => ys.eraseDups.map (x, ·)).find? fun p =>
-    ok p.1 p.2 && inPlanRect core p.1 p.2 && fs.all fun f => !underGrown g f p.1 p.2
+  let xs := (xs.filter fun x => decide (core.xlo ≤ x ∧ x ≤ core.xhi)).eraseDups
+  let ys := (ys.filter fun y => decide (core.ylo ≤ y ∧ y ≤ core.yhi)).eraseDups
+  (xs.flatMap fun x => ys.map (x, ·)).find? fun p =>
+    inPlanRect core p.1 p.2 && (fs.all fun f => !underGrown g f p.1 p.2) && ok p.1 p.2
 
 /-! ## T.1.7.2 extent -/
 

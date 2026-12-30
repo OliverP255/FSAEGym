@@ -38,6 +38,8 @@ Without `--parts` nothing changes. The checks are in `Fsae/RealParts.lean`, the 
 | `wheel` | moves with this wheel (no layout box): hub, upright, rotor, caliper |
 | `body` | fixed to the car (no layout box): brackets. With `wheel`, a part with an end on each, such as a half shaft |
 | `tyre` | the tyre itself, or the rim: the wheel, which the rules read from the layout |
+| `rim` | `true`, with `wheel`: a rim half or wheel centre, see [Links inside a front rim](#links-inside-a-front-rim) |
+| `moves` | with both `wheel` and `body`: how the part moves with the wheel, see the same section |
 | `role`, `material` | only for a part without a layout box; the layout's words, or `steeringWheel`. Default `other` |
 | `note` | text |
 
@@ -126,9 +128,10 @@ in `systems.json`. A hole that is not shown to be filled stays open for a pass, 
 ### The floor
 
 T.1.7.2 gives no width. The floor is asked for at each x between the outermost sides of the frame's tubes there (at any height), less the
-3 mm that T.1.7.4 allows, so it may be cut to the frame's outline. A cross tube counts over its whole diameter along the car. Where it is checked in strips 5 mm long, each has the width of the widest
-place in it. `drainHole` points of the layout (T.5.5.4) are left out: at most four, of at most 50 mm, within 1 mm of the height of a floor
-panel. Each frees the square round its circle, so the filled boxes must reach that square. This is the reading without `--parts` too.
+3 mm that T.1.7.4 allows, so it may be cut to the frame's outline. A cross tube counts over its whole diameter along the car. Where it is checked in
+strips 5 mm long, each has the width of the widest place in it. `drainHole` points of the layout (T.5.5.4) are left out: at most four, of at
+most 50 mm, within 1 mm of the height of a floor panel. Each frees the square round its circle, so the filled boxes must reach that square.
+This is the reading without `--parts` too.
 
 ### A closed chain guard
 
@@ -147,7 +150,41 @@ The rules give no reading for hubs, uprights, rotors, calipers and half shafts, 
 | V.1.1.b | as for any part: not outboard of the tyre |
 | V.1.2 | reads wheel centres only |
 | V.1.4.1 | its lowest point is above the ground plane; it keeps that height, as it moves with the wheel. With `body` too, also as for any part |
-| V.3.2.4.a | at a front wheel it turns with the tyre, so it is left out, unless it is also on the `body` |
+| V.3.2.4.a | at a front wheel it turns with the tyre, so it is left out, unless it is also on the `body`: then see the next section |
+
+### Links inside a front rim
+
+V.3.2.4.a reads the tyre as a solid cylinder, and a wishbone, tie rod or brake hose ends inside it. A part with both `wheel` and `body` at
+a front wheel is therefore read against the real wheel there, and against the solid cylinder of the other front wheel. This is ours:
+
+```json
+"FL rim inner half": {"wheel": "FL", "rim": true, "...": "..."},
+"FL wheel centre": {"wheel": "FL", "rim": true, "...": "..."},
+"FL tyre": {"tyre": "FL", "...": "..."},
+"FL lower fore link": {"wheel": "FL", "body": true, "...": "...",
+  "moves": {"body": [[1430, 250, 130], [1230, 250, 130]], "wheel": [1330, 560, 110], "steers": false}},
+"FL tie rod": {"wheel": "FL", "body": true, "...": "...",
+  "moves": {"body": [[1240, 200, 215]], "wheel": [1240, 550, 230], "steers": true, "rack": true}}
+```
+
+| Field of `moves` | Meaning |
+|---|---|
+| `body` | its pivot on the car, or two points on the axis it swings about |
+| `wheel` | its end at the wheel |
+| `steers` | that end turns with the wheel. `false` for a ball joint on the steering axis, or an end on a wishbone |
+| `rack` | `true` for a tie rod, whose one `body` point moves along y with the rack |
+
+- **The hollow.** From the cover boxes of the `rim` entries and the `tyre` entry of that wheel: for each depth, the largest cylinder round the
+  axle that no box enters, up to that depth. The wheel spins, so a box counts by its least distance from the axle. The finer the boxes near
+  the rim's inner face, the more of the hollow is shown.
+- **A rim with a part left out** would look hollower than it is. A box of the `rim` must come within 75 mm of the axle (the wheel centre) and
+  one within 25 mm of the depth of the tyre's inner side (the inner half), and the tyre must be given; otherwise it is undetermined.
+- **The motion (A-LINK-MOTION).** The end at the wheel goes up and down with it, and turns with it if it `steers`. The end on the car stays,
+  or moves along y so that the tie rod keeps its length. Every point between moves by its share, which is 0 at the car's end and 1 at the
+  wheel's. A hose is read the same way, by its two ends. The motion of an end on another moving part, such as a pushrod's rocker, is left
+  out. A wishbone given in pieces has the same `moves` in each. That these are the real pivots is trusted; the report prints them.
+- **A pass** needs every cover box to stay in the hollow, or inboard of the wheel, at every steer angle between the stops and every height
+  between droop and bump. There is no fail here: a box that is not shown clear is undetermined, and the report names one.
 
 ### Frame tubes and the steering wheel
 
@@ -169,13 +206,15 @@ itself; a wheel cover does, so give that as a part with `wheel`.
 `CarriedRule.sound` and `CarriedRule.refute`: for the 36 checks in `carried`, a pass or a fail with `--parts` holds for every way the parts
 can be between their bounds, given as finitely many boxes (points included). T.1.7.2 has its own two theorems. T.1.8 and T.1.8.2 take the
 driver's region as the reading draws it. For parts at a wheel, `regionTri_yes` and `regionTri_no`. A panel here is the panel with its closed
-holes.
+holes. For a part at a front rim, `linkTri_yes` and `linkClear_sound`: a pass holds for every point in its cover boxes, at every steer angle,
+height and turn of the wheel on its axle, moved as A-LINK-MOTION says.
 
 Not proved: that T.2.8.3 carries over from a box to what is inside it (it does, since the envelope is convex), and the extra conditions
-of the ten rules that need more than one bound (F.8.2.1 to T.7.2.4), which are plain computations on the boxes. So are the test that a part fills a hole and the search for a guard closed round the chain.
+of the ten rules that need more than one bound (F.8.2.1 to T.7.2.4), which are plain computations on the boxes. So are the test that a part fills
+a hole, the search for a guard closed round the chain, and the test that a rim is given whole.
 
-`joinBoxes_within`, `growBoxes_same`: the joined and the grown boxes hold exactly the points of the listed ones. `lookReal_eq`: the verdict in the report is the one the
-theorems are about.
+`joinBoxes_within`, `growBoxes_same`: the joined and the grown boxes hold exactly the points of the listed ones. `lookReal_eq`: the verdict
+in the report is the one the theorems are about.
 
 Trusted, from the script that writes `parts.json`: the solid is inside its extent and its cover, the filled boxes are inside the solid, the
-points are on it, and it is placed where it will be on the car. The parser checks only that these agree with each other.
+points are on it, it is placed where it will be on the car, and `moves` gives its real pivots. The parser checks only that these agree with each other.

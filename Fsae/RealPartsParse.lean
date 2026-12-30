@@ -52,6 +52,19 @@ def parseSealed (path : String) (j : Json) : M Sealed := do
   expectKeys path kvs ["box", "by"]
   return { filler := ← field path kvs "by" asString, box := ← field path kvs "box" parseBox }
 
+/-- `moves`: `body` (one pivot, or two on the axis the part swings about), `wheel`, `steers`, and `rack` for a tie rod. -/
+def parseMoves (path : String) (j : Json) : M Moves := do
+  let kvs ← fields path j
+  expectKeys path kvs ["body", "wheel", "steers"] ["rack"]
+  let body ← listAt path kvs "body" parseVec
+  let v : Moves := { body, wheel := ← field path kvs "wheel" parseVec, steers := (← optBool path kvs "steers").getD false,
+                     rack := (← optBool path kvs "rack").getD false }
+  unless body.length = 1 || body.length = 2 do throw s!"{path}.body: needs one pivot, or two on the axis the part swings about"
+  if v.rack && (!v.steers || body.length ≠ 1) then throw s!"{path}.rack: a tie rod has one pivot on the rack and its other end steers"
+  if (linkMotion v.body v.wheel v.wheel v.rack).isNone then
+    throw s!"{path}: the pivots on the car are one point, or the end at the wheel is on their axis"
+  return v
+
 def optWheel (path : String) (kvs : List (String × Json)) (k : String) : M (Option WheelPosition) := do
   match kvs.lookup k with
   | none => pure none
@@ -61,11 +74,17 @@ def parseRealPart (d : Design) (name : String) (j : Json) : M RealPart := do
   let path := s!"$.parts[{quote name}]"
   let kvs ← fields path j
   expectKeys path kvs ["geometry", "match", "coverToleranceMm", "extent", "cover", "points"]
-    ["wheel", "body", "tyre", "role", "material", "filled", "sealed", "note"]
+    ["wheel", "body", "tyre", "role", "material", "filled", "sealed", "rim", "moves", "note"]
   if let some n := kvs.lookup "note" then discard <| asString s!"{path}.note" n
   let wheel ← optWheel path kvs "wheel"
   let tyre ← optWheel path kvs "tyre"
   let body := (← optBool path kvs "body").getD false
+  let rim := (← optBool path kvs "rim").getD false
+  if rim && (wheel.isNone || body) then throw s!"{path}.rim: only a part with wheel, and without body, may have it"
+  let moves ← match kvs.lookup "moves" with
+    | none => pure none
+    | some m => some <$> parseMoves s!"{path}.moves" m
+  if moves.isSome && !(wheel.isSome && body) then throw s!"{path}.moves: only a part with both wheel and body may have it"
   let drawn := d.parts.any (·.name == name)
   let extra := wheel.isSome || body
   let steering := match kvs.lookup "role" with | some (.str "steeringWheel") => true | _ => false
@@ -105,7 +124,7 @@ def parseRealPart (d : Design) (name : String) (j : Json) : M RealPart := do
     throw s!"{path}.points: {vecStr v} is in no cover box, so the cover does not contain the part"
   unless boxInside tol extent (pointsHull points) do
     throw s!"{path}.points: they must come within coverToleranceMm of all six faces of the extent"
-  return { name, wheel, body, tyre, steering, role := role.getD .other, material,
+  return { name, wheel, body, rim, moves, tyre, steering, role := role.getD .other, material,
            geometry := ← field path kvs "geometry" (asEnum · "geometry" (enumOf geometries) (geometries.map (·.1))),
            fit := ← field path kvs "match" (asEnum · "match" (enumOf fits) (fits.map (·.1))),
            tol, extent := named extent, cover := joinBoxes (cover.map named), points, filled := joinBoxes (filled.map named),

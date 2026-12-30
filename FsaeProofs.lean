@@ -25,6 +25,7 @@ import FsaeProofs.Rules.Jacking
 import FsaeProofs.Rules.LapPosition
 import FsaeProofs.Rules.CockpitTemplates
 import FsaeProofs.Rules.Steering
+import FsaeProofs.Rules.Hollow
 import FsaeProofs.Rules.Intake
 import FsaeProofs.Rules.Ground
 import FsaeProofs.Rules.Triangulation

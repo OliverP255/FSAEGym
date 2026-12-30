@@ -6,13 +6,15 @@ the frame run without it, which is a hundred times faster.
 
 import copy
 import json
+import math
 import os
+import random
 import subprocess
 
 import pytest
 
 from test_layout_frame import (CHAIN, CHECK as LAYOUT_CHECK, PLATE, frame, guard, hole, layout, panel, rule,   # noqa: F401
-                               travel_suspension, with_fluids)
+                               steering_suspension, travel_suspension, with_fluids)
 from test_sight_lines import BIG, PART, bare, box as lbox
 from test_systems import CHECK as SYSTEMS_CHECK, line   # noqa: F401
 
@@ -632,3 +634,156 @@ def test_a_wheel_part_on_the_ground(go, car):
     obj = ok(go(car, P, with_frame=True))
     assert details(obj, "V.1.4.1")["hub"]["verdict"] == "no"
     assert rule(obj, "V.1.4.1")["status"] == "fail"
+
+
+# ---------------------------------------------------------------- links that end inside a front rim (V.3.2.4.a)
+
+LOWER, UPPER = (1330, 560, 110), (1322, 545, 330)              # the FL steering axis in steering_suspension
+C, FACE = (1330, 600, 228.6), 600 - 177.8 / 2
+NARROW = 135                    # a rim that the tie rod clears only because it steers with the wheel
+
+
+def ring_boxes(r0, r1, y0, y1, n):
+    """The n mm cells that meet the ring from r0 to r1 about the axle."""
+    out, k = [], int(r1 // n) + 1
+    for i in range(-k, k):
+        for j in range(-k, k):
+            near = math.hypot(max(i, -i - 1, 0) * n, max(j, -j - 1, 0) * n)
+            far = math.hypot(max(abs(i), abs(i + 1)) * n, max(abs(j), abs(j + 1)) * n)
+            if near < r1 and far > r0:
+                lo, hi = (i * n, j * n), ((i + 1) * n, (j + 1) * n)
+                out.append(([max(C[0] + lo[0], C[0] - r1), y0, max(C[2] + lo[1], C[2] - r1)],
+                            [min(C[0] + hi[0], C[0] + r1), y1, min(C[2] + hi[1], C[2] + r1)]))
+    return out
+
+
+def whole_wheel(bore=160):
+    return {"FL barrel": block(*ring_boxes(bore, bore + 10, FACE + 5, 680, 10), wheel="FL", rim=True, filled=None),
+            "FL centre": block(*ring_boxes(30, bore, 650, 660, 20), wheel="FL", rim=True, filled=None),
+            "FL tyre": block(*ring_boxes(bore + 12, bore + 30, FACE, 600 + 177.8 / 2, 12), tyre="FL", filled=None)}   # its inner part
+
+
+def rod(a, b, r=8, n=24):
+    """A straight link of radius r, as n boxes."""
+    at = [[a[k] + (b[k] - a[k]) * i / n for k in range(3)] for i in range(n + 1)]
+    return [([min(p[k], q[k]) - r for k in range(3)], [max(p[k], q[k]) + r for k in range(3)]) for p, q in zip(at, at[1:])]
+
+
+def moves(body, wheel, steers=False, **kw):
+    return {"body": [list(p) for p in body], "wheel": list(wheel), "steers": steers, **kw}
+
+
+def linked(go, car, links, wheel=None, turn=25):
+    P = full(car) | (whole_wheel() if wheel is None else wheel) | (links if "extent" not in links else {"link": links})
+    return details(ok(go(car, P, with_frame=True, susp=steering_suspension(turn, turn))), "V.3.2.4.a")
+
+
+ARM, ARM2 = (1330, 250, 130), (1100, 250, 130)
+TIE, RACK = (1240, 550, 230), (1240, 200, 215)
+
+
+def link(a, b, m, r=8, **kw):
+    return block(*rod(a, b, r), wheel="FL", body=True, filled=None, moves=m, **kw)
+
+
+def test_links_in_a_hollow_rim(go, car):
+    f = linked(go, car, {"one pivot": link(ARM, LOWER, moves([ARM], LOWER)), "two": link(ARM, LOWER, moves([ARM, ARM2], LOWER)),
+                         "tie rod": link(RACK, TIE, moves([RACK], TIE, True, rack=True)),
+                         "hub": block(*rod(ARM, LOWER), wheel="FL", filled=None)})      # only turns with the wheel: left out
+    assert {k: v["verdict"] for k, v in f.items() if not k.startswith("tyre")} == {"one pivot": "yes", "two": "yes", "tie rod": "yes"}, f
+
+
+def without(name):
+    return {k: v for k, v in whole_wheel().items() if k != name}
+
+
+@pytest.mark.parametrize("change, text", [
+    ({"link": link(ARM, LOWER, None)}, "needs moves"),
+    ({"wheel": {}}, "no part of its rim"),
+    ({"wheel": without("FL tyre")}, "its tyre is not given"),
+    ({"wheel": without("FL centre")}, "wheel centre is missing"),
+    ({"wheel": without("FL barrel") | {"FL centre": whole_wheel()["FL centre"]}}, "inner half is missing"),
+    ({"wheel": {k: {a: b for a, b in v.items() if a != "rim"} for k, v in whole_wheel().items()}}, "no part of its rim"),
+    ({"wheel": whole_wheel(100)}, "cover boxes not shown clear"),                             # the rim is too narrow
+    ({"link": link(ARM, (1330, 645, 110), moves([ARM], LOWER))}, "cover boxes not shown clear"),   # its end is in the wheel centre
+    # a rod to the tie rod's place that does not steer with the wheel meets the rim when it turns
+    ({"link": link(RACK, TIE, moves([RACK], TIE)), "wheel": whole_wheel(NARROW)}, "cover boxes not shown clear")])
+def test_links_not_shown_clear(go, car, change, text):
+    change = {"link": link(ARM, LOWER, moves([ARM], LOWER)), **change}
+    f = linked(go, car, change["link"], change.get("wheel"))
+    assert f["link"]["verdict"] == "unknown" and text in f["link"]["detail"], f["link"]
+
+
+@pytest.mark.parametrize("change, text", [
+    (dict(body=False), "both wheel and body"), (dict(rim=True), "rim: only a part with wheel"),
+    (dict(moves=moves([], LOWER)), "needs one pivot, or two"), (dict(moves=moves([LOWER], LOWER)), "one point"),
+    (dict(moves=moves([ARM, ARM2], (900, 250, 130))), "on their axis"),
+    (dict(moves=moves([ARM], LOWER, rack=True)), "a tie rod has one pivot"),
+    (dict(moves={"body": [list(ARM)], "wheel": list(LOWER)}), "steers")])
+def test_rejected_moves(go, car, change, text):
+    code, obj, err = go(car, full(car) | {"link": link(ARM, LOWER, moves([ARM], LOWER)) | change})
+    assert code == 3 and text in err, err
+
+
+def turn(k, t, v):
+    n = math.sqrt(sum(a * a for a in k))
+    k = [a / n for a in k]
+    d = sum(a * b for a, b in zip(k, v))
+    x = (k[1] * v[2] - k[2] * v[1], k[2] * v[0] - k[0] * v[2], k[0] * v[1] - k[1] * v[0])
+    return [v[i] * math.cos(t) + x[i] * math.sin(t) + k[i] * d * (1 - math.cos(t)) for i in range(3)]
+
+
+def deepest(a, b, m, wheel, deg, r=8):
+    """Move the link's axis by hand; how far its surface gets into the rim and tyre at any turn of the wheel on its axle (> 0 is contact)."""
+    axis = [UPPER[i] - LOWER[i] for i in range(3)]
+    rings = [(q["min"][1], q["max"][1], math.hypot(max(q["min"][0] - C[0], C[0] - q["max"][0], 0), max(q["min"][2] - C[2], C[2] - q["max"][2], 0)))
+             for p in wheel.values() for q in p["cover"]]
+    A, B = m["body"][0], m["wheel"]
+    worst = -1e9
+    for i in range(-10, 11):
+        t = math.radians(deg) * i / 10
+        for h in (-25, -10, 0, 10, 25):
+            B1 = [LOWER[k] + v + (h if k == 2 else 0) for k, v in enumerate(turn(axis, t, [B[k] - LOWER[k] for k in range(3)]))] if m["steers"] \
+                else [B[0], B[1], B[2] + h]
+            A1 = list(A)
+            if m.get("rack"):
+                L2 = sum((B[k] - A[k]) ** 2 for k in range(3))
+                A1[1] = B1[1] - math.sqrt(L2 - (B1[0] - A[0]) ** 2 - (B1[2] - A[2]) ** 2)
+            for j in range(41):
+                s = 1 - 0.5 * j / 40                                       # the outer half of the link
+                p = [a[k] + s * (b[k] - a[k]) for k in range(3)]
+                n = sum((p[k] - A[k]) * (B[k] - A[k]) for k in range(3)) / sum((B[k] - A[k]) ** 2 for k in range(3))
+                q = [p[k] + n * (B1[k] - B[k]) + (1 - n) * (A1[k] - A[k]) for k in range(3)]      # each moves by its share
+                w = turn(axis, -t, [q[k] - LOWER[k] - (h if k == 2 else 0) for k in range(3)])
+                w = [w[k] + LOWER[k] for k in range(3)]
+                rad = math.hypot(w[0] - C[0], w[2] - C[2])
+                for y0, y1, near in rings:
+                    if y0 - r < w[1] < y1 + r:
+                        worst = max(worst, rad + r - near)
+    return worst
+
+
+def test_a_pass_is_clear_when_moved_by_hand(go, car):
+    rnd, seen = random.Random(7), []
+    for bore, deg in ((110, 20), (125, 28), (140, 10)):
+        ms = {}
+        for i in range(8):
+            if i % 2:
+                b = (1330 + rnd.choice([-1, 1]) * rnd.uniform(60, 110), rnd.uniform(530, 570), rnd.uniform(180, 270))
+                a = (b[0], 200, b[2] - 20)
+                ms[f"tie rod {i}"] = a, b, moves([a], b, True, rack=True)
+            else:
+                a, b = (1330 + rnd.uniform(-150, 150), 250, rnd.uniform(100, 160)), (1330, rnd.uniform(535, 560), rnd.uniform(110, 135))
+                ms[f"arm {i}"] = a, b, moves([a], LOWER)
+        w = whole_wheel(bore)
+        f = linked(go, car, {n: link(*x) for n, x in ms.items()}, w, deg)
+        for n, x in ms.items():
+            seen.append(f[n]["verdict"])
+            assert seen[-1] == "unknown" or deepest(*x, w, deg) < 0, (n, x, bore, deg)
+    assert min(seen.count("yes"), seen.count("unknown")) >= 5, seen
+
+
+def test_a_rod_that_does_not_steer_really_meets_the_rim():
+    """The by-hand motion agrees with test_links_not_shown_clear and test_links_in_a_hollow_rim on what steering changes."""
+    assert deepest(RACK, TIE, moves([RACK], TIE), whole_wheel(NARROW), 25) > 0
+    assert deepest(RACK, TIE, moves([RACK], TIE, True, rack=True), whole_wheel(NARROW), 25) < 0

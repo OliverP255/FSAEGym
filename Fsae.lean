@@ -28,6 +28,7 @@ import Fsae.Rules.Jacking
 import Fsae.Rules.LapPosition
 import Fsae.Rules.CockpitTemplates
 import Fsae.Rules.Steering
+import Fsae.Rules.Hollow
 import Fsae.Rules.Intake
 import Fsae.Rules.Ground
 import Fsae.Rules.Triangulation
