@@ -1,8 +1,8 @@
 # FSAE 2027 rules not fully formalised in Lean
 
-This page covers a combustion (IC) car with no wings or other Aerodynamic Devices. It leaves out, and does not count, 324 rules that apply only to electric cars and 15 that apply only to Aerodynamic Devices.
+This page covers a combustion (IC) car with no wings or other Aerodynamic Devices. It leaves out, and does not count, 324 rules that apply only to electric cars and 15 that apply only to Aerodynamic Devices. It also leaves out 69 rules in the car design sections that set no requirement: definitions, permissions, pointers to other rules, and matters for the officials.
 
-**No, the rulebook is not fully formalised.** Of the 1,059 lowest-level numbered rules that remain, 112 are fully formalised, 128 partly, and 48 only as a declared value. The rest have no check that decides anything, or set no requirement.
+**No, the rulebook is not fully formalised.** Of the 990 lowest-level numbered rules that remain, 112 are fully formalised, 128 partly, and 48 only as a declared value. The rest have no check that decides anything.
 
 This page lists the gaps. For what is checked, and how each rule is read, see [rules-covered.md](rules-covered.md). It says nothing about whether any design meets the rules.
 
@@ -14,7 +14,6 @@ This page lists the gaps. For what is checked, and how each rule is read, see [r
 | Partial | A Lean check decides part of the rule, or only some designs, or can only pass. |
 | Declared only | The check fails if the design file admits a breach. It never passes, so the rule still needs evidence. |
 | Not formalised | Nothing is decided. Some of these rules appear in the reports, always as "needs evidence". |
-| No requirement | A definition, a permission, a pointer to another rule, or a matter for the officials. |
 
 Every check trusts the design files: a declared bolt grade or material is taken as true. Every check has a Lean proof that it matches its written reading of the rule. That the reading matches the rulebook is a human judgement.
 
@@ -22,14 +21,14 @@ Every check trusts the design files: a declared bolt grade or material is taken 
 
 One rule is one lowest-level number in `inputs/rules/FSAE_Rules_2027_V1.txt`, with its lettered parts.
 
-| Section | Rules | Full | Partial | Declared only | Not formalised | No requirement |
-|---|--:|--:|--:|--:|--:|--:|
-| V: Vehicle requirements | 38 | 8 | 13 | 9 | 6 | 2 |
-| F: Chassis and structural | 211 | 39 | 28 | 1 | 110 | 33 |
-| T: Technical aspects | 177 | 40 | 50 | 18 | 53 | 16 |
-| VE: Vehicle and driver equipment | 31 | 0 | 18 | 7 | 3 | 3 |
-| IC: Internal combustion engine vehicles | 122 | 25 | 18 | 13 | 51 | 15 |
-| **Car design sections** | **579** | **112** | **127** | **48** | **223** | **69** |
+| Section | Rules | Full | Partial | Declared only | Not formalised |
+|---|--:|--:|--:|--:|--:|
+| V: Vehicle requirements | 36 | 8 | 13 | 9 | 6 |
+| F: Chassis and structural | 178 | 39 | 28 | 1 | 110 |
+| T: Technical aspects | 161 | 40 | 50 | 18 | 53 |
+| VE: Vehicle and driver equipment | 28 | 0 | 18 | 7 | 3 |
+| IC: Internal combustion engine vehicles | 107 | 25 | 18 | 13 | 51 |
+| **Car design sections** | **510** | **112** | **127** | **48** | **223** |
 
 | Other section | Rules | State |
 |---|--:|---|
@@ -41,7 +40,7 @@ One rule is one lowest-level number in `inputs/rules/FSAE_Rules_2027_V1.txt`, wi
 | D: Dynamic events | 172 | None checked. Driving events and scoring |
 | **Total** | **480** | |
 
-The other sections were not sorted into rules with and without a requirement.
+The other sections were not sorted this way, so their counts may include rules that set no requirement.
 
 ## 1. Partly formalised
 
@@ -378,8 +377,6 @@ The rest of IN is procedure.
 ## 6. Rules not listed above
 
 Fully formalised: V.1.1, V.1.2, V.1.3.2, V.3.1.4, V.3.2.8, V.3.3.1, V.4.1, V.4.3.4, F.3.2.1, F.3.4.1, F.3.5.1, F.5.2.1, F.5.4.2, F.5.4.3, F.5.6.1, F.5.6.2, F.5.6.3, F.5.6.5, F.5.7.1, F.5.7.3, F.5.7.4, F.5.7.5, F.5.7.6, F.5.7.8, F.5.8.1, F.5.8.2, F.5.8.3, F.5.8.4, F.5.9.1, F.5.9.2, F.5.9.3, F.5.9.6, F.6.1, F.6.2.1, F.6.3.1, F.6.3.2, F.6.3.3, F.6.4.1, F.6.4.3, F.6.4.4, F.6.4.5, F.6.4.6, F.6.5.1, F.6.6.1, F.6.6.2, F.8.5.7, F.9.1.2, T.1.4.4, T.1.7.2, T.2.2.1, T.2.2.3, T.2.3.1, T.2.3.3, T.2.5.4, T.2.5.5, T.2.5.6, T.2.5.8, T.2.6.1, T.2.6.2, T.2.6.4, T.2.7.5, T.3.1.1, T.3.1.7, T.3.1.9, T.3.1.10, T.3.2.1, T.3.3.2, T.3.3.3, T.3.3.4, T.3.3.5, T.3.4.3, T.3.4.4, T.5.2.5, T.5.2.9, T.5.5.4, T.5.6.3, T.5.6.4, T.5.6.5, T.7.7.2, T.8.2.1, T.8.2.2, T.8.2.3, T.8.2.4, T.8.2.5, T.9.2.2, T.9.4.1, T.9.4.3, IC.1.2, IC.2.2.1, IC.2.3.1, IC.2.3.2, IC.2.3.3, IC.2.4.2, IC.2.4.3, IC.2.4.6, IC.2.5.3, IC.3.1.1, IC.3.3.2, IC.5.4.1, IC.5.4.2, IC.5.7.3, IC.5.7.4, IC.5.7.5, IC.6.1.1, IC.6.1.2, IC.7.2.2, IC.8.3.1, IC.9.1.1, IC.9.2.1, IC.9.2.2, IC.9.3.2, IC.9.4.1.
-
-No requirement: V.3.1.2, V.4.3.1, F.1.1, F.1.2, F.1.3, F.1.4, F.1.5, F.1.6, F.1.7, F.1.8, F.1.9, F.1.10, F.1.11, F.1.12, F.1.13, F.1.14, F.1.15, F.1.16, F.1.17, F.1.18, F.2.1.1, F.2.1.2, F.2.3.1, F.2.3.3, F.2.4, F.3.1, F.3.3.1, F.3.3.2, F.5.3.2, F.5.5.3, F.5.11.1, F.5.11.3, F.6.2.4, F.6.2.5, F.8.7.2, T.1.6.2, T.2.1, T.3.1.5, T.5.1, T.5.2.3, T.5.2.4, T.5.2.6, T.7.1.1, T.7.2.1, T.7.2.2, T.8.1, T.8.2.6, T.8.3.2, T.9.1.1, T.9.1.2, T.9.1.3, VE.1.5.2, VE.3.1.2, VE.3.1.4, IC.1.1.3, IC.1.1.4, IC.2.1, IC.3.2, IC.5.1.2, IC.5.3.3, IC.5.5.1, IC.5.5.2, IC.5.5.3, IC.7.3.1, IC.7.3.3, IC.7.5.2, IC.8.2, IC.8.3.2, IC.9.4.3.
 
 ## How this was made
 

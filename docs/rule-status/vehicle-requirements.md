@@ -1,6 +1,6 @@
 # Vehicle Requirements (V): how far each rule is formalised in Lean
 
-This page covers a combustion (IC) car with no wings or other Aerodynamic Devices. No rule in section V applies only to electric cars or only to Aerodynamic Devices, so all 38 numbered rules are here. Requirements are paraphrased from the FSAE 2027 rulebook.
+This page covers a combustion (IC) car with no wings or other Aerodynamic Devices. No rule in section V applies only to electric cars or only to Aerodynamic Devices, so none are left out for that reason. Two rules that set no requirement are left out, which leaves 36. Requirements are paraphrased from the FSAE 2027 rulebook.
 
 | Label | Rules | Meaning |
 |---|--:|---|
@@ -8,7 +8,6 @@ This page covers a combustion (IC) car with no wings or other Aerodynamic Device
 | Partial | 13 | A Lean check decides part of the rule, or only some designs, or can only pass. |
 | Declared only | 9 | The check fails if the design file admits a breach. It never passes. |
 | Not formalised | 6 | Nothing is decided. |
-| No requirement | 2 | A definition, or a matter for the officials. |
 
 What each partial check leaves out is in [rules-not-formalised.md](../rules-not-formalised.md).
 
@@ -39,7 +38,6 @@ The opening text of V.1 is not a numbered rule of its own. It asks for an open w
 | Rule | Requirement | Label |
 |---|---|---|
 | V.3.1.1 | Working suspension with shock absorbers and 50 mm of wheel travel | Partial |
-| V.3.1.2 | Officials may disqualify a car without a serious suspension | No requirement |
 | V.3.1.3 | Suspension mounting points visible at inspection | Declared only |
 | V.3.1.4 | Suspension fasteners are Critical Fasteners | Full |
 | V.3.1.5 | Rod ends and spherical bearings in double shear or captured | Partial |
@@ -66,7 +64,6 @@ The opening text of V.1 is not a numbered rule of its own. It asks for an open w
 | V.4.2.1 | A single retaining nut needs a device to retain the nut and wheel | Partial |
 | V.4.2.2 | Proof of good engineering for modified lug bolts or custom designs | Partial |
 | V.4.2.3 | Aluminum wheel nuts hard anodized and in pristine condition | Partial |
-| V.4.3.1 | Dry Tires: definition, any size or type | No requirement |
 | V.4.3.2 | Wet Tires: grooves made by the manufacturer or its agent, tread at least 2.4 mm | Partial |
 | V.4.3.3 | Tire sets not changed after inspection | Not formalised |
 | V.4.3.4 | Tire pressure within the manufacturer's range | Full |
