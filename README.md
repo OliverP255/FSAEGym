@@ -152,7 +152,7 @@ python3 -m pytest                     # 901 tests; needs pytest and jsonschema
 ## Status
 
 The checkers cover the rules a CAD model can settle across sections F, T, IC, V and VE.
-Next: the rest of the 2027 rulebook, starting with the 12 frame entries not yet formalised
+Next: the rest of the 2027 rules in [scope](#scope), starting with the 12 frame entries not yet formalised
 and the rules that read certificates.
 
 ## Licence
