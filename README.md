@@ -46,20 +46,21 @@ Every rule in scope appears in every report with a status, so nothing is silentl
 
 ## The reference car
 
-An internal-combustion car for a USD 20,000 budget: a 55-tube steel frame, a layout of
-79 components and 17 points, a low-voltage shutdown circuit, suspension, lines, wiring and fasteners, and a
-47-line parts list totalling USD 19,993.86. Its results:
+An internal-combustion car for a USD 20,000 budget: a 61-tube steel frame, a layout of
+85 components and 17 points, a low-voltage shutdown circuit, suspension, lines, wiring and fasteners, and a
+48-line parts list totalling USD 19,975.45. Its results:
 
 | checker | pass | fail | needs evidence |
 |---|---|---|---|
-| `fsae-check examples/car-frame/design.json` | 60 | 0 | 77 |
-| `layout-check` with frame, suspension and circuit | 97 | 0 | 55 |
+| `fsae-check reference_car/car-frame/design.json` | 60 | 0 | 77 |
+| `layout-check` with frame, suspension and circuit | 95 | 0 | 55 |
 | `systems-check` with layout, frame and suspension | 117 | 0 | 134 |
 
-One more is undetermined: V.4.3.4 needs the tyre maker's permitted pressure range. [examples/DESIGN.md](examples/DESIGN.md)
+Three more are undetermined: V.4.3.4 needs the tyre maker's permitted pressure range, and the simple layout shapes cannot decide
+the cockpit openings (T.1.1, T.1.2). With the real parts' shapes (`--parts`) both openings pass and nothing fails. [reference_car/DESIGN.md](reference_car/DESIGN.md)
 summarises the design and what is left to settle before building.
 
-[examples/README.md](examples/README.md) walks through the car's files in the order they
+[reference_car/README.md](reference_car/README.md) walks through the car's files in the order they
 were designed.
 
 ## Quick start
@@ -68,11 +69,11 @@ Needs [elan](https://lean-lang.org/install/), which installs the Lean version pi
 
 ```bash
 lake build                                                   # checkers and #guard tests (no Mathlib)
-lake exe fsae-check examples/car-frame/design.json           # the reference frame; --json, --all, --strict
-lake exe layout-check examples/car-layout/layout.json \
-  --frame examples/car-frame/design.json \
-  --suspension examples/car-frame/suspension.json \
-  --circuit examples/electrical/circuit.json                 # the whole car
+lake exe fsae-check reference_car/car-frame/design.json      # the reference frame; --json, --all, --strict
+lake exe layout-check reference_car/car-layout/layout.json \
+  --frame reference_car/car-frame/design.json \
+  --suspension reference_car/car-frame/suspension.json \
+  --circuit reference_car/electrical/circuit.json            # the whole car
 ```
 
 `systems-check` checks lines, wiring, fasteners, brackets, joints, brakes, harness, steering, wheels, powertrain, electrical system, identification and equipment from a `systems.json`: [docs/car-systems.md](docs/car-systems.md).
@@ -92,11 +93,11 @@ Both take `--parts parts.json`, which describes the CAD of each part, so that th
 | `MainCheck.lean`, `MainLayout.lean`, `MainSystems.lean`, `Main.lean` | the `fsae-check`, `layout-check`, `systems-check` and `fsae-parse` executables |
 | `FsaeTest/` | `#guard` tests run by `lake build` |
 | `fusion/` | Autodesk Fusion integration: the exporter (`FSAEExport/fsae_export`, Python, Fusion-free core), and scripts to check rules and self-test inside Fusion |
-| `examples/` | the reference car, and a small sample frame |
+| `reference_car/` | the reference car, and a small sample frame |
 | `inputs/` | the design brief: supplier catalogue, design estimates and event data the reference car was designed from |
 | `rules/` | the design rules extracted from the rulebook, verbatim with rule numbers: `fsae-2027-design-rules.md` (source for `Fsae/RuleText.lean`) and the same as a page |
-| `openlap/` | endurance lap-time simulator, based on OpenLapSim (GPL v3); not yet connected to the checkers or the car's files |
-| `tumlap/` | the same event with tyre loads and rear-wheel drive, based on TUM's laptime-simulation (LGPL v3); not yet connected either |
+| `openlap/` | an earlier, simpler simulator of the same event, based on OpenLapSim (GPL v3) |
+| `tumlap/` | endurance lap-time simulator with tyre loads and driven wheels, based on TUM's laptime-simulation (LGPL v3); not yet connected to the checkers or the car's files |
 | `schema/` | JSON Schema for `design.json` (the Lean parser is the authority) |
 | `docs/` | the formal model, every rule covered (generated), the file formats, and building a car in Fusion |
 | `tests/python/` | pytest suite, with a stand-in Fusion API (`fake_adsk`) |
@@ -153,6 +154,8 @@ from the Formula SAE Rules 2027 (in `rules/` and `Fsae/RuleText.lean`, and short
 elsewhere) is © 2026 SAE International and is not covered by the MIT licence.
 
 `openlap/` is based on [OpenLapSim](https://github.com/dstrassera/OpenLapSim) and is under
-the [GPL v3](openlap/LICENSE.txt), not the MIT licence. `tumlap/` is based on
-[TUMFTM/laptime-simulation](https://github.com/TUMFTM/laptime-simulation) and is under the
-[LGPL v3](tumlap/LICENSE.txt).
+the [GPL v3](openlap/LICENSE.txt), not the MIT licence.
+
+`tumlap/` is based on [TUMFTM/laptime-simulation](https://github.com/TUMFTM/laptime-simulation)
+and is under the [LGPL v3](tumlap/LICENSE.txt), not the MIT licence. Its track file is from
+[OpenLapSim](https://github.com/dstrassera/OpenLapSim) and is under the [GPL v3](tumlap/LICENSE-GPL.txt).

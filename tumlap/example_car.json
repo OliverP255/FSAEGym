@@ -11,8 +11,8 @@
     "engine_rpm": [0, 4000, 7000, 10000, 12500, 13500],
     "topology": "RWD",
     "wheelbase": 1.84,
-    "rear_weight_share": 0.521,
-    "h_cog": 0.331,
+    "rear_weight_share": 0.505,
+    "h_cog": 0.326,
     "sf": 1.296,
     "sr": 1.256
 }

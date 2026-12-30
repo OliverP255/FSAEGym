@@ -186,19 +186,19 @@ def zone_box(d, name, x0, x1, y0, y1):
     d["boxes"][name] = {"min": [x0, y0, 300], "max": [x1, y1, 320], "role": "other"}
 
 
-# Front left tyre: centre (980, 580), radius 205.5, width 213: zone x 699.5..1260.5, y 473.5..686.5.
+# Front left tyre: centre (980, 580), radius 230, width 206: zone x 675..1285, y 477..683.
 BOUNDARIES = [
     # rule, passing change, failing change
-    ("V.1.1.c", lambda d: zone_box(d, "probe", 600, 699.5, 500, 520),     # touches the zone's rear line
-     lambda d: zone_box(d, "probe", 600, 700.5, 500, 520)),               # 1 mm inside it
-    ("V.1.1.c", lambda d: zone_box(d, "probe", 800, 900, 400, 473.5),     # touches the inboard wheel plane
-     lambda d: zone_box(d, "probe", 800, 900, 400, 473.51)),
+    ("V.1.1.c", lambda d: zone_box(d, "probe", 600, 675, 500, 520),     # touches the zone's rear line
+     lambda d: zone_box(d, "probe", 600, 676, 500, 520)),               # 1 mm inside it
+    ("V.1.1.c", lambda d: zone_box(d, "probe", 800, 900, 400, 477),     # touches the inboard wheel plane
+     lambda d: zone_box(d, "probe", 800, 900, 400, 477.01)),
     ("F.8.6.3.a", lambda d: box(d, PEDALS)["max"].__setitem__(0, 1425),    # exactly 25 mm (inclusive)
      lambda d: box(d, PEDALS)["max"].__setitem__(0, 1425.01)),
     ("F.8.6.3.a", lambda d: behind_and_above(d, 462.7),      # 15 mm behind and 20 mm above the face's top edge: 25
      lambda d: behind_and_above(d, 462.69)),
     ("T.3.4.2.c", lambda d: setp(d, LIGHT, 2, SHOULDER_Z), lambda d: setp(d, LIGHT, 2, SHOULDER_Z + 0.001)),
-    ("T.3.4.2.c", lambda d: setp(d, LIGHT, 2, 205.5), lambda d: setp(d, LIGHT, 2, 205.499)),
+    ("T.3.4.2.c", lambda d: setp(d, LIGHT, 2, 230), lambda d: setp(d, LIGHT, 2, 229.999)),
     ("T.9.3.1.c", lambda d: setp(d, SWITCH, 2, SHOULDER_Z + 100), lambda d: setp(d, SWITCH, 2, SHOULDER_Z + 100.001)),
     ("T.9.3.1.c", lambda d: setp(d, SWITCH, 2, SHOULDER_Z - 100), lambda d: setp(d, SWITCH, 2, SHOULDER_Z - 100.001)),
     ("F.8.2.1", lambda d: None, lambda d: box(d, PLATE)["max"].__setitem__(0, 1451.499)),

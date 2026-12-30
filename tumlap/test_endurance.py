@@ -79,7 +79,7 @@ class TestLap(unittest.TestCase):
         cls.base = simulate(CAR)
 
     def test_example_car(self):
-        self.assertAlmostEqual(self.base["lap_s"], 136.646, places=3)
+        self.assertAlmostEqual(self.base["lap_s"], 136.709, places=3)
         self.assertAlmostEqual(self.base["event_s"],
                                self.base["lap_s"] * 22000 / 2146.5, places=6)
 
