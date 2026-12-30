@@ -1,6 +1,8 @@
 # FSAE 2027 rules not fully formalised in Lean
 
-**No, the rulebook is not fully formalised.** Of its 1,398 lowest-level numbered rules, 116 are fully formalised, 131 partly, and 48 only as a declared value. The rest have no check that decides anything, or set no requirement.
+This page covers a combustion (IC) car with no wings or other Aerodynamic Devices. It leaves out, and does not count, 324 rules that apply only to electric cars and 15 that apply only to Aerodynamic Devices.
+
+**No, the rulebook is not fully formalised.** Of the 1,059 lowest-level numbered rules that remain, 112 are fully formalised, 128 partly, and 48 only as a declared value. The rest have no check that decides anything, or set no requirement.
 
 This page lists the gaps. For what is checked, and how each rule is read, see [rules-covered.md](rules-covered.md). It says nothing about whether any design meets the rules.
 
@@ -23,22 +25,21 @@ One rule is one lowest-level number in `inputs/rules/FSAE_Rules_2027_V1.txt`, wi
 | Section | Rules | Full | Partial | Declared only | Not formalised | No requirement |
 |---|--:|--:|--:|--:|--:|--:|
 | V: Vehicle requirements | 38 | 8 | 13 | 9 | 6 | 2 |
-| F: Chassis and structural | 257 | 39 | 28 | 1 | 156 | 33 |
-| T: Technical aspects | 195 | 44 | 53 | 18 | 61 | 19 |
-| VE: Vehicle and driver equipment | 32 | 0 | 18 | 7 | 4 | 3 |
+| F: Chassis and structural | 211 | 39 | 28 | 1 | 110 | 33 |
+| T: Technical aspects | 177 | 40 | 50 | 18 | 53 | 16 |
+| VE: Vehicle and driver equipment | 31 | 0 | 18 | 7 | 3 | 3 |
 | IC: Internal combustion engine vehicles | 122 | 25 | 18 | 13 | 51 | 15 |
-| **Car design sections** | **644** | **116** | **130** | **48** | **278** | **72** |
+| **Car design sections** | **579** | **112** | **127** | **48** | **223** | **69** |
 
 | Other section | Rules | State |
 |---|--:|---|
-| EV: Electric vehicles | 236 | None checked. Electric cars only |
-| IN: Technical inspection | 101 | Only the tilt test (IN.11.2.2), in part; see below |
+| IN: Technical inspection | 77 | Only the tilt test (IN.11.2.2), in part; see below |
 | GR: General regulations | 73 | None checked. Administration, conduct and eligibility |
-| AD: Administrative regulations | 48 | None checked. Registration and officials |
+| AD: Administrative regulations | 38 | None checked. Registration and officials |
 | PS: Pre-competition submissions | 26 | None checked. Documents and deadlines |
 | S: Static events | 94 | None checked. Presentation, cost and design judging |
-| D: Dynamic events | 176 | None checked. Driving events and scoring |
-| **Total** | **754** | |
+| D: Dynamic events | 172 | None checked. Driving events and scoring |
+| **Total** | **480** | |
 
 The other sections were not sorted into rules with and without a requirement.
 
@@ -98,9 +99,9 @@ The other sections were not sorted into rules with and without a requirement.
 | T.1.6.3 | Thermal Protection | b: 25 mm air gaps to the seat, firewall and floor | c: radiation shields; the 8 mm insulation option; other surfaces the driver can touch |
 | T.1.7.3 | Floor Closeout | solid steel or aluminum floor | composite and other materials are undetermined |
 | T.1.7.4 | Floor Closeout | gaps between the panels' boxes | the gap along the panels' real edges |
-| T.1.8.1 | Firewall | a: engine, fuel and coolant are behind the firewall | separation of the Driver Harness; lithium batteries; b (EV) |
+| T.1.8.1 | Firewall | a: engine, fuel and coolant are behind the firewall | separation of the Driver Harness; lithium batteries |
 | T.1.8.2 | Firewall | straight sight lines from the driver to each listed part | openings in panels; the driver's widths are assumed |
-| T.1.8.4 | Firewall | passes with a lead acid battery | a, b with lithium batteries or an EV |
+| T.1.8.4 | Firewall | passes with a lead acid battery | a, b with lithium batteries |
 | T.1.8.6 | Firewall | a: bottom edges; d: a grommet at each drawn line | a: other edges and joints; b, c only as declared; e |
 | T.2.3.2 | Harness Requirements | passes when declared tilt lock | never fails |
 | T.2.4.1 | Belt, Strap and Harness Installation - General | anchors on a Primary Structure tube | anchors on a tab beyond the tube; never fails |
@@ -129,17 +130,14 @@ The other sections were not sorted into rules with and without a requirement.
 | T.5.2.10 | Drivetrain Shields and Guards | c: 12 mm openings | a: coverage; b: resists finger forces |
 | T.5.6.1 | Catch Cans | coolant and engine oil catch cans, not overlapping | a can for every other powertrain vent |
 | T.5.6.2 | Catch Cans | b; a for steel, aluminum or titanium; c for brackets, ties and tape | a: other materials |
-| T.7.1.4 | Aerodynamic Devices | passes with no Aerodynamic Device | edge radii when there is one |
-| T.7.1.5 | Aerodynamic Devices | passes with no Aerodynamic Device | sharp edges when there is one |
 | T.7.2.4 | Bodywork | declared nose radius of 38 mm | that it extends 45° along all edges |
-| T.7.4 | Bodywork And Aerodynamic Devices | bodywork and devices against V.1.1 and V.1.4.1 | the V.1.4.1 part never fails |
+| T.7.4 | Bodywork And Aerodynamic Devices | bodywork against V.1.1 and V.1.4.1 | the V.1.4.1 part never fails |
 | T.9.2.1 | Low Voltage Batteries | battery below the Shoulder Belt Mount | its mounting in the chassis structure |
 | T.9.2.4 | Low Voltage Batteries | passes when no wet cell is in the driver compartment | the container when there is one |
 | T.9.2.5 | Low Voltage Batteries | passes with a lead acid battery | a, b for lithium batteries |
 | T.9.2.6 | Low Voltage Batteries | passes with a lead acid battery | markings and datasheet for other chemistries |
 | T.9.3.1 | Master Switches | a, c | b: "in proximity" has no number; d: easy to operate from outside |
-| T.9.3.2 | Master Switches | a, c | b, d, e only as declared; f (EV) |
-| T.9.4.1 | Inertia Switch | the IC "should" | the EV "must" |
+| T.9.3.2 | Master Switches | a, c | b, d, e only as declared |
 | VE.1.1.1 | Vehicle Number | a to g | h: not obscured, only as declared |
 | VE.1.2 | Vehicle Identification | b: 50 mm high on both sides | a: recognized name; c: contrast, only as declared |
 | VE.1.3 | Vehicle Identification | logo places | "prominent location" |
@@ -239,10 +237,10 @@ The opening text of V.1 (open wheeled, open cockpit, formula style body) is also
 | Reason | Rules |
 |---|--:|
 | Could be a Lean check | 48 |
-| Needs inspection, a test or judgement | 32 |
+| Needs inspection, a test or judgement | 31 |
 | Paperwork, or a calculation in the SES | 17 |
 | Conduct at the event | 3 |
-| Does not apply to a steel tube, combustion car | 6 |
+| Only for a chassis or plate that uses composites | 3 |
 
 | Rule | Requirement | Reason |
 |---|---|---|
@@ -260,7 +258,7 @@ The opening text of V.1 (open wheeled, open cockpit, formula style body) is also
 | F.3.4.3 | welded tube reinforcements and inserts | Could be a Lean check |
 | F.3.4.4 | structural welds not ground or reshaped | Needs inspection, a test or judgement |
 | F.3.5.2 | SES contents for aluminum tubing, with equivalency | Paperwork, or a calculation in the SES |
-| F.5.1.2 | chassis that combine tube, monocoque or composite | Does not apply to a steel tube, combustion car |
+| F.5.1.2 | chassis that combine tube, monocoque or composite | Only for a chassis or plate that uses composites |
 | F.5.2.2 | smooth bends, no crimping | Needs inspection, a test or judgement |
 | F.5.2.4 | mitred ends when several tubes replace a bend | Could be a Lean check |
 | F.5.5.1 | adhesive right for both materials | Paperwork, or a calculation in the SES |
@@ -290,14 +288,14 @@ The opening text of V.1 (open wheeled, open cockpit, formula style body) is also
 | F.6.6.3 | brace tubes mitred to the lower support tubes | Could be a Lean check |
 | F.8.1.1 | an attenuator and Anti Intrusion Plate must be there (other checks use them, none requires them) | Could be a Lean check |
 | F.8.1.2 | attachment load paths for off-axis impacts | Needs inspection, a test or judgement |
-| F.8.3.1 | composite plate withstands 120 kN | Does not apply to a steel tube, combustion car |
-| F.8.3.2 | composite plate testing | Does not apply to a steel tube, combustion car |
+| F.8.3.1 | composite plate withstands 120 kN | Only for a chassis or plate that uses composites |
+| F.8.3.2 | composite plate testing | Only for a chassis or plate that uses composites |
 | F.8.4.1 | approved Standard Impact Attenuator, or a tested custom one | Paperwork, or a calculation in the SES |
 | F.8.4.2 | Custom Impact Attenuator dimensions | Could be a Lean check |
 | F.8.5.1 | attenuator attachment documented in the SES | Paperwork, or a calculation in the SES |
 | F.8.5.4 | welded attenuator: weld length and spacing | Could be a Lean check |
 | F.8.5.5 | bolted attenuator: number, spacing and strength of bolts | Could be a Lean check |
-| F.8.6.2 | front wing and bodywork mounts at the front bulkhead | Could be a Lean check |
+| F.8.6.2 | bodywork mounts at the front bulkhead | Could be a Lean check |
 | F.8.7.3 | prove the force by test or calculation | Paperwork, or a calculation in the SES |
 | F.8.7.4 | test method | Paperwork, or a calculation in the SES |
 | F.8.7.5 | calculation method | Could be a Lean check |
@@ -315,7 +313,6 @@ The opening text of V.1 (open wheeled, open cockpit, formula style body) is also
 | T.1.4.3 | controls worked with the whole driver inside the Side Impact Structure | Could be a Lean check |
 | T.1.6.1 | driver cannot touch surfaces above 60 °C | Needs inspection, a test or judgement |
 | T.1.7.1 | floor keeps track debris out | Needs inspection, a test or judgement |
-| T.1.8.5 | (EV) battery container not part of the firewall | Does not apply to a steel tube, combustion car |
 | T.2.2.4 | harness like new | Needs inspection, a test or judgement |
 | T.2.2.5 | harness fitted to the maker's instructions | Needs inspection, a test or judgement |
 | T.2.4.2 | belt guide material | Could be a Lean check |
@@ -323,7 +320,6 @@ The opening text of V.1 (open wheeled, open cockpit, formula style body) is also
 | T.2.5.1 | lap belt below the hip bones | Needs inspection, a test or judgement |
 | T.3.1.8 | brakes shielded from drivetrain failure and collisions | Could be a Lean check |
 | T.3.2.3 | failure of unloaded parts does not affect the brakes | Needs inspection, a test or judgement |
-| T.3.2.4 | (EV) regeneration on the brake pedal | Does not apply to a steel tube, combustion car |
 | T.3.3.1 | BOTS fitted so that over travel works it | Could be a Lean check |
 | T.3.4.1 | Brake Light clearly visible | Needs inspection, a test or judgement |
 | T.5.2.1 | scatter shields on exposed drivetrain parts | Could be a Lean check |
@@ -332,11 +328,9 @@ The opening text of V.1 (open wheeled, open cockpit, formula style body) is also
 | T.5.5.3 | leaks do not collect or reach the driver | Needs inspection, a test or judgement |
 | T.5.5.5 | no absorbent material or open collection devices | Needs inspection, a test or judgement |
 | T.7.1.2 | no powered ground effect | Needs inspection, a test or judgement |
-| T.7.1.3 | Aerodynamic Devices rigid | Needs inspection, a test or judgement |
 | T.7.2.3 | no bodywork openings into the cockpit | Could be a Lean check |
 | T.8.3.3 | lock nuts as new, spares at inspection | Needs inspection, a test or judgement |
 | VE.1.5.1 | working, mounted transponder | Needs inspection, a test or judgement |
-| VE.2.4 | (EV) insulating gloves and multimeter with the car | Does not apply to a steel tube, combustion car |
 | VE.3.1.1 | driver equipment in good condition | Needs inspection, a test or judgement |
 | VE.3.3.2 | fire retardant underwear ("should") | Needs inspection, a test or judgement |
 | IC.1.1.1 | four stroke piston engine, 710 cc or less | Could be a Lean check |
@@ -361,42 +355,17 @@ These are counted under "Not formalised" above.
 |---|---|--:|---|
 | F.4 | Composite and other materials: test panels and data | 17 | Not on a steel tube car; the file format describes only steel and aluminum tube |
 | F.7 | Monocoque chassis | 36 | Not on a tube frame car; the file format has no laminates |
-| F.10 | Tractive battery container | 29 | Electric cars only |
-| F.11 | Tractive system location and protection | 17 | Electric cars only |
-| T.4 | Electronic throttle components (pedal and throttle sensors) | 18 | Only with an electronic throttle or an electric powertrain |
-| T.5.3 | Motor protection | 3 | Electric cars only |
-| T.5.4.2, T.5.4.3 | Coolant for electric motors, accumulators and high voltage electronics | 2 | Electric cars only |
+| T.4 | Electronic throttle components (pedal and throttle sensors) | 18 | Only with an electronic throttle |
 | T.6 | Compressed gas and high pressure hydraulics | 12 | Only on a car that has them; nothing asks whether it does |
 | IC.4 | Electronic throttle control | 32 | Only with an electronic throttle. The place of the BSPD in the shutdown circuit is checked under IC.9 |
 | IC.6.2 | High pressure and direct injection | 6 | Only at 10 bar or more |
 
-## 5. Electric vehicle section (EV)
-
-No rule in this section is formalised.
-
-| Part | Subject | Rules |
-|---|---|--:|
-| EV.1 | Definitions | 7 |
-| EV.2 | Documentation | 4 |
-| EV.3 | Electrical limitations | 19 |
-| EV.4 | Components | 25 |
-| EV.5 | Energy storage | 34 |
-| EV.6 | Status indicators | 17 |
-| EV.7 | Electrical system | 34 |
-| EV.8 | Shutdown system | 52 |
-| EV.9 | Charger requirements | 13 |
-| EV.10 | Vehicle operations | 11 |
-| EV.11 | Event site activities | 4 |
-| EV.12 | Work practices | 14 |
-| EV.13 | Red car condition | 2 |
-
-## 6. Inspection tests that bear on the car
+## 5. Inspection tests that bear on the car
 
 The rest of IN is procedure.
 
 | Rule | Test | State |
 |---|---|---|
-| IN.6.2 | Aerodynamic Device stiffness | Not formalised |
 | IN.7 | Driver Template | Through F.5.6.4, with its limits |
 | IN.8 | Cockpit templates | Through T.1.1 and T.1.2, with their limits |
 | IN.9.1 | Driver clearance | Not formalised; F.5.6.4 uses the template, not the drivers |
@@ -406,12 +375,12 @@ The rest of IN is procedure.
 | IN.12 | Noise and switches | Not formalised |
 | IN.14 | Brake test | Not formalised; T.3.1.2 has a calculation |
 
-## 7. Rules not listed above
+## 6. Rules not listed above
 
-Fully formalised: V.1.1, V.1.2, V.1.3.2, V.3.1.4, V.3.2.8, V.3.3.1, V.4.1, V.4.3.4, F.3.2.1, F.3.4.1, F.3.5.1, F.5.2.1, F.5.4.2, F.5.4.3, F.5.6.1, F.5.6.2, F.5.6.3, F.5.6.5, F.5.7.1, F.5.7.3, F.5.7.4, F.5.7.5, F.5.7.6, F.5.7.8, F.5.8.1, F.5.8.2, F.5.8.3, F.5.8.4, F.5.9.1, F.5.9.2, F.5.9.3, F.5.9.6, F.6.1, F.6.2.1, F.6.3.1, F.6.3.2, F.6.3.3, F.6.4.1, F.6.4.3, F.6.4.4, F.6.4.5, F.6.4.6, F.6.5.1, F.6.6.1, F.6.6.2, F.8.5.7, F.9.1.2, T.1.4.4, T.1.7.2, T.2.2.1, T.2.2.3, T.2.3.1, T.2.3.3, T.2.5.4, T.2.5.5, T.2.5.6, T.2.5.8, T.2.6.1, T.2.6.2, T.2.6.4, T.2.7.5, T.3.1.1, T.3.1.7, T.3.1.9, T.3.1.10, T.3.2.1, T.3.3.2, T.3.3.3, T.3.3.4, T.3.3.5, T.3.4.3, T.3.4.4, T.5.2.5, T.5.2.9, T.5.5.4, T.5.6.3, T.5.6.4, T.5.6.5, T.7.5, T.7.6.1, T.7.6.2, T.7.6.3, T.7.7.1, T.7.7.2, T.8.2.1, T.8.2.2, T.8.2.3, T.8.2.4, T.8.2.5, T.9.2.2, T.9.4.3, IC.1.2, IC.2.2.1, IC.2.3.1, IC.2.3.2, IC.2.3.3, IC.2.4.2, IC.2.4.3, IC.2.4.6, IC.2.5.3, IC.3.1.1, IC.3.3.2, IC.5.4.1, IC.5.4.2, IC.5.7.3, IC.5.7.4, IC.5.7.5, IC.6.1.1, IC.6.1.2, IC.7.2.2, IC.8.3.1, IC.9.1.1, IC.9.2.1, IC.9.2.2, IC.9.3.2, IC.9.4.1.
+Fully formalised: V.1.1, V.1.2, V.1.3.2, V.3.1.4, V.3.2.8, V.3.3.1, V.4.1, V.4.3.4, F.3.2.1, F.3.4.1, F.3.5.1, F.5.2.1, F.5.4.2, F.5.4.3, F.5.6.1, F.5.6.2, F.5.6.3, F.5.6.5, F.5.7.1, F.5.7.3, F.5.7.4, F.5.7.5, F.5.7.6, F.5.7.8, F.5.8.1, F.5.8.2, F.5.8.3, F.5.8.4, F.5.9.1, F.5.9.2, F.5.9.3, F.5.9.6, F.6.1, F.6.2.1, F.6.3.1, F.6.3.2, F.6.3.3, F.6.4.1, F.6.4.3, F.6.4.4, F.6.4.5, F.6.4.6, F.6.5.1, F.6.6.1, F.6.6.2, F.8.5.7, F.9.1.2, T.1.4.4, T.1.7.2, T.2.2.1, T.2.2.3, T.2.3.1, T.2.3.3, T.2.5.4, T.2.5.5, T.2.5.6, T.2.5.8, T.2.6.1, T.2.6.2, T.2.6.4, T.2.7.5, T.3.1.1, T.3.1.7, T.3.1.9, T.3.1.10, T.3.2.1, T.3.3.2, T.3.3.3, T.3.3.4, T.3.3.5, T.3.4.3, T.3.4.4, T.5.2.5, T.5.2.9, T.5.5.4, T.5.6.3, T.5.6.4, T.5.6.5, T.7.7.2, T.8.2.1, T.8.2.2, T.8.2.3, T.8.2.4, T.8.2.5, T.9.2.2, T.9.4.1, T.9.4.3, IC.1.2, IC.2.2.1, IC.2.3.1, IC.2.3.2, IC.2.3.3, IC.2.4.2, IC.2.4.3, IC.2.4.6, IC.2.5.3, IC.3.1.1, IC.3.3.2, IC.5.4.1, IC.5.4.2, IC.5.7.3, IC.5.7.4, IC.5.7.5, IC.6.1.1, IC.6.1.2, IC.7.2.2, IC.8.3.1, IC.9.1.1, IC.9.2.1, IC.9.2.2, IC.9.3.2, IC.9.4.1.
 
-No requirement: V.3.1.2, V.4.3.1, F.1.1, F.1.2, F.1.3, F.1.4, F.1.5, F.1.6, F.1.7, F.1.8, F.1.9, F.1.10, F.1.11, F.1.12, F.1.13, F.1.14, F.1.15, F.1.16, F.1.17, F.1.18, F.2.1.1, F.2.1.2, F.2.3.1, F.2.3.3, F.2.4, F.3.1, F.3.3.1, F.3.3.2, F.5.3.2, F.5.5.3, F.5.11.1, F.5.11.3, F.6.2.4, F.6.2.5, F.8.7.2, T.1.6.2, T.2.1, T.3.1.5, T.5.1, T.5.2.3, T.5.2.4, T.5.2.6, T.7.1.1, T.7.2.1, T.7.2.2, T.7.3.1, T.7.3.2, T.7.3.3, T.8.1, T.8.2.6, T.8.3.2, T.9.1.1, T.9.1.2, T.9.1.3, VE.1.5.2, VE.3.1.2, VE.3.1.4, IC.1.1.3, IC.1.1.4, IC.2.1, IC.3.2, IC.5.1.2, IC.5.3.3, IC.5.5.1, IC.5.5.2, IC.5.5.3, IC.7.3.1, IC.7.3.3, IC.7.5.2, IC.8.2, IC.8.3.2, IC.9.4.3.
+No requirement: V.3.1.2, V.4.3.1, F.1.1, F.1.2, F.1.3, F.1.4, F.1.5, F.1.6, F.1.7, F.1.8, F.1.9, F.1.10, F.1.11, F.1.12, F.1.13, F.1.14, F.1.15, F.1.16, F.1.17, F.1.18, F.2.1.1, F.2.1.2, F.2.3.1, F.2.3.3, F.2.4, F.3.1, F.3.3.1, F.3.3.2, F.5.3.2, F.5.5.3, F.5.11.1, F.5.11.3, F.6.2.4, F.6.2.5, F.8.7.2, T.1.6.2, T.2.1, T.3.1.5, T.5.1, T.5.2.3, T.5.2.4, T.5.2.6, T.7.1.1, T.7.2.1, T.7.2.2, T.8.1, T.8.2.6, T.8.3.2, T.9.1.1, T.9.1.2, T.9.1.3, VE.1.5.2, VE.3.1.2, VE.3.1.4, IC.1.1.3, IC.1.1.4, IC.2.1, IC.3.2, IC.5.1.2, IC.5.3.3, IC.5.5.1, IC.5.5.2, IC.5.5.3, IC.7.3.1, IC.7.3.3, IC.7.5.2, IC.8.2, IC.8.3.2, IC.9.4.3.
 
 ## How this was made
 
-Each rule in V, F, T, VE and IC was compared by hand with the Lean checks at commit `8a636ca`. A script confirmed that every numbered rule in those sections is placed exactly once, that no rule with a check that decides something is listed as not formalised, and that every rule listed as full has such a check. The choice between full and partial is a judgement. This file is not generated, so it needs updating when checks are added.
+Each rule in V, F, T, VE and IC was compared by hand with the Lean checks at commit `8a636ca`. A script confirmed that every numbered rule kept in those sections is placed exactly once, that no rule with a check that decides something is listed as not formalised, and that every rule listed as full has such a check. The choice between full and partial is a judgement. This file is not generated, so it needs updating when checks are added.
