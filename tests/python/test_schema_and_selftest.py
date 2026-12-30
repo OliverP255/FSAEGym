@@ -29,7 +29,7 @@ def test_exports_match_schema(seed):
 def test_sample_and_example_match_schema(lean):
     text = export(framegen.sample_frame())
     jsonschema.validate(as_plain(text), SCHEMA)
-    with open(os.path.join(ROOT, "examples", "sample-frame.json"), encoding="utf-8") as f:
+    with open(os.path.join(ROOT, "reference_car", "sample-frame.json"), encoding="utf-8") as f:
         example = f.read()
     jsonschema.validate(as_plain(example), SCHEMA)
     code, out, err = lean(example)

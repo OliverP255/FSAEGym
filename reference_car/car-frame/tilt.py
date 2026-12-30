@@ -1,6 +1,6 @@
 """Tilt test: the angle at which the car rolls over, tallest driver and full tank aboard (V.1.3.1, IN.11.2.2: not at 60 deg).
 
-    python3 examples/car-frame/tilt.py
+    python3 reference_car/car-frame/tilt.py
 
 Two angles: the car as a rigid body, and with its springs. At the point of tipping the uphill wheels carry nothing and
 the downhill ones about their static load (m g cos 60), so the body rises on the uphill side to full droop: the sprung

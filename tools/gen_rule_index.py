@@ -1,7 +1,7 @@
 """Generate docs/rules-covered.md: every rule the checkers decide, its reading, and the
 reference car's verdict.
 
-Runs the built checkers on the reference car (examples/) with --all --json and lists each
+Runs the built checkers on the reference car (reference_car/) with --all --json and lists each
 rule entry that has at least one formal reading, grouped by rulebook section. The reading
 is the plain-language statement the report prints, so this page cannot drift from the code.
 
@@ -21,10 +21,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BIN = os.path.join(ROOT, ".lake", "build", "bin")
 OUT = os.path.join(ROOT, "docs", "rules-covered.md")
 
-FRAME = "examples/car-frame/design.json"
-LAYOUT = "examples/car-layout/layout.json"
-SUSPENSION = "examples/car-frame/suspension.json"
-CIRCUIT = "examples/electrical/circuit.json"
+FRAME = "reference_car/car-frame/design.json"
+LAYOUT = "reference_car/car-layout/layout.json"
+SUSPENSION = "reference_car/car-frame/suspension.json"
+CIRCUIT = "reference_car/electrical/circuit.json"
 
 SECTIONS = {
     "F": "F: Chassis and structural",
@@ -79,7 +79,7 @@ def render() -> str:
         f"Every rule entry below has at least one formal reading with a Lean proof that the check "
         f"decides it ({len(rows)} entries). The reading is the precise statement that is checked; "
         "[formal-model.md](formal-model.md) says what a verdict means. The last column is the "
-        "verdict for the reference car in `examples/`.",
+        "verdict for the reference car in `reference_car/`.",
         "",
     ]
     for sec in sorted(by_section, key=lambda s: list(SECTIONS).index(s) if s in SECTIONS else 99):

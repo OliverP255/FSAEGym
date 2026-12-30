@@ -1,6 +1,6 @@
 """Oblique sight lines from the driver to fuel, oil and coolant parts, past the firewalls (T.1.8.1, T.1.8.2).
 
-    python3 examples/car-layout/sight_lines.py
+    python3 reference_car/car-layout/sight_lines.py
 
 layout-check follows fore-aft lines only. Here random straight lines join points on the driver (below 100 mm above the
 helmet's bottom, T.1.8.2) to points on the surface of each

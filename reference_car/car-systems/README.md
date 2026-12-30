@@ -10,7 +10,7 @@ What the frame (`../car-frame`), the layout boxes (`../car-layout`) and the circ
 | `link_loads.py` | loads and strength of the wishbones, pushrods, tie rods and toe links |
 
 ```bash
-python3 examples/car-systems/systems.py
+python3 reference_car/car-systems/systems.py
 ```
 
 Units are mm, N, MPa, kg, L, V, A and degrees, with the layout's axes (x forward, y left, z up, ground z = 0, Main Hoop x = 0).

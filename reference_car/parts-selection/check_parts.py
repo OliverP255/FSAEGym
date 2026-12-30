@@ -1,6 +1,6 @@
 """Check every part option in inputs/ against the Formula SAE Rules 2027 V1.0, once, before design.
 
-    python3 examples/parts-selection/check_parts.py
+    python3 reference_car/parts-selection/check_parts.py
 
 These are checks on the parts themselves, which do not change with the design, so they are done
 here and not in Lean. Writes parts_rule_check.csv and parts_rule_check.md next to this file.

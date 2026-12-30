@@ -1,6 +1,6 @@
 """Suspension hard points for the USD 20,000 car, on the frame of frame.py.
 
-    python3 examples/car-frame/suspension.py      # hard points, static geometry, camber in bump
+    python3 reference_car/car-frame/suspension.py      # hard points, static geometry, camber in bump
 
 Double wishbones front and rear. Each inboard pick-up is on a frame tube, at a chosen x and a tab
 height above its centreline, so a frame change moves it. Ball

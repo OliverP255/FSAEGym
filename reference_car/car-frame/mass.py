@@ -1,8 +1,8 @@
 """Mass, weight distribution and centre of gravity of the USD 20,000 car (estimate).
 
-    python3 examples/car-frame/mass.py
+    python3 reference_car/car-frame/mass.py
 
-Masses: examples/parts-selection/usd-20000/parts_list.csv (mass_kg; a blank mass is an ESTIMATE
+Masses: reference_car/parts-selection/usd-20000/parts_list.csv (mass_kg; a blank mass is an ESTIMATE
 below), frame tube mass from design.json member lengths x tubes.csv kg/m, and the made parts' solids
 (../car-assembly/masses.json) in place of the parts list's lines for them. Positions: the layout box
 or point that holds the part (layout.json), the wheel centres for unsprung parts, the frame

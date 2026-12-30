@@ -1,10 +1,10 @@
-"""Tube frame for the USD 20,000 car, drawn around examples/car-layout/layout.json.
+"""Tube frame for the USD 20,000 car, drawn around reference_car/car-layout/layout.json.
 
     In Fusion (MCP):  import frame; frame.build()     # new document: tubes, wheels, steering wheel, template
                       frame.redraw()                  # or: clear the active frame document and draw again
-                      frame.export()                  # examples/car-frame/design.json (strict)
-    Check:            lake exe fsae-check examples/car-frame/design.json
-                      lake exe layout-check examples/car-layout/layout.json --frame examples/car-frame/design.json
+                      frame.export()                  # reference_car/car-frame/design.json (strict)
+    Check:            lake exe fsae-check reference_car/car-frame/design.json
+                      lake exe layout-check reference_car/car-layout/layout.json --frame reference_car/car-frame/design.json
 
 mm; x forward, y left, z up; ground z = 0; Main Hoop at x = 0. Wheels, the driver template and the
 steering wheel centre are read from layout.json, so the frame and the layout agree. Tubes are

@@ -1,8 +1,8 @@
 """The left front corner as solids: hub, upright, rotor, bearings, caliper envelope and wheel.
 
-    python3 examples/car-corners/front_corner.py            # sizes, masses, bearing and hub strength
-    python3 examples/car-corners/front_corner.py --check    # also clearances over full steer and wheel travel (1-2 min)
-    python3 examples/car-corners/front_corner.py --export   # also writes the STEP files next to this file
+    python3 reference_car/car-corners/front_corner.py            # sizes, masses, bearing and hub strength
+    python3 reference_car/car-corners/front_corner.py --check    # also clearances over full steer and wheel travel (1-2 min)
+    python3 reference_car/car-corners/front_corner.py --export   # also writes the STEP files next to this file
 
 Needs build123d. The team makes the hub, upright and rotor, so they are designed here. Bought parts are drawn from their
 makers' published sizes (SOURCES below); the makers' own CAD files are not in the repository. The joints come from

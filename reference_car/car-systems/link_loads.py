@@ -1,6 +1,6 @@
 """Axial loads in the wishbones, pushrods, tie rods and rear toe links, and the strength of the links.
 
-    python3 examples/car-systems/link_loads.py
+    python3 reference_car/car-systems/link_loads.py
 
 Each upright is held by six two-force links, so the six loads follow from the six equations of equilibrium for a
 force at the tyre contact patch. Load cases per axle, from the mass and CG of ../car-frame/brakes.py: cornering (outer

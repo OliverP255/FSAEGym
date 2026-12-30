@@ -2,7 +2,7 @@
 
 Run in Fusion with an empty design active (Text Commands, Py):
 
-    import sys; sys.path.insert(0, ".../examples/car-systems"); import assembly; assembly.draw()
+    import sys; sys.path.insert(0, ".../reference_car/car-systems"); import assembly; assembly.draw()
 
 Everything is generated from design.json's member list (../car-frame/frame.py), ../car-layout/layout.json and
 systems.json, so the assembly is a view of the design data: change the data (or the frame and layout models),

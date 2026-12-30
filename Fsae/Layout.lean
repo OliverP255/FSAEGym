@@ -11,7 +11,7 @@ import Fsae.Rules.Floor
 /-!
 # Car layout: `layout.json` → `Design`, and the rules checked on it
 
-A car layout (for example `examples/car-layout/layout.json`, written by
+A car layout (for example `reference_car/car-layout/layout.json`, written by
 `layout.py`) is the first step of the car design: wheels, the 95th percentile
 driver template, components as boxes and a few points. It has no frame, so it
 becomes a `Design` with no nodes or members, and only the rules in

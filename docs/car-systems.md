@@ -3,10 +3,10 @@
 `systems.json` holds what a box cannot: the route and specification of every line, hose, cable and wiring loom, and the car's fasteners, brackets, links, brakes, driver equipment, steering, springs, wheels, powertrain, electrical system, identification and safety equipment. `systems-check` reads it together with the layout and the frame.
 
 ```bash
-lake exe systems-check examples/car-systems/systems.json \
-  --layout examples/car-layout/layout.json \
-  --frame examples/car-frame/design.json \
-  --suspension examples/car-frame/suspension.json    # --json, --strict; --rules lists the readings
+lake exe systems-check reference_car/car-systems/systems.json \
+  --layout reference_car/car-layout/layout.json \
+  --frame reference_car/car-frame/design.json \
+  --suspension reference_car/car-frame/suspension.json    # --json, --strict; --rules lists the readings
 ```
 
 Exit codes: 0 no rule fails, 1 a rule fails, 2 a usage or file error, 3 a file was rejected (stderr says why). Top-level sections that no check reads yet are named on stderr.

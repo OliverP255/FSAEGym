@@ -1,6 +1,6 @@
 """Pictures of the whole car from the design data: car.png (three-quarter view) and car-side.png, next to this file.
 
-    python3 examples/car-systems/render.py
+    python3 reference_car/car-systems/render.py
 """
 import math
 import os

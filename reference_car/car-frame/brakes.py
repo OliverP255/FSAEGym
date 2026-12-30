@@ -1,6 +1,6 @@
 """Brake sizing for the USD 20,000 car: can the parts-list hardware lock all four wheels (T.3.1.2.c)?
 
-    python3 examples/car-frame/brakes.py
+    python3 reference_car/car-frame/brakes.py
 
 Hardware (parts list / components.csv): Wilwood GP200 calipers, 1.25 in pistons; two Wilwood
 compact remote master cylinders, 0.625 in bore, one per circuit (T.3.1.3, T.3.1.4: front and rear

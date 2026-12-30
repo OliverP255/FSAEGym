@@ -1,6 +1,6 @@
 """Steering geometry for the USD 20,000 car: tie rods, Ackermann, bump steer, full lock.
 
-    python3 examples/car-frame/steering.py
+    python3 reference_car/car-frame/steering.py
 
 Rack: layout.json 'steering rack' (go-kart rack and pinion, parts list); its ends are the inner tie
 rod points. Steering arm: a point on the upright behind the axle (rear steer), placed so the arm

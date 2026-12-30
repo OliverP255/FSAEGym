@@ -1,6 +1,6 @@
-"""Write examples/car-frame/suspension.json (format fsae-suspension, read by layout-check --suspension).
+"""Write reference_car/car-frame/suspension.json (format fsae-suspension, read by layout-check --suspension).
 
-    python3 examples/car-frame/suspension_json.py
+    python3 reference_car/car-frame/suspension_json.py
 
 Per corner: wheel-centre heights at static, full bump and full droop (E-TRAVEL 28 mm each way, the
 travel the dampers are sized for in suspension.py), the damper's eye-to-eye range, and for the front

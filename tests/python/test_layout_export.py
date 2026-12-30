@@ -1,5 +1,5 @@
 """The Fusion layout exporter (fsae_export.layout_export): bodies drawn by
-examples/car-layout/layout.py build() read back into layout.json, and a CAD
+reference_car/car-layout/layout.py build() read back into layout.json, and a CAD
 edit reaching the checker.
 
 Fusion is simulated: each body is what build() draws, as a bounding box in
@@ -22,7 +22,7 @@ CHECK = os.path.join(ROOT, ".lake", "build", "bin", "layout-check")
 
 
 def load_layout_py():
-    spec = importlib.util.spec_from_file_location("car_layout", os.path.join(ROOT, "examples", "car-layout", "layout.py"))
+    spec = importlib.util.spec_from_file_location("car_layout", os.path.join(ROOT, "reference_car", "car-layout", "layout.py"))
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod

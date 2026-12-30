@@ -75,7 +75,7 @@ def test_end_near_an_arc(end, kind):
 
 
 def test_sample_frame_has_no_joint_warnings():
-    d, _ = validate_text(open(os.path.join(ROOT, "examples", "sample-frame.json")).read())
+    d, _ = validate_text(open(os.path.join(ROOT, "reference_car", "sample-frame.json")).read())
     assert joint_problems(d) == ([], [])
 
 

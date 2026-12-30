@@ -140,12 +140,12 @@ USD 83.70 of the contingency is left.
 | 4130 5/8 in x 0.049 in link tube, 5.5 m | 1 | 44.00 | upper wishbones, pushrods, tie rods, toe links (4.8 m of tube, plus waste); price ESTIMATE |
 | 4130 3/4 in x 0.065 in link tube, 2.7 m | 1 | 27.00 | lower wishbones, which the pushrods bend (2.4 m of tube, plus waste); price ESTIMATE |
 | axles and CV/tripod joints: low to high tier | 1 | 950.00 | FSAE half shafts with tripod joints, designed in car-drivetrain/ (Taylor Race shafts and tripods, RCV outer housings) |
-| hub and bearing: low to medium tier | 1 | 640.00 | machined hubs on tapered roller bearings, designed in examples/car-corners/; the used ATV hubs fit neither the wheel nor the upright |
+| hub and bearing: low to medium tier | 1 | 640.00 | machined hubs on tapered roller bearings, designed in reference_car/car-corners/; the used ATV hubs fit neither the wheel nor the upright |
 | tubes: low to medium tier | 1 | 139.54 | 4130: the strength of the frame at the suspension and engine mounts is calculated with it |
 
 ## Estimates and assumptions
 
-- Tube length: examples/car-frame/design.json centreline x 1.0 x 1.3 (E-WASTE). Mounts not yet drawn (engine, dampers, rack, attenuator) are not included: rerun after adding them.
+- Tube length: reference_car/car-frame/design.json centreline x 1.0 x 1.3 (E-WASTE). Mounts not yet drawn (engine, dampers, rack, attenuator) are not included: rerun after adding them.
 - Freight and tax follows spending: the cheapest allowance at least the low tier's ratio of freight to parts cost.
 - Categories not in the upgrade list, including safety equipment, are upgraded only with budget left at the end.
 - The upgrade order is a judgement for a first car: reliability and risk first, then lap time per dollar.

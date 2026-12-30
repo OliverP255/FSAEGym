@@ -530,7 +530,7 @@ def test_strict_equals_default_when_nothing_moves(checker, base):
 
 
 def test_unknown_option_is_a_usage_error(checker):
-    p = subprocess.run([CHECK, os.path.join(ROOT, "examples", "sample-frame.json"), "--stricter"],
+    p = subprocess.run([CHECK, os.path.join(ROOT, "reference_car", "sample-frame.json"), "--stricter"],
                        capture_output=True, text=True, timeout=120)
     assert p.returncode == 2 and "unknown option --stricter" in p.stderr
 

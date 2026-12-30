@@ -1,6 +1,6 @@
 """Systems design of the USD 20,000 car: everything the frame, the layout boxes and the circuit do not hold.
 
-    python3 examples/car-systems/systems.py        # writes systems.json next to this file
+    python3 reference_car/car-systems/systems.py        # writes systems.json next to this file
 
 Lines and hoses, suspension links, critical fasteners, brackets, brakes, wheels, harness, throttle, fuel,
 cooling, electrical, identification and equipment. Units: mm, N, MPa, kg, L, V, A, s, degrees. Axes as in the

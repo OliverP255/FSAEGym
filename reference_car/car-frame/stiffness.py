@@ -1,6 +1,6 @@
 """Torsional stiffness of the bare tube frame between the front and rear suspension mounts (estimate).
 
-    python3 examples/car-frame/stiffness.py
+    python3 reference_car/car-frame/stiffness.py
 
 A 3D beam model of frame.py's members with rigid welded joints; roll hoop bends are square corners. The rear upper and
 lower rocker-side nodes are held and a couple is applied at the front rocker and wishbone tubes. The engine is left out,

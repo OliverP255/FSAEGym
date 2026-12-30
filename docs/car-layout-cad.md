@@ -1,6 +1,6 @@
 # Car layout in Fusion: edit, export, check
 
-The car layout (wheels, driver template, components and a few points) lives in Fusion. The rule checker reads `examples/car-layout/layout.json`, which is exported from that Fusion model. This page covers drawing the layout, editing it, exporting it and checking it.
+The car layout (wheels, driver template, components and a few points) lives in Fusion. The rule checker reads `reference_car/car-layout/layout.json`, which is exported from that Fusion model. This page covers drawing the layout, editing it, exporting it and checking it.
 
 Units: mm. Axes: x forward, y left, z up, ground at z = 0, Main Hoop at x = 0.
 
@@ -13,7 +13,7 @@ The layout must be drawn by the script. Each body carries hidden tags (attribute
 1. In Fusion, open **Utilities → Scripts and Add-Ins**.
 2. Add a script that runs:
    ```python
-   import sys; sys.path.insert(0, "<repo>/examples/car-layout")
+   import sys; sys.path.insert(0, "<repo>/reference_car/car-layout")
    import layout; layout.build()
    ```
    Replace `<repo>` with the path to this repository.
@@ -51,22 +51,22 @@ Running `build()` again redraws everything from the script and discards CAD edit
 
 In a Fusion script or the Text Commands window:
 ```python
-import sys; sys.path.insert(0, "<repo>/examples/car-layout")
+import sys; sys.path.insert(0, "<repo>/reference_car/car-layout")
 import layout; layout.export()
 ```
-This writes `examples/car-layout/layout.json` with `"source": "fusion"`. If it raises an error, the message names the body and the problem, for example a bad role or two `FL` wheels.
+This writes `reference_car/car-layout/layout.json` with `"source": "fusion"`. If it raises an error, the message names the body and the problem, for example a bad role or two `FL` wheels.
 
 ## 4. Check
 
 In a terminal at the repository root:
 ```bash
-lake exe layout-check examples/car-layout/layout.json
+lake exe layout-check reference_car/car-layout/layout.json
 ```
 The first line gives the summary, for example `10 pass, 19 not yet formalised`. A `FAIL` line names the rule, the part and the limit, for example `brake light: z = 900.000: must be from 205.500 to 624.320`. Add `--all` to also see the rules that wait for the frame. Exit code 1 means a rule failed. Exit code 3 means the file was rejected, and the errors say why.
 
 **With the frame.** Once the frame is exported (`design.json`, see `docs/fusion-tagging.md`), check both together:
 ```bash
-lake exe layout-check examples/car-layout/layout.json --frame path/to/design.json
+lake exe layout-check reference_car/car-layout/layout.json --frame path/to/design.json
 ```
 This adds controls below the Front Hoop (T.1.4.4), batteries below the shoulder harness bar (T.9.2.1), the seat on the lowest tube (T.1.5.1), the intake and fuel system in the tyre envelope (IC.1.2), the master switch's distance to the Main Hoop (T.9.3.1.b, reported), pedal clearance to the bulkhead tubes (F.8.6.3.b), the attenuator height (F.8.5.6.a), the bulkhead diagonal (F.8.4.3), the attenuator centred on the real bulkhead (F.8.5.7.a), and the helmet clearance to the hoop lines (F.5.6.4.a–c). The wheels and driver template come from the layout.
 
@@ -95,4 +95,4 @@ The rules checked now: V.1.1.c, V.1.2, V.1.3.2, F.8.2.1, F.8.5.7.a–b, F.8.6.3.
 
 ## 5. Commit
 
-Commit `layout.json` after each export that you want to keep. Don't run `python3 examples/car-layout/layout.py` afterwards: it would replace the CAD layout with the script's, so it refuses unless you pass `--force`.
+Commit `layout.json` after each export that you want to keep. Don't run `python3 reference_car/car-layout/layout.py` afterwards: it would replace the CAD layout with the script's, so it refuses unless you pass `--force`.

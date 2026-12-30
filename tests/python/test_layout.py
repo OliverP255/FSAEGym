@@ -1,4 +1,4 @@
-"""layout-check on the car layout (examples/car-layout/layout.json): the
+"""layout-check on the car layout (reference_car/car-layout/layout.json): the
 current layout, one-change mutants, rule boundaries and parser rejections.
 
 Each mutant changes one thing and names the rules whose status must change;
@@ -19,7 +19,7 @@ from test_rules import margin_disagreements
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 CHECK = os.path.join(ROOT, ".lake", "build", "bin", "layout-check")
-LAYOUT = os.path.join(ROOT, "examples", "car-layout", "layout.json")
+LAYOUT = os.path.join(ROOT, "reference_car", "car-layout", "layout.json")
 
 PLATE = "anti-intrusion plate 1.5 mm steel"
 ATT = "standard impact attenuator"
@@ -52,7 +52,7 @@ def load_reference_layout():
     """The fixed reference: layout.py's own layout (the seed build() draws). The committed
     layout.json is the team's live Fusion export and changes as the car does."""
     import importlib.util
-    spec = importlib.util.spec_from_file_location("car_layout", os.path.join(ROOT, "examples", "car-layout", "layout.py"))
+    spec = importlib.util.spec_from_file_location("car_layout", os.path.join(ROOT, "reference_car", "car-layout", "layout.py"))
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return json.loads(json.dumps(mod.to_json()))

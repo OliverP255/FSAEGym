@@ -164,7 +164,7 @@ F.5.6.4 to F.5.6.6 refer to the 95th percentile male template. The design may in
 
 This section describes the layout model and the first layout rules in detail. [rules-covered.md](rules-covered.md) lists every rule the two checkers decide, with its reading, generated from the reports.
 
-`layout-check` (`MainLayout.lean`, `Fsae/Layout.lean`) reads a car layout such as `examples/car-layout/layout.json`: wheels, the 95th percentile template's side-view centres, components as axis-aligned boxes, and points. It becomes a `Design` with no nodes or members. Only `layoutChecks` run, and each has a proof. `layout_checks_verified` (by `rfl`) ties them to `layoutVerified`, and V.1.2 and V.1.3.2 are the frame checker's own checks. Rules read a box or point only through its `role` and typed fields (`material`, `construction`, `kind`, `covers`), never its name. Rules that need the frame are listed as waiting for it, with what they need.
+`layout-check` (`MainLayout.lean`, `Fsae/Layout.lean`) reads a car layout such as `reference_car/car-layout/layout.json`: wheels, the 95th percentile template's side-view centres, components as axis-aligned boxes, and points. It becomes a `Design` with no nodes or members. Only `layoutChecks` run, and each has a proof. `layout_checks_verified` (by `rfl`) ties them to `layoutVerified`, and V.1.2 and V.1.3.2 are the frame checker's own checks. Rules read a box or point only through its `role` and typed fields (`material`, `construction`, `kind`, `covers`), never its name. Rules that need the frame are listed as waiting for it, with what they need.
 
 | rule | reading | statement over |
 |---|---|---|

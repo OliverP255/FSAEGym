@@ -1,6 +1,6 @@
 # Car frame, suspension and mass
 
-The tube frame for the USD 20,000 car, drawn around `examples/car-layout/layout.json`.
+The tube frame for the USD 20,000 car, drawn around `reference_car/car-layout/layout.json`.
 mm; x forward, y left, z up; ground z = 0; Main Hoop at x = 0.
 
 | file | what |
@@ -25,14 +25,14 @@ mm; x forward, y left, z up; ground z = 0; Main Hoop at x = 0.
    tagged bodies must not share it.
 3. Check:
    ```bash
-   lake exe fsae-check examples/car-frame/design.json
-   lake exe layout-check examples/car-layout/layout.json --frame examples/car-frame/design.json
-   python3 examples/car-frame/suspension.py
-   python3 examples/car-frame/mass.py
-   python3 examples/car-frame/steering.py
-   python3 examples/car-frame/brakes.py
-   python3 examples/car-frame/suspension_json.py
-   python3 examples/parts-selection/select_parts.py --budget 20000
+   lake exe fsae-check reference_car/car-frame/design.json
+   lake exe layout-check reference_car/car-layout/layout.json --frame reference_car/car-frame/design.json
+   python3 reference_car/car-frame/suspension.py
+   python3 reference_car/car-frame/mass.py
+   python3 reference_car/car-frame/steering.py
+   python3 reference_car/car-frame/brakes.py
+   python3 reference_car/car-frame/suspension_json.py
+   python3 reference_car/parts-selection/select_parts.py --budget 20000
    ```
 
 ## Mounts

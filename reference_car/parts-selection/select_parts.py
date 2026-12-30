@@ -1,6 +1,6 @@
 """Choose a tier for every part category in inputs/ to fit a budget.
 
-    python3 examples/parts-selection/select_parts.py --budget 20000 [--out DIR]
+    python3 reference_car/parts-selection/select_parts.py --budget 20000 [--out DIR]
 
 The budget is set by the user and differs between runs; nothing here assumes a value.
 Only data in inputs/ is used. Choices and estimates made here are listed in the output.
@@ -79,7 +79,7 @@ UPGRADES = [
 # Parts the car is already drawn and checked around: leftover budget does not swap them.
 HELD = {"seat", "steering rack"}    # rack: the go-kart unit that car-controls/ clamps. Seat: Kirkey 16 series: the layout's seat and its height over the side impact tube (T.1.5.1.a)
 
-# Parts the detailed design needs beyond the quantities in inputs/ (examples/car-systems/systems.py). They are paid
+# Parts the detailed design needs beyond the quantities in inputs/ (reference_car/car-systems/systems.py). They are paid
 # from the contingency line, so the total does not change. item, qty, USD each, kg each, why
 CONTINGENCY = "spares and contingency"
 FROM_CONTINGENCY = [
@@ -91,7 +91,7 @@ FROM_CONTINGENCY = [
 # Categories moved up a tier because the detailed design needs it; the difference is also paid from the contingency.
 TIER_FROM_CONTINGENCY = {
     "tubes": ("medium", "4130: the strength of the frame at the suspension and engine mounts is calculated with it"),
-    "hub and bearing": ("medium", "machined hubs on tapered roller bearings, designed in examples/car-corners/; the used ATV hubs fit neither the wheel nor the upright"),
+    "hub and bearing": ("medium", "machined hubs on tapered roller bearings, designed in reference_car/car-corners/; the used ATV hubs fit neither the wheel nor the upright"),
     "axles and CV/tripod joints": ("high", "FSAE half shafts with tripod joints, designed in car-drivetrain/ (Taylor Race shafts and tripods, RCV outer housings)"),
 }
 
@@ -148,7 +148,7 @@ class Catalogue:
     def __init__(self):
         self.options = {}          # category -> tier -> list of line dicts
         waste = float(next(r["value"] for r in read("estimates_design.csv") if r["id"] == "E-WASTE"))
-        self.notes = [f"Tube length: examples/car-frame/design.json centreline x {FRAME_GROWTH} "
+        self.notes = [f"Tube length: reference_car/car-frame/design.json centreline x {FRAME_GROWTH} "
                       f"x {waste} (E-WASTE). Mounts not yet drawn (engine, dampers, rack, attenuator) "
                       f"are not included: rerun after adding them."]
         for r in read("components.csv"):
@@ -307,7 +307,7 @@ def write(cat, choice, log, budget, out):
 def main():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--budget", type=float, required=True, help="total budget in USD, set by the user")
-    p.add_argument("--out", default=None, help="output folder (default: examples/parts-selection/usd-<budget>)")
+    p.add_argument("--out", default=None, help="output folder (default: reference_car/parts-selection/usd-<budget>)")
     a = p.parse_args()
     out = a.out or os.path.join(HERE, f"usd-{a.budget:.0f}")
     cat, choice, log = select(a.budget)

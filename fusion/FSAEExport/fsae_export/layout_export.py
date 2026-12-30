@@ -1,6 +1,6 @@
 """Car layout export: a Fusion layout model -> layout.json (format fsae-car-layout).
 
-The layout is drawn as solid bodies (``examples/car-layout/layout.py`` ``build()``),
+The layout is drawn as solid bodies (``reference_car/car-layout/layout.py`` ``build()``),
 each tagged with attributes in group ``fsae``:
 
     layout = box | point | wheel | template

@@ -30,14 +30,14 @@ The folders follow the order the car was designed in:
 
 ```bash
 lake build
-lake exe fsae-check examples/car-frame/design.json
-lake exe layout-check examples/car-layout/layout.json \
-  --frame examples/car-frame/design.json \
-  --suspension examples/car-frame/suspension.json \
-  --circuit examples/electrical/circuit.json
+lake exe fsae-check reference_car/car-frame/design.json
+lake exe layout-check reference_car/car-layout/layout.json \
+  --frame reference_car/car-frame/design.json \
+  --suspension reference_car/car-frame/suspension.json \
+  --circuit reference_car/electrical/circuit.json
 ```
 
-Add `--parts examples/car-assembly/parts.json` to decide the rules on the real parts' own shapes instead of their layout
+Add `--parts reference_car/car-assembly/parts.json` to decide the rules on the real parts' own shapes instead of their layout
 boxes. The two cockpit templates (T.1.1, T.1.2) need it, because the body panels slope.
 
 Add `--all` to list every rule entry, including those that need evidence, and `--json` for
@@ -48,12 +48,12 @@ the machine-readable report.
 These scripts reproduce the committed files exactly, from `inputs/` and the files before them:
 
 ```bash
-python3 examples/parts-selection/check_parts.py                    # parts_rule_check.{csv,md}
-python3 examples/parts-selection/select_parts.py --budget 20000    # usd-20000/
-python3 examples/car-frame/suspension_json.py                      # car-frame/suspension.json
-python3 examples/car-systems/systems.py                            # car-systems/systems.json
-python3 examples/car-frame/mass.py                                 # prints mass, weight split, CG height
-python3 examples/car-assembly/build.py                             # car-assembly/ parts.json, fit.md, pictures (needs the part CAD)
+python3 reference_car/parts-selection/check_parts.py                    # parts_rule_check.{csv,md}
+python3 reference_car/parts-selection/select_parts.py --budget 20000    # usd-20000/
+python3 reference_car/car-frame/suspension_json.py                      # car-frame/suspension.json
+python3 reference_car/car-systems/systems.py                            # car-systems/systems.json
+python3 reference_car/car-frame/mass.py                                 # prints mass, weight split, CG height
+python3 reference_car/car-assembly/build.py                             # car-assembly/ parts.json, fit.md, pictures (needs the part CAD)
 ```
 
 The layout and the frame are CAD models in Autodesk Fusion, exported to `layout.json` and

@@ -1,13 +1,13 @@
 """Package layout for the USD 20,000 car (mm; x forward, y left, z up, z = 0 ground; main hoop at x = 0).
 
-    python3 examples/car-layout/layout.py          # writes the starting layout over layout.json
+    python3 reference_car/car-layout/layout.py          # writes the starting layout over layout.json
                                                    # (the car's layout.json is the Fusion export)
     In Fusion (MCP):  import layout; layout.build()  # draws every item as a named, tagged body
                       layout.export()                # reads the bodies back into layout.json
 
-Parts come from examples/parts-selection/usd-20000/parts_list.csv. Every position below is a
+Parts come from reference_car/parts-selection/usd-20000/parts_list.csv. Every position below is a
 layout choice or an estimate: the rules that can be checked before the frame exists are checked by
-`lake build layout-check && .lake/build/bin/layout-check examples/car-layout/layout.json`.
+`lake build layout-check && .lake/build/bin/layout-check reference_car/car-layout/layout.json`.
 """
 import json
 import math
@@ -191,7 +191,7 @@ def build(name="car-layout 20k"):
 
 def export(path=os.path.join(HERE, "layout.json")):
     """In Fusion: read the drawn layout back (moved or resized bodies included) and write layout.json.
-    Then check it with `.lake/build/bin/layout-check examples/car-layout/layout.json`."""
+    Then check it with `.lake/build/bin/layout-check reference_car/car-layout/layout.json`."""
     import adsk.core
     import adsk.fusion
     design = adsk.fusion.Design.cast(adsk.core.Application.get().activeProduct)
