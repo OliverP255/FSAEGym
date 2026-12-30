@@ -96,7 +96,6 @@ Both take `--parts parts.json`, which describes the CAD of each part, so that th
 | `reference_car/` | the reference car, and a small sample frame |
 | `inputs/` | the design brief: supplier catalogue, design estimates and event data the reference car was designed from |
 | `rules/` | the design rules extracted from the rulebook, verbatim with rule numbers: `fsae-2027-design-rules.md` (source for `Fsae/RuleText.lean`) and the same as a page |
-| `openlap/` | an earlier, simpler simulator of the same event, based on OpenLapSim (GPL v3) |
 | `tumlap/` | endurance lap-time simulator with tyre loads and driven wheels, based on TUM's laptime-simulation (LGPL v3); not yet connected to the checkers or the car's files |
 | `schema/` | JSON Schema for `design.json` (the Lean parser is the authority) |
 | `docs/` | the formal model, every rule covered (generated), the file formats, and building a car in Fusion |
@@ -152,9 +151,6 @@ and the rules that read certificates.
 The code and documentation are released under the [MIT licence](LICENSE). The rule text quoted
 from the Formula SAE Rules 2027 (in `rules/` and `Fsae/RuleText.lean`, and shorter quotations
 elsewhere) is © 2026 SAE International and is not covered by the MIT licence.
-
-`openlap/` is based on [OpenLapSim](https://github.com/dstrassera/OpenLapSim) and is under
-the [GPL v3](openlap/LICENSE.txt), not the MIT licence.
 
 `tumlap/` is based on [TUMFTM/laptime-simulation](https://github.com/TUMFTM/laptime-simulation)
 and is under the [LGPL v3](tumlap/LICENSE.txt), not the MIT licence. Its track file is from
