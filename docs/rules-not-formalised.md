@@ -2,7 +2,7 @@
 
 This page covers a combustion (IC) car with no wings or other Aerodynamic Devices. It leaves out, and does not count, 324 rules that apply only to electric cars and 15 that apply only to Aerodynamic Devices. It also leaves out 69 rules in the car design sections that set no requirement: definitions, permissions, pointers to other rules, and matters for the officials.
 
-**No, the rulebook is not fully formalised.** Of the 990 lowest-level numbered rules that remain, 112 are fully formalised, 128 partly, and 48 only as a declared value. The rest have no check that decides anything.
+**No, the rulebook is not fully formalised.** Of the 990 lowest-level numbered rules that remain, 110 are fully formalised, 130 partly, and 48 only as a declared value. The rest have no check that decides anything.
 
 This page lists the gaps. For what is checked, and how each rule is read, see [rules-covered.md](rules-covered.md). It says nothing about whether any design meets the rules.
 
@@ -10,8 +10,8 @@ This page lists the gaps. For what is checked, and how each rule is read, see [r
 
 | Word | Meaning |
 |---|---|
-| Full | A Lean check decides the whole rule from the design files. It can pass and it can fail. |
-| Partial | A Lean check decides part of the rule, or only some designs, or can only pass. |
+| Full | Every part of the rule is about the design, and a Lean check decides all of it from the design files. It can pass and it can fail. A rule is never Full if any part of it cannot be formalised because it is not about the design, such as conduct at the event or an official's decision. |
+| Partial | A Lean check decides part of the rule, or only some designs, or can only pass. This includes a rule whose design part is fully decided but whose other parts are not about the design. |
 | Declared only | The check fails if the design file admits a breach. It never passes, so the rule still needs evidence. |
 | Not formalised | Nothing is decided. Some of these rules appear in the reports, always as "needs evidence". |
 
@@ -23,12 +23,12 @@ One rule is one lowest-level number in `inputs/rules/FSAE_Rules_2027_V1.txt`, wi
 
 | Section | Rules | Full | Partial | Declared only | Not formalised |
 |---|--:|--:|--:|--:|--:|
-| V: Vehicle requirements | 36 | 8 | 13 | 9 | 6 |
+| V: Vehicle requirements | 36 | 7 | 14 | 9 | 6 |
 | F: Chassis and structural | 178 | 39 | 28 | 1 | 110 |
-| T: Technical aspects | 161 | 40 | 50 | 18 | 53 |
+| T: Technical aspects | 161 | 39 | 51 | 18 | 53 |
 | VE: Vehicle and driver equipment | 28 | 0 | 18 | 7 | 3 |
 | IC: Internal combustion engine vehicles | 107 | 25 | 18 | 13 | 51 |
-| **Car design sections** | **510** | **112** | **127** | **48** | **223** |
+| **Car design sections** | **510** | **110** | **129** | **48** | **223** |
 
 | Other section | Rules | State |
 |---|--:|---|
@@ -59,6 +59,7 @@ The other sections were not sorted this way, so their counts may include rules t
 | V.4.2.2 | Wheel Attachment | passes with no custom lug bolts | proof for modified or custom ones |
 | V.4.2.3 | Wheel Attachment | passes with steel nuts | hard anodizing and condition of aluminum nuts |
 | V.4.3.2 | Tires | passes with no wet set; fails under 2.4 mm tread | how a wet set's grooves were made |
+| V.4.3.4 | Tires | a: the declared pressure is in the maker's range | not about the design: a, that it stays there at all times; b, inspection by officials |
 | F.3.5.3 | Aluminum Tubing | a: 2.0 mm minimum wall for aluminum | a: 3.0 mm if welded; b to e: material values, heat treatment |
 | F.5.1.1 | Primary Structure | the file format accepts only steel or aluminum tube | composite structure |
 | F.5.2.3 | Bent Tubes or Multiple Tubes | passes when every tube is straight | a, b, c: the support tube of a bent tube |
@@ -131,6 +132,7 @@ The other sections were not sorted this way, so their counts may include rules t
 | T.5.6.2 | Catch Cans | b; a for steel, aluminum or titanium; c for brackets, ties and tape | a: other materials |
 | T.7.2.4 | Bodywork | declared nose radius of 38 mm | that it extends 45° along all edges |
 | T.7.4 | Bodywork And Aerodynamic Devices | bodywork against V.1.1 and V.1.4.1 | the V.1.4.1 part never fails |
+| T.8.2.1 | Critical Fasteners | a, b, c | not about the design: d, equivalents approved at Technical Inspection |
 | T.9.2.1 | Low Voltage Batteries | battery below the Shoulder Belt Mount | its mounting in the chassis structure |
 | T.9.2.4 | Low Voltage Batteries | passes when no wet cell is in the driver compartment | the container when there is one |
 | T.9.2.5 | Low Voltage Batteries | passes with a lead acid battery | a, b for lithium batteries |
@@ -376,7 +378,7 @@ The rest of IN is procedure.
 
 ## 6. Rules not listed above
 
-Fully formalised: V.1.1, V.1.2, V.1.3.2, V.3.1.4, V.3.2.8, V.3.3.1, V.4.1, V.4.3.4, F.3.2.1, F.3.4.1, F.3.5.1, F.5.2.1, F.5.4.2, F.5.4.3, F.5.6.1, F.5.6.2, F.5.6.3, F.5.6.5, F.5.7.1, F.5.7.3, F.5.7.4, F.5.7.5, F.5.7.6, F.5.7.8, F.5.8.1, F.5.8.2, F.5.8.3, F.5.8.4, F.5.9.1, F.5.9.2, F.5.9.3, F.5.9.6, F.6.1, F.6.2.1, F.6.3.1, F.6.3.2, F.6.3.3, F.6.4.1, F.6.4.3, F.6.4.4, F.6.4.5, F.6.4.6, F.6.5.1, F.6.6.1, F.6.6.2, F.8.5.7, F.9.1.2, T.1.4.4, T.1.7.2, T.2.2.1, T.2.2.3, T.2.3.1, T.2.3.3, T.2.5.4, T.2.5.5, T.2.5.6, T.2.5.8, T.2.6.1, T.2.6.2, T.2.6.4, T.2.7.5, T.3.1.1, T.3.1.7, T.3.1.9, T.3.1.10, T.3.2.1, T.3.3.2, T.3.3.3, T.3.3.4, T.3.3.5, T.3.4.3, T.3.4.4, T.5.2.5, T.5.2.9, T.5.5.4, T.5.6.3, T.5.6.4, T.5.6.5, T.7.7.2, T.8.2.1, T.8.2.2, T.8.2.3, T.8.2.4, T.8.2.5, T.9.2.2, T.9.4.1, T.9.4.3, IC.1.2, IC.2.2.1, IC.2.3.1, IC.2.3.2, IC.2.3.3, IC.2.4.2, IC.2.4.3, IC.2.4.6, IC.2.5.3, IC.3.1.1, IC.3.3.2, IC.5.4.1, IC.5.4.2, IC.5.7.3, IC.5.7.4, IC.5.7.5, IC.6.1.1, IC.6.1.2, IC.7.2.2, IC.8.3.1, IC.9.1.1, IC.9.2.1, IC.9.2.2, IC.9.3.2, IC.9.4.1.
+Fully formalised: V.1.1, V.1.2, V.1.3.2, V.3.1.4, V.3.2.8, V.3.3.1, V.4.1, F.3.2.1, F.3.4.1, F.3.5.1, F.5.2.1, F.5.4.2, F.5.4.3, F.5.6.1, F.5.6.2, F.5.6.3, F.5.6.5, F.5.7.1, F.5.7.3, F.5.7.4, F.5.7.5, F.5.7.6, F.5.7.8, F.5.8.1, F.5.8.2, F.5.8.3, F.5.8.4, F.5.9.1, F.5.9.2, F.5.9.3, F.5.9.6, F.6.1, F.6.2.1, F.6.3.1, F.6.3.2, F.6.3.3, F.6.4.1, F.6.4.3, F.6.4.4, F.6.4.5, F.6.4.6, F.6.5.1, F.6.6.1, F.6.6.2, F.8.5.7, F.9.1.2, T.1.4.4, T.1.7.2, T.2.2.1, T.2.2.3, T.2.3.1, T.2.3.3, T.2.5.4, T.2.5.5, T.2.5.6, T.2.5.8, T.2.6.1, T.2.6.2, T.2.6.4, T.2.7.5, T.3.1.1, T.3.1.7, T.3.1.9, T.3.1.10, T.3.2.1, T.3.3.2, T.3.3.3, T.3.3.4, T.3.3.5, T.3.4.3, T.3.4.4, T.5.2.5, T.5.2.9, T.5.5.4, T.5.6.3, T.5.6.4, T.5.6.5, T.7.7.2, T.8.2.2, T.8.2.3, T.8.2.4, T.8.2.5, T.9.2.2, T.9.4.1, T.9.4.3, IC.1.2, IC.2.2.1, IC.2.3.1, IC.2.3.2, IC.2.3.3, IC.2.4.2, IC.2.4.3, IC.2.4.6, IC.2.5.3, IC.3.1.1, IC.3.3.2, IC.5.4.1, IC.5.4.2, IC.5.7.3, IC.5.7.4, IC.5.7.5, IC.6.1.1, IC.6.1.2, IC.7.2.2, IC.8.3.1, IC.9.1.1, IC.9.2.1, IC.9.2.2, IC.9.3.2, IC.9.4.1.
 
 ## How this was made
 
