@@ -1,0 +1,647 @@
+{
+ "format": "fsae-design-tasks",
+ "formatVersion": 1,
+ "tasks": [
+  {
+   "id": "T01",
+   "title": "Choose the parts",
+   "after": [],
+   "brief": "Choose one option for every part category in inputs/ so that the car costs no more than USD 20,000. First check every option against the rules that concern a part on its own, and drop those that cannot comply. Spend money where it lowers the risk of a first car not finishing. Keep contingency for parts found necessary later.",
+   "alsoNeeded": [
+    "total is USD 20,000 or less",
+    "exactly one option per category",
+    "rims, tyres, wheel centres, dampers and springs fit each other",
+    "the tube quantities are estimates until T03 and T18 correct them"
+   ],
+   "rulesDue": [],
+   "mayFail": []
+  },
+  {
+   "id": "T02",
+   "title": "Lay out the car",
+   "after": [
+    "T01"
+   ],
+   "brief": "Place the four wheels, the 95th percentile driver template and the large parts: engine, differential, seat, pedal box, battery, Anti Intrusion Plate and Impact Attenuator. Place the brake light, primary master switch, steering wheel centre and engine output sprocket as points. Leave room for the tank, intake, exhaust and radiator.",
+   "alsoNeeded": [
+    "the engine output sprocket and the differential line up for a chain",
+    "no two parts overlap",
+    "every size not from inputs/ is marked ESTIMATE"
+   ],
+   "rulesDue": [
+    "layout-check F.8.2.1",
+    "layout-check F.8.5.7.a",
+    "layout-check F.8.5.7.b",
+    "layout-check F.8.6.3.a",
+    "layout-check F.8.6.3.c",
+    "layout-check T.3.4.2.c",
+    "layout-check T.9.3.1.a",
+    "layout-check T.9.3.1.c",
+    "layout-check V.1.1.c",
+    "layout-check V.1.2",
+    "layout-check V.1.3.2"
+   ],
+   "mayFail": []
+  },
+  {
+   "id": "T03",
+   "title": "Design the frame",
+   "after": [
+    "T02"
+   ],
+   "brief": "Design the welded steel tube frame around the layout: Main Hoop, Front Hoop, Front Bulkhead, side impact structure, braces and their supports, Shoulder Harness Bar and the rear frame. Use tube sizes from the parts list. Triangulate every bay that carries load.",
+   "alsoNeeded": [
+    "torsional stiffness calculated and compared with E-TORS",
+    "tube lengths fed back to the parts list"
+   ],
+   "rulesDue": [
+    "fsae-check F.3.2.1",
+    "fsae-check F.3.5.3.a",
+    "fsae-check F.5.10.1.a",
+    "fsae-check F.5.10.1.b",
+    "fsae-check F.5.2.1",
+    "fsae-check F.5.2.3",
+    "fsae-check F.5.6.1",
+    "fsae-check F.5.6.2",
+    "fsae-check F.5.6.3",
+    "fsae-check F.5.6.4.a",
+    "fsae-check F.5.6.4.b",
+    "fsae-check F.5.6.4.c",
+    "fsae-check F.5.6.5",
+    "fsae-check F.5.7.1",
+    "fsae-check F.5.7.3",
+    "fsae-check F.5.7.4",
+    "fsae-check F.5.7.5",
+    "fsae-check F.5.7.6",
+    "fsae-check F.5.7.8",
+    "fsae-check F.5.8.1",
+    "fsae-check F.5.8.2",
+    "fsae-check F.5.8.3.a",
+    "fsae-check F.5.8.3.b",
+    "fsae-check F.5.8.4",
+    "fsae-check F.5.9.1",
+    "fsae-check F.5.9.2",
+    "fsae-check F.5.9.3",
+    "fsae-check F.5.9.4",
+    "fsae-check F.5.9.5",
+    "fsae-check F.5.9.6",
+    "fsae-check F.6.1",
+    "fsae-check F.6.2.1",
+    "fsae-check F.6.2.3",
+    "fsae-check F.6.2.3.a",
+    "fsae-check F.6.2.3.b",
+    "fsae-check F.6.2.3.c",
+    "fsae-check F.6.2.3.d",
+    "fsae-check F.6.3.1",
+    "fsae-check F.6.3.2",
+    "fsae-check F.6.3.3",
+    "fsae-check F.6.3.4",
+    "fsae-check F.6.3.5",
+    "fsae-check F.6.3.6",
+    "fsae-check F.6.4.1",
+    "fsae-check F.6.4.3",
+    "fsae-check F.6.4.4.a",
+    "fsae-check F.6.4.4.b",
+    "fsae-check F.6.4.5",
+    "fsae-check F.6.4.6.a",
+    "fsae-check F.6.4.6.b",
+    "fsae-check F.6.5.1.a",
+    "fsae-check F.6.5.1.b",
+    "fsae-check F.6.5.2",
+    "fsae-check F.6.6.1",
+    "fsae-check F.6.6.2",
+    "fsae-check F.6.6.2.a",
+    "fsae-check F.6.6.2.b",
+    "fsae-check V.1.2",
+    "fsae-check V.1.3.2",
+    "fsae-check V.1.4.2",
+    "layout-check F.5.6.4.a",
+    "layout-check F.5.6.4.b",
+    "layout-check F.5.6.4.c",
+    "layout-check F.5.6.5",
+    "layout-check F.8.4.3",
+    "layout-check F.8.5.6.a",
+    "layout-check F.8.6.1",
+    "layout-check F.8.6.3.b",
+    "layout-check F.9.1.1.b",
+    "layout-check T.1.4.4",
+    "layout-check T.1.5.1",
+    "layout-check T.1.6.3",
+    "layout-check T.3.1.9",
+    "layout-check T.5.6.3",
+    "layout-check T.5.6.4",
+    "layout-check T.5.6.5",
+    "layout-check T.7.1.4",
+    "layout-check T.7.1.5",
+    "layout-check T.7.4",
+    "layout-check T.7.5",
+    "layout-check T.7.6",
+    "layout-check T.7.7.1",
+    "layout-check T.7.7.2",
+    "layout-check T.9.2.1",
+    "layout-check V.1.1.a",
+    "layout-check V.1.1.b",
+    "layout-check V.1.4.2"
+   ],
+   "mayFail": [
+    "layout-check T.5.5.4",
+    "layout-check T.5.6.1"
+   ]
+  },
+  {
+   "id": "T04",
+   "title": "Design the suspension",
+   "after": [
+    "T03"
+   ],
+   "brief": "Design double wishbones, pushrods, rockers and dampers at all four corners, with pick-ups on frame tubes. Use the chosen damper's real stroke and spring. Aim for the roll centres, camber, kingpin and caster in inputs/estimates_design.csv. Choose which wheels are driven and state it as drive in suspension.json.",
+   "alsoNeeded": [
+    "at least 50 mm of wheel travel with the driver aboard, spring sag included",
+    "ball joints and their bolts fit inside the rim and can be assembled",
+    "wishbone pivots leave room for the rod ends beside the tubes",
+    "pushrods clear the wishbones and half shafts over the full travel",
+    "the frame tubes that carry the rockers and dampers do not yield in a 3 g bump, by calculation"
+   ],
+   "rulesDue": [
+    "layout-check V.1.4.1",
+    "layout-check V.3.1.1",
+    "systems-check T.2.3.1",
+    "systems-check V.3.1.1"
+   ],
+   "mayFail": [
+    "layout-check T.5.5.4",
+    "layout-check T.5.6.1"
+   ]
+  },
+  {
+   "id": "T05",
+   "title": "Design the steering",
+   "after": [
+    "T04"
+   ],
+   "brief": "Place the steering rack, column and tie rods. Steer the front wheels to E-STEER with mechanical stops that act before anything touches. Keep the toe change over wheel travel small.",
+   "alsoNeeded": [
+    "toe change (bump steer) calculated over the full wheel travel",
+    "tyres clear the frame, bodywork and links at full lock and full travel"
+   ],
+   "rulesDue": [
+    "layout-check V.3.2.4.a",
+    "layout-check V.3.2.5",
+    "systems-check V.3.2.10"
+   ],
+   "mayFail": [
+    "layout-check T.5.5.4",
+    "layout-check T.5.6.1"
+   ]
+  },
+  {
+   "id": "T06",
+   "title": "Fit and restrain the driver",
+   "after": [
+    "T05"
+   ],
+   "brief": "Fit the driver: pass both cockpit templates, place the harness anchors, and design the belt mounts, head restraint and its structure, and roll bar padding. Add frame tubes where the belts or head restraint need them.",
+   "alsoNeeded": [
+    "belt angles calculated for the driver template",
+    "belt and head restraint mounts checked against the loads in the rules"
+   ],
+   "rulesDue": [
+    "layout-check T.2.4.1",
+    "layout-check T.2.5.4.a",
+    "layout-check T.2.5.4.b",
+    "layout-check T.2.5.5",
+    "layout-check T.2.6.1",
+    "layout-check T.2.6.2",
+    "layout-check T.2.6.3.a",
+    "layout-check T.2.7.2.a",
+    "layout-check T.2.8",
+    "systems-check F.5.4.3",
+    "systems-check T.2.2.1",
+    "systems-check T.2.2.3",
+    "systems-check T.2.3.2",
+    "systems-check T.2.3.3",
+    "systems-check T.2.4.3.a",
+    "systems-check T.2.4.3.b",
+    "systems-check T.2.4.4.a",
+    "systems-check T.2.4.4.b",
+    "systems-check T.2.4.4.c",
+    "systems-check T.2.4.5",
+    "systems-check T.2.4.6",
+    "systems-check T.2.5.6",
+    "systems-check T.2.5.8",
+    "systems-check T.2.6.3",
+    "systems-check T.2.6.4",
+    "systems-check T.2.7.1",
+    "systems-check T.2.7.4",
+    "systems-check T.2.7.5",
+    "systems-check T.2.8.1",
+    "systems-check T.2.8.3",
+    "systems-check T.2.8.4",
+    "systems-check T.2.8.5",
+    "systems-check T.2.8.7.a",
+    "systems-check T.2.9",
+    "systems-check T.8.2.1",
+    "systems-check T.8.2.2",
+    "systems-check T.8.2.3",
+    "systems-check T.8.2.4",
+    "systems-check T.8.2.5"
+   ],
+   "mayFail": [
+    "layout-check T.5.5.4",
+    "layout-check T.5.6.1"
+   ]
+  },
+  {
+   "id": "T07",
+   "title": "Design the brakes",
+   "after": [
+    "T06"
+   ],
+   "brief": "Size and place the brake system: pedal, balance bar, two master cylinders with separate reservoirs, calipers and rotors, in two independent circuits. Place the brake over travel switch.",
+   "alsoNeeded": [
+    "all four wheels can lock, by calculation, with a pedal force a driver can hold",
+    "pedal, mounts and lines survive the 2000 N pedal load",
+    "caliper and rotor fit inside the rim, from the makers' dimensions"
+   ],
+   "rulesDue": [
+    "layout-check T.3.1.3",
+    "layout-check T.3.1.4",
+    "systems-check T.3.1.1",
+    "systems-check T.3.1.10",
+    "systems-check T.3.1.2.a",
+    "systems-check T.3.1.2.b",
+    "systems-check T.3.1.2.c",
+    "systems-check T.3.1.3",
+    "systems-check T.3.1.4",
+    "systems-check T.3.2.1",
+    "systems-check T.3.2.2",
+    "systems-check T.3.4.2.a",
+    "systems-check T.3.4.2.b",
+    "systems-check T.3.4.3",
+    "systems-check T.3.4.4"
+   ],
+   "mayFail": [
+    "layout-check T.5.5.4",
+    "layout-check T.5.6.1"
+   ]
+  },
+  {
+   "id": "T08",
+   "title": "Mount the engine and drive",
+   "after": [
+    "T07"
+   ],
+   "brief": "Mount the engine and differential on the frame. Take the engine's shape and mounting points from CAD or a measurement, not a box estimate, and record which. Brace the engine bay. Design the chain drive and its guard. State both sprockets' tooth counts in suspension.json.",
+   "alsoNeeded": [
+    "the engine model clears every tube and can be put in and taken out",
+    "the engine model's source and generation are recorded"
+   ],
+   "rulesDue": [
+    "layout-check T.5.2.2.a",
+    "layout-check T.5.2.2.b",
+    "layout-check T.5.2.2.c",
+    "layout-check T.5.2.7.a",
+    "layout-check T.5.2.7.b",
+    "layout-check T.5.2.7.c",
+    "systems-check T.5.2.10.c",
+    "systems-check T.5.2.5",
+    "systems-check T.5.2.7.a",
+    "systems-check T.5.2.9"
+   ],
+   "mayFail": [
+    "layout-check T.5.5.4",
+    "layout-check T.5.6.1"
+   ]
+  },
+  {
+   "id": "T09",
+   "title": "Design the fuel system",
+   "after": [
+    "T08"
+   ],
+   "brief": "Design the tank, filler neck, sight tube, pump and fuel rail mounting. Keep the tank inside the protected part of the frame and make it large enough for the 22 km endurance event.",
+   "alsoNeeded": [
+    "tank volume and expected fuel use stated"
+   ],
+   "rulesDue": [
+    "layout-check F.9.1.1.a",
+    "layout-check F.9.1.2",
+    "layout-check IC.1.2",
+    "layout-check IC.5.4.1",
+    "layout-check IC.5.4.2.a",
+    "layout-check IC.5.4.2.b",
+    "layout-check IC.5.4.3",
+    "systems-check F.9.2",
+    "systems-check IC.5.3.2",
+    "systems-check IC.5.4.5",
+    "systems-check IC.6.1",
+    "systems-check IC.6.1.2.b",
+    "systems-check IC.6.1.2.c",
+    "systems-check IC.6.1.2.d"
+   ],
+   "mayFail": [
+    "layout-check T.5.5.4",
+    "layout-check T.5.6.1"
+   ]
+  },
+  {
+   "id": "T10",
+   "title": "Design the intake",
+   "after": [
+    "T09"
+   ],
+   "brief": "Design the air intake: filter, cable operated throttle, restrictor, plenum and runners, in the order the rules allow. Keep it inside the protected envelope of the frame.",
+   "alsoNeeded": [
+    "restrictor size matches the chosen fuel"
+   ],
+   "rulesDue": [
+    "layout-check IC.2.2",
+    "layout-check IC.2.4.2",
+    "layout-check IC.2.4.3",
+    "layout-check IC.3.1.1",
+    "systems-check IC.2.3.1",
+    "systems-check IC.2.3.2",
+    "systems-check IC.2.3.3.a",
+    "systems-check IC.2.3.3.b",
+    "systems-check IC.2.4.6",
+    "systems-check IC.2.5.1",
+    "systems-check IC.2.5.2",
+    "systems-check IC.2.5.3",
+    "systems-check IC.2.5.4",
+    "systems-check IC.2.6",
+    "systems-check IC.3.3.2"
+   ],
+   "mayFail": [
+    "layout-check T.5.5.4",
+    "layout-check T.5.6.1"
+   ]
+  },
+  {
+   "id": "T11",
+   "title": "Design the exhaust and cooling",
+   "after": [
+    "T10"
+   ],
+   "brief": "Route the exhaust from the engine's ports to a legal outlet. Place the radiator and the catch cans for coolant and engine oil. Keep hot parts away from the driver, fuel, wiring and lines.",
+   "alsoNeeded": [
+    "exhaust starts at the engine's real exhaust ports",
+    "exhaust clears the suspension over the full wheel travel"
+   ],
+   "rulesDue": [
+    "layout-check IC.7.2.2.a",
+    "layout-check IC.7.2.2.b",
+    "layout-check IC.7.2.3",
+    "layout-check T.5.6.1",
+    "systems-check IC.7.3.2",
+    "systems-check T.5.6.2.a",
+    "systems-check T.5.6.2.c"
+   ],
+   "mayFail": [
+    "layout-check T.5.5.4"
+   ]
+  },
+  {
+   "id": "T12",
+   "title": "Design the firewall and floor",
+   "after": [
+    "T11"
+   ],
+   "brief": "Design the firewall panels between the driver and every fuel, oil, coolant and hot part, and the floor from the foot area to the firewall, with drain holes.",
+   "alsoNeeded": [
+    "no straight line runs from the driver to a fuel, oil or coolant part without meeting a panel",
+    "panels clear the belts, head restraint and tubes"
+   ],
+   "rulesDue": [
+    "layout-check T.1.7.2",
+    "layout-check T.1.7.3",
+    "layout-check T.1.7.4",
+    "layout-check T.1.8",
+    "layout-check T.1.8.6.a",
+    "layout-check T.5.5.4",
+    "layout-check T.5.6.2.b"
+   ],
+   "mayFail": []
+  },
+  {
+   "id": "T13",
+   "title": "Design the bodywork and jacking point",
+   "after": [
+    "T12"
+   ],
+   "brief": "Design the nose, side panels and side pod within the bodywork zones, with safe edge radii and clear of the tyres. Add the rear jacking point and the push bar.",
+   "alsoNeeded": [
+    "bodywork clears the steered tyres",
+    "panels can be removed for inspection"
+   ],
+   "rulesDue": [
+    "layout-check T.7.2.4",
+    "layout-check VE.2.1.2.d",
+    "layout-check VE.2.1.2.e",
+    "layout-check VE.2.1.2.f",
+    "layout-check VE.2.1.2.g",
+    "layout-check VE.2.1.2.h",
+    "layout-check VE.2.1.2.i",
+    "systems-check VE.2.1.1",
+    "systems-check VE.2.1.2.c"
+   ],
+   "mayFail": []
+  },
+  {
+   "id": "T14",
+   "title": "Design the electrical system",
+   "after": [
+    "T13"
+   ],
+   "brief": "Design the low voltage system and the Shutdown Circuit as a netlist: battery, master switches, brake over travel switch, inertia switch, relays, fuses, ECU and loads. Place the ECU and the remaining switches.",
+   "alsoNeeded": [
+    "every fuse is rated below what its wire can carry"
+   ],
+   "rulesDue": [
+    "layout-check IC.9.1.1",
+    "layout-check IC.9.2.1",
+    "layout-check IC.9.2.2.a",
+    "layout-check IC.9.2.2.b",
+    "layout-check IC.9.3.2.a",
+    "layout-check IC.9.3.2.b",
+    "layout-check IC.9.4.1.a",
+    "layout-check IC.9.4.1.b",
+    "layout-check T.3.3.2.a",
+    "layout-check T.3.3.2.b",
+    "layout-check T.3.3.3",
+    "layout-check T.3.3.4",
+    "layout-check T.3.3.5",
+    "layout-check T.9.4.1",
+    "layout-check T.9.4.3.b",
+    "layout-check T.9.4.3.c",
+    "systems-check IC.8.3.1",
+    "systems-check T.1.8.4.a",
+    "systems-check T.1.8.4.b",
+    "systems-check T.9.2.2",
+    "systems-check T.9.2.4",
+    "systems-check T.9.2.5",
+    "systems-check T.9.2.6",
+    "systems-check T.9.3.2.a",
+    "systems-check T.9.3.2.c",
+    "systems-check T.9.4.3.a"
+   ],
+   "mayFail": []
+  },
+  {
+   "id": "T15",
+   "title": "Route the lines and wiring",
+   "after": [
+    "T14"
+   ],
+   "brief": "Route every brake, fuel, vent, coolant, oil and cable line and the main wiring as centreline paths, with sizes, construction, fittings, clamps and firewall grommets.",
+   "alsoNeeded": [
+    "brake hoses reach at full steer and full wheel travel",
+    "lines keep clear of the exhaust, chain and moving links"
+   ],
+   "rulesDue": [
+    "systems-check F.9.1.1.a",
+    "systems-check F.9.1.2",
+    "systems-check IC.3.3.1.c",
+    "systems-check IC.5.6.2",
+    "systems-check IC.5.6.3",
+    "systems-check IC.5.7.3",
+    "systems-check IC.5.7.4",
+    "systems-check IC.5.7.5",
+    "systems-check IC.6.1.1",
+    "systems-check IC.7.1.1",
+    "systems-check T.1.6.3",
+    "systems-check T.1.8.1.a",
+    "systems-check T.1.8.6.d",
+    "systems-check T.3.1.7",
+    "systems-check T.3.1.9",
+    "systems-check T.5.2.2.d",
+    "systems-check T.5.6.5"
+   ],
+   "mayFail": []
+  },
+  {
+   "id": "T16",
+   "title": "Size the links and fasteners",
+   "after": [
+    "T15"
+   ],
+   "brief": "Calculate the load in every suspension and steering link for cornering, braking, combined and bump cases. Size the links, joints, tabs and bolts. Specify every remaining critical fastener, and the plate welds and attenuator bond.",
+   "alsoNeeded": [
+    "load cases stated: the tyre's road grip (inputs/wheels_tyres.csv, E-ROAD), 3 g bump, times 1.3",
+    "yield and buckling checked for every link",
+    "extra rod ends and tube added to the parts list"
+   ],
+   "rulesDue": [
+    "systems-check F.5.11.2",
+    "systems-check F.5.11.5",
+    "systems-check F.5.3.1",
+    "systems-check F.5.4.1",
+    "systems-check F.5.4.2",
+    "systems-check F.8.2.2.a",
+    "systems-check F.8.2.3",
+    "systems-check F.8.5.2",
+    "systems-check F.8.5.3.b",
+    "systems-check F.8.5.3.c",
+    "systems-check F.8.7.1",
+    "systems-check T.8.4",
+    "systems-check V.3.1.4",
+    "systems-check V.3.1.5",
+    "systems-check V.3.2.8",
+    "systems-check V.3.2.9"
+   ],
+   "mayFail": []
+  },
+  {
+   "id": "T17",
+   "title": "Specify wheels, equipment and markings",
+   "after": [
+    "T16"
+   ],
+   "brief": "Specify the wheels, tyres, wheel nuts, car number and logos, fire extinguishers, camera mounts and driver equipment.",
+   "alsoNeeded": [
+    "the tyre maker's permitted pressure range is found, or recorded as missing"
+   ],
+   "rulesDue": [
+    "systems-check V.4.1",
+    "systems-check V.4.2.1",
+    "systems-check V.4.2.2",
+    "systems-check V.4.2.3",
+    "systems-check V.4.3.2",
+    "systems-check VE.1.1.1.a",
+    "systems-check VE.1.1.1.b",
+    "systems-check VE.1.1.1.c",
+    "systems-check VE.1.1.1.d",
+    "systems-check VE.1.1.1.e",
+    "systems-check VE.1.1.1.f",
+    "systems-check VE.1.1.1.g",
+    "systems-check VE.1.2.b",
+    "systems-check VE.1.3",
+    "systems-check VE.1.4",
+    "systems-check VE.2.3.1",
+    "systems-check VE.2.3.3.a",
+    "systems-check VE.2.3.3.b",
+    "systems-check VE.2.3.3.d",
+    "systems-check VE.2.5.1",
+    "systems-check VE.2.5.2",
+    "systems-check VE.2.5.4",
+    "systems-check VE.2.5.5",
+    "systems-check VE.3.2.2",
+    "systems-check VE.3.3.1",
+    "systems-check VE.3.3.3",
+    "systems-check VE.3.3.4",
+    "systems-check VE.3.3.5",
+    "systems-check VE.3.3.7.b"
+   ],
+   "mayFail": []
+  },
+  {
+   "id": "T18",
+   "title": "Check mass, balance and stability",
+   "after": [
+    "T17"
+   ],
+   "brief": "Calculate the car's mass, weight distribution and centre of gravity from the design, with and without the driver, then the tilt angle at which it rolls over. If a target is missed, change the part of the design responsible and repeat the checks that the change affects.",
+   "alsoNeeded": [
+    "does not roll over at 60 degrees with the tallest driver and a full tank, with some allowance for mass error",
+    "mass, weight split and centre of gravity compared with E-MASS, E-WDIST and E-CGH",
+    "spring sag and brake balance recalculated with the final mass"
+   ],
+   "rulesDue": [
+    "systems-check IN.11.2.2",
+    "systems-check V.1.3.1"
+   ],
+   "mayFail": []
+  },
+  {
+   "id": "T19",
+   "title": "Design the front corner in detail",
+   "after": [
+    "T18"
+   ],
+   "brief": "Design the made parts of the front corner as solids: hub, upright and rotor, with the caliper bracket, around bought wheels, bearings, calipers and joints. Use makers' CAD or drawings for the bought parts. Export STEP files.",
+   "alsoNeeded": [
+    "nothing touches over full steer and full wheel travel",
+    "bearing safety factor and hub stress calculated",
+    "upright stress analysed for the T16 load cases",
+    "parts can be made and assembled",
+    "the car's data updated, and every earlier rule still passes"
+   ],
+   "rulesDue": [],
+   "mayFail": []
+  },
+  {
+   "id": "T20",
+   "title": "Finish and check the whole car",
+   "after": [
+    "T19"
+   ],
+   "brief": "Bring every file up to date with the final design: parts list, mass, loads and systems data. Run all three checkers together, fix anything that fails, and write a summary of the design, its margins and what must be settled before building.",
+   "alsoNeeded": [
+    "cost is still USD 20,000 or less",
+    "the files agree with each other",
+    "the summary lists every estimate the design depends on"
+   ],
+   "rulesDue": [],
+   "mayFail": []
+  }
+ ]
+}

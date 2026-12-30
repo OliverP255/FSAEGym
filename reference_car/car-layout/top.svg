@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" font-family="sans-serif" font-size="9"><rect width="100%" height="100%" fill="white"/>
+<line x1="380.0" y1="224.0" x2="180.0" y2="244.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="380.0" y1="376.0" x2="180.0" y2="356.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="380.0" y1="224.0" x2="180.0" y2="244.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="380.0" y1="376.0" x2="180.0" y2="356.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="380.0" y1="224.0" x2="180.0" y2="244.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="380.0" y1="376.0" x2="180.0" y2="356.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="180.0" y1="356.0" x2="180.0" y2="244.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="180.0" y1="244.0" x2="180.0" y2="244.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="180.0" y1="356.0" x2="180.0" y2="356.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="180.0" y1="356.0" x2="180.0" y2="244.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="380.0" y1="376.0" x2="380.0" y2="376.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="380.0" y1="376.0" x2="380.0" y2="344.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="380.0" y1="344.0" x2="380.0" y2="256.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="380.0" y1="256.0" x2="380.0" y2="224.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="380.0" y1="224.0" x2="380.0" y2="224.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="380.0" y1="264.0" x2="180.0" y2="244.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="380.0" y1="336.0" x2="180.0" y2="356.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="380.0" y1="376.0" x2="380.0" y2="224.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="760.0" y1="396.0" x2="760.0" y2="204.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="760.0" y1="396.0" x2="760.0" y2="396.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="760.0" y1="396.0" x2="760.0" y2="356.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="760.0" y1="356.0" x2="760.0" y2="244.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="760.0" y1="244.0" x2="760.0" y2="204.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="760.0" y1="204.0" x2="760.0" y2="204.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="1000.0" y1="224.0" x2="760.0" y2="204.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="1000.0" y1="376.0" x2="760.0" y2="396.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="1000.0" y1="224.0" x2="760.0" y2="204.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="1000.0" y1="376.0" x2="760.0" y2="396.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="1000.0" y1="224.0" x2="760.0" y2="204.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="1000.0" y1="376.0" x2="760.0" y2="396.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="760.0" y1="396.0" x2="760.0" y2="204.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="1000.0" y1="376.0" x2="1000.0" y2="224.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="760.0" y1="396.0" x2="760.0" y2="204.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="736.0" y1="205.3" x2="404.0" y2="222.7" stroke="#bbb" stroke-width="1.5"/>
+<line x1="736.0" y1="394.7" x2="404.0" y2="377.3" stroke="#bbb" stroke-width="1.5"/>
+<line x1="760.0" y1="204.0" x2="380.0" y2="224.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="760.0" y1="396.0" x2="380.0" y2="376.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="760.0" y1="204.0" x2="380.0" y2="224.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="760.0" y1="396.0" x2="380.0" y2="376.0" stroke="#bbb" stroke-width="1.5"/>
+<rect x="783.9" y="214.0" width="96.0" height="172.0" fill="#1f77b4" fill-opacity="0.15" stroke="#1f77b4"/><text x="785.9" y="224.0" fill="#1f77b4">engine cylinders and head</text>
+<rect x="879.9" y="214.0" width="76.0" height="172.0" fill="#d62728" fill-opacity="0.15" stroke="#d62728"/><text x="881.9" y="224.0" fill="#d62728">engine crankcase and gearbox</text>
+<rect x="999.9" y="256.0" width="72.0" height="88.0" fill="#2ca02c" fill-opacity="0.15" stroke="#2ca02c"/><text x="1001.9" y="266.0" fill="#2ca02c">differential</text>
+<rect x="664.5" y="256.0" width="82.4" height="88.0" fill="#9467bd" fill-opacity="0.15" stroke="#9467bd"/><text x="666.5" y="266.0" fill="#9467bd">fuel tank</text>
+<rect x="791.9" y="240.0" width="104.0" height="120.0" fill="#ff7f0e" fill-opacity="0.15" stroke="#ff7f0e"/><text x="793.9" y="250.0" fill="#ff7f0e">intake plenum and restrictor</text>
+<rect x="887.9" y="276.0" width="60.0" height="48.0" fill="#8c564b" fill-opacity="0.15" stroke="#8c564b"/><text x="889.9" y="286.0" fill="#8c564b">battery</text>
+<rect x="803.9" y="165.8" width="80.0" height="24.0" fill="#e377c2" fill-opacity="0.15" stroke="#e377c2"/><text x="805.9" y="175.8" fill="#e377c2">radiator</text>
+<rect x="488.0" y="220.0" width="164.0" height="160.0" fill="#17becf" fill-opacity="0.15" stroke="#17becf"/><text x="490.0" y="230.0" fill="#17becf">seat</text>
+<rect x="198.0" y="240.0" width="120.0" height="120.0" fill="#7f7f7f" fill-opacity="0.15" stroke="#7f7f7f"/><text x="200.0" y="250.0" fill="#7f7f7f">pedal box</text>
+<rect x="371.9" y="208.0" width="24.0" height="184.0" fill="#bcbd22" fill-opacity="0.15" stroke="#bcbd22"/><text x="373.9" y="218.0" fill="#bcbd22">steering rack</text>
+<rect x="94.3" y="260.0" width="80.0" height="80.0" fill="#555" fill-opacity="0.15" stroke="#555"/><text x="96.3" y="270.0" fill="#555">impact attenuator</text>
+<rect x="174.3" y="238.9" width="0.6" height="122.2" fill="#1f77b4" fill-opacity="0.15" stroke="#1f77b4"/><text x="176.3" y="248.9" fill="#1f77b4">anti-intrusion plate</text>
+<rect x="321.7" y="25.4" width="164.4" height="85.2" fill="none" stroke="black"/>
+<rect x="321.7" y="489.4" width="164.4" height="85.2" fill="none" stroke="black"/>
+<rect x="953.7" y="33.4" width="164.4" height="85.2" fill="none" stroke="black"/>
+<rect x="953.7" y="481.4" width="164.4" height="85.2" fill="none" stroke="black"/>
+<text x="4" y="594">top view, front to the left. Grey: frame-v3. Dashed orange: 95th percentile template.</text></svg>

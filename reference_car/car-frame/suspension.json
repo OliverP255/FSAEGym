@@ -1,0 +1,114 @@
+{
+ "format": "fsae-suspension",
+ "formatVersion": 1,
+ "source": "suspension.py",
+ "drive": "RWD",
+ "corners": {
+  "FL": {
+   "wheelZStatic": 230,
+   "wheelZFullBump": 258,
+   "wheelZFullDroop": 202,
+   "damperMinMm": 143,
+   "damperMaxMm": 200,
+   "kingpinGround": [
+    1172.467135,
+    607.467135
+   ],
+   "maxSteerLeftDeg": 28,
+   "maxSteerRightDeg": 23.93261,
+   "kingpinLower": [
+    1160,
+    595,
+    142.5
+   ],
+   "kingpinUpper": [
+    1144.689484,
+    579.689484,
+    317.5
+   ],
+   "tieRodInner": [
+    1060,
+    200,
+    180
+   ],
+   "tieRodOuter": [
+    1090,
+    572.36413,
+    266.5
+   ],
+   "steeringStops": "rack",
+   "steeringFreePlayDeg": 3
+  },
+  "FR": {
+   "wheelZStatic": 230,
+   "wheelZFullBump": 258,
+   "wheelZFullDroop": 202,
+   "damperMinMm": 143,
+   "damperMaxMm": 200,
+   "kingpinGround": [
+    1172.467135,
+    -607.467135
+   ],
+   "maxSteerLeftDeg": 23.93261,
+   "maxSteerRightDeg": 28,
+   "kingpinLower": [
+    1160,
+    -595,
+    142.5
+   ],
+   "kingpinUpper": [
+    1144.689484,
+    -579.689484,
+    317.5
+   ],
+   "tieRodInner": [
+    1060,
+    -200,
+    180
+   ],
+   "tieRodOuter": [
+    1090,
+    -572.36413,
+    266.5
+   ],
+   "steeringStops": "rack",
+   "steeringFreePlayDeg": 3
+  },
+  "RL": {
+   "wheelZStatic": 230,
+   "wheelZFullBump": 258,
+   "wheelZFullDroop": 202,
+   "damperMinMm": 143,
+   "damperMaxMm": 200
+  },
+  "RR": {
+   "wheelZStatic": 230,
+   "wheelZFullBump": 258,
+   "wheelZFullDroop": 202,
+   "damperMinMm": 143,
+   "damperMaxMm": 200
+  }
+ },
+ "chain": {
+  "planeY": 109,
+  "widthMm": 17,
+  "drive": {
+   "center": [
+    -447,
+    109,
+    254.5
+   ],
+   "radius": 43.670801,
+   "teeth": 14
+  },
+  "driven": {
+   "center": [
+    -678.76,
+    109,
+    205.5
+   ],
+   "radius": 109.167365,
+   "teeth": 40
+  }
+ }
+}

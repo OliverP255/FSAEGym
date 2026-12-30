@@ -1,0 +1,1477 @@
+{
+ "format": "fsae-car-layout",
+ "formatVersion": 1,
+ "source": "fusion",
+ "units": "mm",
+ "axes": "x forward, y left, z up; z=0 ground",
+ "wheels": {
+  "FL": {
+   "center": [
+    1160,
+    648,
+    230
+   ],
+   "radius": 230,
+   "width": 215
+  },
+  "FR": {
+   "center": [
+    1160,
+    -648,
+    230
+   ],
+   "radius": 230,
+   "width": 215
+  },
+  "RL": {
+   "center": [
+    -680,
+    628,
+    230
+   ],
+   "radius": 230,
+   "width": 215
+  },
+  "RR": {
+   "center": [
+    -680,
+    -628,
+    230
+   ],
+   "radius": 230,
+   "width": 215
+  }
+ },
+ "boxes": {
+  "engine CBR600RR": {
+   "min": [
+    -549.1,
+    -243,
+    60
+   ],
+   "max": [
+    -60,
+    219,
+    535.1
+   ],
+   "role": "engine",
+   "note": "envelope of the CBR600RR solid model (inputs/cad/engine_cbr600rr) without its airbox and throttle bodies, stock sump cut flat to z 60 (modified sump, parts list). GrabCAD community model, not the bought unit: measure before manufacture. Cylinder centreline y 0, crankshaft (-325, z 231)"
+  },
+  "fuel tank": {
+   "min": [
+    19.9,
+    -150.1,
+    109.9
+   ],
+   "max": [
+    145.1,
+    172.1,
+    367.1
+   ],
+   "role": "fuelSystem",
+   "note": "7.8 L welded 2 mm 5052 tank with two baffles, on two saddles from the Main Hoop's base tube; below the upper side impact tubes (F.9.1.1); front face x 145 leaves the drain holes ahead of it (T.5.5.4.b); endurance needs about 5 L (ESTIMATE); car-engine/",
+   "fuelComponent": "tank"
+  },
+  "battery": {
+   "min": [
+    20,
+    -240,
+    100
+   ],
+   "max": [
+    170,
+    -160,
+    200
+   ],
+   "role": "lowVoltageBattery",
+   "note": "ESTIMATE; right side, low, behind the seat back; an Aliant YLP14 (114 x 69 x 98 mm, inputs/cad/battery_aliant_ylp14) fits"
+  },
+  "radiator (left side pod)": {
+   "min": [
+    -370,
+    335,
+    150
+   ],
+   "max": [
+    -46,
+    435,
+    500
+   ],
+   "role": "coolant",
+   "note": "ESTIMATE; left side pod, behind the Main Hoop firewall, outboard of the frame; core front at x -46, a 25 mm air gap to the radiator wing firewall rear face at x -21 (T.1.6.3.b)"
+  },
+  "differential TRE MK2": {
+   "min": [
+    -756.5,
+    -75.5,
+    127.8
+   ],
+   "max": [
+    -601.02,
+    155.3,
+    283.2
+   ],
+   "role": "other",
+   "note": "Taylor Race's packaging model of the TRE MK2 single drive, with both tripod housings; axis (-678.76, z 205.5), where 58 links of 520 chain just close; the sprocket bolts to the outer face of its star. The housing turns and is sealed: no vent"
+  },
+  "seat Kirkey 16": {
+   "min": [
+    180,
+    -220,
+    76
+   ],
+   "max": [
+    674,
+    220,
+    750.5
+   ],
+   "role": "seat",
+   "note": "Kirkey bucket seat from its CAD (a 17 in model stands in for the 16 in seat), headrest cut off at z 750; seat bottom z 76, 0.6 mm above the top of the lowest side impact tube (T.1.5.1.a)"
+  },
+  "pedal box": {
+   "min": [
+    1200,
+    -150,
+    80
+   ],
+   "max": [
+    1488,
+    150,
+    380
+   ],
+   "role": "pedalBox",
+   "covers": "fullTravelAndAdjustment",
+   "note": "envelope of full travel and every adjustment, the pushrods to the master cylinders apart: pad face at rest and fully forward x 1403 (F.5.6.6 915 mm), 60 mm of brake pedal travel (../car-controls/ prints how far forward that reaches; the over-travel switch and its bracket stop it there), adjustment 175 mm"
+  },
+  "steering rack": {
+   "min": [
+    1040,
+    -200,
+    160
+   ],
+   "max": [
+    1080,
+    200,
+    200
+   ],
+   "role": "steeringRack",
+   "note": "go-kart rack (parts list); size ESTIMATE; 100 mm behind the front axle; ends are the inner tie rod points (steering.py)"
+  },
+  "steering rack pinion": {
+   "min": [
+    1028,
+    -30,
+    160
+   ],
+   "max": [
+    1105,
+    30,
+    204
+   ],
+   "role": "steeringRack",
+   "note": "pinion housing of the go-kart rack (GrabCAD go-kart-rack-pinion-steering-445mm-1), 20.1 mm off the rack bar, turned to the steering column"
+  },
+  "steering rack pinion shaft": {
+   "min": [
+    1028,
+    -22.5,
+    204
+   ],
+   "max": [
+    1105,
+    22.5,
+    242
+   ],
+   "role": "steeringRack",
+   "note": "the pinion's neck and shaft above the housing, inside the 50 mm middle band (T.1.2.3.f); go-kart rack model"
+  },
+  "anti-intrusion plate 2.0 mm steel": {
+   "min": [
+    1650,
+    -177.7,
+    70
+   ],
+   "max": [
+    1652,
+    177.7,
+    442.7
+   ],
+   "role": "antiIntrusionPlate",
+   "material": "steel",
+   "construction": "solid",
+   "note": "2.0 mm steel (F.8.2.1 min 1.5; 0.5 mm over the minimum for sheet tolerance, ESTIMATE) on the bulkhead front; profile = bulkhead outside y +-177.7, z 70..442.7 (examples/car-frame; 20 mm nose rake for V.1.4.1)"
+  },
+  "standard impact attenuator": {
+   "min": [
+    1652,
+    -100,
+    120
+   ],
+   "max": [
+    1852,
+    100,
+    220
+   ],
+   "role": "impactAttenuator",
+   "kind": "standardHoneycomb",
+   "note": "200 wide x 100 high x 200 long"
+  },
+  "exhaust silencer (right)": {
+   "min": [
+    -765.1,
+    -435.1,
+    449.9
+   ],
+   "max": [
+    -442.9,
+    -334.9,
+    550.1
+   ],
+   "role": "exhaust",
+   "note": "100 mm straight-through silencer with a perforated core; right side, outboard of the rear frame, above the rear pushrod and upper wishbone; two clamps on rubber mounts to the right Main Hoop Brace; car-engine/",
+   "component": "silencer"
+  },
+  "ECU": {
+   "min": [
+    21,
+    157,
+    200
+   ],
+   "max": [
+    173,
+    250,
+    234
+   ],
+   "role": "other",
+   "note": "size from the maker's CAD (150 x 91 x 32), connectors to the rear; ESTIMATE position; left, behind the seat back"
+  },
+  "fuel pump": {
+   "min": [
+    0,
+    150.9,
+    100
+   ],
+   "max": [
+    140,
+    255,
+    190
+   ],
+   "role": "fuelSystem",
+   "note": "Walbro GSS340 pump in a 66 mm canister with the pressure regulator, joined to the tank by a spigot; left of the fuel tank, low; car-engine/",
+   "fuelComponent": "other"
+  },
+  "master cylinder (front brakes)": {
+   "min": [
+    1521.5,
+    12.75,
+    181.9
+   ],
+   "max": [
+    1610.1,
+    57.25,
+    258.1
+   ],
+   "role": "brakeMasterCylinder",
+   "note": "Wilwood compact remote 0.625 in (components.csv); 44.5 x 76.2 mm flange, 85.3 mm body from the Wilwood 260-10371 model (inputs/cad/master_cylinder); bolted to the pedal sled's front plate, ahead of the pedals",
+   "circuit": "front"
+  },
+  "master cylinder pushrod (front brakes)": {
+   "min": [
+    1480,
+    30.9,
+    215.9
+   ],
+   "max": [
+    1521.5,
+    39.1,
+    224.1
+   ],
+   "role": "other",
+   "note": "the cylinder's own pushrod, cut to 45 mm; it moves with the brake pedal's balance bar, so it counts as neither the pedal box's envelope nor a non-crushable item (F.8.6.3)"
+  },
+  "master cylinder (rear brakes)": {
+   "min": [
+    1521.5,
+    -57.25,
+    181.9
+   ],
+   "max": [
+    1610.1,
+    -12.75,
+    258.1
+   ],
+   "role": "brakeMasterCylinder",
+   "note": "Wilwood compact remote 0.625 in (components.csv); 44.5 x 76.2 mm flange, 85.3 mm body from the Wilwood 260-10371 model (inputs/cad/master_cylinder); bolted to the pedal sled's front plate, ahead of the pedals",
+   "circuit": "rear"
+  },
+  "master cylinder pushrod (rear brakes)": {
+   "min": [
+    1480,
+    -39.1,
+    215.9
+   ],
+   "max": [
+    1521.5,
+    -30.9,
+    224.1
+   ],
+   "role": "other",
+   "note": "the cylinder's own pushrod, cut to 45 mm; it moves with the brake pedal's balance bar, so it counts as neither the pedal box's envelope nor a non-crushable item (F.8.6.3)"
+  },
+  "brake fluid reservoir (front)": {
+   "min": [
+    1525,
+    20,
+    300
+   ],
+   "max": [
+    1575,
+    60,
+    360
+   ],
+   "role": "brakeReservoir",
+   "note": "remote reservoir on the pedal sled's shelf, clear of the pedal's pad at full travel; size ESTIMATE",
+   "circuit": "front"
+  },
+  "brake fluid reservoir (rear)": {
+   "min": [
+    1525,
+    -60,
+    300
+   ],
+   "max": [
+    1575,
+    -20,
+    360
+   ],
+   "role": "brakeReservoir",
+   "note": "remote reservoir on the pedal sled's shelf, clear of the pedal's pad at full travel; size ESTIMATE",
+   "circuit": "rear"
+  },
+  "damper RL": {
+   "min": [
+    -609.1,
+    27.7,
+    428.3
+   ],
+   "max": [
+    -550.9,
+    236.1,
+    487.0
+   ],
+   "role": "other",
+   "note": "DNM Burner RCP-2S 200 mm coil-over, 550 lb/in spring (components.csv); rear, motion ratio 0.50; body envelope 58.7 mm diameter from the 210 mm model (inputs/cad/damper_dnm_rcp2s); reservoir is its own box"
+  },
+  "rocker RL": {
+   "min": [
+    -601.2,
+    211.9,
+    381.9
+   ],
+   "max": [
+    -555.8,
+    287.5,
+    473.7
+   ],
+   "role": "other",
+   "note": "two 4 mm 7075 plates on a bushed hub, with their bolts; pivot between two plates on the rear cross tube; car-suspension/"
+  },
+  "damper RR": {
+   "min": [
+    -609.1,
+    -236.1,
+    428.3
+   ],
+   "max": [
+    -550.9,
+    -27.7,
+    487.0
+   ],
+   "role": "other",
+   "note": "DNM Burner RCP-2S 200 mm coil-over, 550 lb/in spring (components.csv); rear, motion ratio 0.50; body envelope 58.7 mm diameter from the 210 mm model (inputs/cad/damper_dnm_rcp2s); reservoir is its own box"
+  },
+  "rocker RR": {
+   "min": [
+    -601.2,
+    -287.5,
+    381.9
+   ],
+   "max": [
+    -555.8,
+    -211.9,
+    473.7
+   ],
+   "role": "other",
+   "note": "two 4 mm 7075 plates on a bushed hub, with their bolts; pivot between two plates on the rear cross tube; car-suspension/"
+  },
+  "damper FL": {
+   "min": [
+    1174.2,
+    212.9,
+    444.5
+   ],
+   "max": [
+    1382.6,
+    271.0,
+    502.6
+   ],
+   "role": "other",
+   "note": "DNM Burner RCP-2S 200 mm coil-over, 550 lb/in spring (components.csv); front, motion ratio 0.49; runs forward from the rocker, so that the pushrod's eye cannot reach its spring in droop; body envelope 58.7 mm diameter from the 210 mm model (inputs/cad/damper_dnm_rcp2s); reservoir is its own box"
+  },
+  "rocker FL": {
+   "min": [
+    1119.1,
+    223.6,
+    429.4
+   ],
+   "max": [
+    1198.1,
+    286.3,
+    493.0
+   ],
+   "role": "other",
+   "note": "two 4 mm 7075 plates on a bushed hub, with their bolts; pivot in a machined clevis on the bulkhead's upper support; car-suspension/"
+  },
+  "damper FR": {
+   "min": [
+    1174.2,
+    -271.0,
+    444.5
+   ],
+   "max": [
+    1382.6,
+    -212.9,
+    502.6
+   ],
+   "role": "other",
+   "note": "DNM Burner RCP-2S 200 mm coil-over, 550 lb/in spring (components.csv); front, motion ratio 0.49; runs forward from the rocker, so that the pushrod's eye cannot reach its spring in droop; body envelope 58.7 mm diameter from the 210 mm model (inputs/cad/damper_dnm_rcp2s); reservoir is its own box"
+  },
+  "rocker FR": {
+   "min": [
+    1119.1,
+    -286.3,
+    429.4
+   ],
+   "max": [
+    1198.1,
+    -223.6,
+    493.0
+   ],
+   "role": "other",
+   "note": "two 4 mm 7075 plates on a bushed hub, with their bolts; pivot in a machined clevis on the bulkhead's upper support; car-suspension/"
+  },
+  "steering column": {
+   "min": [
+    795.6,
+    -20.6,
+    211.0
+   ],
+   "max": [
+    1058.7,
+    22.1,
+    482.3
+   ],
+   "role": "steeringColumn",
+   "note": "19 x 1.7 mm tube with bolted joints at the quick release and at the pinion; in the T.1.2 centre band; excluded from T.1.1 by T.1.1.4.a; car-controls/"
+  },
+  "steering column support": {
+   "min": [
+    819.3,
+    -23.6,
+    404.3
+   ],
+   "max": [
+    915.6,
+    23.6,
+    703.2
+   ],
+   "role": "other",
+   "note": "31.75 x 1.651 mm tube hung from the top of the Front Hoop, with the column's split bearing; on the centreline inside the 50 mm band of T.1.2.3.f; car-controls/"
+  },
+  "steering rack beam": {
+   "min": [
+    1031.6,
+    -235.5,
+    118.8
+   ],
+   "max": [
+    1088.4,
+    235.5,
+    199.1
+   ],
+   "role": "other",
+   "note": "25.4 x 1.245 mm cross tube between FSD_L and FSD_R with two welded saddles and split clamps on the rack's fixed tube; car-controls/"
+  },
+  "pedal sled": {
+   "min": [
+    1362.9,
+    -142.1,
+    71.4
+   ],
+   "max": [
+    1577.1,
+    82.1,
+    298.6
+   ],
+   "role": "other",
+   "note": "welded steel base that carries both pedals, both master cylinders, the reservoirs and the over-travel switch; drawn fully forward; car-controls/"
+  },
+  "pedal rails": {
+   "min": [
+    1211.9,
+    -206.1,
+    69.2
+   ],
+   "max": [
+    1582.1,
+    206.1,
+    101.1
+   ],
+   "role": "other",
+   "note": "two rails with holes 25 mm apart for the 175 mm of adjustment, on two cross tubes between FBS_L_L and FBS_L_R; car-controls/"
+  },
+  "firewall seat back": {
+   "min": [
+    175,
+    -282,
+    50
+   ],
+   "max": [
+    176,
+    282,
+    410
+   ],
+   "role": "firewall",
+   "note": "1.0 mm aluminium (ESTIMATE; T.1.8.3, T.1.8.4 if the battery is lithium); ahead of the fuel tank, fuel pump, ECU and battery; bottom edge sealed to the floor closeout"
+  },
+  "firewall shelf": {
+   "min": [
+    -20,
+    -282,
+    410
+   ],
+   "max": [
+    176,
+    282,
+    411
+   ],
+   "role": "firewall",
+   "note": "1.0 mm aluminium (ESTIMATE; T.1.8.3, T.1.8.4 if the battery is lithium); over the fuel tank, Main Hoop to the seat back"
+  },
+  "firewall main hoop": {
+   "min": [
+    -21,
+    -290,
+    50
+   ],
+   "max": [
+    -20,
+    290,
+    691
+   ],
+   "role": "firewall",
+   "note": "1.0 mm aluminium (ESTIMATE; T.1.8.3, T.1.8.4 if the battery is lithium); behind the Main Hoop: engine, oil, coolant and the intake fuel rail; top from the T.1.8.2 sight lines; bottom edge sealed to the floor closeout"
+  },
+  "firewall radiator wing": {
+   "min": [
+    -21,
+    290,
+    110
+   ],
+   "max": [
+    -20,
+    434,
+    730
+   ],
+   "role": "firewall",
+   "note": "1.0 mm aluminium (ESTIMATE; T.1.8.3, T.1.8.4 if the battery is lithium); outboard of the Main Hoop firewall, notched round the engine bay tubes; hides the radiator and its hoses from the driver (T.1.8.2)"
+  },
+  "chain guard": {
+   "min": [
+    -800.6,
+    83.5,
+    89.2
+   ],
+   "max": [
+    -399,
+    134.5,
+    326.2
+   ],
+   "role": "chainGuard",
+   "material": "steel",
+   "construction": "solid",
+   "note": "2.66 mm steel (T.5.2.7.a), 51 mm wide = 3 x the 520 chain (ESTIMATE 17 mm), centred on the chain plane y 109, closed all round the chain (T.5.2.2.c, d); in two halves bolted together and to the left differential carrier, so it stays in line with the chain (T.5.2.7.d); designed in car-drivetrain/"
+  },
+  "head restraint": {
+   "min": [
+    -16,
+    -100,
+    754
+   ],
+   "max": [
+    34,
+    100,
+    1054
+   ],
+   "role": "headRestraint",
+   "note": "50 mm CONFOR CF45 foam (T.2.8.7 min 38), 200 x 300 mm (min 150 x 280); front face about 12.6 mm from the helmet back (T.2.8.6.a 0..25); inside the rollover envelope; on a 3 mm plate clamped to the two restraint struts; car-body/; on a 3 mm plate clamped to the two restraint struts; car-body/; on a 3 mm plate clamped to the two restraint struts; car-body/; on a 3 mm plate clamped to the two restraint struts; car-body/; on a 3 mm plate clamped to the two restraint struts; car-body/; on a 3 mm plate clamped to the two restraint struts; car-body/; on a 3 mm plate clamped to the two restraint struts; car-body/"
+  },
+  "fuel filler neck riser": {
+   "min": [
+    61.9,
+    66.9,
+    341.9
+   ],
+   "max": [
+    128.1,
+    137.9,
+    407.7
+   ],
+   "role": "fuelSystem",
+   "note": "flange and 38 x 1.5 mm aluminium pipe, 35 mm inside (IC.5.4.1), up from the tank's top; car-engine/",
+   "fuelComponent": "fillerNeck",
+   "innerDiameterMm": 35
+  },
+  "fuel filler neck run": {
+   "min": [
+    75.9,
+    133.9,
+    369.1
+   ],
+   "max": [
+    114.1,
+    348.6,
+    409.1
+   ],
+   "role": "fuelSystem",
+   "note": "38 x 1.5 mm aluminium pipe, 35 mm inside; outboard under the firewall shelf, over SIU_L; car-engine/",
+   "fuelComponent": "fillerNeck",
+   "innerDiameterMm": 35,
+   "axisFromVerticalDeg": 90
+  },
+  "fuel filler neck": {
+   "min": [
+    72.6,
+    299.4,
+    408.9
+   ],
+   "max": [
+    117.4,
+    359.1,
+    600.1
+   ],
+   "role": "fuelSystem",
+   "note": "vertical clear fuel tube, 40 x 1 mm, clamped over the metal pipe and the cap's collar; also the sight tube, 129 mm visible (IC.5.4.3, IC.5.4.4); top 258 mm above the tank (IC.5.4.2); fill line 12..25 below the clear part's top (IC.5.4.5); car-engine/",
+   "fuelComponent": "fillerNeck",
+   "innerDiameterMm": 35,
+   "clear": true
+  },
+  "firewall filler neck": {
+   "min": [
+    118,
+    282,
+    368
+   ],
+   "max": [
+    119,
+    365,
+    705
+   ],
+   "role": "firewall",
+   "material": "aluminum",
+   "construction": "solid",
+   "note": "1.0 mm aluminium (ESTIMATE; T.1.8.3, T.1.8.4 if the battery is lithium); hides the filler neck and its run from the driver (T.1.8.2); sits on the upper side impact tube"
+  },
+  "nose cone": {
+   "min": [
+    1621.4,
+    -185.8,
+    64.1
+   ],
+   "max": [
+    1892.1,
+    185.8,
+    453.8
+   ],
+   "role": "bodywork",
+   "note": "2 mm glass fibre over the attenuator; 40 mm radius all round its front (T.7.2.4: 38 min over 45 deg); its skirt laps the body and is held behind the plate (F.8.6.2.b); car-body/",
+   "forwardEdgeRadiusMm": 40
+  },
+  "side pod nose (left)": {
+   "min": [
+    -19.9,
+    320,
+    140
+   ],
+   "max": [
+    22,
+    450,
+    498
+   ],
+   "role": "bodywork",
+   "note": "2 mm glass fibre fairing on the front of the firewall's wing; 38 mm radii along its front's top, side and bottom (T.7.2.4); under 500 mm high, as it is ahead of the Rear Aerodynamic Zone and wider than 400 mm (T.7.7.2 via T.7.7.1.b); car-body/",
+   "forwardEdgeRadiusMm": 38
+  },
+  "side pod (left)": {
+   "min": [
+    -390,
+    320,
+    140
+   ],
+   "max": [
+    -21.1,
+    450,
+    520
+   ],
+   "role": "bodywork",
+   "note": "2 mm glass fibre shell round the radiator, 38 mm radius down its front edge, louvres in its outer face, open to the engine bay; outer face y 450, inboard of the rear tyre keep-out zone (V.1.1.c); car-body/",
+   "forwardEdgeRadiusMm": 38
+  },
+  "jacking point": {
+   "min": [
+    -832.7,
+    -255,
+    97.3
+   ],
+   "max": [
+    -807.3,
+    255,
+    122.7
+   ],
+   "role": "jackingPoint",
+   "note": "frame member REAR_XL (25.4 x 1.651 steel, Size B for the jack load), painted orange (VE.2.1.2.c); lateral, 510 long, bottom 97.3 above the ground; envelope of the tube"
+  },
+  "air filter": {
+   "min": [
+    -216.8,
+    -58.5,
+    657.3
+   ],
+   "max": [
+    -65.3,
+    58.6,
+    796.1
+   ],
+   "role": "airIntake",
+   "note": "cone filter model (inputs/cad/air_filter_cone) on the throttle body, sloping 20 degrees down to the plenum; behind the Main Hoop, inside the Tire Surface Envelope (IC.1.2)",
+   "intakeComponent": "airFilter",
+   "flowOrder": 1
+  },
+  "throttle body": {
+   "min": [
+    -261.6,
+    -39.9,
+    664.1
+   ],
+   "max": [
+    -187.5,
+    39.9,
+    740.0
+   ],
+   "role": "airIntake",
+   "note": "Jenvey throttle body model (inputs/cad/throttle_body_jenvey), 32 mm bore; the single throttle, upstream of the restrictor (IC.2.4.2); the engine's own throttle bodies stay as injector holders, without butterflies and shafts",
+   "intakeComponent": "throttleBody",
+   "flowOrder": 2
+  },
+  "restrictor": {
+   "min": [
+    -388.9,
+    -36.1,
+    615.3
+   ],
+   "max": [
+    -241.0,
+    36.1,
+    720.5
+   ],
+   "role": "airIntake",
+   "note": "turned 6061, 20.0 mm throat, gasoline (IC.2.4.3), 13 degree diffuser; bolted to the throttle body and the plenum; car-engine/",
+   "innerDiameterMm": 20,
+   "intakeComponent": "restrictor",
+   "flowOrder": 3,
+   "fuel": "gasoline"
+  },
+  "plenum": {
+   "min": [
+    -488.1,
+    -157.1,
+    567.9
+   ],
+   "max": [
+    -357.4,
+    157.1,
+    688.1
+   ],
+   "role": "airIntake",
+   "note": "120 x 2 mm aluminium tube with dished ends, 3.2 L; behind the runners, fed by the restrictor's diffuser; car-engine/",
+   "intakeComponent": "plenum",
+   "flowOrder": 4
+  },
+  "runners": {
+   "min": [
+    -412.5,
+    -156.1,
+    515.5
+   ],
+   "max": [
+    -225.4,
+    156.1,
+    652.4
+   ],
+   "role": "airIntake",
+   "note": "four 50 x 2 mm aluminium runners from a flange plate on the engine's throttle bodies to bells inside the plenum; two bolted brackets to the cam cover; car-engine/",
+   "intakeComponent": "runner",
+   "flowOrder": 5
+  },
+  "cockpit side panel L": {
+   "min": [
+    13.9,
+    251.7,
+    55.6
+   ],
+   "max": [
+    914.1,
+    320.0,
+    370.8
+   ],
+   "role": "bodywork",
+   "note": "1.5 mm glass fibre from the lower to the upper side impact tube and over its top; flat, wrapped round both tubes; its front edge is lapped by the piece ahead, so no edge of it faces forward; car-body/",
+   "forwardEdgeRadiusMm": 40
+  },
+  "front body side L (aft of front axle)": {
+   "min": [
+    913.9,
+    234.2,
+    56.0
+   ],
+   "max": [
+    1159.1,
+    269.0,
+    374.0
+   ],
+   "role": "bodywork",
+   "note": "1.5 mm glass fibre between the lower and upper bulkhead support tubes, with openings round the suspension brackets and the tie rod (T.7.2.3); its front edge is lapped by the piece ahead, so no edge of it faces forward; car-body/",
+   "forwardEdgeRadiusMm": 40
+  },
+  "front body side L (ahead of front axle)": {
+   "min": [
+    1149.9,
+    177.3,
+    62.4
+   ],
+   "max": [
+    1637.1,
+    240.2,
+    424.0
+   ],
+   "role": "bodywork",
+   "note": "1.5 mm glass fibre between the lower and upper bulkhead support tubes, with openings round the suspension brackets (T.7.2.3); its front edge is lapped by the piece ahead, so no edge of it faces forward; car-body/",
+   "forwardEdgeRadiusMm": 40
+  },
+  "cockpit side panel R": {
+   "min": [
+    13.9,
+    -320.0,
+    55.6
+   ],
+   "max": [
+    914.1,
+    -251.7,
+    370.8
+   ],
+   "role": "bodywork",
+   "note": "1.5 mm glass fibre from the lower to the upper side impact tube and over its top; flat, wrapped round both tubes; its front edge is lapped by the piece ahead, so no edge of it faces forward; car-body/",
+   "forwardEdgeRadiusMm": 40
+  },
+  "front body side R (aft of front axle)": {
+   "min": [
+    913.9,
+    -269.0,
+    56.0
+   ],
+   "max": [
+    1159.1,
+    -234.2,
+    374.0
+   ],
+   "role": "bodywork",
+   "note": "1.5 mm glass fibre between the lower and upper bulkhead support tubes, with openings round the suspension brackets and the tie rod (T.7.2.3); its front edge is lapped by the piece ahead, so no edge of it faces forward; car-body/",
+   "forwardEdgeRadiusMm": 40
+  },
+  "front body side R (ahead of front axle)": {
+   "min": [
+    1149.9,
+    -240.2,
+    62.4
+   ],
+   "max": [
+    1637.1,
+    -177.3,
+    424.0
+   ],
+   "role": "bodywork",
+   "note": "1.5 mm glass fibre between the lower and upper bulkhead support tubes, with openings round the suspension brackets (T.7.2.3); its front edge is lapped by the piece ahead, so no edge of it faces forward; car-body/",
+   "forwardEdgeRadiusMm": 40
+  },
+  "front body top (aft of front axle)": {
+   "min": [
+    912.7,
+    -269.0,
+    350.4
+   ],
+   "max": [
+    1159.1,
+    269.0,
+    710.6
+   ],
+   "role": "bodywork",
+   "note": "1.5 mm glass fibre hood and two cheeks, wrapped round the Front Hoop Braces and the upper bulkhead supports, with flat plates that close the Front Hoop's shoulders; its front edge is lapped by the piece ahead, so no edge of it faces forward; car-body/",
+   "forwardEdgeRadiusMm": 40
+  },
+  "front body top (ahead of front axle)": {
+   "min": [
+    1149.9,
+    -227.8,
+    384.8
+   ],
+   "max": [
+    1637.1,
+    227.8,
+    499.5
+   ],
+   "role": "bodywork",
+   "note": "1.5 mm glass fibre hood and two cheeks, wrapped round the Front Hoop Braces and the upper bulkhead supports, with openings round the rocker and damper brackets (T.7.2.3); its front edge is lapped by the piece ahead, so no edge of it faces forward; car-body/",
+   "forwardEdgeRadiusMm": 40
+  },
+  "catch can coolant": {
+   "min": [
+    -150.1,
+    224.9,
+    369.9
+   ],
+   "max": [
+    -69.9,
+    308.1,
+    623.1
+   ],
+   "role": "catchCan",
+   "note": "welded 1.5 mm aluminium can, bolted to two plates on the upper Main Hoop Brace Support; left of the engine behind the Main Hoop firewall, below shoulder level; 0.93 L inside; coolant system 2.0 L ESTIMATE; 6 mm ID vent hose down to z 60 (T.5.6.5); car-engine/",
+   "system": "coolant",
+   "capacityL": 0.93,
+   "systemFluidL": 2,
+   "ventHoseInnerDiameterMm": 6,
+   "ventHoseOutletZ": 55
+  },
+  "catch can engine oil": {
+   "min": [
+    -173.1,
+    -285.1,
+    369.9
+   ],
+   "max": [
+    -69.9,
+    -224.9,
+    624.1
+   ],
+   "role": "catchCan",
+   "note": "welded 1.5 mm aluminium can, bolted to two plates on the upper Main Hoop Brace Support; crankcase breather; right of the engine behind the Main Hoop firewall; 0.93 L inside; CBR600RR oil 3.4 L ESTIMATE; car-engine/",
+   "system": "engineOil",
+   "capacityL": 0.93,
+   "systemFluidL": 3.4
+  },
+  "floor closeout (fuel bay)": {
+   "min": [
+    -21,
+    -322,
+    48.8
+   ],
+   "max": [
+    176,
+    322,
+    50
+   ],
+   "role": "floorCloseout",
+   "material": "aluminum",
+   "construction": "solid",
+   "note": "1.2 mm aluminium (ESTIMATE; T.1.7.3), under the frame base tubes, Main Hoop firewall to the seat back firewall, where it meets the cockpit floor on a common flange (no gap, T.1.7.4); carries the two drain holes (T.5.5.4)"
+  },
+  "exhaust headers": {
+   "min": [
+    -181.9,
+    -143.8,
+    164.9
+   ],
+   "max": [
+    -68.4,
+    143.8,
+    327.3
+   ],
+   "role": "exhaust",
+   "note": "four 35 x 1.2 mm stainless primaries from the engine model's ports, down the front of the block to the collector on the right; at least 45 mm of air to the Main Hoop firewall, which is the metal shield to the fuel bay (IC.7.1.1 via T.1.6.3); car-engine/",
+   "component": "header"
+  },
+  "exhaust headers (merge)": {
+   "min": [
+    -190.1,
+    -253.6,
+    76.9
+   ],
+   "max": [
+    -68.4,
+    128.6,
+    165.1
+   ],
+   "role": "exhaust",
+   "note": "the same four pipes below z 165, turning to the right and side by side into the collector; car-engine/",
+   "component": "header"
+  },
+  "exhaust collector and link pipe": {
+   "min": [
+    -389.7,
+    -255.4,
+    75.1
+   ],
+   "max": [
+    -175.9,
+    -180.6,
+    155.3
+   ],
+   "role": "exhaust",
+   "note": "4 into 1 collector low along the right of the sump, under the clutch cover; car-engine/",
+   "component": "collector"
+  },
+  "damper reservoir RL": {
+   "min": [
+    -597.0,
+    39.8,
+    486.9
+   ],
+   "max": [
+    -563.0,
+    159.3,
+    536.7
+   ],
+   "role": "other",
+   "note": "piggyback reservoir, above the damper body; size from the RCP-2S model"
+  },
+  "damper reservoir FL": {
+   "min": [
+    1251.0,
+    257.3,
+    413.7
+   ],
+   "max": [
+    1370.5,
+    300.9,
+    457.7
+   ],
+   "role": "other",
+   "note": "piggyback reservoir, outboard and below the damper body at its frame end; size from the RCP-2S model"
+  },
+  "damper reservoir RR": {
+   "min": [
+    -597.0,
+    -159.3,
+    486.9
+   ],
+   "max": [
+    -563.0,
+    -39.8,
+    536.7
+   ],
+   "role": "other",
+   "note": "piggyback reservoir, above the damper body; size from the RCP-2S model"
+  },
+  "damper reservoir FR": {
+   "min": [
+    1251.0,
+    -300.9,
+    413.7
+   ],
+   "max": [
+    1370.5,
+    -257.3,
+    457.7
+   ],
+   "role": "other",
+   "note": "piggyback reservoir, outboard and below the damper body at its frame end; size from the RCP-2S model"
+  },
+  "exhaust link pipe (lateral)": {
+   "min": [
+    -391.8,
+    -360.1,
+    110.1
+   ],
+   "max": [
+    -340.1,
+    -244.9,
+    179.9
+   ],
+   "role": "exhaust",
+   "note": "44.5 mm pipe out through the engine bay side, between the lower rail and the cross brace; car-engine/",
+   "component": "other"
+  },
+  "exhaust link pipe (riser)": {
+   "min": [
+    -452.1,
+    -408.9,
+    119.5
+   ],
+   "max": [
+    -345.6,
+    -359.9,
+    522.3
+   ],
+   "role": "exhaust",
+   "note": "44.5 mm pipe up and rearwards into the front of the silencer, with a slip joint and the oxygen sensor's boss; car-engine/",
+   "component": "other"
+  },
+  "engine mount front L": {
+   "min": [
+    -217.1,
+    164.5,
+    240.7
+   ],
+   "max": [
+    -176.9,
+    294,
+    289.1
+   ],
+   "role": "other",
+   "note": "3 mm 4130 channel from cross brace EMF_L to the block front hanger of the engine model at (-197, 164.5, 276); one M10 bolt; car-drivetrain/"
+  },
+  "engine mount front R": {
+   "min": [
+    -209.1,
+    -294.6,
+    244.1
+   ],
+   "max": [
+    -168.9,
+    -194.5,
+    290.5
+   ],
+   "role": "other",
+   "note": "3 mm 4130 channel from cross brace EMF_R to the block front hanger of the engine model at (-189, -194.5, 269); one M10 bolt; car-drivetrain/"
+  },
+  "engine mount rear lower": {
+   "min": [
+    -568.1,
+    -79.6,
+    84.5
+   ],
+   "max": [
+    -481.4,
+    84.6,
+    163.6
+   ],
+   "role": "other",
+   "note": "3 mm 4130 tabs on tube EMR_X to the lower rear bosses of the engine model at (-494, z 151); one M10 bolt right through, which also holds the left differential carrier; car-drivetrain/"
+  },
+  "engine mount rear upper": {
+   "min": [
+    -590.1,
+    -88.1,
+    328.8
+   ],
+   "max": [
+    -502.9,
+    84.6,
+    421.1
+   ],
+   "role": "other",
+   "note": "3 mm 4130 tabs on tube RDX to the upper rear bosses of the engine model at (-516, z 408); one M10 bolt right through, which also holds the left differential carrier; car-drivetrain/"
+  },
+  "floor closeout (cockpit)": {
+   "min": [
+    176,
+    -322,
+    48.8
+   ],
+   "max": [
+    900,
+    322,
+    50
+   ],
+   "role": "floorCloseout",
+   "material": "aluminum",
+   "construction": "solid",
+   "note": "1.2 mm aluminium (ESTIMATE; T.1.7.3), flat, under the lower side impact tubes, seat back firewall to the Front Hoop; outer edges under the side panels"
+  },
+  "floor closeout (footwell)": {
+   "min": [
+    900,
+    -322,
+    48.8
+   ],
+   "max": [
+    1650,
+    322,
+    70
+   ],
+   "role": "floorCloseout",
+   "material": "aluminum",
+   "construction": "solid",
+   "note": "envelope of a 1.2 mm aluminium panel (ESTIMATE; T.1.7.3) that rises under the lower bulkhead support tubes from z 50 at the Front Hoop to z 70 at the bulkhead, meeting the Anti Intrusion Plate; the foot area"
+  },
+  "firewall filler side": {
+   "min": [
+    -20,
+    282,
+    411
+   ],
+   "max": [
+    118,
+    283,
+    705
+   ],
+   "role": "firewall",
+   "material": "aluminum",
+   "construction": "solid",
+   "note": "1.0 mm aluminium (ESTIMATE; T.1.8.3, T.1.8.4 if the battery is lithium); inboard of the filler neck, up from the shelf; the neck stays open outboard and above for the fuel can (IC.5.4.7)"
+  },
+  "firewall filler floor": {
+   "min": [
+    13,
+    282,
+    368
+   ],
+   "max": [
+    118,
+    365,
+    369
+   ],
+   "role": "firewall",
+   "material": "aluminum",
+   "construction": "solid",
+   "note": "1.0 mm aluminium (ESTIMATE; T.1.8.3, T.1.8.4 if the battery is lithium); below the filler neck run, just above the upper side impact tube"
+  },
+  "firewall upper return": {
+   "min": [
+    -49,
+    -290,
+    690
+   ],
+   "max": [
+    -21,
+    330,
+    691
+   ],
+   "role": "firewall",
+   "note": "1.0 mm aluminium (ESTIMATE; T.1.8.3, T.1.8.4 if the battery is lithium); steps the firewall back below the shoulder harness bar, over the engine bay and behind the wing"
+  },
+  "firewall upper": {
+   "min": [
+    -49,
+    -290,
+    691
+   ],
+   "max": [
+    -48,
+    330,
+    810
+   ],
+   "role": "firewall",
+   "note": "1.0 mm aluminium (ESTIMATE; T.1.8.3, T.1.8.4 if the battery is lithium); top strip, set back so that it is more than 25 mm from the head restraint and its struts (T.2.8.4); top from the T.1.8.2 sight lines"
+  },
+  "differential carrier L": {
+   "min": [
+    -776.5,
+    56.9,
+    122.8
+   ],
+   "max": [
+    -480.9,
+    85.7,
+    422.1
+   ],
+   "role": "other",
+   "note": "7075-T6 plate with an eccentric chain adjuster; bolted to the engine's two rear left bosses; car-drivetrain/"
+  },
+  "differential carrier R": {
+   "min": [
+    -776.5,
+    -5.9,
+    106.9
+   ],
+   "max": [
+    -566.4,
+    9.2,
+    323.1
+   ],
+   "role": "other",
+   "note": "7075-T6 plate with an eccentric chain adjuster; bolted to tabs on RDX and EMR_X; car-drivetrain/"
+  }
+ },
+ "points": {
+  "engine output sprocket": {
+   "at": [
+    -447,
+    109,
+    254.5
+   ],
+   "role": "other",
+   "note": "from the engine model (inputs/cad/engine_cbr600rr); chain plane y 109, in line with the diff sprocket"
+  },
+  "primary master switch": {
+   "at": [
+    -30,
+    -335,
+    640
+   ],
+   "role": "primaryMasterSwitch",
+   "note": "right side, outboard of the Main Hoop, shoulder height"
+  },
+  "cockpit main switch": {
+   "at": [
+    800,
+    235,
+    480
+   ],
+   "role": "control",
+   "note": "cockpit shutdown control on the dash, left of the wheel rim and outboard of the T.1.1 and T.1.2 templates (layout choice)"
+  },
+  "brake light": {
+   "at": [
+    -30,
+    0.0,
+    560
+   ],
+   "role": "brakeLight",
+   "note": "centreline, on the main hoop, between wheel centre and shoulder height"
+  },
+  "steering wheel centre": {
+   "at": [
+    760,
+    0.0,
+    520
+   ],
+   "role": "steeringWheel",
+   "note": "layout choice"
+  },
+  "lap belt anchor L": {
+   "at": [
+    392.045873,
+    283.219674,
+    62.7
+   ],
+   "role": "lapBeltAnchor",
+   "note": "on SIL_L (tab); the line to the hip circle centre is 60 deg to the horizontal (T.2.5.4.a 45..65)"
+  },
+  "shoulder belt anchor L": {
+   "at": [
+    0.0,
+    100,
+    720
+   ],
+   "role": "shoulderBeltAnchor",
+   "note": "wrap around the Shoulder Harness Bar (T.2.6.3.a); spacing 200 (T.2.6.2 175..235)"
+  },
+  "anti-submarine belt anchor L": {
+   "at": [
+    560,
+    50,
+    62.7
+   ],
+   "role": "antiSubmarineBeltAnchor",
+   "note": "wrap around ASB_X, the 25.4 x 1.651 tube between the lower side impact tubes (T.2.7.4.c); straight down from the groin (T.2.7.2.a), spacing 100"
+  },
+  "lap belt anchor R": {
+   "at": [
+    392.045873,
+    -283.219674,
+    62.7
+   ],
+   "role": "lapBeltAnchor",
+   "note": "on SIL_R (tab); the line to the hip circle centre is 60 deg to the horizontal (T.2.5.4.a 45..65)"
+  },
+  "shoulder belt anchor R": {
+   "at": [
+    0.0,
+    -100,
+    720
+   ],
+   "role": "shoulderBeltAnchor",
+   "note": "wrap around the Shoulder Harness Bar (T.2.6.3.a); spacing 200 (T.2.6.2 175..235)"
+  },
+  "anti-submarine belt anchor R": {
+   "at": [
+    560,
+    -50,
+    62.7
+   ],
+   "role": "antiSubmarineBeltAnchor",
+   "note": "wrap around ASB_X, the 25.4 x 1.651 tube between the lower side impact tubes (T.2.7.4.c); straight down from the groin (T.2.7.2.a), spacing 100"
+  },
+  "groin": {
+   "at": [
+    560,
+    0.0,
+    125
+   ],
+   "role": "groin",
+   "note": "ESTIMATE 95th percentile groin point, over the anti-submarine anchors"
+  },
+  "exhaust outlet": {
+   "at": [
+    -765,
+    -385,
+    500
+   ],
+   "role": "exhaustOutlet",
+   "note": "rear of the right silencer, pointing rearwards away from the driver (IC.7.2.1); 25 mm behind the rear axle (IC.7.2.2.a max 450), 500 above the ground (b, max 600)"
+  },
+  "brake over travel switch": {
+   "at": [
+    1440,
+    40,
+    300
+   ],
+   "role": "brakeOverTravelSwitch",
+   "note": "ESTIMATE position; mechanical push-pull switch ahead of the brake pedal, operated by pedal travel past its usual range (T.3.3.1); reset from outside the cockpit (T.3.3.4); examples/electrical/circuit.json BOTS"
+  },
+  "inertia switch": {
+   "at": [
+    40,
+    220,
+    300
+   ],
+   "role": "inertiaSwitch",
+   "note": "ESTIMATE position; resettable crash sensor bolted to a bracket on the Main Hoop, behind the seat back firewall, removable to test (T.9.4.2); examples/electrical/circuit.json INERTIA"
+  },
+  "drain hole L": {
+   "at": [
+    160,
+    100,
+    48.8
+   ],
+   "role": "drainHole",
+   "note": "28 mm hole (T.5.5.4 min 25) in the fuel bay floor closeout, under the frame bottom; hole x 146..174, between the fuel tank front (145) and the seat back firewall (175)",
+   "diameterMm": 28
+  },
+  "drain hole R": {
+   "at": [
+    160,
+    -100,
+    48.8
+   ],
+   "role": "drainHole",
+   "note": "28 mm hole (T.5.5.4 min 25) in the fuel bay floor closeout, under the frame bottom; hole x 146..174, between the fuel tank front (145) and the seat back firewall (175)",
+   "diameterMm": 28
+  }
+ },
+ "driver95": {
+  "hips": [
+   460,
+   180.4
+  ],
+  "shoulder": [
+   292.41013,
+   640.849384
+  ],
+  "head": [
+   196.64449,
+   903.963318
+  ]
+ }
+}

@@ -1,0 +1,5317 @@
+{
+ "format": "fsae-car-systems",
+ "formatVersion": 1,
+ "source": "systems.py",
+ "units": "mm N MPa kg L V A degrees",
+ "lines": [
+  {
+   "id": "brake front main",
+   "system": "brakeFront",
+   "odMm": 4.8,
+   "idMm": 3.4,
+   "construction": "steelTube",
+   "path": [
+    [
+     1602.0,
+     35.0,
+     175.0
+    ],
+    [
+     1602.0,
+     100.0,
+     175.0
+    ]
+   ],
+   "securedToVehicle": true,
+   "fittings": "threaded",
+   "basis": "3/16 in steel brake tube, 37 degree flares"
+  },
+  {
+   "id": "brake front L hard",
+   "system": "brakeFront",
+   "odMm": 4.8,
+   "idMm": 3.4,
+   "construction": "steelTube",
+   "path": [
+    [
+     1602.0,
+     100.0,
+     175.0
+    ],
+    [
+     1602.0,
+     130.0,
+     175.0
+    ],
+    [
+     1300.0,
+     182.0,
+     250.0
+    ]
+   ],
+   "securedToVehicle": true,
+   "fittings": "threaded",
+   "basis": "3/16 in steel brake tube, 37 degree flares"
+  },
+  {
+   "id": "brake front L hose",
+   "system": "brakeFront",
+   "odMm": 6.5,
+   "idMm": 3.2,
+   "construction": "stainlessBraidedPtfe",
+   "path": [
+    [
+     1300.0,
+     182.0,
+     250.0
+    ],
+    [
+     1235.0,
+     380.0,
+     280.0
+    ],
+    [
+     1242.5,
+     525.0,
+     260.2
+    ],
+    [
+     1242.5,
+     569.1,
+     260.2
+    ]
+   ],
+   "securedToVehicle": true,
+   "fittings": "threaded",
+   "basis": "-3 braided PTFE brake hose"
+  },
+  {
+   "id": "brake front R hard",
+   "system": "brakeFront",
+   "odMm": 4.8,
+   "idMm": 3.4,
+   "construction": "steelTube",
+   "path": [
+    [
+     1602.0,
+     100.0,
+     175.0
+    ],
+    [
+     1602.0,
+     100.0,
+     200.0
+    ],
+    [
+     1602.0,
+     -130.0,
+     200.0
+    ],
+    [
+     1300.0,
+     -182.0,
+     250.0
+    ]
+   ],
+   "securedToVehicle": true,
+   "fittings": "threaded",
+   "basis": "3/16 in steel brake tube, 37 degree flares"
+  },
+  {
+   "id": "brake front R hose",
+   "system": "brakeFront",
+   "odMm": 6.5,
+   "idMm": 3.2,
+   "construction": "stainlessBraidedPtfe",
+   "path": [
+    [
+     1300.0,
+     -182.0,
+     250.0
+    ],
+    [
+     1235.0,
+     -380.0,
+     280.0
+    ],
+    [
+     1242.5,
+     -525.0,
+     260.2
+    ],
+    [
+     1242.5,
+     -569.1,
+     260.2
+    ]
+   ],
+   "securedToVehicle": true,
+   "fittings": "threaded",
+   "basis": "-3 braided PTFE brake hose"
+  },
+  {
+   "id": "brake rear main",
+   "system": "brakeRear",
+   "odMm": 4.8,
+   "idMm": 3.4,
+   "construction": "steelTube",
+   "path": [
+    [
+     1602.0,
+     -35.0,
+     160.0
+    ],
+    [
+     1590.0,
+     120.0,
+     130.0
+    ],
+    [
+     1270.0,
+     178.0,
+     100.0
+    ],
+    [
+     900.0,
+     225.0,
+     85.0
+    ],
+    [
+     600.0,
+     245.0,
+     85.0
+    ],
+    [
+     200.0,
+     262.0,
+     90.0
+    ],
+    [
+     -40.0,
+     268.0,
+     105.0
+    ],
+    [
+     -420.0,
+     245.0,
+     135.0
+    ],
+    [
+     -640.0,
+     235.0,
+     125.0
+    ],
+    [
+     -640.0,
+     235.0,
+     170.0
+    ]
+   ],
+   "securedToVehicle": true,
+   "fittings": "threaded",
+   "basis": "3/16 in steel brake tube, 37 degree flares",
+   "grommets": [
+    {
+     "firewall": "firewall seat back",
+     "at": [
+      175.5,
+      262.4,
+      90.7
+     ]
+    },
+    {
+     "firewall": "firewall main hoop",
+     "at": [
+      -20.5,
+      267.5,
+      103.8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brake rear cross",
+   "system": "brakeRear",
+   "odMm": 4.8,
+   "idMm": 3.4,
+   "construction": "steelTube",
+   "path": [
+    [
+     -640.0,
+     235.0,
+     170.0
+    ],
+    [
+     -640.0,
+     235.0,
+     362.0
+    ],
+    [
+     -640.0,
+     -235.0,
+     362.0
+    ],
+    [
+     -640.0,
+     -235.0,
+     180.0
+    ]
+   ],
+   "securedToVehicle": true,
+   "fittings": "threaded",
+   "basis": "3/16 in steel brake tube, 37 degree flares"
+  },
+  {
+   "id": "brake rear L hose",
+   "system": "brakeRear",
+   "odMm": 6.5,
+   "idMm": 3.2,
+   "construction": "stainlessBraidedPtfe",
+   "path": [
+    [
+     -640.0,
+     235.0,
+     170.0
+    ],
+    [
+     -640.0,
+     270.0,
+     170.0
+    ],
+    [
+     -605.0,
+     400.0,
+     205.0
+    ],
+    [
+     -597.5,
+     505.0,
+     260.2
+    ],
+    [
+     -597.5,
+     549.1,
+     260.2
+    ]
+   ],
+   "securedToVehicle": true,
+   "fittings": "threaded",
+   "basis": "-3 braided PTFE brake hose"
+  },
+  {
+   "id": "brake rear R hose",
+   "system": "brakeRear",
+   "odMm": 6.5,
+   "idMm": 3.2,
+   "construction": "stainlessBraidedPtfe",
+   "path": [
+    [
+     -640.0,
+     -235.0,
+     180.0
+    ],
+    [
+     -640.0,
+     -270.0,
+     180.0
+    ],
+    [
+     -605.0,
+     -400.0,
+     205.0
+    ],
+    [
+     -597.5,
+     -505.0,
+     260.2
+    ],
+    [
+     -597.5,
+     -549.1,
+     260.2
+    ]
+   ],
+   "securedToVehicle": true,
+   "fittings": "threaded",
+   "basis": "-3 braided PTFE brake hose"
+  },
+  {
+   "id": "fuel return from regulator",
+   "system": "fuelReturn",
+   "odMm": 14.0,
+   "idMm": 8.7,
+   "construction": "metalBraidedHose",
+   "path": [
+    [
+     9.0,
+     188.0,
+     160.0
+    ],
+    [
+     9.0,
+     188.0,
+     300.0
+    ],
+    [
+     76.0,
+     192.0,
+     300.0
+    ],
+    [
+     90.0,
+     192.0,
+     300.0
+    ],
+    [
+     90.0,
+     150.0,
+     300.0
+    ]
+   ],
+   "securedToVehicle": true,
+   "fittings": "threaded",
+   "basis": "AN-6 stainless braided fuel hose, reusable threaded ends"
+  },
+  {
+   "id": "fuel supply to rail",
+   "system": "fuelSupply",
+   "odMm": 14.0,
+   "idMm": 8.7,
+   "construction": "metalBraidedHose",
+   "path": [
+    [
+     9.0,
+     209.0,
+     160.0
+    ],
+    [
+     9.0,
+     209.0,
+     383.0
+    ],
+    [
+     -52.0,
+     209.0,
+     383.0
+    ],
+    [
+     -52.0,
+     209.0,
+     600.0
+    ],
+    [
+     -200.0,
+     160.0,
+     600.0
+    ],
+    [
+     -212.0,
+     135.0,
+     505.0
+    ]
+   ],
+   "securedToVehicle": true,
+   "fittings": "threaded",
+   "basis": "AN-6 stainless braided fuel hose, reusable threaded ends",
+   "grommets": [
+    {
+     "firewall": "firewall main hoop",
+     "at": [
+      -20.5,
+      209,
+      383
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fuel tank vent",
+   "system": "fuelVent",
+   "odMm": 11.0,
+   "idMm": 6.0,
+   "construction": "metalBraidedHose",
+   "path": [
+    [
+     40.0,
+     75.0,
+     356.0
+    ],
+    [
+     40.0,
+     150.0,
+     356.0
+    ],
+    [
+     40.0,
+     240.0,
+     388.0
+    ],
+    [
+     -58.0,
+     240.0,
+     388.0
+    ],
+    [
+     -58.0,
+     240.0,
+     500.0
+    ],
+    [
+     -44.0,
+     290.0,
+     510.0
+    ],
+    [
+     -200.0,
+     460.0,
+     510.0
+    ],
+    [
+     -200.0,
+     460.0,
+     480.0
+    ]
+   ],
+   "securedToVehicle": true,
+   "fittings": "threaded",
+   "checkValve": true,
+   "exitsOutsideBodywork": true,
+   "basis": "roll-over check valve at the tank top; behind the Main Hoop firewall, over the radiator, out of the side pod's outer face",
+   "grommets": [
+    {
+     "firewall": "firewall main hoop",
+     "at": [
+      -20.5,
+      240,
+      388
+     ]
+    }
+   ]
+  },
+  {
+   "id": "coolant top hose",
+   "system": "coolant",
+   "odMm": 32.0,
+   "idMm": 25.0,
+   "construction": "reinforcedRubberHose",
+   "path": [
+    [
+     -200.0,
+     335.0,
+     455.0
+    ],
+    [
+     -200.0,
+     200.0,
+     440.0
+    ]
+   ],
+   "securedToVehicle": true,
+   "fittings": "beadedTube",
+   "clamps": "constantTension",
+   "basis": "32 mm OD coolant hose"
+  },
+  {
+   "id": "coolant bottom hose",
+   "system": "coolant",
+   "odMm": 32.0,
+   "idMm": 25.0,
+   "construction": "reinforcedRubberHose",
+   "path": [
+    [
+     -200.0,
+     335.0,
+     197.0
+    ],
+    [
+     -240.0,
+     236.0,
+     197.0
+    ],
+    [
+     -300.0,
+     222.0,
+     200.0
+    ]
+   ],
+   "securedToVehicle": true,
+   "fittings": "beadedTube",
+   "clamps": "constantTension",
+   "basis": "32 mm OD coolant hose"
+  },
+  {
+   "id": "coolant overflow",
+   "system": "coolant",
+   "odMm": 9.0,
+   "idMm": 6.0,
+   "construction": "reinforcedRubberHose",
+   "path": [
+    [
+     -100.0,
+     340.0,
+     490.0
+    ],
+    [
+     -100.0,
+     285.0,
+     560.0
+    ]
+   ],
+   "securedToVehicle": true,
+   "fittings": "barbed",
+   "clamps": "constantTension",
+   "basis": "radiator cap to catch can"
+  },
+  {
+   "id": "coolant catch can vent",
+   "system": "coolantVent",
+   "odMm": 9.0,
+   "idMm": 6.0,
+   "construction": "reinforcedRubberHose",
+   "path": [
+    [
+     -90.0,
+     255.0,
+     600.0
+    ],
+    [
+     -90.0,
+     255.0,
+     640.0
+    ],
+    [
+     -57.0,
+     221.0,
+     640.0
+    ],
+    [
+     -57.0,
+     221.0,
+     365.0
+    ],
+    [
+     -57.0,
+     246.0,
+     305.0
+    ],
+    [
+     -57.0,
+     246.0,
+     60.0
+    ]
+   ],
+   "securedToVehicle": true,
+   "fittings": "barbed",
+   "clamps": "constantTension",
+   "basis": "can vent down to the bottom of the chassis (T.5.6.5)"
+  },
+  {
+   "id": "engine breather",
+   "system": "oilVent",
+   "odMm": 16.0,
+   "idMm": 12.0,
+   "construction": "reinforcedRubberHose",
+   "path": [
+    [
+     -215.0,
+     -175.0,
+     500.0
+    ],
+    [
+     -178.0,
+     -250.0,
+     570.0
+    ],
+    [
+     -150.0,
+     -250.0,
+     570.0
+    ]
+   ],
+   "securedToVehicle": true,
+   "fittings": "barbed",
+   "clamps": "constantTension",
+   "basis": "crankcase breather to the oil catch can; not to the intake or exhaust"
+  },
+  {
+   "id": "throttle cable",
+   "system": "throttleCable",
+   "odMm": 6.0,
+   "idMm": 1.5,
+   "construction": "steelBowdenCable",
+   "path": [
+    [
+     1364.0,
+     -130.0,
+     232.0
+    ],
+    [
+     1230.0,
+     -178.0,
+     300.0
+    ],
+    [
+     900.0,
+     -232.0,
+     325.0
+    ],
+    [
+     200.0,
+     -262.0,
+     325.0
+    ],
+    [
+     -86.0,
+     -274.5,
+     305.0
+    ],
+    [
+     -50.0,
+     -244.0,
+     424.0
+    ],
+    [
+     -48.0,
+     -191.0,
+     640.0
+    ],
+    [
+     -110.0,
+     -160.0,
+     715.0
+    ],
+    [
+     -215.0,
+     -115.0,
+     715.0
+    ],
+    [
+     -218.0,
+     -40.0,
+     704.0
+    ]
+   ],
+   "securedToVehicle": true,
+   "fittings": "threaded",
+   "grommets": [
+    {
+     "firewall": "firewall seat back",
+     "at": [
+      175.5,
+      -263.1,
+      323.3
+     ]
+    },
+    {
+     "firewall": "firewall main hoop",
+     "at": [
+      -20.5,
+      -271.6,
+      309.6
+     ]
+    }
+   ],
+   "basis": "1.5 mm cable in a lined conduit; no bend tighter than 40 mm radius"
+  },
+  {
+   "id": "clutch cable",
+   "system": "clutchCable",
+   "odMm": 6.0,
+   "idMm": 1.5,
+   "construction": "steelBowdenCable",
+   "path": [
+    [
+     892.0,
+     34.0,
+     510.0
+    ],
+    [
+     864.0,
+     60.0,
+     652.0
+    ],
+    [
+     862.0,
+     165.0,
+     662.0
+    ],
+    [
+     862.0,
+     224.0,
+     606.0
+    ],
+    [
+     862.0,
+     240.0,
+     560.0
+    ],
+    [
+     862.0,
+     240.0,
+     330.0
+    ],
+    [
+     600.0,
+     254.0,
+     322.0
+    ],
+    [
+     200.0,
+     262.0,
+     325.0
+    ],
+    [
+     -62.0,
+     269.0,
+     331.0
+    ],
+    [
+     -110.0,
+     218.0,
+     345.0
+    ],
+    [
+     -300.0,
+     226.0,
+     345.0
+    ]
+   ],
+   "securedToVehicle": true,
+   "fittings": "threaded",
+   "grommets": [
+    {
+     "firewall": "firewall seat back",
+     "at": [
+      175.5,
+      262.7,
+      325.6
+     ]
+    },
+    {
+     "firewall": "firewall main hoop",
+     "at": [
+      -20.5,
+      268,
+      330
+     ]
+    }
+   ],
+   "basis": "from the hand lever behind the wheel, round the Front Hoop"
+  },
+  {
+   "id": "gear cable",
+   "system": "clutchCable",
+   "odMm": 8.0,
+   "idMm": 2.5,
+   "construction": "steelBowdenCable",
+   "path": [
+    [
+     892.0,
+     -34.0,
+     510.0
+    ],
+    [
+     872.0,
+     -34.0,
+     661.0
+    ],
+    [
+     872.0,
+     60.0,
+     678.0
+    ],
+    [
+     878.0,
+     165.0,
+     682.0
+    ],
+    [
+     880.0,
+     226.0,
+     618.0
+    ],
+    [
+     876.0,
+     236.0,
+     560.0
+    ],
+    [
+     876.0,
+     236.0,
+     320.0
+    ],
+    [
+     600.0,
+     254.0,
+     304.0
+    ],
+    [
+     200.0,
+     262.0,
+     307.0
+    ],
+    [
+     -38.0,
+     268.0,
+     310.0
+    ],
+    [
+     -80.0,
+     268.0,
+     318.0
+    ],
+    [
+     -321.0,
+     283.0,
+     313.0
+    ],
+    [
+     -433.0,
+     228.0,
+     273.0
+    ],
+    [
+     -385.0,
+     160.0,
+     235.0
+    ]
+   ],
+   "securedToVehicle": true,
+   "fittings": "threaded",
+   "grommets": [
+    {
+     "firewall": "firewall seat back",
+     "at": [
+      175.5,
+      262.7,
+      307.3
+     ]
+    },
+    {
+     "firewall": "firewall main hoop",
+     "at": [
+      -20.5,
+      268,
+      310
+     ]
+    }
+   ],
+   "basis": "push-pull cable from the gear lever behind the wheel to the gearbox's selector arm; selector position ESTIMATE"
+  },
+  {
+   "id": "dash loom",
+   "system": "wiring",
+   "odMm": 16.0,
+   "idMm": 12.0,
+   "construction": "sheathedCopperCable",
+   "path": [
+    [
+     856.0,
+     220.0,
+     480.0
+    ],
+    [
+     840.0,
+     220.0,
+     330.0
+    ],
+    [
+     200.0,
+     230.0,
+     330.0
+    ],
+    [
+     90.0,
+     210.0,
+     330.0
+    ],
+    [
+     90.0,
+     210.0,
+     260.0
+    ]
+   ],
+   "securedToVehicle": true,
+   "grommets": [
+    {
+     "firewall": "firewall seat back",
+     "at": [
+      175.5,
+      225.5,
+      330
+     ]
+    }
+   ],
+   "basis": "dash, cockpit switch and BOTS circuit to the ECU",
+   "fittings": "connector"
+  },
+  {
+   "id": "engine loom",
+   "system": "wiring",
+   "odMm": 16.0,
+   "idMm": 12.0,
+   "construction": "sheathedCopperCable",
+   "path": [
+    [
+     30.0,
+     230.0,
+     230.0
+    ],
+    [
+     -5.0,
+     230.0,
+     230.0
+    ],
+    [
+     -45.0,
+     230.0,
+     230.0
+    ],
+    [
+     -75.0,
+     205.0,
+     300.0
+    ],
+    [
+     -100.0,
+     190.0,
+     420.0
+    ],
+    [
+     -130.0,
+     180.0,
+     470.0
+    ]
+   ],
+   "securedToVehicle": true,
+   "grommets": [
+    {
+     "firewall": "firewall main hoop",
+     "at": [
+      -20.5,
+      230,
+      230
+     ]
+    }
+   ],
+   "basis": "ECU to injectors, coils and engine sensors",
+   "fittings": "connector"
+  },
+  {
+   "id": "battery cable",
+   "system": "wiring",
+   "odMm": 10.0,
+   "idMm": 7.0,
+   "construction": "sheathedCopperCable",
+   "path": [
+    [
+     95.0,
+     -200.0,
+     200.0
+    ],
+    [
+     95.0,
+     -215.0,
+     300.0
+    ],
+    [
+     0.0,
+     -245.0,
+     300.0
+    ],
+    [
+     -45.0,
+     -245.0,
+     300.0
+    ],
+    [
+     -45.0,
+     -275.0,
+     400.0
+    ],
+    [
+     -45.0,
+     -275.0,
+     560.0
+    ],
+    [
+     -32.0,
+     -335.0,
+     620.0
+    ]
+   ],
+   "securedToVehicle": true,
+   "grommets": [
+    {
+     "firewall": "firewall main hoop",
+     "at": [
+      -20.5,
+      -245,
+      300
+     ]
+    }
+   ],
+   "basis": "battery to the primary master switch",
+   "fittings": "connector"
+  },
+  {
+   "id": "starter cable",
+   "system": "wiring",
+   "odMm": 10.0,
+   "idMm": 7.0,
+   "construction": "sheathedCopperCable",
+   "path": [
+    [
+     -38.0,
+     -335.0,
+     620.0
+    ],
+    [
+     -62.0,
+     -262.0,
+     560.0
+    ],
+    [
+     -62.0,
+     -215.0,
+     355.0
+    ],
+    [
+     -200.0,
+     -250.0,
+     350.0
+    ],
+    [
+     -300.0,
+     -262.0,
+     440.0
+    ],
+    [
+     -420.0,
+     -200.0,
+     425.0
+    ]
+   ],
+   "securedToVehicle": true,
+   "basis": "primary master switch to the starter relay and motor; starter position ESTIMATE",
+   "fittings": "connector"
+  }
+ ],
+ "links": [
+  {
+   "id": "front lower fore L",
+   "system": "suspension",
+   "from": [
+    1310.0,
+    229.0,
+    111.5
+   ],
+   "to": [
+    1160.0,
+    595.0,
+    142.5
+   ],
+   "odMm": 19.05,
+   "wallMm": 1.651,
+   "material": "4130 steel",
+   "compressionN": 1660,
+   "tensionN": 7828,
+   "bucklingN": 43197,
+   "yieldN": 27525,
+   "ends": [
+    {
+     "joint": "rodEnd",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": true
+    },
+    {
+     "joint": "sphericalBearing",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": false
+    }
+   ]
+  },
+  {
+   "id": "front lower aft L",
+   "system": "suspension",
+   "from": [
+    1060.0,
+    259.5,
+    111.5
+   ],
+   "to": [
+    1160.0,
+    595.0,
+    142.5
+   ],
+   "odMm": 19.05,
+   "wallMm": 1.651,
+   "material": "4130 steel",
+   "compressionN": 6024,
+   "tensionN": 3052,
+   "bucklingN": 55054,
+   "yieldN": 27525,
+   "ends": [
+    {
+     "joint": "rodEnd",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": true
+    },
+    {
+     "joint": "sphericalBearing",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": false
+    }
+   ]
+  },
+  {
+   "id": "front upper fore L",
+   "system": "suspension",
+   "from": [
+    1230.0,
+    242.7,
+    228.4
+   ],
+   "to": [
+    1144.7,
+    579.7,
+    317.5
+   ],
+   "odMm": 15.875,
+   "wallMm": 1.245,
+   "material": "4130 steel",
+   "compressionN": 2973,
+   "tensionN": 1486,
+   "bucklingN": 23639,
+   "yieldN": 17453,
+   "ends": [
+    {
+     "joint": "rodEnd",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": true
+    },
+    {
+     "joint": "sphericalBearing",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": false
+    }
+   ]
+  },
+  {
+   "id": "front upper aft L",
+   "system": "suspension",
+   "from": [
+    1010.0,
+    269.6,
+    228.4
+   ],
+   "to": [
+    1144.7,
+    579.7,
+    317.5
+   ],
+   "odMm": 15.875,
+   "wallMm": 1.245,
+   "material": "4130 steel",
+   "compressionN": 500,
+   "tensionN": 4149,
+   "bucklingN": 24898,
+   "yieldN": 17453,
+   "ends": [
+    {
+     "joint": "rodEnd",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": true
+    },
+    {
+     "joint": "sphericalBearing",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": false
+    }
+   ]
+  },
+  {
+   "id": "front pushrod L",
+   "system": "suspension",
+   "from": [
+    1160.0,
+    555.0,
+    154.5
+   ],
+   "to": [
+    1130.1,
+    265.7,
+    449.4
+   ],
+   "odMm": 15.875,
+   "wallMm": 1.245,
+   "material": "4130 steel",
+   "compressionN": 4657,
+   "tensionN": 0,
+   "bucklingN": 17741,
+   "yieldN": 17453,
+   "ends": [
+    {
+     "joint": "rodEnd",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": true
+    },
+    {
+     "joint": "rodEnd",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": true
+    }
+   ]
+  },
+  {
+   "id": "front tie rod L",
+   "system": "steering",
+   "from": [
+    1060.0,
+    200.0,
+    180.0
+   ],
+   "to": [
+    1090.0,
+    572.4,
+    266.5
+   ],
+   "odMm": 15.875,
+   "wallMm": 1.245,
+   "material": "4130 steel",
+   "compressionN": 1808,
+   "tensionN": 266,
+   "bucklingN": 20701,
+   "yieldN": 17453,
+   "ends": [
+    {
+     "joint": "rodEnd",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": true
+    },
+    {
+     "joint": "rodEnd",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": true
+    }
+   ]
+  },
+  {
+   "id": "front lower fore R",
+   "system": "suspension",
+   "from": [
+    1310.0,
+    -229.0,
+    111.5
+   ],
+   "to": [
+    1160.0,
+    -595.0,
+    142.5
+   ],
+   "odMm": 19.05,
+   "wallMm": 1.651,
+   "material": "4130 steel",
+   "compressionN": 1660,
+   "tensionN": 7828,
+   "bucklingN": 43197,
+   "yieldN": 27525,
+   "ends": [
+    {
+     "joint": "rodEnd",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": true
+    },
+    {
+     "joint": "sphericalBearing",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": false
+    }
+   ]
+  },
+  {
+   "id": "front lower aft R",
+   "system": "suspension",
+   "from": [
+    1060.0,
+    -259.5,
+    111.5
+   ],
+   "to": [
+    1160.0,
+    -595.0,
+    142.5
+   ],
+   "odMm": 19.05,
+   "wallMm": 1.651,
+   "material": "4130 steel",
+   "compressionN": 6024,
+   "tensionN": 3052,
+   "bucklingN": 55054,
+   "yieldN": 27525,
+   "ends": [
+    {
+     "joint": "rodEnd",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": true
+    },
+    {
+     "joint": "sphericalBearing",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": false
+    }
+   ]
+  },
+  {
+   "id": "front upper fore R",
+   "system": "suspension",
+   "from": [
+    1230.0,
+    -242.7,
+    228.4
+   ],
+   "to": [
+    1144.7,
+    -579.7,
+    317.5
+   ],
+   "odMm": 15.875,
+   "wallMm": 1.245,
+   "material": "4130 steel",
+   "compressionN": 2973,
+   "tensionN": 1486,
+   "bucklingN": 23639,
+   "yieldN": 17453,
+   "ends": [
+    {
+     "joint": "rodEnd",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": true
+    },
+    {
+     "joint": "sphericalBearing",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": false
+    }
+   ]
+  },
+  {
+   "id": "front upper aft R",
+   "system": "suspension",
+   "from": [
+    1010.0,
+    -269.6,
+    228.4
+   ],
+   "to": [
+    1144.7,
+    -579.7,
+    317.5
+   ],
+   "odMm": 15.875,
+   "wallMm": 1.245,
+   "material": "4130 steel",
+   "compressionN": 500,
+   "tensionN": 4149,
+   "bucklingN": 24898,
+   "yieldN": 17453,
+   "ends": [
+    {
+     "joint": "rodEnd",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": true
+    },
+    {
+     "joint": "sphericalBearing",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": false
+    }
+   ]
+  },
+  {
+   "id": "front pushrod R",
+   "system": "suspension",
+   "from": [
+    1160.0,
+    -555.0,
+    154.5
+   ],
+   "to": [
+    1130.1,
+    -265.7,
+    449.4
+   ],
+   "odMm": 15.875,
+   "wallMm": 1.245,
+   "material": "4130 steel",
+   "compressionN": 4657,
+   "tensionN": 0,
+   "bucklingN": 17741,
+   "yieldN": 17453,
+   "ends": [
+    {
+     "joint": "rodEnd",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": true
+    },
+    {
+     "joint": "rodEnd",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": true
+    }
+   ]
+  },
+  {
+   "id": "front tie rod R",
+   "system": "steering",
+   "from": [
+    1060.0,
+    -200.0,
+    180.0
+   ],
+   "to": [
+    1090.0,
+    -572.4,
+    266.5
+   ],
+   "odMm": 15.875,
+   "wallMm": 1.245,
+   "material": "4130 steel",
+   "compressionN": 1808,
+   "tensionN": 266,
+   "bucklingN": 20701,
+   "yieldN": 17453,
+   "ends": [
+    {
+     "joint": "rodEnd",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": true
+    },
+    {
+     "joint": "rodEnd",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": true
+    }
+   ]
+  },
+  {
+   "id": "rear lower fore L",
+   "system": "suspension",
+   "from": [
+    -560.0,
+    270.9,
+    156.8
+   ],
+   "to": [
+    -650.0,
+    575.0,
+    142.5
+   ],
+   "odMm": 19.05,
+   "wallMm": 1.651,
+   "material": "4130 steel",
+   "compressionN": 877,
+   "tensionN": 4563,
+   "bucklingN": 67468,
+   "yieldN": 27525,
+   "ends": [
+    {
+     "joint": "rodEnd",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": true
+    },
+    {
+     "joint": "sphericalBearing",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": false
+    }
+   ]
+  },
+  {
+   "id": "rear lower aft L",
+   "system": "suspension",
+   "from": [
+    -790.0,
+    256.8,
+    170.1
+   ],
+   "to": [
+    -650.0,
+    575.0,
+    142.5
+   ],
+   "odMm": 19.05,
+   "wallMm": 1.651,
+   "material": "4130 steel",
+   "compressionN": 4883,
+   "tensionN": 1155,
+   "bucklingN": 55936,
+   "yieldN": 27525,
+   "ends": [
+    {
+     "joint": "rodEnd",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": true
+    },
+    {
+     "joint": "sphericalBearing",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": false
+    }
+   ]
+  },
+  {
+   "id": "rear upper fore L",
+   "system": "suspension",
+   "from": [
+    -530.0,
+    300.7,
+    327.1
+   ],
+   "to": [
+    -660.0,
+    565.0,
+    314.5
+   ],
+   "odMm": 15.875,
+   "wallMm": 1.245,
+   "material": "4130 steel",
+   "compressionN": 2125,
+   "tensionN": 983,
+   "bucklingN": 35018,
+   "yieldN": 17453,
+   "ends": [
+    {
+     "joint": "rodEnd",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": true
+    },
+    {
+     "joint": "sphericalBearing",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": false
+    }
+   ]
+  },
+  {
+   "id": "rear upper aft L",
+   "system": "suspension",
+   "from": [
+    -800.0,
+    284.2,
+    318.9
+   ],
+   "to": [
+    -660.0,
+    565.0,
+    314.5
+   ],
+   "odMm": 15.875,
+   "wallMm": 1.245,
+   "material": "4130 steel",
+   "compressionN": 0,
+   "tensionN": 2359,
+   "bucklingN": 30916,
+   "yieldN": 17453,
+   "ends": [
+    {
+     "joint": "rodEnd",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": true
+    },
+    {
+     "joint": "sphericalBearing",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": false
+    }
+   ]
+  },
+  {
+   "id": "rear pushrod L",
+   "system": "suspension",
+   "from": [
+    -636.0,
+    540.0,
+    155.5
+   ],
+   "to": [
+    -580.0,
+    276.4,
+    462.7
+   ],
+   "odMm": 15.875,
+   "wallMm": 1.245,
+   "material": "4130 steel",
+   "compressionN": 4848,
+   "tensionN": 0,
+   "bucklingN": 18233,
+   "yieldN": 17453,
+   "ends": [
+    {
+     "joint": "rodEnd",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": true
+    },
+    {
+     "joint": "rodEnd",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": true
+    }
+   ]
+  },
+  {
+   "id": "rear toe link L",
+   "system": "suspension",
+   "from": [
+    -790.0,
+    282.0,
+    236.0
+   ],
+   "to": [
+    -770.0,
+    570.0,
+    220.5
+   ],
+   "odMm": 15.875,
+   "wallMm": 1.245,
+   "material": "4130 steel",
+   "compressionN": 1037,
+   "tensionN": 1181,
+   "bucklingN": 36417,
+   "yieldN": 17453,
+   "ends": [
+    {
+     "joint": "rodEnd",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": true
+    },
+    {
+     "joint": "rodEnd",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": true
+    }
+   ]
+  },
+  {
+   "id": "rear lower fore R",
+   "system": "suspension",
+   "from": [
+    -560.0,
+    -270.9,
+    156.8
+   ],
+   "to": [
+    -650.0,
+    -575.0,
+    142.5
+   ],
+   "odMm": 19.05,
+   "wallMm": 1.651,
+   "material": "4130 steel",
+   "compressionN": 877,
+   "tensionN": 4563,
+   "bucklingN": 67468,
+   "yieldN": 27525,
+   "ends": [
+    {
+     "joint": "rodEnd",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": true
+    },
+    {
+     "joint": "sphericalBearing",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": false
+    }
+   ]
+  },
+  {
+   "id": "rear lower aft R",
+   "system": "suspension",
+   "from": [
+    -790.0,
+    -256.8,
+    170.1
+   ],
+   "to": [
+    -650.0,
+    -575.0,
+    142.5
+   ],
+   "odMm": 19.05,
+   "wallMm": 1.651,
+   "material": "4130 steel",
+   "compressionN": 4883,
+   "tensionN": 1155,
+   "bucklingN": 55936,
+   "yieldN": 27525,
+   "ends": [
+    {
+     "joint": "rodEnd",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": true
+    },
+    {
+     "joint": "sphericalBearing",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": false
+    }
+   ]
+  },
+  {
+   "id": "rear upper fore R",
+   "system": "suspension",
+   "from": [
+    -530.0,
+    -300.7,
+    327.1
+   ],
+   "to": [
+    -660.0,
+    -565.0,
+    314.5
+   ],
+   "odMm": 15.875,
+   "wallMm": 1.245,
+   "material": "4130 steel",
+   "compressionN": 2125,
+   "tensionN": 983,
+   "bucklingN": 35018,
+   "yieldN": 17453,
+   "ends": [
+    {
+     "joint": "rodEnd",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": true
+    },
+    {
+     "joint": "sphericalBearing",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": false
+    }
+   ]
+  },
+  {
+   "id": "rear upper aft R",
+   "system": "suspension",
+   "from": [
+    -800.0,
+    -284.2,
+    318.9
+   ],
+   "to": [
+    -660.0,
+    -565.0,
+    314.5
+   ],
+   "odMm": 15.875,
+   "wallMm": 1.245,
+   "material": "4130 steel",
+   "compressionN": 0,
+   "tensionN": 2359,
+   "bucklingN": 30916,
+   "yieldN": 17453,
+   "ends": [
+    {
+     "joint": "rodEnd",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": true
+    },
+    {
+     "joint": "sphericalBearing",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": false
+    }
+   ]
+  },
+  {
+   "id": "rear pushrod R",
+   "system": "suspension",
+   "from": [
+    -636.0,
+    -540.0,
+    155.5
+   ],
+   "to": [
+    -580.0,
+    -276.4,
+    462.7
+   ],
+   "odMm": 15.875,
+   "wallMm": 1.245,
+   "material": "4130 steel",
+   "compressionN": 4848,
+   "tensionN": 0,
+   "bucklingN": 18233,
+   "yieldN": 17453,
+   "ends": [
+    {
+     "joint": "rodEnd",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": true
+    },
+    {
+     "joint": "rodEnd",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": true
+    }
+   ]
+  },
+  {
+   "id": "rear toe link R",
+   "system": "suspension",
+   "from": [
+    -790.0,
+    -282.0,
+    236.0
+   ],
+   "to": [
+    -770.0,
+    -570.0,
+    220.5
+   ],
+   "odMm": 15.875,
+   "wallMm": 1.245,
+   "material": "4130 steel",
+   "compressionN": 1037,
+   "tensionN": 1181,
+   "bucklingN": 36417,
+   "yieldN": 17453,
+   "ends": [
+    {
+     "joint": "rodEnd",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": true
+    },
+    {
+     "joint": "rodEnd",
+     "threadMm": 9.525,
+     "staticLoadN": 15000,
+     "mounting": "doubleShear",
+     "jamNut": true
+    }
+   ]
+  }
+ ],
+ "fasteners": [
+  {
+   "id": "suspension link inboard bolts",
+   "use": "suspension",
+   "count": 20,
+   "diameterMm": 9.525,
+   "lengthMm": 45,
+   "gradeStandard": "AN",
+   "grade": "AN6",
+   "head": "hex",
+   "countersunk": false,
+   "locking": "prevailingTorqueNut",
+   "lockingVisible": true,
+   "maxTemperatureC": 60,
+   "threadsBeyondNut": 2.5,
+   "shear": "double"
+  },
+  {
+   "id": "suspension outboard bearing bolts",
+   "use": "suspension",
+   "count": 8,
+   "diameterMm": 9.525,
+   "lengthMm": 50,
+   "gradeStandard": "AN",
+   "grade": "AN6",
+   "head": "hex",
+   "countersunk": false,
+   "locking": "prevailingTorqueNut",
+   "lockingVisible": true,
+   "maxTemperatureC": 60,
+   "threadsBeyondNut": 2.5,
+   "shear": "double"
+  },
+  {
+   "id": "pushrod bolts",
+   "use": "suspension",
+   "count": 8,
+   "diameterMm": 9.525,
+   "lengthMm": 45,
+   "gradeStandard": "AN",
+   "grade": "AN6",
+   "head": "hex",
+   "countersunk": false,
+   "locking": "prevailingTorqueNut",
+   "lockingVisible": true,
+   "maxTemperatureC": 60,
+   "threadsBeyondNut": 2.5,
+   "shear": "double"
+  },
+  {
+   "id": "rear toe link outboard bolts",
+   "use": "suspension",
+   "count": 2,
+   "diameterMm": 9.525,
+   "lengthMm": 45,
+   "gradeStandard": "AN",
+   "grade": "AN6",
+   "head": "hex",
+   "countersunk": false,
+   "locking": "prevailingTorqueNut",
+   "lockingVisible": true,
+   "maxTemperatureC": 60,
+   "threadsBeyondNut": 2.5,
+   "shear": "double"
+  },
+  {
+   "id": "rocker pivot bolts",
+   "use": "suspension",
+   "count": 4,
+   "diameterMm": 10.0,
+   "lengthMm": 60,
+   "gradeStandard": "metricClass",
+   "grade": "10.9",
+   "head": "socketCap",
+   "countersunk": false,
+   "locking": "prevailingTorqueNut",
+   "lockingVisible": true,
+   "maxTemperatureC": 60,
+   "threadsBeyondNut": 2.5,
+   "shear": "double"
+  },
+  {
+   "id": "damper eye bolts",
+   "use": "suspension",
+   "count": 8,
+   "diameterMm": 8.0,
+   "lengthMm": 45,
+   "gradeStandard": "metricClass",
+   "grade": "10.9",
+   "head": "socketCap",
+   "countersunk": false,
+   "locking": "prevailingTorqueNut",
+   "lockingVisible": true,
+   "maxTemperatureC": 60,
+   "threadsBeyondNut": 2.5,
+   "shear": "double"
+  },
+  {
+   "id": "tie rod bolts",
+   "use": "steering",
+   "count": 4,
+   "diameterMm": 9.525,
+   "lengthMm": 45,
+   "gradeStandard": "AN",
+   "grade": "AN6",
+   "head": "hex",
+   "countersunk": false,
+   "locking": "prevailingTorqueNut",
+   "lockingVisible": true,
+   "maxTemperatureC": 60,
+   "threadsBeyondNut": 2.5,
+   "shear": "double"
+  },
+  {
+   "id": "steering rack clamp bolts",
+   "use": "steering",
+   "count": 4,
+   "diameterMm": 8.0,
+   "lengthMm": 45,
+   "gradeStandard": "metricClass",
+   "grade": "10.9",
+   "head": "socketCap",
+   "countersunk": false,
+   "locking": "prevailingTorqueNut",
+   "lockingVisible": true,
+   "maxTemperatureC": 60,
+   "threadsBeyondNut": 2.5,
+   "shear": "single"
+  },
+  {
+   "id": "steering column joint bolts",
+   "use": "steering",
+   "count": 4,
+   "diameterMm": 6.0,
+   "lengthMm": 40,
+   "gradeStandard": "metricClass",
+   "grade": "10.9",
+   "head": "socketCap",
+   "countersunk": false,
+   "locking": "prevailingTorqueNut",
+   "lockingVisible": true,
+   "maxTemperatureC": 60,
+   "threadsBeyondNut": 2.5,
+   "shear": "double"
+  },
+  {
+   "id": "steering column bearing bolts",
+   "use": "steering",
+   "count": 4,
+   "diameterMm": 6.0,
+   "lengthMm": 30,
+   "gradeStandard": "metricClass",
+   "grade": "8.8",
+   "head": "hex",
+   "countersunk": false,
+   "locking": "safetyWire",
+   "lockingVisible": true,
+   "maxTemperatureC": 60,
+   "threadsBeyondNut": null,
+   "shear": "single"
+  },
+  {
+   "id": "brake pedal pivot bolt",
+   "use": "brake",
+   "count": 1,
+   "diameterMm": 10.0,
+   "lengthMm": 70,
+   "gradeStandard": "metricClass",
+   "grade": "10.9",
+   "head": "socketCap",
+   "countersunk": false,
+   "locking": "prevailingTorqueNut",
+   "lockingVisible": true,
+   "maxTemperatureC": 60,
+   "threadsBeyondNut": 2.5,
+   "shear": "double"
+  },
+  {
+   "id": "balance bar pivot bolt",
+   "use": "brake",
+   "count": 1,
+   "diameterMm": 10.0,
+   "lengthMm": 60,
+   "gradeStandard": "metricClass",
+   "grade": "10.9",
+   "head": "socketCap",
+   "countersunk": false,
+   "locking": "prevailingTorqueNut",
+   "lockingVisible": true,
+   "maxTemperatureC": 60,
+   "threadsBeyondNut": 2.5,
+   "shear": "double"
+  },
+  {
+   "id": "master cylinder bolts",
+   "use": "brake",
+   "count": 4,
+   "diameterMm": 8.0,
+   "lengthMm": 25,
+   "gradeStandard": "metricClass",
+   "grade": "8.8",
+   "head": "socketCap",
+   "countersunk": false,
+   "locking": "prevailingTorqueNut",
+   "lockingVisible": true,
+   "maxTemperatureC": 60,
+   "threadsBeyondNut": 2.5,
+   "shear": "single"
+  },
+  {
+   "id": "pedal box to frame bolts",
+   "use": "brake",
+   "count": 4,
+   "diameterMm": 8.0,
+   "lengthMm": 40,
+   "gradeStandard": "metricClass",
+   "grade": "8.8",
+   "head": "socketCap",
+   "countersunk": false,
+   "locking": "prevailingTorqueNut",
+   "lockingVisible": true,
+   "maxTemperatureC": 60,
+   "threadsBeyondNut": 2.5,
+   "shear": "single"
+  },
+  {
+   "id": "caliper mounting bolts",
+   "use": "brake",
+   "count": 8,
+   "diameterMm": 7.9375,
+   "lengthMm": 30,
+   "gradeStandard": "SAE",
+   "grade": "8",
+   "head": "hex",
+   "countersunk": false,
+   "locking": "safetyWire",
+   "lockingVisible": true,
+   "maxTemperatureC": 200,
+   "threadsBeyondNut": null,
+   "shear": "single"
+  },
+  {
+   "id": "brake rotor bolts",
+   "use": "brake",
+   "count": 16,
+   "diameterMm": 8.0,
+   "lengthMm": 30,
+   "gradeStandard": "metricClass",
+   "grade": "10.9",
+   "head": "socketCap",
+   "countersunk": false,
+   "locking": "allMetalLockNut",
+   "lockingVisible": true,
+   "maxTemperatureC": 250,
+   "threadsBeyondNut": 2.5,
+   "shear": "single"
+  },
+  {
+   "id": "lap belt bolts",
+   "use": "lapBelt",
+   "count": 2,
+   "diameterMm": 10.0,
+   "lengthMm": 45,
+   "gradeStandard": "metricClass",
+   "grade": "12.9",
+   "head": "socketCap",
+   "countersunk": false,
+   "locking": "prevailingTorqueNut",
+   "lockingVisible": true,
+   "maxTemperatureC": 60,
+   "threadsBeyondNut": 2.5,
+   "shear": "double",
+   "shouldered": true
+  },
+  {
+   "id": "seat mounting bolts",
+   "use": "seat",
+   "count": 6,
+   "diameterMm": 8.0,
+   "lengthMm": 35,
+   "gradeStandard": "metricClass",
+   "grade": "8.8",
+   "head": "socketCap",
+   "countersunk": false,
+   "locking": "prevailingTorqueNut",
+   "lockingVisible": true,
+   "maxTemperatureC": 60,
+   "threadsBeyondNut": 2.5,
+   "shear": "single"
+  },
+  {
+   "id": "fuel rail bolts",
+   "use": "fuelRail",
+   "count": 4,
+   "diameterMm": 6.0,
+   "lengthMm": 25,
+   "gradeStandard": "metricClass",
+   "grade": "8.8",
+   "head": "socketCap",
+   "countersunk": false,
+   "locking": "safetyWire",
+   "lockingVisible": true,
+   "maxTemperatureC": 110,
+   "threadsBeyondNut": null,
+   "shear": "single"
+  },
+  {
+   "id": "intake manifold bolts",
+   "use": "intake",
+   "count": 8,
+   "diameterMm": 6.0,
+   "lengthMm": 30,
+   "gradeStandard": "metricClass",
+   "grade": "8.8",
+   "head": "socketCap",
+   "countersunk": false,
+   "locking": "safetyWire",
+   "lockingVisible": true,
+   "maxTemperatureC": 110,
+   "threadsBeyondNut": null,
+   "shear": "single"
+  },
+  {
+   "id": "chain guard bolts",
+   "use": "scatterShield",
+   "count": 8,
+   "diameterMm": 6.0,
+   "lengthMm": 25,
+   "gradeStandard": "metricClass",
+   "grade": "8.8",
+   "head": "socketCap",
+   "countersunk": false,
+   "locking": "allMetalLockNut",
+   "lockingVisible": true,
+   "maxTemperatureC": 100,
+   "threadsBeyondNut": 2.5,
+   "shear": "single"
+  },
+  {
+   "id": "engine mount bolts, rear",
+   "use": "engineMount",
+   "count": 2,
+   "diameterMm": 10.0,
+   "lengthMm": 180,
+   "gradeStandard": "metricClass",
+   "grade": "10.9",
+   "head": "socketCap",
+   "countersunk": false,
+   "locking": "allMetalLockNut",
+   "lockingVisible": true,
+   "maxTemperatureC": 120,
+   "threadsBeyondNut": 2.5,
+   "shear": "double"
+  },
+  {
+   "id": "engine mount bolts, front",
+   "use": "engineMount",
+   "count": 2,
+   "diameterMm": 10.0,
+   "lengthMm": 50,
+   "gradeStandard": "metricClass",
+   "grade": "10.9",
+   "head": "socketCap",
+   "countersunk": false,
+   "locking": "allMetalLockNut",
+   "lockingVisible": true,
+   "maxTemperatureC": 120,
+   "threadsBeyondNut": 2.5,
+   "shear": "single"
+  },
+  {
+   "id": "differential carrier bolts",
+   "use": "drivetrain",
+   "count": 2,
+   "diameterMm": 8.0,
+   "lengthMm": 30,
+   "gradeStandard": "metricClass",
+   "grade": "10.9",
+   "head": "socketCap",
+   "countersunk": false,
+   "locking": "allMetalLockNut",
+   "lockingVisible": true,
+   "maxTemperatureC": 100,
+   "threadsBeyondNut": 2.5,
+   "shear": "double"
+  },
+  {
+   "id": "chain adjuster pinch bolts",
+   "use": "drivetrain",
+   "count": 2,
+   "diameterMm": 6.0,
+   "lengthMm": 35,
+   "gradeStandard": "metricClass",
+   "grade": "10.9",
+   "head": "socketCap",
+   "countersunk": false,
+   "locking": "allMetalLockNut",
+   "lockingVisible": true,
+   "maxTemperatureC": 100,
+   "threadsBeyondNut": 2.5,
+   "shear": "single"
+  },
+  {
+   "id": "sprocket bolts",
+   "use": "drivetrain",
+   "count": 6,
+   "diameterMm": 9.525,
+   "lengthMm": 25,
+   "gradeStandard": "SAE",
+   "grade": "8",
+   "head": "hex",
+   "countersunk": false,
+   "locking": "allMetalLockNut",
+   "lockingVisible": true,
+   "maxTemperatureC": 100,
+   "threadsBeyondNut": 2.5,
+   "shear": "single"
+  },
+  {
+   "id": "head restraint bolts",
+   "use": "headRestraint",
+   "count": 8,
+   "diameterMm": 6.0,
+   "lengthMm": 25,
+   "gradeStandard": "metricClass",
+   "grade": "8.8",
+   "head": "socketCap",
+   "countersunk": false,
+   "locking": "prevailingTorqueNut",
+   "lockingVisible": true,
+   "maxTemperatureC": 60,
+   "threadsBeyondNut": 2.5,
+   "shear": "single"
+  }
+ ],
+ "brackets": [
+  {
+   "id": "lap belt tabs",
+   "use": "lapBelt",
+   "count": 2,
+   "beltsPerBracket": 1,
+   "shear": "double",
+   "platesPerBracket": 2,
+   "thicknessMm": 4.0,
+   "holeMm": 10.2,
+   "edgeDistanceMm": 21.0,
+   "widthMm": 42.0,
+   "baseMm": 42.0,
+   "armMm": 15.3,
+   "material": "4130 steel",
+   "yieldWeldedMPa": 180.0,
+   "ultimateWeldedMPa": 300.0,
+   "attachment": "welded",
+   "weldedBothSides": true,
+   "requiredLoadN": 15000.0,
+   "edgesRadiused": true,
+   "alignedWithBelt": true,
+   "at": [
+    [
+     400,
+     263.0,
+     82.4
+    ],
+    [
+     400,
+     -263.0,
+     82.4
+    ]
+   ],
+   "onMember": [
+    "SIL_L",
+    "SIL_R"
+   ],
+   "basis": "two 4 mm plates per belt welded to the lower side impact tube, pointing along the belt; hole 28 mm from the tube axis"
+  },
+  {
+   "id": "brake pedal pivot lugs",
+   "use": "brakePedal",
+   "count": 1,
+   "shear": "double",
+   "platesPerBracket": 2,
+   "thicknessMm": 5.0,
+   "holeMm": 10.2,
+   "edgeDistanceMm": 21.0,
+   "widthMm": 42.0,
+   "baseMm": 42.0,
+   "material": "steel",
+   "attachment": "welded",
+   "weldedBothSides": true
+  },
+  {
+   "id": "suspension pick-up tabs",
+   "use": "suspension",
+   "count": 24,
+   "shear": "double",
+   "platesPerBracket": 2,
+   "thicknessMm": 3.0,
+   "holeMm": 9.6,
+   "edgeDistanceMm": 15.0,
+   "widthMm": 30.0,
+   "baseMm": 30.0,
+   "material": "steel",
+   "attachment": "welded",
+   "weldedBothSides": true
+  }
+ ],
+ "brakes": {
+  "operatedBy": "singlePedal",
+  "brakeByWire": false,
+  "circuits": [
+   {
+    "id": "front",
+    "axle": "front",
+    "wheels": [
+     "FL",
+     "FR"
+    ],
+    "reservoir": "brake fluid reservoir (front)",
+    "masterCylinder": "master cylinder (front brakes)",
+    "masterCylinderBoreMm": 15.875,
+    "balanceShare": 0.767
+   },
+   {
+    "id": "rear",
+    "axle": "rear",
+    "wheels": [
+     "RL",
+     "RR"
+    ],
+    "reservoir": "brake fluid reservoir (rear)",
+    "masterCylinder": "master cylinder (rear brakes)",
+    "masterCylinderBoreMm": 15.875,
+    "balanceShare": 0.233
+   }
+  ],
+  "caliper": {
+   "model": "Wilwood GP200 120-16888",
+   "pistonDiameterMm": 31.75,
+   "pistonsPerPad": 1,
+   "padsPerCaliper": 2,
+   "padFriction": 0.45
+  },
+  "rotor": {
+   "diameterMm": 177.8,
+   "thicknessMm": 6.35,
+   "effectiveRadiusMm": 73.02,
+   "material": "cast iron"
+  },
+  "tyre": {
+   "radiusMm": 230,
+   "frictionCoefficient": 1.53
+  },
+  "car": {
+   "massKg": 347.7,
+   "cgHeightMm": 326.1,
+   "rearWeightFraction": 0.5043,
+   "wheelbaseMm": 1840
+  },
+  "pedal": {
+   "material": "steel",
+   "construction": "fabricated",
+   "ratio": 4.8,
+   "padToPivotMm": 173.0,
+   "pushrodToPivotMm": 36.04,
+   "designForceN": 2000.0,
+   "driverForceN": 500.0,
+   "plates": 2,
+   "plateThicknessMm": 5.0,
+   "plateDepthMm": 45.0,
+   "bendingMomentNmm": 273920,
+   "pivotHeightMm": 114.0,
+   "balanceBarHeightMm": 150.0,
+   "padCentreHeightMm": 287.0,
+   "returnSprings": 1
+  },
+  "lineBurstMPa": 80.0,
+  "hoseBurstMPa": 80.0,
+  "overTravelSwitch": {
+   "type": "pushPull",
+   "mechanical": true,
+   "poles": 1,
+   "throws": 1,
+   "latchesOff": true,
+   "driverCanReset": false,
+   "analog": true
+  },
+  "light": {
+   "colour": "red",
+   "background": "black",
+   "shape": "rectangular",
+   "shiningAreaCm2": 45.0,
+   "ledSpacingMm": 10.0,
+   "diffuser": false,
+   "ledRows": 3,
+   "widthMm": 150.0,
+   "heightMm": 30.0,
+   "switchedBy": "brake pressure switch"
+  },
+  "basis": "brakes.py: load transfer at the tyres' road grip, friction 0.45, balance bar set to lock both axles together"
+ },
+ "massProperties": {
+  "driverAboard": "95th",
+  "fuelFull": true,
+  "unsprungKgPerCorner": 13.5,
+  "items": [
+   {
+    "name": "frame ASB_X",
+    "kg": 0.529,
+    "at": [
+     560.0,
+     0.0,
+     62.7
+    ]
+   },
+   {
+    "name": "frame EMA_L",
+    "kg": 0.156,
+    "at": [
+     -464.9,
+     276.7,
+     139.1
+    ]
+   },
+   {
+    "name": "frame EMA_R",
+    "kg": 0.156,
+    "at": [
+     -464.9,
+     -276.7,
+     139.1
+    ]
+   },
+   {
+    "name": "frame EMF_L",
+    "kg": 0.303,
+    "at": [
+     -184.9,
+     293.7,
+     269.1
+    ]
+   },
+   {
+    "name": "frame EMF_R",
+    "kg": 0.303,
+    "at": [
+     -184.9,
+     -293.7,
+     269.1
+    ]
+   },
+   {
+    "name": "frame EMR_X",
+    "kg": 0.401,
+    "at": [
+     -560.0,
+     0.0,
+     95.0
+    ]
+   },
+   {
+    "name": "frame FBS_D_L",
+    "kg": 0.586,
+    "at": [
+     1268.7,
+     210.0,
+     218.9
+    ]
+   },
+   {
+    "name": "frame FBS_D_R",
+    "kg": 0.586,
+    "at": [
+     1268.7,
+     -210.0,
+     218.9
+    ]
+   },
+   {
+    "name": "frame FBS_L_L",
+    "kg": 0.551,
+    "at": [
+     1268.7,
+     210.0,
+     72.7
+    ]
+   },
+   {
+    "name": "frame FBS_L_R",
+    "kg": 0.551,
+    "at": [
+     1268.7,
+     -210.0,
+     72.7
+    ]
+   },
+   {
+    "name": "frame FBS_U_L",
+    "kg": 0.721,
+    "at": [
+     1268.7,
+     210.0,
+     392.5
+    ]
+   },
+   {
+    "name": "frame FBS_U_R",
+    "kg": 0.721,
+    "at": [
+     1268.7,
+     -210.0,
+     392.5
+    ]
+   },
+   {
+    "name": "frame FB_B",
+    "kg": 0.319,
+    "at": [
+     1637.3,
+     0.0,
+     82.7
+    ]
+   },
+   {
+    "name": "frame FB_D",
+    "kg": 0.355,
+    "at": [
+     1637.3,
+     0.0,
+     256.4
+    ]
+   },
+   {
+    "name": "frame FB_L",
+    "kg": 0.335,
+    "at": [
+     1637.3,
+     165.0,
+     256.4
+    ]
+   },
+   {
+    "name": "frame FB_R",
+    "kg": 0.335,
+    "at": [
+     1637.3,
+     -165.0,
+     256.4
+    ]
+   },
+   {
+    "name": "frame FB_T",
+    "kg": 0.319,
+    "at": [
+     1637.3,
+     0.0,
+     430.0
+    ]
+   },
+   {
+    "name": "frame FH",
+    "kg": 2.31,
+    "at": [
+     900.0,
+     -0.0,
+     540.5
+    ]
+   },
+   {
+    "name": "frame FHB_L",
+    "kg": 0.759,
+    "at": [
+     1268.7,
+     170.0,
+     565.0
+    ]
+   },
+   {
+    "name": "frame FHB_R",
+    "kg": 0.759,
+    "at": [
+     1268.7,
+     -170.0,
+     565.0
+    ]
+   },
+   {
+    "name": "frame FHG_L",
+    "kg": 0.261,
+    "at": [
+     930.0,
+     211.3,
+     530.6
+    ]
+   },
+   {
+    "name": "frame FHG_R",
+    "kg": 0.261,
+    "at": [
+     930.0,
+     -211.3,
+     530.6
+    ]
+   },
+   {
+    "name": "frame FH_BASE",
+    "kg": 0.378,
+    "at": [
+     900.0,
+     0.0,
+     62.7
+    ]
+   },
+   {
+    "name": "frame FRB_L",
+    "kg": 0.293,
+    "at": [
+     1190.0,
+     195.3,
+     489.2
+    ]
+   },
+   {
+    "name": "frame FRB_R",
+    "kg": 0.293,
+    "at": [
+     1190.0,
+     -195.3,
+     489.2
+    ]
+   },
+   {
+    "name": "frame FRP_L",
+    "kg": 0.128,
+    "at": [
+     1265.5,
+     210.4,
+     306.1
+    ]
+   },
+   {
+    "name": "frame FRP_R",
+    "kg": 0.128,
+    "at": [
+     1265.5,
+     -210.4,
+     306.1
+    ]
+   },
+   {
+    "name": "frame FSD_L",
+    "kg": 0.297,
+    "at": [
+     1082.8,
+     232.7,
+     141.3
+    ]
+   },
+   {
+    "name": "frame FSD_R",
+    "kg": 0.297,
+    "at": [
+     1082.8,
+     -232.7,
+     141.3
+    ]
+   },
+   {
+    "name": "frame FSU_L",
+    "kg": 0.273,
+    "at": [
+     1082.8,
+     232.7,
+     220.0
+    ]
+   },
+   {
+    "name": "frame FSU_R",
+    "kg": 0.273,
+    "at": [
+     1082.8,
+     -232.7,
+     220.0
+    ]
+   },
+   {
+    "name": "frame HRS_L",
+    "kg": 0.751,
+    "at": [
+     0.0,
+     150.0,
+     995.0
+    ]
+   },
+   {
+    "name": "frame HRS_R",
+    "kg": 0.751,
+    "at": [
+     0.0,
+     -150.0,
+     995.0
+    ]
+   },
+   {
+    "name": "frame MH",
+    "kg": 3.972,
+    "at": [
+     0.0,
+     0.0,
+     988.5
+    ]
+   },
+   {
+    "name": "frame MHBS_L_L",
+    "kg": 0.64,
+    "at": [
+     -410.0,
+     280.0,
+     196.3
+    ]
+   },
+   {
+    "name": "frame MHBS_L_R",
+    "kg": 0.64,
+    "at": [
+     -410.0,
+     -280.0,
+     196.3
+    ]
+   },
+   {
+    "name": "frame MHBS_U_L",
+    "kg": 0.609,
+    "at": [
+     -410.0,
+     280.0,
+     342.5
+    ]
+   },
+   {
+    "name": "frame MHBS_U_R",
+    "kg": 0.609,
+    "at": [
+     -410.0,
+     -280.0,
+     342.5
+    ]
+   },
+   {
+    "name": "frame MHB_L",
+    "kg": 1.128,
+    "at": [
+     -410.0,
+     280.0,
+     745.0
+    ]
+   },
+   {
+    "name": "frame MHB_R",
+    "kg": 1.128,
+    "at": [
+     -410.0,
+     -280.0,
+     745.0
+    ]
+   },
+   {
+    "name": "frame MH_BASE",
+    "kg": 0.452,
+    "at": [
+     0.0,
+     0.0,
+     62.7
+    ]
+   },
+   {
+    "name": "frame RDB_L",
+    "kg": 0.193,
+    "at": [
+     -474.9,
+     276.0,
+     260.3
+    ]
+   },
+   {
+    "name": "frame RDB_R",
+    "kg": 0.193,
+    "at": [
+     -474.9,
+     -276.0,
+     260.3
+    ]
+   },
+   {
+    "name": "frame RDX",
+    "kg": 0.4,
+    "at": [
+     -580.0,
+     0.0,
+     337.3
+    ]
+   },
+   {
+    "name": "frame REAR_X",
+    "kg": 0.378,
+    "at": [
+     -820.0,
+     0.0,
+     330.0
+    ]
+   },
+   {
+    "name": "frame REAR_XL",
+    "kg": 0.493,
+    "at": [
+     -820.0,
+     0.0,
+     110.0
+    ]
+   },
+   {
+    "name": "frame RL_L",
+    "kg": 0.795,
+    "at": [
+     -410.0,
+     280.0,
+     86.3
+    ]
+   },
+   {
+    "name": "frame RL_R",
+    "kg": 0.795,
+    "at": [
+     -410.0,
+     -280.0,
+     86.3
+    ]
+   },
+   {
+    "name": "frame RV_L",
+    "kg": 0.163,
+    "at": [
+     -820.0,
+     255.0,
+     220.0
+    ]
+   },
+   {
+    "name": "frame RV_R",
+    "kg": 0.163,
+    "at": [
+     -820.0,
+     -255.0,
+     220.0
+    ]
+   },
+   {
+    "name": "frame SHB",
+    "kg": 0.833,
+    "at": [
+     0.0,
+     0.0,
+     720.0
+    ]
+   },
+   {
+    "name": "frame SID_L",
+    "kg": 0.405,
+    "at": [
+     450.0,
+     280.0,
+     208.8
+    ]
+   },
+   {
+    "name": "frame SID_R",
+    "kg": 0.405,
+    "at": [
+     450.0,
+     -280.0,
+     208.8
+    ]
+   },
+   {
+    "name": "frame SIL_L",
+    "kg": 0.871,
+    "at": [
+     450.0,
+     280.0,
+     62.7
+    ]
+   },
+   {
+    "name": "frame SIL_R",
+    "kg": 0.871,
+    "at": [
+     450.0,
+     -280.0,
+     62.7
+    ]
+   },
+   {
+    "name": "frame SIU_L",
+    "kg": 0.871,
+    "at": [
+     450.0,
+     280.0,
+     355.0
+    ]
+   },
+   {
+    "name": "frame SIU_R",
+    "kg": 0.871,
+    "at": [
+     450.0,
+     -280.0,
+     355.0
+    ]
+   },
+   {
+    "name": "frame SIW_F_L",
+    "kg": 0.405,
+    "at": [
+     750.0,
+     263.3,
+     208.8
+    ]
+   },
+   {
+    "name": "frame SIW_F_R",
+    "kg": 0.405,
+    "at": [
+     750.0,
+     -263.3,
+     208.8
+    ]
+   },
+   {
+    "name": "frame SIW_M_L",
+    "kg": 0.405,
+    "at": [
+     150.0,
+     296.7,
+     208.8
+    ]
+   },
+   {
+    "name": "frame SIW_M_R",
+    "kg": 0.405,
+    "at": [
+     150.0,
+     -296.7,
+     208.8
+    ]
+   },
+   {
+    "name": "arm restraints",
+    "kg": 0.3,
+    "at": [
+     427.0,
+     0.0,
+     413.2
+    ]
+   },
+   {
+    "name": "axles and CV/tripod joints",
+    "kg": 4.5,
+    "at": [
+     -680.0,
+     0.0,
+     230.0
+    ]
+   },
+   {
+    "name": "brake caliper (front)",
+    "kg": 0.82,
+    "at": [
+     1160.0,
+     0.0,
+     230.0
+    ]
+   },
+   {
+    "name": "brake caliper (rear)",
+    "kg": 0.82,
+    "at": [
+     -680.0,
+     0.0,
+     230.0
+    ]
+   },
+   {
+    "name": "brake pads, lines, fittings, bias bar",
+    "kg": 1.5,
+    "at": [
+     1344.0,
+     0.0,
+     230.0
+    ]
+   },
+   {
+    "name": "brake rotor (front)",
+    "kg": 1.8,
+    "at": [
+     1160.0,
+     0.0,
+     230.0
+    ]
+   },
+   {
+    "name": "brake rotor (rear)",
+    "kg": 1.8,
+    "at": [
+     -680.0,
+     0.0,
+     230.0
+    ]
+   },
+   {
+    "name": "cooling system",
+    "kg": 5.0,
+    "at": [
+     -208.0,
+     385.0,
+     325.0
+    ]
+   },
+   {
+    "name": "damper FL",
+    "kg": 0.9,
+    "at": [
+     1278.4,
+     241.9,
+     473.6
+    ]
+   },
+   {
+    "name": "damper FR",
+    "kg": 0.9,
+    "at": [
+     1278.4,
+     -241.9,
+     473.6
+    ]
+   },
+   {
+    "name": "damper RL",
+    "kg": 0.9,
+    "at": [
+     -580.0,
+     131.9,
+     457.6
+    ]
+   },
+   {
+    "name": "damper RR",
+    "kg": 0.9,
+    "at": [
+     -580.0,
+     -131.9,
+     457.6
+    ]
+   },
+   {
+    "name": "differential",
+    "kg": 8.0,
+    "at": [
+     -678.8,
+     39.9,
+     205.5
+    ]
+   },
+   {
+    "name": "ECU",
+    "kg": 0.5,
+    "at": [
+     97.0,
+     203.5,
+     217.0
+    ]
+   },
+   {
+    "name": "engine",
+    "kg": 58.0,
+    "at": [
+     -304.6,
+     -12.0,
+     297.6
+    ]
+   },
+   {
+    "name": "fasteners, tabs, bearings, consumables",
+    "kg": 3.0,
+    "at": [
+     372.1,
+     -0.0,
+     424.8
+    ]
+   },
+   {
+    "name": "fire extinguishers and kill switches",
+    "kg": 2.0,
+    "at": [
+     -30.0,
+     -335.0,
+     640.0
+    ]
+   },
+   {
+    "name": "harness",
+    "kg": 2.2,
+    "at": [
+     427.0,
+     0.0,
+     413.2
+    ]
+   },
+   {
+    "name": "hub and bearing (front)",
+    "kg": 2.6,
+    "at": [
+     1160.0,
+     0.0,
+     230.0
+    ]
+   },
+   {
+    "name": "hub and bearing (rear)",
+    "kg": 2.6,
+    "at": [
+     -680.0,
+     0.0,
+     230.0
+    ]
+   },
+   {
+    "name": "master cylinder",
+    "kg": 1.0,
+    "at": [
+     1565.8,
+     35.0,
+     220.0
+    ]
+   },
+   {
+    "name": "oil system modifications",
+    "kg": 1.0,
+    "at": [
+     -304.6,
+     -12.0,
+     297.6
+    ]
+   },
+   {
+    "name": "rim (front)",
+    "kg": 5.0,
+    "at": [
+     1160.0,
+     0.0,
+     230.0
+    ]
+   },
+   {
+    "name": "rim (rear)",
+    "kg": 5.0,
+    "at": [
+     -680.0,
+     0.0,
+     230.0
+    ]
+   },
+   {
+    "name": "seat",
+    "kg": 5.0,
+    "at": [
+     427.0,
+     0.0,
+     413.2
+    ]
+   },
+   {
+    "name": "steering rack",
+    "kg": 1.5,
+    "at": [
+     1060.0,
+     0.0,
+     180.0
+    ]
+   },
+   {
+    "name": "tyre (front)",
+    "kg": 8.2,
+    "at": [
+     1160.0,
+     0.0,
+     230.0
+    ]
+   },
+   {
+    "name": "tyre (rear)",
+    "kg": 8.2,
+    "at": [
+     -680.0,
+     0.0,
+     230.0
+    ]
+   },
+   {
+    "name": "upright (front)",
+    "kg": 4.0,
+    "at": [
+     1160.0,
+     0.0,
+     230.0
+    ]
+   },
+   {
+    "name": "upright (rear)",
+    "kg": 4.0,
+    "at": [
+     -680.0,
+     0.0,
+     230.0
+    ]
+   },
+   {
+    "name": "wheel centre (front)",
+    "kg": 1.0,
+    "at": [
+     1160.0,
+     0.0,
+     230.0
+    ]
+   },
+   {
+    "name": "wheel centre (rear)",
+    "kg": 1.0,
+    "at": [
+     -680.0,
+     0.0,
+     230.0
+    ]
+   },
+   {
+    "name": "wideband sensor",
+    "kg": 0.1,
+    "at": [
+     -604.0,
+     -385.0,
+     500.0
+    ]
+   },
+   {
+    "name": "wiring, battery, switches, sensors",
+    "kg": 7.0,
+    "at": [
+     95.0,
+     -200.0,
+     150.0
+    ]
+   },
+   {
+    "name": "fuel",
+    "kg": 5.9,
+    "at": [
+     82.5,
+     11.0,
+     238.5
+    ]
+   },
+   {
+    "name": "ECU plate",
+    "kg": 0.328,
+    "at": [
+     88.9,
+     235.5,
+     196.6
+    ]
+   },
+   {
+    "name": "adjuster pinch bolt L",
+    "kg": 0.014,
+    "at": [
+     -765.0,
+     78.1,
+     186.4
+    ]
+   },
+   {
+    "name": "adjuster pinch bolt R",
+    "kg": 0.014,
+    "at": [
+     -765.0,
+     1.7,
+     186.4
+    ]
+   },
+   {
+    "name": "anti-intrusion plate 2.0 mm steel",
+    "kg": 2.077,
+    "at": [
+     1651.0,
+     0.0,
+     256.4
+    ]
+   },
+   {
+    "name": "battery box",
+    "kg": 0.327,
+    "at": [
+     91.7,
+     -218.1,
+     110.4
+    ]
+   },
+   {
+    "name": "body fasteners",
+    "kg": 0.353,
+    "at": [
+     955.0,
+     0.0,
+     300.8
+    ]
+   },
+   {
+    "name": "bracket front damper L",
+    "kg": 0.228,
+    "at": [
+     1401.6,
+     218.2,
+     464.4
+    ]
+   },
+   {
+    "name": "bracket front damper R",
+    "kg": 0.228,
+    "at": [
+     1401.6,
+     -218.2,
+     464.4
+    ]
+   },
+   {
+    "name": "bracket front lower aft L",
+    "kg": 0.121,
+    "at": [
+     1056.5,
+     251.8,
+     104.2
+    ]
+   },
+   {
+    "name": "bracket front lower aft R",
+    "kg": 0.121,
+    "at": [
+     1056.5,
+     -251.8,
+     104.2
+    ]
+   },
+   {
+    "name": "bracket front lower fore L",
+    "kg": 0.231,
+    "at": [
+     1315.5,
+     215.8,
+     128.1
+    ]
+   },
+   {
+    "name": "bracket front lower fore R",
+    "kg": 0.231,
+    "at": [
+     1315.5,
+     -215.8,
+     128.1
+    ]
+   },
+   {
+    "name": "bracket front rocker L",
+    "kg": 0.479,
+    "at": [
+     1188.3,
+     250.5,
+     414.3
+    ]
+   },
+   {
+    "name": "bracket front rocker R",
+    "kg": 0.479,
+    "at": [
+     1188.3,
+     -250.5,
+     414.3
+    ]
+   },
+   {
+    "name": "bracket front upper aft L",
+    "kg": 0.088,
+    "at": [
+     1006.0,
+     265.5,
+     226.9
+    ]
+   },
+   {
+    "name": "bracket front upper aft R",
+    "kg": 0.088,
+    "at": [
+     1006.0,
+     -265.5,
+     226.9
+    ]
+   },
+   {
+    "name": "bracket front upper fore L",
+    "kg": 0.072,
+    "at": [
+     1229.4,
+     240.6,
+     228.1
+    ]
+   },
+   {
+    "name": "bracket front upper fore R",
+    "kg": 0.072,
+    "at": [
+     1229.4,
+     -240.6,
+     228.1
+    ]
+   },
+   {
+    "name": "bracket rear dampers",
+    "kg": 0.595,
+    "at": [
+     -579.7,
+     -0.0,
+     413.9
+    ]
+   },
+   {
+    "name": "bracket rear lower aft L",
+    "kg": 0.088,
+    "at": [
+     -795.5,
+     256.5,
+     171.6
+    ]
+   },
+   {
+    "name": "bracket rear lower aft R",
+    "kg": 0.088,
+    "at": [
+     -795.5,
+     -256.5,
+     171.6
+    ]
+   },
+   {
+    "name": "bracket rear lower fore L",
+    "kg": 0.101,
+    "at": [
+     -561.5,
+     270.5,
+     146.2
+    ]
+   },
+   {
+    "name": "bracket rear lower fore R",
+    "kg": 0.101,
+    "at": [
+     -561.5,
+     -270.5,
+     146.2
+    ]
+   },
+   {
+    "name": "bracket rear rocker L",
+    "kg": 0.358,
+    "at": [
+     -579.6,
+     201.3,
+     375.1
+    ]
+   },
+   {
+    "name": "bracket rear rocker R",
+    "kg": 0.358,
+    "at": [
+     -579.6,
+     -201.3,
+     375.1
+    ]
+   },
+   {
+    "name": "bracket rear toe link L",
+    "kg": 0.104,
+    "at": [
+     -797.0,
+     275.7,
+     237.2
+    ]
+   },
+   {
+    "name": "bracket rear toe link R",
+    "kg": 0.104,
+    "at": [
+     -797.0,
+     -275.7,
+     237.2
+    ]
+   },
+   {
+    "name": "bracket rear upper aft L",
+    "kg": 0.071,
+    "at": [
+     -802.8,
+     283.2,
+     319.6
+    ]
+   },
+   {
+    "name": "bracket rear upper aft R",
+    "kg": 0.071,
+    "at": [
+     -802.8,
+     -283.2,
+     319.6
+    ]
+   },
+   {
+    "name": "bracket rear upper fore L",
+    "kg": 0.091,
+    "at": [
+     -527.9,
+     295.1,
+     329.4
+    ]
+   },
+   {
+    "name": "bracket rear upper fore R",
+    "kg": 0.091,
+    "at": [
+     -527.9,
+     -295.1,
+     329.4
+    ]
+   },
+   {
+    "name": "catch can brackets L",
+    "kg": 0.093,
+    "at": [
+     -109.0,
+     286.5,
+     398.4
+    ]
+   },
+   {
+    "name": "catch can brackets R",
+    "kg": 0.093,
+    "at": [
+     -109.0,
+     -286.5,
+     398.4
+    ]
+   },
+   {
+    "name": "catch can coolant",
+    "kg": 0.279,
+    "at": [
+     -109.8,
+     255.9,
+     488.2
+    ]
+   },
+   {
+    "name": "catch can engine oil",
+    "kg": 0.305,
+    "at": [
+     -110.6,
+     -255.4,
+     498.8
+    ]
+   },
+   {
+    "name": "chain",
+    "kg": 1.001,
+    "at": [
+     -607.6,
+     109.0,
+     220.5
+    ]
+   },
+   {
+    "name": "chain adjuster L",
+    "kg": 0.408,
+    "at": [
+     -691.0,
+     78.4,
+     213.5
+    ]
+   },
+   {
+    "name": "chain adjuster R",
+    "kg": 0.408,
+    "at": [
+     -691.0,
+     1.4,
+     213.5
+    ]
+   },
+   {
+    "name": "chain guard",
+    "kg": 1.034,
+    "at": [
+     -620.1,
+     109.6,
+     220.8
+    ]
+   },
+   {
+    "name": "chain guard bolts",
+    "kg": 0.082,
+    "at": [
+     -633.1,
+     89.5,
+     214.9
+    ]
+   },
+   {
+    "name": "chain guard tabs",
+    "kg": 0.137,
+    "at": [
+     -623.2,
+     101.0,
+     216.0
+    ]
+   },
+   {
+    "name": "cockpit side panel L",
+    "kg": 0.79,
+    "at": [
+     462.6,
+     293.7,
+     217.9
+    ]
+   },
+   {
+    "name": "cockpit side panel R",
+    "kg": 0.79,
+    "at": [
+     462.6,
+     -293.7,
+     217.9
+    ]
+   },
+   {
+    "name": "differential carrier L",
+    "kg": 0.907,
+    "at": [
+     -601.8,
+     75.6,
+     237.7
+    ]
+   },
+   {
+    "name": "differential carrier R",
+    "kg": 0.389,
+    "at": [
+     -661.1,
+     1.8,
+     210.5
+    ]
+   },
+   {
+    "name": "differential sprocket",
+    "kg": 0.774,
+    "at": [
+     -678.8,
+     109.0,
+     205.5
+    ]
+   },
+   {
+    "name": "differential tabs, right",
+    "kg": 0.07,
+    "at": [
+     -583.6,
+     2.2,
+     216.8
+    ]
+   },
+   {
+    "name": "engine bolt, front L",
+    "kg": 0.057,
+    "at": [
+     -197.0,
+     147.8,
+     276.0
+    ]
+   },
+   {
+    "name": "engine bolt, front R",
+    "kg": 0.057,
+    "at": [
+     -189.0,
+     -177.5,
+     269.0
+    ]
+   },
+   {
+    "name": "engine bolt, rear lower",
+    "kg": 0.137,
+    "at": [
+     -494.0,
+     -6.1,
+     151.0
+    ]
+   },
+   {
+    "name": "engine bolt, rear upper",
+    "kg": 0.143,
+    "at": [
+     -516.0,
+     -11.0,
+     408.0
+    ]
+   },
+   {
+    "name": "engine mount front L",
+    "kg": 0.307,
+    "at": [
+     -197.0,
+     216.5,
+     265.5
+    ]
+   },
+   {
+    "name": "engine mount front R",
+    "kg": 0.235,
+    "at": [
+     -189.0,
+     -232.5,
+     263.3
+    ]
+   },
+   {
+    "name": "engine mount rear lower",
+    "kg": 0.173,
+    "at": [
+     -522.8,
+     20.2,
+     126.6
+    ]
+   },
+   {
+    "name": "engine mount rear upper",
+    "kg": 0.196,
+    "at": [
+     -544.1,
+     20.7,
+     377.0
+    ]
+   },
+   {
+    "name": "exhaust collector and link pipe",
+    "kg": 0.383,
+    "at": [
+     -259.0,
+     -218.8,
+     115.1
+    ]
+   },
+   {
+    "name": "exhaust headers",
+    "kg": 1.029,
+    "at": [
+     -136.5,
+     1.6,
+     263.5
+    ]
+   },
+   {
+    "name": "exhaust headers (merge)",
+    "kg": 1.262,
+    "at": [
+     -110.3,
+     -109.5,
+     114.3
+    ]
+   },
+   {
+    "name": "exhaust link pipe (lateral)",
+    "kg": 0.152,
+    "at": [
+     -369.2,
+     -303.5,
+     135.7
+    ]
+   },
+   {
+    "name": "exhaust link pipe (riser)",
+    "kg": 0.658,
+    "at": [
+     -377.5,
+     -384.6,
+     329.7
+    ]
+   },
+   {
+    "name": "exhaust silencer (right)",
+    "kg": 1.231,
+    "at": [
+     -610.1,
+     -385.0,
+     499.9
+    ]
+   },
+   {
+    "name": "exhaust silencer hangers",
+    "kg": 0.414,
+    "at": [
+     -585.9,
+     -349.6,
+     519.6
+    ]
+   },
+   {
+    "name": "exhaust silencer packing",
+    "kg": 0.177,
+    "at": [
+     -616.8,
+     -385.0,
+     500.0
+    ]
+   },
+   {
+    "name": "finger guard",
+    "kg": 0.089,
+    "at": [
+     -464.5,
+     135.2,
+     246.9
+    ]
+   },
+   {
+    "name": "firewall filler floor",
+    "kg": 0.024,
+    "at": [
+     65.5,
+     323.5,
+     368.5
+    ]
+   },
+   {
+    "name": "firewall filler neck",
+    "kg": 0.075,
+    "at": [
+     118.5,
+     323.5,
+     536.5
+    ]
+   },
+   {
+    "name": "firewall filler side",
+    "kg": 0.11,
+    "at": [
+     49.0,
+     282.5,
+     558.0
+    ]
+   },
+   {
+    "name": "firewall grommets and seals",
+    "kg": 0.034,
+    "at": [
+     53.8,
+     137.7,
+     288.9
+    ]
+   },
+   {
+    "name": "firewall joint angles",
+    "kg": 0.19,
+    "at": [
+     67.3,
+     0.0,
+     392.0
+    ]
+   },
+   {
+    "name": "firewall main hoop",
+    "kg": 0.999,
+    "at": [
+     -20.5,
+     -0.6,
+     370.8
+    ]
+   },
+   {
+    "name": "firewall radiator wing",
+    "kg": 0.238,
+    "at": [
+     -20.5,
+     362.6,
+     420.8
+    ]
+   },
+   {
+    "name": "firewall seat back",
+    "kg": 0.545,
+    "at": [
+     175.5,
+     -0.7,
+     229.8
+    ]
+   },
+   {
+    "name": "firewall shelf",
+    "kg": 0.298,
+    "at": [
+     78.0,
+     0.0,
+     410.5
+    ]
+   },
+   {
+    "name": "firewall upper",
+    "kg": 0.199,
+    "at": [
+     -48.5,
+     20.0,
+     750.5
+    ]
+   },
+   {
+    "name": "firewall upper return",
+    "kg": 0.047,
+    "at": [
+     -35.0,
+     20.0,
+     690.5
+    ]
+   },
+   {
+    "name": "floor closeout (cockpit)",
+    "kg": 1.355,
+    "at": [
+     529.6,
+     0.0,
+     49.4
+    ]
+   },
+   {
+    "name": "floor closeout (footwell)",
+    "kg": 1.083,
+    "at": [
+     1249.4,
+     0.0,
+     58.7
+    ]
+   },
+   {
+    "name": "floor closeout (fuel bay)",
+    "kg": 0.397,
+    "at": [
+     76.1,
+     0.0,
+     49.4
+    ]
+   },
+   {
+    "name": "front body side L (aft of front axle)",
+    "kg": 0.186,
+    "at": [
+     1042.8,
+     252.4,
+     217.8
+    ]
+   },
+   {
+    "name": "front body side L (ahead of front axle)",
+    "kg": 0.403,
+    "at": [
+     1406.8,
+     208.1,
+     238.6
+    ]
+   },
+   {
+    "name": "front body side R (aft of front axle)",
+    "kg": 0.186,
+    "at": [
+     1042.8,
+     -252.4,
+     217.8
+    ]
+   },
+   {
+    "name": "front body side R (ahead of front axle)",
+    "kg": 0.403,
+    "at": [
+     1406.8,
+     -208.1,
+     238.6
+    ]
+   },
+   {
+    "name": "front body top (aft of front axle)",
+    "kg": 0.802,
+    "at": [
+     1037.0,
+     0.0,
+     567.5
+    ]
+   },
+   {
+    "name": "front body top (ahead of front axle)",
+    "kg": 0.642,
+    "at": [
+     1385.4,
+     0.0,
+     478.5
+    ]
+   },
+   {
+    "name": "fuel filler neck",
+    "kg": 0.111,
+    "at": [
+     95.0,
+     333.5,
+     517.9
+    ]
+   },
+   {
+    "name": "fuel filler neck riser",
+    "kg": 0.057,
+    "at": [
+     95.0,
+     104.3,
+     361.2
+    ]
+   },
+   {
+    "name": "fuel filler neck run",
+    "kg": 0.092,
+    "at": [
+     95.0,
+     234.6,
+     389.5
+    ]
+   },
+   {
+    "name": "fuel pump",
+    "kg": 0.77,
+    "at": [
+     72.6,
+     218.2,
+     145.2
+    ]
+   },
+   {
+    "name": "fuel pump bracket",
+    "kg": 0.418,
+    "at": [
+     71.6,
+     241.7,
+     86.9
+    ]
+   },
+   {
+    "name": "fuel tank",
+    "kg": 1.695,
+    "at": [
+     82.1,
+     3.6,
+     233.8
+    ]
+   },
+   {
+    "name": "fuel tank rubber",
+    "kg": 0.063,
+    "at": [
+     82.5,
+     -30.0,
+     182.8
+    ]
+   },
+   {
+    "name": "fuel tank saddles",
+    "kg": 0.436,
+    "at": [
+     63.5,
+     -30.0,
+     102.9
+    ]
+   },
+   {
+    "name": "fuel tank straps",
+    "kg": 0.212,
+    "at": [
+     83.0,
+     -30.0,
+     247.2
+    ]
+   },
+   {
+    "name": "hand levers",
+    "kg": 0.184,
+    "at": [
+     856.3,
+     0.0,
+     506.1
+    ]
+   },
+   {
+    "name": "head restraint",
+    "kg": 0.299,
+    "at": [
+     8.9,
+     0.0,
+     904.0
+    ]
+   },
+   {
+    "name": "head restraint plate",
+    "kg": 0.885,
+    "at": [
+     -16.5,
+     0.0,
+     904.0
+    ]
+   },
+   {
+    "name": "link front lower aft L",
+    "kg": 0.263,
+    "at": [
+     1093.2,
+     371.0,
+     121.8
+    ]
+   },
+   {
+    "name": "link front lower aft R",
+    "kg": 0.263,
+    "at": [
+     1093.2,
+     -371.0,
+     121.8
+    ]
+   },
+   {
+    "name": "link front lower fore L",
+    "kg": 0.295,
+    "at": [
+     1257.8,
+     356.3,
+     122.3
+    ]
+   },
+   {
+    "name": "link front lower fore R",
+    "kg": 0.295,
+    "at": [
+     1257.8,
+     -356.3,
+     122.3
+    ]
+   },
+   {
+    "name": "link front lower knuckle L",
+    "kg": 0.5,
+    "at": [
+     1162.0,
+     558.2,
+     141.3
+    ]
+   },
+   {
+    "name": "link front lower knuckle R",
+    "kg": 0.5,
+    "at": [
+     1162.0,
+     -558.2,
+     141.3
+    ]
+   },
+   {
+    "name": "link front pushrod L",
+    "kg": 0.298,
+    "at": [
+     1145.1,
+     410.4,
+     302.0
+    ]
+   },
+   {
+    "name": "link front pushrod R",
+    "kg": 0.298,
+    "at": [
+     1145.1,
+     -410.4,
+     302.0
+    ]
+   },
+   {
+    "name": "link front tie rod L",
+    "kg": 0.284,
+    "at": [
+     1075.0,
+     386.2,
+     223.3
+    ]
+   },
+   {
+    "name": "link front tie rod R",
+    "kg": 0.284,
+    "at": [
+     1075.0,
+     -386.2,
+     223.3
+    ]
+   },
+   {
+    "name": "link front upper aft L",
+    "kg": 0.07,
+    "at": [
+     1016.0,
+     283.4,
+     232.4
+    ]
+   },
+   {
+    "name": "link front upper aft R",
+    "kg": 0.07,
+    "at": [
+     1016.0,
+     -283.4,
+     232.4
+    ]
+   },
+   {
+    "name": "link front upper fore L",
+    "kg": 0.07,
+    "at": [
+     1226.3,
+     257.3,
+     232.3
+    ]
+   },
+   {
+    "name": "link front upper fore R",
+    "kg": 0.07,
+    "at": [
+     1226.3,
+     -257.3,
+     232.3
+    ]
+   },
+   {
+    "name": "link front upper wishbone L",
+    "kg": 0.338,
+    "at": [
+     1135.6,
+     451.5,
+     282.2
+    ]
+   },
+   {
+    "name": "link front upper wishbone R",
+    "kg": 0.338,
+    "at": [
+     1135.6,
+     -451.5,
+     282.2
+    ]
+   },
+   {
+    "name": "link rear lower aft L",
+    "kg": 0.261,
+    "at": [
+     -743.6,
+     362.2,
+     161.0
+    ]
+   },
+   {
+    "name": "link rear lower aft R",
+    "kg": 0.261,
+    "at": [
+     -743.6,
+     -362.2,
+     161.0
+    ]
+   },
+   {
+    "name": "link rear lower fore L",
+    "kg": 0.239,
+    "at": [
+     -588.7,
+     367.8,
+     152.2
+    ]
+   },
+   {
+    "name": "link rear lower fore R",
+    "kg": 0.239,
+    "at": [
+     -588.7,
+     -367.8,
+     152.2
+    ]
+   },
+   {
+    "name": "link rear lower knuckle L",
+    "kg": 0.515,
+    "at": [
+     -649.3,
+     539.3,
+     145.9
+    ]
+   },
+   {
+    "name": "link rear lower knuckle R",
+    "kg": 0.515,
+    "at": [
+     -649.3,
+     -539.3,
+     145.9
+    ]
+   },
+   {
+    "name": "link rear pushrod L",
+    "kg": 0.296,
+    "at": [
+     -608.0,
+     408.2,
+     309.2
+    ]
+   },
+   {
+    "name": "link rear pushrod R",
+    "kg": 0.296,
+    "at": [
+     -608.0,
+     -408.2,
+     309.2
+    ]
+   },
+   {
+    "name": "link rear toe link L",
+    "kg": 0.242,
+    "at": [
+     -780.0,
+     426.0,
+     228.2
+    ]
+   },
+   {
+    "name": "link rear toe link R",
+    "kg": 0.242,
+    "at": [
+     -780.0,
+     -426.0,
+     228.2
+    ]
+   },
+   {
+    "name": "link rear upper aft L",
+    "kg": 0.07,
+    "at": [
+     -793.1,
+     298.1,
+     318.7
+    ]
+   },
+   {
+    "name": "link rear upper aft R",
+    "kg": 0.07,
+    "at": [
+     -793.1,
+     -298.1,
+     318.7
+    ]
+   },
+   {
+    "name": "link rear upper fore L",
+    "kg": 0.07,
+    "at": [
+     -536.8,
+     314.6,
+     326.4
+    ]
+   },
+   {
+    "name": "link rear upper fore R",
+    "kg": 0.07,
+    "at": [
+     -536.8,
+     -314.6,
+     326.4
+    ]
+   },
+   {
+    "name": "link rear upper wishbone L",
+    "kg": 0.302,
+    "at": [
+     -663.7,
+     462.7,
+     317.6
+    ]
+   },
+   {
+    "name": "link rear upper wishbone R",
+    "kg": 0.302,
+    "at": [
+     -663.7,
+     -462.7,
+     317.6
+    ]
+   },
+   {
+    "name": "manifold brackets",
+    "kg": 0.15,
+    "at": [
+     -172.0,
+     -61.8,
+     494.5
+    ]
+   },
+   {
+    "name": "manifold gaskets",
+    "kg": 0.025,
+    "at": [
+     -265.7,
+     0.0,
+     520.4
+    ]
+   },
+   {
+    "name": "nose cone",
+    "kg": 1.161,
+    "at": [
+     1750.9,
+     -0.0,
+     219.7
+    ]
+   },
+   {
+    "name": "output sprocket",
+    "kg": 0.192,
+    "at": [
+     -447.0,
+     109.0,
+     254.5
+    ]
+   },
+   {
+    "name": "pedal box",
+    "kg": 0.828,
+    "at": [
+     1422.6,
+     -33.6,
+     274.5
+    ]
+   },
+   {
+    "name": "pedal rails",
+    "kg": 1.412,
+    "at": [
+     1395.5,
+     -4.0,
+     84.1
+    ]
+   },
+   {
+    "name": "pedal sled",
+    "kg": 2.928,
+    "at": [
+     1481.8,
+     -17.8,
+     162.1
+    ]
+   },
+   {
+    "name": "plenum",
+    "kg": 0.62,
+    "at": [
+     -429.9,
+     0.2,
+     630.3
+    ]
+   },
+   {
+    "name": "radiator brackets",
+    "kg": 0.259,
+    "at": [
+     -207.1,
+     320.6,
+     324.4
+    ]
+   },
+   {
+    "name": "restrictor",
+    "kg": 0.183,
+    "at": [
+     -314.3,
+     -0.0,
+     669.7
+    ]
+   },
+   {
+    "name": "right carrier bolt, lower",
+    "kg": 0.025,
+    "at": [
+     -578.5,
+     -1.9,
+     119.0
+    ]
+   },
+   {
+    "name": "right carrier bolt, upper",
+    "kg": 0.025,
+    "at": [
+     -596.5,
+     -1.9,
+     311.0
+    ]
+   },
+   {
+    "name": "rocker FL",
+    "kg": 0.171,
+    "at": [
+     1165.8,
+     260.6,
+     455.6
+    ]
+   },
+   {
+    "name": "rocker FR",
+    "kg": 0.171,
+    "at": [
+     1165.8,
+     -260.6,
+     455.6
+    ]
+   },
+   {
+    "name": "rocker RL",
+    "kg": 0.196,
+    "at": [
+     -579.3,
+     242.2,
+     433.6
+    ]
+   },
+   {
+    "name": "rocker RR",
+    "kg": 0.196,
+    "at": [
+     -579.3,
+     -242.2,
+     433.6
+    ]
+   },
+   {
+    "name": "runners",
+    "kg": 0.771,
+    "at": [
+     -307.8,
+     0.0,
+     571.7
+    ]
+   },
+   {
+    "name": "seat brackets",
+    "kg": 0.364,
+    "at": [
+     339.8,
+     0.0,
+     347.5
+    ]
+   },
+   {
+    "name": "side pod (left)",
+    "kg": 0.926,
+    "at": [
+     -235.7,
+     410.6,
+     332.2
+    ]
+   },
+   {
+    "name": "side pod nose (left)",
+    "kg": 0.27,
+    "at": [
+     9.4,
+     380.3,
+     319.0
+    ]
+   },
+   {
+    "name": "sprocket bolts",
+    "kg": 0.199,
+    "at": [
+     -678.8,
+     103.5,
+     205.5
+    ]
+   },
+   {
+    "name": "steering column",
+    "kg": 0.497,
+    "at": [
+     929.7,
+     0.2,
+     344.0
+    ]
+   },
+   {
+    "name": "steering column support",
+    "kg": 0.643,
+    "at": [
+     859.3,
+     0.0,
+     497.3
+    ]
+   },
+   {
+    "name": "steering rack beam",
+    "kg": 0.937,
+    "at": [
+     1060.0,
+     -0.0,
+     157.3
+    ]
+   },
+   {
+    "name": "switch panel",
+    "kg": 0.303,
+    "at": [
+     819.6,
+     234.9,
+     490.7
+    ]
+   },
+   {
+    "name": "throttle body and air filter",
+    "kg": 0.9,
+    "at": [
+     -224.6,
+     0.0,
+     702.0
+    ]
+   },
+   {
+    "name": "fuel hoses, fittings, regulator parts",
+    "kg": 0.8,
+    "at": [
+     82.5,
+     11.0,
+     238.5
+    ]
+   },
+   {
+    "name": "balance bar",
+    "kg": 0.35,
+    "at": [
+     1344.0,
+     0.0,
+     230.0
+    ]
+   },
+   {
+    "name": "steering wheel and quick release",
+    "kg": 1.2,
+    "at": [
+     760.0,
+     0.0,
+     520.0
+    ]
+   },
+   {
+    "name": "impact attenuator",
+    "kg": 0.45,
+    "at": [
+     1752.0,
+     0.0,
+     170.0
+    ]
+   },
+   {
+    "name": "driver",
+    "kg": 95.0,
+    "at": [
+     532.6,
+     0.0,
+     395.7
+    ]
+   }
+  ],
+  "basis": "parts list and frame tubes; ESTIMATE where the parts list gives no mass; to be confirmed by weighing"
+ },
+ "steering": {
+  "actuation": "mechanical",
+  "electricallyOperated": false,
+  "rigidLinkage": true,
+  "stops": "rack",
+  "rackAttachment": "boltedClampToWeldedPlate",
+  "rackInsidePrimaryStructure": true,
+  "columnJoints": "boltedMechanical",
+  "bondedJoints": false,
+  "jointsVisible": true,
+  "rearWheelSteering": false,
+  "wheel": {
+   "quickDisconnect": true,
+   "operableWithGloves": true,
+   "perimeter": "nearRound",
+   "concaveSections": false,
+   "continuousPerimeter": true,
+   "diameterMm": 254.8
+  },
+  "freePlayDeg": 3.0
+ },
+ "suspension": {
+  "mountingPointsVisible": true,
+  "coversRemovable": true,
+  "springs": [
+   {
+    "axle": "front",
+    "springRateNPerMm": 96.32,
+    "preloadMm": 0.0,
+    "motionRatio": 0.49,
+    "wheelRateNPerMm": 23.13,
+    "axleMassWithDriverKg": 172.4,
+    "unsprungPerCornerKg": 13.5,
+    "sagMm": 30.8,
+    "bumpMm": 28.0,
+    "rideHz": 2.84
+   },
+   {
+    "axle": "rear",
+    "springRateNPerMm": 96.32,
+    "preloadMm": 0.0,
+    "motionRatio": 0.5,
+    "wheelRateNPerMm": 24.08,
+    "axleMassWithDriverKg": 175.4,
+    "unsprungPerCornerKg": 13.5,
+    "sagMm": 30.2,
+    "bumpMm": 28.0,
+    "rideHz": 2.87
+   }
+  ]
+ },
+ "wheels": {
+  "rimDiameterMm": 254.0,
+  "rimWidthMm": 177.8,
+  "rimInnerUsableRadiusMm": 122.2,
+  "retention": "fourLugNuts",
+  "lugsPerWheel": 4,
+  "lugNutMaterial": "steel",
+  "customLugBolts": false,
+  "rotorMaxRadiusMm": 88.9,
+  "caliperMaxRadiusMm": 107.1,
+  "basis": "Keizer 10 in 4-lug, 2 in outer and 5 in inner half, drawing KA-08-07-8; caliper radius from Wilwood flyer FL255 (../car-corners/front_corner.py)"
+ },
+ "tyres": {
+  "dry": {
+   "model": "Hoosier 18.0x6.0-10 R20 (43100R20)",
+   "tread": "slick",
+   "modified": false
+  },
+  "wet": null,
+  "warmers": false,
+  "tractionEnhancers": false,
+  "pressureKPa": 83.0,
+  "pressureRangeSource": "manufacturer data sheet, to be obtained",
+  "rainOperation": "no wet set in the budget: the car does not run in declared wet conditions"
+ },
+ "cockpit": {
+  "accelerator": {
+   "returnsToZero": true,
+   "positiveStop": true,
+   "jammableMechanismCovered": true
+  },
+  "drivingPosition": {
+   "type": "upright",
+   "backAngleFromVerticalDeg": 20.0
+  },
+  "movingPartsShielded": {
+   "frontDampersAndRockers": "1.0 mm aluminium panels on the inside of the footwell tubes",
+   "steeringRack": "1.0 mm aluminium cover",
+   "steeringColumnJoints": "1.0 mm aluminium cover",
+   "shieldsRemovable": true
+  },
+  "surfaceInsulation": "1.0 mm aluminium main hoop firewall with a 5 mm reflective faced insulation layer on its engine side",
+  "heatShieldThicknessMm": 1.0
+ },
+ "firewall": {
+  "material": "aluminium",
+  "thicknessMm": 1.0,
+  "rigid": true,
+  "nonflammable": true,
+  "permeable": false,
+  "mounting": "riveted and bonded flange",
+  "panelOverlapMm": 20.0,
+  "jointsSealed": true,
+  "sealStressed": false,
+  "passThroughSeal": "grommet",
+  "sealantRating": "fire rated silicone, 260 C continuous, fuel splash resistant",
+  "closedToFloor": true
+ },
+ "harness": {
+  "points": 6,
+  "specification": "SFI 16.1",
+  "labelled": true,
+  "expiryYear": 2028,
+  "condition": "new",
+  "modified": false,
+  "lapAdjuster": "tiltLock",
+  "shoulderType": "separateStraps",
+  "lapAttachment": "boltToTab",
+  "lapPivotsFreely": true,
+  "shoulderAttachment": "wrapAroundBar",
+  "antiSubmarineAttachment": "wrapAroundTube",
+  "antiSubmarineTube": "ASB_X",
+  "antiSubmarineBeltCanTouchGround": false,
+  "touchesSeatOrStructure": false,
+  "seatOpeningsRolled": true,
+  "webbingWidthMm": 76.0
+ },
+ "headRestraint": {
+  "foam": "CONFOR CF45",
+  "foamThicknessMm": 50.0,
+  "widthMm": 200.0,
+  "heightMm": 300.0,
+  "nearVertical": true,
+  "helmetGapMm": 12.6,
+  "contactToEdgeMm": 90.0,
+  "coverInspectionHoleMm": 20.0,
+  "itemsAttached": false,
+  "clearanceToItemsMm": 30.0,
+  "attachments": [
+   "top",
+   "bottom"
+  ],
+  "lateralLoadEccentricityMm": 90.0,
+  "struts": {
+   "count": 2,
+   "members": [
+    "HRS_L",
+    "HRS_R"
+   ],
+   "odMm": 25.4,
+   "wallMm": 2.413,
+   "spanMm": 524.6,
+   "y": [
+    150.0,
+    -150.0
+   ],
+   "fromZ": 732.7,
+   "toZ": 1257.3,
+   "material": "4130 steel"
+  },
+  "plate": {
+   "material": "6061-T6",
+   "thicknessMm": 3.0,
+   "spanMm": 300.0,
+   "heightMm": 300.0
+  },
+  "designLoadRearwardN": 900.0,
+  "designLoadLateralN": 300.0
+ },
+ "rollBarPadding": {
+  "specification": "SFI 45.1",
+  "thicknessMm": 13.0,
+  "covers": [
+   "MH",
+   "MHB_L",
+   "MHB_R",
+   "head restraint struts"
+  ]
+ },
+ "throttle": {
+  "actuation": "cable",
+  "body": "single butterfly",
+  "returnSpringsAtBody": 2,
+  "tpsUsedAsSpring": false,
+  "failsClosed": true,
+  "kinkProtected": true,
+  "minimumBendRadiusMm": 75.0,
+  "electronic": false
+ },
+ "intake": {
+  "aspiration": "natural",
+  "manifoldAttachment": "boltedBracketToHead",
+  "supportToEngine": "rigid",
+  "supportToChassis": "none",
+  "restrictorDiameterMm": 20.0,
+  "restrictorFixed": true,
+  "restrictorCircular": true,
+  "restrictorInBarrelThrottle": false,
+  "restrictorMeasurable": "throttle body comes off with four bolts",
+  "breatherRoutedToIntake": false
+ },
+ "fuel": {
+  "type": "gasoline",
+  "additives": false,
+  "tank": {
+   "material": "aluminium",
+   "thicknessMm": 2.0,
+   "rigid": true,
+   "variableCapacity": false,
+   "mounting": "rubber isolated straps to two welded brackets",
+   "carriesStructuralLoad": false,
+   "drainProvision": "drain plug at the tank bottom",
+   "fillableWithoutMoving": true,
+   "airPocketsPrevented": "flat top with the filler and vent at its highest edge"
+  },
+  "filler": {
+   "clearTube": true,
+   "tubeMaterial": "fuel rated clear polyurethane, gasoline and ethanol compatible",
+   "beadedEnds": true,
+   "heatSourceDistanceMm": 60.0,
+   "levelLineBelowTopMm": 18.0,
+   "levelLinePermanent": true,
+   "visibleWithoutRemovingParts": true,
+   "directCanAccess": true,
+   "cap": "threaded metal cap with a vented roll-over valve off",
+   "spillTray": "drains outside the side panel, away from the exhaust on the right"
+  },
+  "injection": {
+   "type": "port",
+   "pressureBar": 3.5,
+   "rail": "unmodified OEM",
+   "railAttachment": "boltedBracket"
+  },
+  "linesShielded": "inside the frame and behind the main hoop; clear of the chain and clutch"
+ },
+ "cooling": {
+  "coolant": "plainWater",
+  "additives": false,
+  "sealed": true,
+  "catchCanMaterial": "aluminium",
+  "catchCanRetention": "boltedBracket"
+ },
+ "exhaust": {
+  "wrapped": false,
+  "adjustable": false,
+  "breatherConnected": false,
+  "vacuumDeviceConnected": false,
+  "silencerPacking": "internal",
+  "noiseTargetDbC": {
+   "idle": 100,
+   "other": 107
+  }
+ },
+ "chainGuard": {
+  "material": "steel",
+  "thicknessMm": 2.66,
+  "solid": true,
+  "maxGapMm": 2.0,
+  "fingerGuardMeshOpeningMm": 10.0,
+  "fingerGuardCovers": [
+   "output sprocket",
+   "clutch side cover"
+  ],
+  "bottomClosedOverEngine": true
+ },
+ "electrical": {
+  "systemVoltageV": 12.0,
+  "maximumVoltageV": 14.8,
+  "onboardStarter": true,
+  "battery": {
+   "chemistry": "leadAcid",
+   "type": "sealed AGM",
+   "wetCell": false,
+   "positiveTerminalInsulated": true,
+   "maximumDischargeA": 130.0,
+   "overcurrentTripA": 100.0,
+   "inDriverCompartment": false,
+   "mounting": "bolted steel tray on the lower side impact tube"
+  },
+  "masterSwitch": {
+   "type": "rotary",
+   "rigidlyMounted": true,
+   "axis": "lateral",
+   "onHorizontal": true,
+   "offMarked": true,
+   "onMarked": true,
+   "symbolAdjacent": true
+  },
+  "cockpitSwitch": {
+   "type": "pushPull",
+   "diameterMm": 40.0,
+   "symbolAdjacent": true,
+   "unobstructed": true
+  },
+  "inertiaSwitch": {
+   "resettable": true,
+   "rigidlyAttached": true,
+   "removableForTest": true,
+   "triggerG": [
+    8.0,
+    11.0
+   ],
+   "latches": true
+  }
+ },
+ "frameDetails": {
+  "openTubeEndsCapped": true,
+  "holesAtLeast4mm": [],
+  "bondedPrimaryJoints": false,
+  "boltedPrimaryJoints": 0,
+  "mechanicallyAttachedBraces": false,
+  "weldsGround": false,
+  "weldFillerMatched": true,
+  "externalItemsOnMainHoopBraces": [],
+  "boltHoleEdgeRatioMin": 1.5,
+  "tubesBesideDriverNeck": []
+ },
+ "attenuator": {
+  "type": "standardHoneycomb",
+  "widthMm": 200.0,
+  "heightMm": 100.0,
+  "lengthMm": 200.0,
+  "attachment": "bonded",
+  "bondAreaMm2": 20000.0,
+  "adhesiveReferenceMPa": 20.0,
+  "peakLoadN": 60000.0,
+  "bondRequiredN": 38500.0,
+  "plateMaterial": "steel",
+  "plateThicknessMm": 2.0,
+  "plateAttachment": "welded",
+  "plateWeldLengthMm": 30.0,
+  "plateWeldGapMm": 30.0,
+  "plateWeldCount": 24,
+  "bulkheadDiagonal": "FB_D",
+  "objectsForwardOfPlate": [
+   "nose cone"
+  ]
+ },
+ "identification": {
+  "number": {
+   "places": [
+    "front",
+    "left",
+    "right"
+   ],
+   "heightMm": 155.0,
+   "strokeMm": 20.0,
+   "spacingMm": 20.0,
+   "font": "block sans serif",
+   "numberColour": "white",
+   "backgroundColour": "black",
+   "backgroundShape": "round",
+   "marginMm": 30.0,
+   "extraCharacters": false,
+   "obscured": false
+  },
+  "schoolNameHeightMm": 60.0,
+  "schoolNameSides": [
+   "left",
+   "right"
+  ],
+  "schoolNameHighContrast": true,
+  "saeLogo": [
+   "left",
+   "right"
+  ],
+  "inspectionStickerArea": {
+   "widthMm": 250.0,
+   "heightMm": 200.0,
+   "location": "nose top, on the centreline"
+  },
+  "transponder": "mounted per the event FAQ"
+ },
+ "jackingPoint": {
+  "odMm": 25.4,
+  "colour": "orange",
+  "exposedLengthMm": 510.0,
+  "lowerArcExposedDeg": 180.0,
+  "rearAccessMm": 510.0
+ },
+ "pushBar": {
+  "removable": true,
+  "attachesAt": "REAR_X",
+  "people": 2,
+  "canPull": true,
+  "canStop": true
+ },
+ "extinguishers": {
+  "count": 2,
+  "capacityKg": 1.1,
+  "medium": "dryChemical",
+  "rating": "1A 10BC",
+  "gauge": true,
+  "mountedOnVehicle": false,
+  "withPushBar": 1,
+  "inPaddock": 1
+ },
+ "camera": {
+  "mounts": 0,
+  "helmetMounted": false
+ },
+ "driverEquipment": {
+  "helmet": {
+   "standard": "Snell SA2020",
+   "closedFace": true,
+   "integralVisor": true
+  },
+  "suit": {
+   "standard": "SFI 3.2A/5",
+   "pieces": 1,
+   "layers": 2
+  },
+  "balaclava": "Nomex",
+  "socks": "Nomex",
+  "shoes": "SFI 3.3",
+  "gloves": {
+   "standard": "SFI 3.3",
+   "allLeather": false
+  },
+  "underwear": "Nomex",
+  "armRestraints": "SFI 3.3",
+  "syntheticUndergarments": false
+ }
+}
