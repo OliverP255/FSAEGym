@@ -4,12 +4,14 @@ This page covers a combustion (IC) car with no wings or other Aerodynamic Device
 
 | Label | Rules | Meaning |
 |---|--:|---|
-| Full | 10 | Every part of the rule that is about the design is decided by a Lean check from the design files. It can pass and it can fail. Parts that are not about the design, such as conduct at the event or an official's decision, are exempt: a rule can be Full without a check of them, and a rule that is only about them is Full. |
+| Full | 14 | Every part of the rule that is about the design is decided by a Lean check from the design files. It can pass and it can fail. Parts that are not about the design, such as conduct at the event or an official's decision, are exempt: a rule can be Full without a check of them, and a rule that is only about them is Full. |
 | Partial | 13 | A Lean check decides part of the rule, or only some designs, or can only pass. |
 | Declared only | 9 | The check fails if the design file admits a breach. It never passes. |
-| Not formalised | 4 | Nothing is decided. |
+| Not formalised | 0 | Nothing is decided. |
 
-Two Full rules have exempt parts. V.4.3.3 is only about the tyre sets shown at inspection, so it has no check. In V.1.4.3 the penalties and the officials' opinion of damage are exempt; the check covers contact with the track.
+**What a Full label is worth.** Four of the Full rules here (V.2.1.1, V.2.1.2, V.2.2 and V.3.2.6) are decided by `details-check`. Except for V.2.1.2, which is decided from the frame and layout, it reads most of its facts from a details file: a measured length, or a named choice such as `welded`. Lean decides the rule from those facts, but cannot see whether they are true of the car. The fields are in [car-details.md](../car-details.md).
+
+Three Full rules have exempt parts. V.4.3.3 is only about the tyre sets shown at inspection, so it has no check. In V.1.4.3 the penalties and the officials' opinion of damage are exempt; the check covers contact with the track. In V.2.2, adjusting the mirrors during the events is exempt.
 
 What each partial check leaves out is in [rules-not-formalised.md](../rules-not-formalised.md).
 
@@ -31,9 +33,9 @@ The opening text of V.1 is not a numbered rule of its own. It asks for an open w
 
 | Rule | Requirement | Label |
 |---|---|---|
-| V.2.1.1 | The vehicle must be able to accommodate drivers of sizes ranging from 5th percentile female thru 95th percentile male<br>• Accommodation includes driver position, driver controls, and driver equipment<br>• Anthropometric data may be found on the Event Website | Not formalised |
-| V.2.1.2 | The driver’s head and hands must not contact the ground in any rollover attitude | Not formalised |
-| V.2.2 | Visibility<br>a. The driver must have sufficient visibility to the front and sides of the vehicle<br>b. When seated in driving position, the driver must have a minimum field of vision of 100° to the left and the right sides<br>c. If mirrors are required for this rule, they must remain in position and adjusted to enable the required visibility throughout all Dynamic Events | Not formalised |
+| V.2.1.1 | The vehicle must be able to accommodate drivers of sizes ranging from 5th percentile female thru 95th percentile male<br>• Accommodation includes driver position, driver controls, and driver equipment<br>• Anthropometric data may be found on the Event Website | Full |
+| V.2.1.2 | The driver’s head and hands must not contact the ground in any rollover attitude | Full |
+| V.2.2 | Visibility<br>a. The driver must have sufficient visibility to the front and sides of the vehicle<br>b. When seated in driving position, the driver must have a minimum field of vision of 100° to the left and the right sides<br>c. If mirrors are required for this rule, they must remain in position and adjusted to enable the required visibility throughout all Dynamic Events | Full |
 
 ## V.3 Suspension and steering
 
@@ -48,7 +50,7 @@ The opening text of V.1 is not a numbered rule of its own. It asks for an open w
 | V.3.2.3 | Steering systems must use a rigid mechanical linkage capable of tension and compression loads for operation | Declared only |
 | V.3.2.4 | The steering system must have positive steering stops that prevent the steering linkages from locking up (the inversion of a four bar linkage at one of the pivots). The stops:<br>a. Must prevent the wheels and tires from contacting suspension, bodywork, or Chassis during the track events<br>b. May be put on the uprights or on the rack | Partial |
 | V.3.2.5 | Steering system free play must be less than seven degrees (7°) total measured at the steering wheel | Partial |
-| V.3.2.6 | The steering rack must be mechanically attached to the Chassis F.5.14 | Not formalised |
+| V.3.2.6 | The steering rack must be mechanically attached to the Chassis F.5.14 | Full |
 | V.3.2.7 | Joints between all components attaching the Steering Wheel to the steering rack must be mechanical and be visible at Technical Inspection. Bonded joints without a mechanical backup are not permitted. | Declared only |
 | V.3.2.8 | Fasteners in the steering system are Critical Fasteners, see T.8.2 | Full |
 | V.3.2.9 | Spherical rod ends and spherical bearings in the steering must meet V.3.1.5 above | Partial |

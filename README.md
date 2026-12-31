@@ -22,8 +22,8 @@ FSAE-Gym is narrowed to an **internal-combustion (IC) car with no wings** or oth
 Aerodynamic Devices. Rules that apply only to electric cars or only to Aerodynamic Devices
 are out of scope. Some checks for Aerodynamic Devices are still in the checker and still run.
 [docs/rules-not-formalised.md](docs/rules-not-formalised.md) lists the rules in scope that are
-not fully formalised, and [docs/rule-status/](docs/rule-status/) goes section by section
-(Vehicle Requirements so far).
+not fully formalised, and [docs/rule-status/](docs/rule-status/) goes through the car's
+five sections (V, F, T, VE and IC) rule by rule.
 
 ## What a verdict means
 
@@ -43,12 +43,13 @@ exactly what is proved, what is assumed and what is out of scope.
 
 | | |
 |---|---|
-| rule ids with a proved check | **357**: F 83, T 137, IC 61, IN 1, V 32, VE 43 |
-| rule ids that only ask for evidence | **68**: reported in every run, never passed by the checker |
-| proved checks | **380** (one rule id can have several readings) |
+| rule ids with a proved check | **556**: F 182, T 188, IC 104, IN 1, V 36, VE 45 |
+| rule ids that only ask for evidence | **36**: reported in every run, never passed by any checker |
+| proved checks | **579** (one rule id can have several readings) |
 | `fsae-check`, the tube frame | 198 rule entries from F.3, F.5, F.6 and V.1 |
 | `layout-check`, the whole car | 152 rule entries: layout, cockpit, floor, firewall, aero, bodywork, brakes, steering, fuel, cooling, exhaust, intake, shutdown circuit |
 | `systems-check`, lines, fasteners and brackets; brakes; harness, steering, wheels; intake, fuel, exhaust, electrical; attenuator bond, identification, equipment; lines of sight; tilt test; contact with the track | 253 rule entries |
+| `details-check`, what the other files do not hold: joints and plates, composites and monocoques, the attenuator and its tests, electronic throttle, pressurised systems, shields, and the driver's fit | 199 rule entries |
 | escape hatches | none: no `sorry`, no custom axioms, no `native_decide` (`tools/check_proofs.sh`) |
 
 Every rule in scope appears in every report with a status, so nothing is silently skipped. [docs/rules-covered.md](docs/rules-covered.md) lists each covered rule with its reading.
@@ -87,7 +88,9 @@ lake exe layout-check reference_car/car-layout/layout.json \
 
 `systems-check` checks lines, wiring, fasteners, brackets, joints, brakes, harness, steering, wheels, powertrain, electrical system, identification and equipment from a `systems.json`: [docs/car-systems.md](docs/car-systems.md).
 
-Both take `--parts parts.json`, which describes the CAD of each part, so that the rules are decided on the parts themselves: [docs/real-parts.md](docs/real-parts.md).
+`details-check` checks how parts are joined, what was tested, the electronics and measured sizes from a details file: [docs/car-details.md](docs/car-details.md). Most of its rules take the file's values as true. The reference car has no details file yet, so these rules are not decided for it.
+
+`layout-check` and `systems-check` take `--parts parts.json`, which describes the CAD of each part, so that the rules are decided on the parts themselves: [docs/real-parts.md](docs/real-parts.md).
 
 ## Repository layout
 
@@ -98,8 +101,8 @@ Both take `--parts parts.json`, which describes the CAD of each part, so that th
 | `Fsae/Catalogue.lean` | every rule entry in scope, with its status and the checks that decide it |
 | `Fsae/RuleText.lean` | the rule text, generated from `rules/` |
 | `FsaeProofs/` | the proofs (with Mathlib): the real-number model (`Real/`), interval bridges (`Bridge/`), each reading's statement and proof (`Rules/`), and `Verified.lean`, which ties the checks that run to the proved ones |
-| `FsaeProofs/manifest.json` | generated: every check's statement, theorem, source location and axioms |
-| `MainCheck.lean`, `MainLayout.lean`, `MainSystems.lean`, `Main.lean` | the `fsae-check`, `layout-check`, `systems-check` and `fsae-parse` executables |
+| `FsaeProofs/manifest.json` | generated: the statement, theorem, source location and axioms of every check. The rules of `details-check` are not listed one by one: `Cond.decides` proves all but two of them |
+| `MainCheck.lean`, `MainLayout.lean`, `MainSystems.lean`, `MainDetails.lean`, `Main.lean` | the `fsae-check`, `layout-check`, `systems-check`, `details-check` and `fsae-parse` executables |
 | `FsaeTest/` | `#guard` tests run by `lake build` |
 | `fusion/` | Autodesk Fusion integration: the exporter (`FSAEExport/fsae_export`, Python, Fusion-free core), and scripts to check rules and self-test inside Fusion |
 | `reference_car/` | the reference car, and a small sample frame |
@@ -118,8 +121,8 @@ lake build                            # checkers, parser, #guard tests
 lake build FsaeProofs                 # every proof (downloads Mathlib; slow the first time)
 bash tools/check_proofs.sh            # no sorry or custom axioms; manifest up to date
 python3 tools/gen_proof_manifest.py   # regenerate the manifest after changing any Lean source
-python3 tools/gen_rule_index.py       # regenerate docs/rules-covered.md
-python3 -m pytest                     # 901 tests; needs pytest and jsonschema
+python3 tools/gen_rule_index.py       # regenerate docs/rules-covered.md and docs/car-details.md
+python3 -m pytest                     # 1675 tests; needs pytest and jsonschema
 ```
 
 ## What is proved, tested and trusted
@@ -134,7 +137,7 @@ python3 -m pytest                     # 901 tests; needs pytest and jsonschema
 - **Input assumptions are bounded.** Each moves points by at most 10⁻⁹ mm (`idealise_close`).
   A result that depends on one is marked as such.
 
-**Tested** (`python3 -m pytest`, 901 tests):
+**Tested** (`python3 -m pytest`, 1675 tests):
 
 - rule checks: mutants of a reference frame, each breaking exactly the rules it names, and
   both sides of every limit;

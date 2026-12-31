@@ -44,6 +44,8 @@ import FsaeProofs.Rules.PowertrainSystems
 import FsaeProofs.Rules.IdentificationSystems
 import FsaeProofs.Rules.SightLines
 import FsaeProofs.Rules.Stability
+import FsaeProofs.Details
+import FsaeProofs.Rules.Enclosed
 import FsaeProofs.Idealise
 import FsaeProofs.Verified
 import FsaeProofs.RealParts

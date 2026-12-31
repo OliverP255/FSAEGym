@@ -158,11 +158,11 @@ F.5.6.4 to F.5.6.6 refer to the 95th percentile male template. The design may in
   - side-view angles of bends not in a plane containing y.
 - **Certificates** are parsed and validated, but no rule reads them yet.
 - **Car layout**: section 11. It covers only the rules listed there.
-- **Rule scope**: `fsae-check` covers F.3, F.5, F.6 and V.1 of the Formula SAE Rules 2027 (v1.0), 198 entries; `layout-check` covers 152 more entries across the car. `systems-check` covers lines, fasteners, brackets, joints, brakes, harness, steering, suspension travel, wheels, powertrain, electrical system, identification and equipment, lines of sight from the driver, the tilt test and contact with the track, 253 entries ([car-systems.md](car-systems.md)). All take their rule text from `rules/fsae-2027-design-rules.md`. Every entry appears in every report, with a status.
+- **Rule scope**: `fsae-check` covers F.3, F.5, F.6 and V.1 of the Formula SAE Rules 2027 (v1.0), 198 entries; `layout-check` covers 152 more entries across the car. `systems-check` covers lines, fasteners, brackets, joints, brakes, harness, steering, suspension travel, wheels, powertrain, electrical system, identification and equipment, lines of sight from the driver, the tilt test and contact with the track, 253 entries ([car-systems.md](car-systems.md)). `details-check` covers 199 more from a details file ([car-details.md](car-details.md), section 13). All take their rule text from `rules/fsae-2027-design-rules.md`. Every entry appears in every report, with a status.
 
 ## 11. The car layout, before the frame exists
 
-This section describes the layout model and the first layout rules in detail. [rules-covered.md](rules-covered.md) lists every rule the two checkers decide, with its reading, generated from the reports.
+This section describes the layout model and the first layout rules in detail. [rules-covered.md](rules-covered.md) lists every rule the checkers decide, with its reading, generated from the reports.
 
 `layout-check` (`MainLayout.lean`, `Fsae/Layout.lean`) reads a car layout such as `reference_car/car-layout/layout.json`: wheels, the 95th percentile template's side-view centres, components as axis-aligned boxes, and points. It becomes a `Design` with no nodes or members. Only `layoutChecks` run, and each has a proof. `layout_checks_verified` (by `rfl`) ties them to `layoutVerified`, and V.1.2 and V.1.3.2 are the frame checker's own checks. Rules read a box or point only through its `role` and typed fields (`material`, `construction`, `kind`, `covers`), never its name. Rules that need the frame are listed as waiting for it, with what they need.
 
@@ -212,3 +212,17 @@ The layout's gate (min ≤ max, ±10 m bounds, at most one box or point per role
 3. Append it to `verified` in `FsaeProofs/Verified.lean`. `all_checks_verified` fails to compile until the two lists match.
 4. Add mutants and boundary tests in `tests/python/test_rules.py`. Each mutant names exactly the rules whose verdict must change.
 5. Run `lake build FsaeProofs`, `python3 tools/gen_proof_manifest.py`, `bash tools/check_proofs.sh` and `python3 -m pytest`.
+
+## 13. Car details
+
+`details-check` (`MainDetails.lean`, `Fsae/Details.lean`, `Fsae/DetailChecks.lean`) reads a details file ([car-details.md](car-details.md)) with the layout and the frame. The file is a list of named sections, each a list of items with number, word and yes or no fields.
+
+**One proof for 197 rules.** Each rule is written as a formula (`Cond`): comparisons of fields, "every item of this section", "some item", and, or, not. `Cond.Holds` gives the formula its meaning, in exact rational numbers, and `Cond.eval` computes it. `Cond.decides` proves, by induction on the formula, that an answer of yes means the formula holds and an answer of no means it does not. A new rule needs no new proof. A missing section or field, or the word `other`, makes the parts that read it undetermined.
+
+**Two rules on geometry.** V.2.1.2 (head and hands in a rollover) and T.1.3.1 (hips inside the Major Structure) ask whether a ball lies in the convex hull of the frame's tube ends. Yes is proved by points round the ball whose own hull contains it, each shown to be in a tetrahedron of tube ends by exact weights. No is proved by a direction in which the ball reaches past everything drawn. The search uses floating point; what it finds is checked in exact arithmetic, so a wrong guess can only give undetermined.
+
+**The file's format comes from the rules.** `Cond.uses` collects every field the rules read. The reader accepts those and no others, so a misspelt field is refused and a field that no rule reads cannot exist.
+
+**What a pass means.** The formula holds for the values in the file. Lean cannot see whether a value is true of the car. Where the rulebook gives no number or says "approximately", the reading names the number used.
+
+**Exempt parts.** `exempt` in a rule names the part that is not about the design, such as a document or an official's approval. `details-check --rules` prints it.

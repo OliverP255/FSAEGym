@@ -1,3 +1,6 @@
+import Fsae.DetailChecks
+import FsaeProofs.Details
+import FsaeProofs.Rules.Enclosed
 import FsaeProofs.Rules.Sizes
 import FsaeProofs.Rules.Geometry
 import FsaeProofs.Rules.Structure
@@ -570,6 +573,20 @@ def systemsVerified : List VerifiedRule := [
 set_option maxRecDepth 4000 in
 /-- The checks `systems-check` runs are exactly these proved ones, in order. -/
 theorem systems_checks_verified : systemsVerified.map (·.entry) = systemsChecks := rfl
+
+/-! ## Design details: one proof (`Cond.decides`) for every rule written as a condition -/
+
+def DetailRule.verified (r : DetailRule) : VerifiedRule :=
+  ⟨r.entry, fun d => r.cond.Holds ⟨d, []⟩, fun d => r.cond.decides ⟨d, []⟩⟩
+
+def detailVerified : List VerifiedRule := detailRules.map (·.verified) ++ [
+  ⟨Detail.V_2_1_2, Detail.V_2_1_2.Spec, Detail.V_2_1_2.decides⟩,
+  ⟨Detail.T_1_3_1, Detail.T_1_3_1.Spec, Detail.T_1_3_1.decides⟩
+]
+
+/-- The checks `details-check` runs are exactly these proved ones, in order. -/
+theorem detail_checks_verified : detailVerified.map (·.entry) = detailChecks := by
+  simp [detailVerified, detailChecks, geometryDetailChecks, DetailRule.verified, Function.comp_def]
 
 /-! ## Results under the input assumptions
 

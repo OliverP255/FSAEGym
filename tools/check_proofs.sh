@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.."
 lake build FsaeProofs >/dev/null
 
 bad=$(grep -rnE '\bsorry\b|\badmit\b|native_decide|^\s*axiom\b|implemented_by|@\[extern' \
-        Fsae FsaeProofs FsaeTest Main.lean MainCheck.lean MainLayout.lean MainSystems.lean || true)
+        Fsae FsaeProofs FsaeTest Main.lean MainCheck.lean MainLayout.lean MainSystems.lean MainDetails.lean || true)
 if [ -n "$bad" ]; then
   echo "forbidden construct found:"; echo "$bad"; exit 1
 fi
@@ -23,6 +23,8 @@ import FsaeProofs
 #print axioms Fsae.layoutFrameVerified
 #print axioms Fsae.systems_checks_verified
 #print axioms Fsae.systemsVerified
+#print axioms Fsae.detail_checks_verified
+#print axioms Fsae.detailVerified
 #print axioms Fsae.diagnose_eq_nil_iff
 #print axioms Fsae.idealise_close
 #print axioms Fsae.frontSnap_close

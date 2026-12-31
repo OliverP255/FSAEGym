@@ -1,0 +1,183 @@
+# Internal Combustion Engine Vehicles (IC): how far each rule is formalised in Lean
+
+This page covers a combustion (IC) car with no wings or other Aerodynamic Devices. It leaves out 15 rules that set no requirement. No rule in section IC applies only to electric cars or only to Aerodynamic Devices. That leaves 107. Requirements are quoted word for word from the Formula SAE Rules 2027 (V1.0), © SAE International. A rule that has a title starts with it.
+
+| Label | Rules | Meaning |
+|---|--:|---|
+| Full | 76 | Every part of the rule that is about the design is decided by a Lean check from the design files. It can pass and it can fail. Parts that are not about the design, such as conduct at the event or an official's decision, are exempt: a rule can be Full without a check of them, and a rule that is only about them is Full. |
+| Partial | 18 | A Lean check decides part of the rule, or only some designs, or can only pass. |
+| Declared only | 13 | The check fails if the design file admits a breach. It never passes. |
+| Not formalised | 0 | Nothing is decided. |
+
+**What a Full label is worth.** 43 of the Full rules here are decided by `details-check`. It reads most of its facts from a details file: a measured length, a load, a material, or a named choice such as `welded`. Lean decides the rule from those facts, but cannot see whether they are true of the car. 16 of the 43 also take a plain yes or no at its word; `details-check --rules` lists them under `declared`. The fields are in [car-details.md](../car-details.md).
+
+**Exempt rules.** 8 Full rules have no check, because nothing in them is about the design: IC.4.2.1, IC.4.2.2, IC.4.2.3, IC.4.2.4, IC.4.3.1, IC.4.3.2, IC.5.1.1 and IC.9.1.2. They are about approval, forms, demonstrations at inspection, and running on the fuel provided.
+
+**Exempt parts.** These Full rules are checked except for the part named:
+
+- IC.4.1.3: the analysis in the ETC Systems Form
+- IC.4.4.3: the approval of a larger value
+- IC.4.4.6: the check at inspection
+- IC.4.4.9: part a, the description in the ETC Systems Form
+- IC.4.7.1: the demonstration at inspection
+- IC.4.7.2: part c, the demonstration at inspection
+- IC.4.8.9: the check at inspection
+- IC.6.2.2: part a, the approval of an equivalent product
+
+**Numbers the rulebook does not give.** The check needed a number in IC.4.1.3 (a downshift blip of at most 1000 ms), IC.5.3.5 (no more than 0.2 litres left after emptying), IC.5.4.8 (a cap that holds ten times the pressure of a full tank upside down) and IC.5.7.1 (no free length of fuel line over 300 mm).
+
+What each partial check leaves out is in [rules-not-formalised.md](../rules-not-formalised.md).
+
+## IC.1 General requirements
+
+| Rule | Requirement | Label |
+|---|---|---|
+| IC.1.1.1 | The engine(s) used to power the vehicle must:<br>a. Be a piston engine(s) using a four stroke primary heat cycle<br>b. Have a total combined displacement less than or equal to 710 cc per cycle. | Full |
+| IC.1.1.2 | Hybrid powertrains, such as those using electric motors running off stored energy, are prohibited. | Full |
+| IC.1.2 | Air Intake and Fuel System Location<br>All parts of the engine air system and fuel control, delivery and storage systems (including the throttle or carburetor, and the complete air intake system, including the air cleaner and any air boxes) must lie in the Tire Surface Envelope F.1.14 | Full |
+
+## IC.2 Air intake system
+
+| Rule | Requirement | Label |
+|---|---|---|
+| IC.2.2.1 | The Intake System must meet IC.1.2 | Full |
+| IC.2.2.2 | Any portion of the air intake system that is less than 350 mm above the ground must be shielded from side or rear impacts by structure built per F.6.4 / F.7.5 as applicable. | Partial |
+| IC.2.3.1 | The intake manifold must be securely attached to the engine block or cylinder head with brackets and mechanical fasteners.<br>• Hose clamps, plastic ties, or safety wires do not meet this requirement.<br>• The use of rubber bushings or hose is acceptable for creating and sealing air passages, but is not a structural attachment. | Full |
+| IC.2.3.2 | Threaded fasteners used to secure and/or seal the intake manifold must have a Positive Locking Mechanism, see T.8.3. | Full |
+| IC.2.3.3 | Intake systems with significant mass or cantilever from the cylinder head must be supported to prevent stress to the intake system.<br>a. Supports to the engine must be rigid<br>b. Supports to the Chassis must incorporate some isolation for engine movement and chassis flex | Full |
+| IC.2.4.1 | All airflow to the engine(s) must pass through a single circular restrictor in the intake system. | Partial |
+| IC.2.4.2 | The only permitted sequence of components is:<br>a. For naturally aspirated engines, the sequence must be: throttle body, restrictor, and engine.<br>b. For turbocharged or supercharged engines, the sequence must be: restrictor, compressor, throttle body, engine. | Full |
+| IC.2.4.3 | The maximum restrictor diameters at any time during the competition are:<br>a. Gasoline fueled vehicles 20.0 mm<br>b. E85 fueled vehicles 19.0 mm | Full |
+| IC.2.4.4 | The restrictor must be located to facilitate measurement during Technical Inspection | Full |
+| IC.2.4.5 | The circular restricting cross section must NOT be movable or flexible in any way | Declared only |
+| IC.2.4.6 | The restrictor must not be part of the movable portion of a barrel throttle body. | Full |
+| IC.2.5.1 | The intake air may be cooled with an intercooler (a charge air cooler).<br>a. It must be located downstream of the throttle body<br>b. Only ambient air may be used to remove heat from the intercooler system<br>c. Air to air and water to air intercoolers are permitted<br>d. The coolant of a water to air intercooler system must meet T.5.4.1 | Partial |
+| IC.2.5.2 | If pop-off valves, recirculation valves, or heat exchangers (intercoolers) are used, they must be positioned in the intake system as shown in IC.2.4.2.b | Partial |
+| IC.2.5.3 | Plenums must not be located anywhere upstream of the throttle body<br>For the purpose of definition, a plenum is any tank or volume that is a significant enlargement of the intake runner system | Full |
+| IC.2.5.4 | The maximum permitted area of the inner diameter of the intake runner system between the restrictor and throttle body is 2825 mm2 | Partial |
+| IC.2.6 | Connections to Intake<br>Any crankcase or engine lubrication vent lines routed to the intake system must be connected upstream of the intake system restrictor. | Partial |
+
+## IC.3 Throttle
+
+| Rule | Requirement | Label |
+|---|---|---|
+| IC.3.1.1 | The vehicle must have a carburetor or throttle body.<br>a. The carburetor or throttle body may be of any size or design.<br>b. Boosted applications must not use carburetors. | Full |
+| IC.3.3.1 | The throttle cable or rod must:<br>a. Have smooth operation<br>b. Have no possibility of binding or sticking<br>c. Be minimum 50 mm from any exhaust system component and out of the exhaust stream<br>d. Be protected from being bent or kinked by the driver’s foot when it is operated by the driver or when the driver enters or exits the vehicle | Partial |
+| IC.3.3.2 | The throttle actuation system must use two or more return springs located at the throttle body.<br>Throttle Position Sensors (TPS) are NOT acceptable as return springs | Full |
+| IC.3.3.3 | Failure of any component of the throttle system must not prevent the throttle returning to the closed position. | Declared only |
+
+## IC.4 Electronic throttle control
+
+| Rule | Requirement | Label |
+|---|---|---|
+| IC.4.1.1 | The electronic throttle must automatically close (go back to idle) when power is removed | Full |
+| IC.4.1.2 | The electronic throttle must use minimum two sources of energy capable of returning the throttle to the idle position<br>a. One of the sources may be the device (such as a DC motor) that usually operates the throttle<br>b. The other device(s) must be a throttle return spring that can return the throttle to the idle position if loss of actuator power occurs<br>c. Springs in the TPS are not acceptable throttle return springs | Full |
+| IC.4.1.3 | The ETC system may blip the throttle during downshifts when proven that unintended acceleration can be prevented. Document the functional analysis in the ETC Systems Form | Full |
+| IC.4.2.1 | The ETC Notice of Intent:<br>• Must be submitted to give the intent to run ETC<br>• May be used to screen which teams are permitted to use ETC | Full |
+| IC.4.2.2 | The ETC Systems Form must be submitted to use ETC | Full |
+| IC.4.2.3 | Submit the ETC Notice of Intent and ETC Systems Form as given in section PS - Pre- Competition Submissions | Full |
+| IC.4.2.4 | Late or non submission will prevent use of ETC, see PS.3.4.1 | Full |
+| IC.4.3.1 | An ETC system that is commercially available, but does not comply with the regulations, may be used, if approved prior to the event. | Full |
+| IC.4.3.2 | To obtain approval, include on the ETC Systems Form:<br>• Which ETC system the team is seeking approval to use<br>• The specific ETC rule(s) that the commercial system deviates from<br>• Sufficient technical details of these deviations including how the system meets the intent of the FSAE rules to determine the acceptability of the commercial system | Full |
+| IC.4.4.1 | The TPS must measure the position of the throttle or the throttle actuator. Throttle position is defined as percent of travel from fully closed to wide open where 0% is fully closed and 100% is fully open. | Full |
+| IC.4.4.2 | Two or more separate sensors must be used as TPSs. The TPSs may share the same supply and reference lines only if effects of supply and/or reference line voltage offsets can be detected. | Full |
+| IC.4.4.3 | Implausibility is defined as a deviation of more than 10% throttle position between the sensors or other failure as defined in Section IC.4. Use of values larger than 10% may be considered on a case by case basis and require justification in the ETC Systems Form | Full |
+| IC.4.4.4 | If an Implausibility occurs between the values of the two TPSs and persists for more than 100 msec, the power to the electronic throttle must be immediately shut down. | Full |
+| IC.4.4.5 | If three sensors are used, then if one TPS failure, any two TPSs that agree within 10% throttle position may be used to define the throttle position target and the 3rd TPS may be ignored | Full |
+| IC.4.4.6 | Each TPS must be able to be checked during Technical Inspection by having one of:<br>a. A separate detachable connector(s) for any TPS signal(s) to the main ECU without affecting any other connections<br>b. An inline switchable breakout box available that may disconnect each TPS signal(s) to the main ECU without affecting any other connections | Full |
+| IC.4.4.7 | The TPS signals must be sent directly to the throttle controller using an analogue signal or via a digital data transmission bus such as CAN or FlexRay. Any failure of the TPSs or TPS wiring must be detectable by the controller and must be treated like Implausibility. | Full |
+| IC.4.4.8 | When an analogue signal is used, the TPSs will be considered to have failed when they achieve an open circuit or short circuit condition which generates a signal outside of the operating range, for example <0.5 V or >4.5 V.<br>The circuitry used to evaluate the sensor must use pull down or pull up resistors to make sure that open circuit signals result in a failure being detected. | Full |
+| IC.4.4.9 | When any kind of digital data transmission is used to transmit the TPS signal,<br>a. The ETC Systems Form must contain a detailed description of all the potential failure modes that can occur, the strategy that is used to detect these failures and the tests that have been conducted to prove that the detection strategy works.<br>b. The failures to be considered must include but are not limited to the failure of the TPS, TPS signals being out of range, corruption of the message and loss of messages and the associated time outs. | Full |
+| IC.4.5 | Accelerator Pedal Position Sensor - APPS<br>Refer to T.4.2 for specific requirements of the APPS | Full |
+| IC.4.6 | Brake System Encoder - BSE<br>Refer to T.4.3 for specific requirements of the BSE | Full |
+| IC.4.7.1 | Brakes and Throttle Position<br>a. The power to the electronic throttle must be shut down if the mechanical brakes are operated and the TPS signals that the throttle is open by more than a permitted amount for more than one second.<br>b. An interval of one second is permitted for the throttle to close (go back to idle). Failure to achieve this in the required interval must result in immediate shut down of fuel flow and the ignition system.<br>c. The permitted relationship between BSE and TPS may be defined by the team using a table. This functionality must be demonstrated at Technical Inspection. | Full |
+| IC.4.7.2 | Throttle Position vs Target<br>a. The power to the electronic throttle must be immediately shut down, if throttle position differs by more than 10% from the expected target TPS position for more than one second.<br>b. An interval of one second is permitted for the difference to reduce to less than 10%, failure to achieve this in the required interval must result in immediate shut down of fuel flow and the ignition system.<br>c. An error in TPS position and the resultant system shutdown must be demonstrated at Technical Inspection. Teams must have a method to demonstrate that the actions in IC.4.7.2.b above are met. System states displayed using calibration software must be accompanied by a detailed explanation of the control system. | Full |
+| IC.4.7.3 | The electronic throttle and fuel injector/ignition system shutdown must stay active until the TPS signals indicate the throttle is at or below the unpowered default position for one second or longer. | Full |
+| IC.4.8.1 | A standalone circuit (the “BSPD Circuit”) must monitor the electronic throttle control The BSPD must be provided in addition to the Throttle Plausibility Checks IC.4.7 | Full |
+| IC.4.8.2 | The BSPD Circuit must not contain programmable elements or programmable components | Full |
+| IC.4.8.3 | Signals from any sensors must be sent directly to the BSPD. Outputs from other modules may not be used in place of the raw sensor signals. | Full |
+| IC.4.8.4 | The BSPD must monitor for these conditions:<br>a. The two of these for more than one second:<br>• Demand for Hard Braking from BSE IC.4.6<br>• Throttle more than 10% open from TPS IC.4.4<br>b. Loss of signal from a braking sensor for more than 100 msec<br>c. Loss of signal from a throttle sensor for more than 100 msec | Full |
+| IC.4.8.5 | When any of the above conditions exist, the BSPD must Open the Shutdown Circuit IC.9.2.2 | Full |
+| IC.4.8.6 | The BSPD must only be reset by cycling the Primary Master Switch IC.9.3 OFF and ON | Full |
+| IC.4.8.7 | The BSPD must not reset when the Cockpit Main Switch IC.9.4 is turned OFF | Full |
+| IC.4.8.8 | Removal of power from the BSPD Circuit must open the Shutdown Circuit IC.9.2.2. The Shutdown Circuit may close when power to the BSPD circuit returns (IC.4.8.6 does not apply) | Full |
+| IC.4.8.9 | The BSPD signals and function must be able to be checked during Technical Inspection by having one of:<br>a. A separate set of detachable connectors for any signals from the braking sensor(s), throttle sensor(s) and removal of power to only the BSPD device<br>b. An inline switchable breakout box available that may disconnect the brake sensor(s), throttle sensor(s) individually and power to only the BSPD device | Full |
+
+The opening text of IC.4 applies the section only to a car with Electronic Throttle Control. On any other car these checks pass because there is nothing to check.
+
+## IC.5 Fuel and fuel system
+
+| Rule | Requirement | Label |
+|---|---|---|
+| IC.5.1.1 | Vehicles must be operated with the fuels provided at the competition | Full |
+| IC.5.1.3 | No agents other than the provided fuel and air may go into the combustion chamber. | Full |
+| IC.5.2.1 | The Fuel System must meet these design criteria:<br>a. The Fuel Tank is capable of being filled to capacity without manipulating the tank or the vehicle in any manner.<br>b. During refueling on a level surface, the formation of air cavities or other effects that cause the fuel level observed at the sight tube to drop after movement or operation of the vehicle (other than due to consumption) are prevented.<br>c. Spillage during refueling cannot contact the driver position, exhaust system, hot engine parts, or the ignition system. | Declared only |
+| IC.5.2.2 | The Fuel System location must meet IC.1.2 and F.9 | Partial |
+| IC.5.2.3 | A Firewall must separate the Fuel Tank from the driver, per T.1.8 | Partial |
+| IC.5.3.1 | Fuel Tanks made of a rigid material must:<br>a. Be securely attached to the vehicle structure. The mounting method must not let chassis flex to load the Fuel Tank.<br>b. Not carry any structural loads; from Roll Hoops, suspension, engine or gearbox mounts | Declared only |
+| IC.5.3.2 | Any Fuel Tank that is made from a flexible material, for example a bladder fuel cell or a bag tank:<br>a. Must be enclosed in a rigid fuel tank container which is securely attached to the vehicle structure<br>b. The Fuel Tank container may be load carrying | Partial |
+| IC.5.3.4 | The Fuel Tank, by design, must not have a variable capacity. | Declared only |
+| IC.5.3.5 | The Fuel System must have a provision for emptying the Fuel Tank if required. | Full |
+| IC.5.4.1 | All Fuel Tanks must have a Fuel Filler Neck which must be:<br>a. Minimum 35 mm inner diameter at any point between the Fuel Tank and the Fuel Filler cap | Full |
+| IC.5.4.2 | The portion of the Fuel Filler Neck nearest to the Fuel Filler cap must be:<br>a. Minimum 125 mm vertical height above the top level of the Fuel Tank<br>b. Angled no more than 30° from the vertical | Full |
+| IC.5.4.3 | The Fuel Filler Neck must be accompanied by a clear fuel resistant sight tube for reading the fuel level which must be:<br>a. Visible vertical height: 125 mm minimum<br>b. Inside diameter: 6 mm minimum<br>c. Above the top surface of the Fuel Tank | Partial |
+| IC.5.4.4 | A clear Fuel Filler Neck tube may be used as a sight tube. The clear tube must:<br>a. Be compatible for long term contact with gasoline and ethanol<br>b. Be protected from heat sources >60 deg C<br>c. Have connections with beads or ridges for retention | Declared only |
+| IC.5.4.5 | Fuel Level Line - A permanent, non movable fuel level line must be located between 12 mm and 25 mm below the top of the visible portion of the sight tube.<br>This line will be used as the fill line for the Tilt Test, and before and after Endurance to measure the amount of fuel used during the Endurance Event. | Partial |
+| IC.5.4.6 | The sight tube and fuel level line must be clearly visible to two individuals (one to fill the tank, the other to visually verify fill) without the need of assistance (artificial lighting, magnifiers, etc) or the need to remove any parts (body panels, etc). | Declared only |
+| IC.5.4.7 | The individual filling the tank must have complete direct access to the filler neck opening with a standard two gallon gas can assembly.<br>The gas can is minimum 25 cm wide x 25 cm deep x 35 cm high, with a 25 cm spout at the top | Declared only |
+| IC.5.4.8 | The filler neck must have a fuel cap that can withstand severe vibrations or high pressures such as could occur during a vehicle rollover event | Full |
+| IC.5.6.1 | Venting systems for the fuel tank and fuel delivery system must not let fuel spill during hard cornering or acceleration | Full |
+| IC.5.6.2 | All fuel vent lines must have a check valve to prevent fuel leakage when the tank is inverted | Partial |
+| IC.5.6.3 | All fuel vent lines must exit outside the bodywork | Partial |
+| IC.5.7.1 | Fuel lines must be securely attached to the vehicle and/or engine. | Full |
+| IC.5.7.2 | All fuel lines must be shielded from possible rotating equipment failure or collision damage. | Full |
+| IC.5.7.3 | Plastic fuel lines between the fuel tank and the engine (supply and return) are prohibited. | Full |
+| IC.5.7.4 | Any rubber fuel line or hose used must meet the two:<br>a. The components over which the hose is clamped must have annular bulb or barbed fittings to retain the hose<br>b. Clamps specifically designed for fuel lines must be used.<br>These clamps have three features: a full 360° wrap, a nut and bolt system for tightening, and rolled edges to prevent the clamp cutting into the hose | Full |
+| IC.5.7.5 | Worm gear type hose clamps must not be used on any fuel line. | Full |
+
+## IC.6 Fuel injection
+
+| Rule | Requirement | Label |
+|---|---|---|
+| IC.6.1.1 | Any Low Pressure flexible fuel lines must be one of:<br>• Metal braided hose with threaded fittings (crimped on or reusable)<br>• Reinforced rubber hose with some form of abrasion resistant protection | Full |
+| IC.6.1.2 | Fuel rail and mounting requirements:<br>a. Unmodified OEM Fuel Rails are acceptable, regardless of material.<br>b. Non OEM fuel rails made from plastic, carbon fiber or rapid prototyping flammable materials are prohibited.<br>c. The fuel rail must be securely attached to the manifold, engine block or cylinder head with brackets and mechanical fasteners. Hose clamps, plastic ties, or safety wires do not meet this requirement.<br>d. Threaded fasteners used to secure the fuel rail are Critical Fasteners, see T.8.2 | Full |
+| IC.6.2.1 | Definitions<br>a. High Pressure fuel systems - those functioning at 10 Bar pressure or above<br>b. Direct Injection fuel systems - where the injection occurs directly into the combustion system<br>Direct Injection systems often utilize a low pressure electric fuel pump and high pressure mechanical “boost” pump driven off the engine.<br>c. High Pressure Fuel Lines - those between the boost pump and injectors<br>d. Low Pressure Fuel Lines - from the electric supply pump to the boost pump | Full |
+| IC.6.2.2 | All High Pressure Fuel Lines must:<br>a. Be stainless steel rigid line or Aeroquip FC807 smooth bore PTFE hose with stainless steel reinforcement and visible Nomex tracer yarn. Equivalent products may be used with prior approval.<br>b. Not incorporate elastomeric seals<br>c. Be rigidly connected every 100 mm by mechanical fasteners to structural engine components such as cylinder heads or block | Full |
+| IC.6.2.3 | Any Low Pressure flexible Fuel Lines must be one of:<br>• Metal braided hose with threaded fittings (crimped on or reusable)<br>• Reinforced rubber hose with some form of abrasion resistant protection | Full |
+| IC.6.2.4 | Fuel rail mounting requirements:<br>a. The fuel rail must be securely attached to the engine block or cylinder head with brackets and mechanical fasteners. Hose clamps, plastic ties, or safety wires do not meet this requirement.<br>b. The fastening method must be sufficient to hold the fuel rail in place with the maximum regulated pressure acting on the injector internals and neglecting any assistance from cylinder pressure acting on the injector tip.<br>c. Threaded fasteners used to secure the fuel rail are Critical Fasteners, see T.8.2 | Full |
+| IC.6.2.5 | High Pressure Fuel Pump – must be rigidly mounted to structural engine components such as the cylinder head or engine block. | Full |
+| IC.6.2.6 | Pressure Regulator – must be fitted between the High Pressure and Low Pressure sides of the fuel system in parallel with the DI boost pump. The external regulator must be used even if the DI boost pump comes equipped with an internal regulator. | Full |
+
+## IC.7 Exhaust and noise control
+
+| Rule | Requirement | Label |
+|---|---|---|
+| IC.7.1.1 | The exhaust system must be separated from any of these components by means given in T.1.6.3:<br>a. Flammable materials, including the fuel and fuel system, the oil and oil system<br>b. Thermally sensitive components, including brake lines, composite materials, and batteries | Partial |
+| IC.7.2.1 | The exhaust must be routed to prevent the driver from fumes at any speed considering the draft of the vehicle | Full |
+| IC.7.2.2 | The Exhaust Outlet(s) must be:<br>a. No more than 45 cm aft of the centerline of the rear axle<br>b. No more than 60 cm above the ground. | Full |
+| IC.7.2.3 | Any exhaust components (headers, mufflers, etc.) that protrude from the side of the body in front of the Main Hoop must be shielded to prevent contact by persons approaching the vehicle or a driver exiting the vehicle | Partial |
+| IC.7.2.4 | Fibrous/absorbent material, (such as header wrap), must not be used on the outside of an exhaust manifold or exhaust system. | Declared only |
+| IC.7.3.2 | Manually adjustable tuning devices must require tools to change | Partial |
+| IC.7.4 | Connections to Exhaust<br>Crankcase breathers that pass through the oil catch tank(s) to exhaust systems, or vacuum devices that connect directly to the exhaust system, are prohibited. | Declared only |
+| IC.7.5.1 | The vehicle must stay below the permitted sound level at all times IN.12.5 | Full |
+
+## IC.8 Electrical
+
+| Rule | Requirement | Label |
+|---|---|---|
+| IC.8.1 | Starter<br>Each vehicle must start the engine using an onboard starter at all times | Declared only |
+| IC.8.3.1 | Voltage between any two electrical connections must be Low Voltage T.9.1.2 | Full |
+
+## IC.9 Shutdown system
+
+| Rule | Requirement | Label |
+|---|---|---|
+| IC.9.1.1 | The Shutdown Circuit consists of these components:<br>a. Primary Master Switch IC.9.3<br>b. Cockpit Main Switch IC.9.4<br>c. (ETC Only) Brake System Plausibility Device (BSPD) IC.4.8<br>d. Brake Overtravel Switch (BOTS) T.3.3<br>e. Inertia Switch (if used) T.9.4 | Full |
+| IC.9.1.2 | The team must be able to demonstrate all features and functions of the Shutdown Circuit and components at Technical Inspection | Full |
+| IC.9.1.3 | The international electrical symbol (a red spark on a white edged blue triangle) must be near the Primary Master Switch and the Cockpit Main Switch. | Declared only |
+| IC.9.2.1 | The Shutdown Circuit must Open upon operation of, or detection from any of the components listed in IC.9.1.1 | Full |
+| IC.9.2.2 | When the Shutdown Circuit Opens, it must:<br>a. Stop the engine<br>b. Disconnect power to the:<br>• Fuel Pump(s)<br>• Ignition<br>• (ETC only) Electronic Throttle IC.4.1.1 | Full |
+| IC.9.3.1 | Configuration and Location - The Primary Master Switch must meet T.9.3 | Partial |
+| IC.9.3.2 | Function - the Primary Master Switch must:<br>a. Disconnect power to ALL electrical circuits, including the battery, alternator, lights, fuel pump(s), ignition and electrical controls.<br>All battery current must flow through this switch<br>b. Be direct acting, not act through a relay or logic. | Full |
+| IC.9.4.1 | Configuration - The Cockpit Main Switch must:<br>a. Be a push-pull or push-rotate emergency stop switch (pushing the button is the OFF position)<br>b. Have a diameter of 24 mm minimum | Full |
+| IC.9.4.2 | Location – The Cockpit Main Switch must be:<br>a. In easy reach of the driver when in driving position wearing Harness<br>b. Adjacent to the Steering Wheel<br>c. Unobstructed by the Steering Wheel or any other part of the vehicle | Declared only |

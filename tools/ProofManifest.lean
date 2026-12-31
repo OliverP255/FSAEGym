@@ -15,7 +15,7 @@ digest of the sources. Output path: `$MANIFEST_OUT`.
 
 open Lean Meta Elab Command
 
-namespace Fsae.ManifestGen
+namespace ManifestGen
 
 def modulePath (env : Environment) (n : Name) : String :=
   match env.getModuleIdxFor? n with
@@ -87,13 +87,14 @@ def entryJ (id reading : String) (e : Expr) : MetaM Json := do
 /-- Theorems about the whole run that the audit page cites. -/
 def framework : List Name := [
   ``Fsae.all_checks_verified, ``Fsae.layout_checks_verified, ``Fsae.layout_frame_checks_verified, ``Fsae.systems_checks_verified,
+  ``Fsae.detail_checks_verified, ``Fsae.Cond.decides,
   ``Fsae.VerifiedRule.sound, ``Fsae.VerifiedRule.refute,
   ``Fsae.diagnose_eq_nil_iff,
   ``Fsae.idealise_close, ``Fsae.frontSnap_close, ``Fsae.levelSnap_close, ``Fsae.lateralSnap_close,
   ``Fsae.idealiseSeg_lateral, ``Fsae.bendMoves_moved2,
   ``Fsae.VerifiedRule.sound_idealised, ``Fsae.VerifiedRule.refute_idealised]
 
-def entriesJ (list : Name) (rs : List VerifiedRule) : MetaM (List Json) := do
+def entriesJ (list : Name) (rs : List Fsae.VerifiedRule) : MetaM (List Json) := do
   let elems ← listElems (← getConstInfoDefn list).value
   let ids := rs.map fun r => (r.entry.id, r.entry.reading)
   unless ids.length == elems.length do throwError "{list}: {ids.length} entries but {elems.length} terms"
@@ -112,6 +113,6 @@ def run : MetaM Unit := do
     ("layoutChecks", toJson layout), ("layoutFrameChecks", toJson extra), ("systemsChecks", toJson systems), ("framework", toJson fw)]
   IO.FS.writeFile out (j.pretty ++ "\n")
 
-end Fsae.ManifestGen
+end ManifestGen
 
-#eval Fsae.ManifestGen.run
+#eval ManifestGen.run

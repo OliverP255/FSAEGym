@@ -49,6 +49,7 @@ import Fsae.Rules.Stability
 import Fsae.Rules.IdentificationSystems
 import Fsae.RealParts
 import Fsae.RealPartsParse
+import Fsae.DetailChecks
 
 /-!
 # Fsae: the checker

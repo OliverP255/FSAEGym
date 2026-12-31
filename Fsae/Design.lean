@@ -1,3 +1,4 @@
+import Fsae.DetailData
 import Fsae.Systems
 
 /-!
@@ -420,6 +421,8 @@ structure Design where
   circuit : Option Circuit := none
   /-- Lines, fasteners and specifications (`systems.json`). -/
   systems : Option Systems := none
+  /-- Design details (`details.json`). -/
+  details : Details := []
   deriving DecidableEq, Repr, Inhabited
 
 namespace Design
