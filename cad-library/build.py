@@ -3,7 +3,7 @@
 
     python3 cad-library/build.py [part ...]
 
-Needs numpy, scipy, trimesh, scikit-image, fast-simplification, manifold3d, pymeshlab and Pillow. The downloads are kept in raw/ (not
+Needs numpy, scipy, trimesh, scikit-image, fast-simplification, manifold3d, pymeshlab, pymeshfix and Pillow. The downloads are kept in raw/ (not
 committed). A source that needs a login is put there by hand, as raw/<part>.<ext>.
 """
 import concurrent.futures as cf
@@ -17,16 +17,19 @@ from pathlib import Path
 import fast_simplification
 import manifold3d
 import numpy as np
+import pymeshfix
 import pymeshlab
 import trimesh
 from scipy import ndimage
 from scipy.optimize import least_squares
+from scipy.spatial import cKDTree
 
 import check
 
 HERE = Path(__file__).resolve().parent
 RAW = HERE / "raw"
 FACES = 60_000        # triangles to aim for, unless the source gives its own
+PATCH_FACES = 400_000  # an open scan is thinned to this before its holes are patched, which is slow
 MAX_ERROR_MM = 1.0    # farthest the simplified surface may be from the full one; beyond it the build stops.
                       # A source may give its own
 
@@ -137,7 +140,8 @@ def wheel(m):
     tyre = v[far > 0.85 * far.max()][:, 1]
     m.apply_translation([-x, -(tyre.min() + tyre.max()) / 2, -z])
     # the bolt heads are on the outboard face: the hub reaches farther from the middle there
-    hub = m.vertices[np.hypot(m.vertices[:, 0], m.vertices[:, 2]) < 60][:, 1]
+    r = np.hypot(m.vertices[:, 0], m.vertices[:, 2])
+    hub = m.vertices[r < max(60, 1.3 * r.min())][:, 1]
     if hub.max() < -hub.min():
         rotate(m, np.diag([-1.0, -1.0, 1.0]))
     return m
@@ -176,6 +180,59 @@ def solid(m, step):
     return largest_piece(out)
 
 
+def repair(m, pieces):
+    """A closed solid from an open scan by patching its holes only, the share of its surface that is patch in %, and the
+    farthest and mean distance in mm that thinning the scan first moved it.
+
+    The scan's `pieces` largest pieces are patched one by one, then joined.
+    """
+    label = trimesh.graph.connected_component_labels(m.face_adjacency, node_count=len(m.faces))
+    whole, moved = manifold3d.Manifold(), (0.0, 0.0)
+    for i in np.argsort(np.bincount(label))[::-1][:pieces]:
+        one = m.submesh([np.flatnonzero(label == i)], append=True, repair=False)
+        if len(one.faces) > PATCH_FACES:
+            thin = trimesh.Trimesh(*fast_simplification.simplify(np.asarray(one.vertices, np.float32), np.asarray(one.faces),
+                                                                 target_count=PATCH_FACES), process=False)
+            moved = tuple(map(max, moved, distance(one, thin)))
+            one = thin
+        fix = pymeshfix.MeshFix(np.asarray(one.vertices, float), np.asarray(one.faces, np.int32))
+        fix.repair()
+        whole += solid_of(trimesh.Trimesh(np.asarray(fix.points), np.asarray(fix.faces), process=False))
+    out = largest_piece(as_mesh(whole))   # without the bubbles that patching and joining leave inside
+    scanned = cKDTree(trimesh.sample.sample_surface(m, 1_000_000, seed=0)[0])
+    far = scanned.query(trimesh.sample.sample_surface(out, 100_000, seed=0)[0])[0]
+    return out, round(100 * float((far > 1.2).mean()), 1), moved
+
+
+def cut(m, src):
+    """Take off what is not the part. `keep` holds planes [nx, ny, nz, d]: what has n.p >= d stays.
+    `bore` holds rods [x1, y1, z1, x2, y2, z2, radius] to take away. Both in the scan's own axes, in mm."""
+    s = solid_of(m)
+    for *n, d in src.get("keep", []):
+        s = s.trim_by_plane(n, d / np.linalg.norm(n))
+    for rod in src.get("bore", []):
+        a, b = np.array(rod[:3], float), np.array(rod[3:6], float)
+        t = trimesh.geometry.align_vectors([0, 0, 1], b - a)
+        t[:3, 3] = a
+        s -= manifold3d.Manifold.cylinder(np.linalg.norm(b - a), rod[6], quality=96).transform(t[:3])
+    return largest_piece(as_mesh(s))
+
+
+def turned(m, src):
+    """The source's own `turn` (the library's axes as rows, in the scan's axes) and `origin` (in the turned axes)."""
+    r = np.array(src["turn"], float)
+    r[0] /= np.linalg.norm(r[0])
+    r[1] -= (r[1] @ r[0]) * r[0]
+    r[1] /= np.linalg.norm(r[1])
+    side = np.cross(r[0], r[1])
+    if side @ r[2] < 0.99:
+        sys.exit("turn is not a rotation")
+    r[2] = side
+    rotate(m, r)
+    m.apply_translation(-np.array(src["origin"], float))
+    return m
+
+
 RECIPES = {"seat": seat, "steeringWheel": steering_wheel, "halfShaft": half_shaft, "wheel": wheel, "panelFilter": panel_filter}
 
 
@@ -194,10 +251,14 @@ def is_closed(m):
     return m.is_watertight and m.is_winding_consistent and m.volume > 0 and m.body_count == 1
 
 
+def as_mesh(s):
+    got = s.to_mesh()
+    return trimesh.Trimesh(np.array(got.vert_properties[:, :3], float), got.tri_verts, process=False)
+
+
 def part_sheets(s):
     """The solid as a mesh, with sheets that only touch moved 0.01 mm apart."""
-    got = s.to_mesh()
-    m = trimesh.Trimesh(np.array(got.vert_properties[:, :3], float), got.tri_verts, process=False)
+    m = as_mesh(s)
     for _ in range(5):
         _, place, count = np.unique(np.asarray(m.vertices, np.float32), axis=0, return_inverse=True, return_counts=True)
         same = count[place.ravel()] > 1
@@ -236,18 +297,26 @@ def build(part):
     raw = fetch(part, src)
     m = load(raw, src.get("member"))
     before = len(m.faces)
-    if src["recipe"] != "panelFilter":
+    m.apply_scale(src.get("unitMm", 1))
+    did, patched, moved = ["Turned to the library's axes"], None, (0.0, 0.0)
+    if src["recipe"] == "panelFilter":
+        did = ["Scaled", "gaps closed and filled to one solid", "turned to the library's axes"]
+    elif src.get("patch"):
+        m, patched, moved = repair(m, src["patch"])
+        did.append("holes in the scan patched")
+    else:
         m = largest_piece(m)
-    m = RECIPES[src["recipe"]](m)
+    if "keep" in src or "bore" in src:
+        m = cut(m, src)
+        did.append(src["cutText"])
+    m = turned(m, src) if src["recipe"] == "turned" else RECIPES[src["recipe"]](m)
     limit = src.get("maxErrorMm", MAX_ERROR_MM)
     out, worst, mean = simplify(m, src.get("triangles", FACES), limit)
+    worst, mean = worst + moved[0], mean + moved[1]   # no point can be farther than both steps together
     if not is_closed(out) or worst > limit:
         sys.exit(f"{part}: closed {is_closed(out)}, {worst:.2f} mm from the full surface")
     path = HERE / "parts" / (part + ".stl")
     out.export(path)
-    done = "Turned to the library's axes, simplified"
-    if src["recipe"] == "panelFilter":
-        done = "Scaled, gaps closed and filled to one solid, turned to the library's axes, simplified"
     entry = {k: src[k] for k in ("kind", "name", "scan", "frame", "scale", "limits")}
     entry["file"] = f"parts/{part}.stl"
     entry["sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
@@ -255,9 +324,11 @@ def build(part):
     entry["extent"] = {"min": [round(float(x), 2) for x in out.bounds[0]], "max": [round(float(x), 2) for x in out.bounds[1]]}
     entry["volumeCm3"] = round(float(out.volume) / 1000, 1)
     entry["errorMm"] = {"max": round(worst, 3), "mean": round(mean, 3)}
-    entry["license"] = {**src["license"], "changes": f"{done} from {before:,} to {len(out.faces):,} triangles."}
+    if patched is not None:
+        entry["patchedPercent"] = patched
+    entry["license"] = {**src["license"], "changes": f"{', '.join(did)}, simplified from {before:,} to {len(out.faces):,} triangles."}
     entry["rawSha256"] = hashlib.sha256(raw.read_bytes()).hexdigest()
-    print(part, entry["extent"], "triangles", len(out.faces), "holes through", 1 - out.euler_number // 2, "error", entry["errorMm"], flush=True)
+    print(part, entry["extent"], "triangles", len(out.faces), "holes through", 1 - out.euler_number // 2, "error", entry["errorMm"], "patched %", patched, flush=True)
     return part, entry
 
 
@@ -290,7 +361,7 @@ def main():
     index = HERE / "library.json"
     lib = json.loads(index.read_text()) if index.exists() else {"format": "fsae-cad-library", "formatVersion": 1, "units": "mm",
                                                                  "axes": "x forward, y left, z up", "parts": {}}
-    with cf.ProcessPoolExecutor(3) as ex:
+    with cf.ProcessPoolExecutor(4) as ex:
         lib["parts"].update(dict(ex.map(build, wanted)))
     lib["parts"] = dict(sorted(lib["parts"].items()))
     index.write_text(json.dumps(lib, indent=1, ensure_ascii=False) + "\n")

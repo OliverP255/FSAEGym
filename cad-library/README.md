@@ -7,12 +7,19 @@ Parts a car design may use, each with a licence that lets anyone publish it. A p
 | Part | What it is | Size (mm) | Licence |
 |---|---|---|---|
 | `air-filter-panel-scanimat` | Panel air filter, WIX WA9581 | 200 x 188 x 50 | CC BY 4.0 |
+| `battery-50ah-eleg` | 12 V 50 Ah lead-acid car battery | 209 x 179 x 191 | CC BY 4.0 |
+| `brake-caliper-creality` | Small brake caliper with pads, make not known | 120 x 70 x 62 | CC BY 4.0 |
+| `brake-caliper-rx8-modception` | Mazda RX-8 front caliper with its bracket | 190 x 140 x 139 | CC BY 4.0 |
+| `ecu-digifant-nameiz` | Bosch Digifant 1 engine control unit with its plug | 194 x 141 x 45 | CC BY 4.0 |
 | `half-shaft-artec` | Road-car half shaft with both joints and boots | 630 long, 103 across | CC BY 4.0 |
 | `seat-bucket-peel3d` | Padded bucket seat with headrest | 651 long, 545 wide, 927 high | CC BY 4.0 |
 | `steering-wheel-peel3d` | Round four-spoke steering wheel | 346 across, 93 deep | CC BY 4.0 |
+| `throttle-body-scanology` | Bare twin-bore throttle body casting, 48.8 mm bores | 88 x 167 x 85 | CC BY 4.0 |
+| `wheel-14in-miata-syba` | 14 x 5.5 in alloy wheel, 4 x 100 mm, Mazda MX-5 | 392 across, 172 wide | CC BY 4.0 |
 | `wheel-tyre-16in-archive-robg` | 16 in wheel with a narrow tyre, from a Shell Eco-marathon car | 567 across, 86 wide | CC BY 4.0 |
+| `wheel-tyre-quad-emcderm` | 10 in quad bike wheel with a knobbly tyre | 562 across, 201 wide | CC BY 4.0 |
 
-All five are scans of real parts. None is the part on the reference car, and none has been tried in it.
+All twelve are scans of real parts. None is the part on the reference car, and none has been tried in it.
 
 | File | What it holds |
 |---|---|
@@ -24,30 +31,25 @@ All five are scans of real parts. None is the part on the reference car, and non
 | `check.py` | the gate: run by `python3 -m pytest` |
 
 `errorMm` is how far the simplified surface is from the full one. It is not the scanner's own error, which is not known.
+Its largest value is often in one narrow crevice, so read the mean too. `patchedPercent` is the share of the surface that the scanner did not see and
+that was filled in. Bolt holes that this filling covered are opened again at their scanned size.
 
 ## Adding a part
 
 1. Check that the licence is CC0, CC BY, CC BY-SA or our own MIT, and that whoever gave it made the model or the scan.
 2. Add it to `sources.json`. If the download needs a login, put the file in `raw/` as `raw/<part>.<ext>` and leave `download` out.
-3. Add a recipe to `build.py` if none fits, run `python3 cad-library/build.py <part>`, and look at `preview.png`.
+3. Use the recipe `turned`, which takes its numbers from `sources.json` (`patch`, `keep`, `bore`, `turn`, `origin`), or add one to `build.py`. Run `python3 cad-library/build.py <part>`, and look at `preview.png`.
 
 `check.py` refuses a part with another licence, an incomplete credit, an open surface or a wrong size, and any file in `parts/` that
 `library.json` does not list. It cannot tell whether a licence was given by the right person: `rights` says how that was judged.
 
 ## Scans not in the library
 
-Found on 2026-12-31. The first group can be redistributed (CC BY 4.0) but Sketchfab gives the file only after a login.
+Looked at on 2026-12-31.
 
 | Scan | Why it is not in |
 |---|---|
-| [Throttle body](https://sketchfab.com/3d-models/fc21ad2c9d8748789c50b43946b71727), Scanology | needs a login |
-| [Brake caliper](https://sketchfab.com/3d-models/45d2ce18e9a747159cdf4c79e5366e96), Creality | needs a login |
-| [Mazda RX-8 brake caliper](https://sketchfab.com/3d-models/99d0c89d5ded49108ff17c50bfbfa508), modception | needs a login |
-| [14 x 5.5 in Miata wheel](https://sketchfab.com/3d-models/b584bd4797a74d47b29bb0a685c95e48), SYBA garage | needs a login |
-| [Quad bike wheel and tyre](https://sketchfab.com/3d-models/718b72aeb01f4079b9eecede78e7ef5d), emcderm | needs a login |
-| [Coilover damper](https://sketchfab.com/3d-models/71330daf7f0d4785a9291f7194bcee3c), yan555 | needs a login; little detail |
-| [Car battery](https://sketchfab.com/3d-models/668060da52e549a88f574025961cbb50), Ele.G | needs a login; large for this car |
-| [Bosch Digifant ECU](https://sketchfab.com/3d-models/007363d8220a4202ba8a7b8bef2be138), nameiz | needs a login; scanned with the table under it |
+| [Coilover damper](https://sketchfab.com/3d-models/71330daf7f0d4785a9291f7194bcee3c), yan555 | labelled CC BY 4.0, but we could not confirm that it is a scan: it has no real size, the writing on it is not readable, and the file looks like the output of an AI model |
 | [Steering rack](https://www.artec3d.com/3d-models/mechanical-steering-rack), Artec 3D | shown only: no licence and no download |
 | [Motorcycle engine](https://www.artec3d.com/3d-models/motorcycle-engine-hd), Artec 3D | CC BY 4.0, but the cylinder heads are off |
 | [Brake master cylinder](https://sketchfab.com/3d-models/1d331c9876c846f0a1c6a4d7ad8e9b47), Antonio36996 | CC BY 4.0, but the scan is torn through and stuck to the ground |

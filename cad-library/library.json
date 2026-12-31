@@ -42,6 +42,160 @@
    },
    "rawSha256": "ed2ad93f7de36baf3f238894784c7c564e930ed6442102440f4114a0df25809e"
   },
+  "battery-50ah-eleg": {
+   "kind": "battery",
+   "name": "12 V 50 Ah lead-acid car battery, 208 x 175 mm",
+   "scan": true,
+   "frame": "Upright, long side along x. Origin: centre of the base.",
+   "scale": "The file is in metres. Checked against the usual 50 Ah case: 208 x 175 x 190 mm scanned, 207 x 175 x 190 published.",
+   "limits": "Large and heavy for this car. The lowest 4 mm went with the turntable. The black sides are a little bumpy, as scanned with a phone.",
+   "file": "parts/battery-50ah-eleg.stl",
+   "sha256": "0c51392843c200d4f0231e3886c535605e703da87fcc7f853f9d8c5b404fd33b",
+   "triangles": 79956,
+   "extent": {
+    "min": [
+     -103.83,
+     -88.37,
+     -0.07
+    ],
+    "max": [
+     104.86,
+     90.21,
+     191.18
+    ]
+   },
+   "volumeCm3": 5822.2,
+   "errorMm": {
+    "max": 1.211,
+    "mean": 0.082
+   },
+   "license": {
+    "id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "title": "Car battery scan",
+    "author": "Ele.G",
+    "source": "https://sketchfab.com/3d-models/car-battery-scan-668060da52e549a88f574025961cbb50",
+    "rights": "The scan shows the turntable it stood on, was made with RealityScan, and its uploader has many such scans. Licence read from Sketchfab's page and download window on 2026-12-31. File downloaded from there.",
+    "changes": "Turned to the library's axes, the turntable under it cut away, simplified from 999,940 to 79,956 triangles."
+   },
+   "rawSha256": "2e05dd24e3582342e6fc052b9ed1a1ef8a74291081a33d40bec66f14df27e2a7"
+  },
+  "brake-caliper-creality": {
+   "kind": "brakeCaliper",
+   "name": "Small brake caliper with pads",
+   "scan": true,
+   "frame": "Disc axis along y, mounting ears and hose side at -y, disc centre towards -z. Origin: middle of the length, middle of the disc slot, lowest point.",
+   "scale": "The file is in mm: 119 mm long, disc slot about 6 mm wide. Not checked against a drawing.",
+   "limits": "Make and model not known. One solid lump, so the piston and pads do not move. The inside of the pad slot is partly patched.",
+   "file": "parts/brake-caliper-creality.stl",
+   "sha256": "5bd5a64c42b66dce427f6217760d0915e3056ff0ed011741b7a57fca8e7c6fe1",
+   "triangles": 59928,
+   "extent": {
+    "min": [
+     -60.02,
+     -40.4,
+     -0.01
+    ],
+    "max": [
+     60.01,
+     29.98,
+     62.45
+    ]
+   },
+   "volumeCm3": 182.1,
+   "errorMm": {
+    "max": 3.331,
+    "mean": 0.012
+   },
+   "patchedPercent": 3.2,
+   "license": {
+    "id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "title": "Brake cylinder",
+    "author": "Creality-3Dscanner",
+    "source": "https://sketchfab.com/3d-models/brake-cylinder-45d2ce18e9a747159cdf4c79e5366e96",
+    "rights": "Scanned and uploaded by Creality's scanner account, who make the scanner. Licence read from Sketchfab's page and download window on 2026-12-31. File downloaded from there.",
+    "changes": "Turned to the library's axes, holes in the scan patched, simplified from 834,644 to 59,928 triangles."
+   },
+   "rawSha256": "095f98c1a55e5e877dadc8ac7213e62bcc05cff487fef5224772f9388ef983d9"
+  },
+  "brake-caliper-rx8-modception": {
+   "kind": "brakeCaliper",
+   "name": "Mazda RX-8 front brake caliper with its bracket",
+   "scan": true,
+   "frame": "Disc axis along y, piston at -y, disc centre towards -z. Origin: midway between the two bolt holes, on the ears' -y face.",
+   "scale": "The file is in mm: bolt holes 10.8 mm across and 135.5 mm apart. Not checked against a drawing.",
+   "limits": "Road-car caliper, heavy for this car. No pads. Caliper and bracket are one lump. The hollow of the piston is closed flat.",
+   "file": "parts/brake-caliper-rx8-modception.stl",
+   "sha256": "3c0198993cf829b0de2b9907eac1076a09c4b32f2e93d9775fc6060f158f30b8",
+   "triangles": 79916,
+   "extent": {
+    "min": [
+     -94.39,
+     -51.53,
+     -13.11
+    ],
+    "max": [
+     95.22,
+     88.38,
+     125.5
+    ]
+   },
+   "volumeCm3": 786.0,
+   "errorMm": {
+    "max": 2.873,
+    "mean": 0.023
+   },
+   "patchedPercent": 1.9,
+   "license": {
+    "id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "title": "RX8 front brake caliper",
+    "author": "modception",
+    "source": "https://sketchfab.com/3d-models/rx8-front-brake-caliper-99d0c89d5ded49108ff17c50bfbfa508",
+    "rights": "The uploader says they scanned it, and names the scanner (Revopoint POP3). Licence read from Sketchfab's page and download window on 2026-12-31. File downloaded from there.",
+    "changes": "Turned to the library's axes, holes in the scan patched, the two bolt holes opened at their scanned size, simplified from 994,035 to 79,916 triangles."
+   },
+   "rawSha256": "91b033054632011bd90587fba43500d6986c55a75e531b7f9a6e7b3b33bcf533"
+  },
+  "ecu-digifant-nameiz": {
+   "kind": "ecu",
+   "name": "Bosch Digifant 1 engine control unit with its plug",
+   "scan": true,
+   "frame": "Lies flat, long side along x, plug at +x. Origin: centre of the length and width, on the cut under it.",
+   "scale": "The file is in metres. No published size found. The same phone app gave the battery's size within 1 mm.",
+   "limits": "Road-car unit, not one the reference engine can use. Its lowest 2 mm went with the table, and its underside was not scanned.",
+   "file": "parts/ecu-digifant-nameiz.stl",
+   "sha256": "d5f8e7dd8134eeaca4185c93eb00160929f49f343c0afdf213617f02b1488b05",
+   "triangles": 79988,
+   "extent": {
+    "min": [
+     -98.67,
+     -70.19,
+     -0.03
+    ],
+    "max": [
+     95.21,
+     70.57,
+     44.92
+    ]
+   },
+   "volumeCm3": 923.7,
+   "errorMm": {
+    "max": 0.489,
+    "mean": 0.021
+   },
+   "license": {
+    "id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "title": "Bosch Df1 Ecu",
+    "author": "nameiz",
+    "source": "https://sketchfab.com/3d-models/bosch-df1-ecu-007363d8220a4202ba8a7b8bef2be138",
+    "rights": "The scan shows the table it lay on and was made with RealityScan. It is the uploader's only model. Licence read from Sketchfab's page and download window on 2026-12-31. File downloaded from there.",
+    "changes": "Turned to the library's axes, the table under it and the loose wires cut away, simplified from 745,556 to 79,988 triangles."
+   },
+   "rawSha256": "d5ff6bac68f286b3b653068a749bd673ccf4e9cc09ed3c85417267e1b1a119ad"
+  },
   "half-shaft-artec": {
    "kind": "halfShaft",
    "name": "Half shaft with both CV joints and boots",
@@ -156,6 +310,84 @@
    },
    "rawSha256": "2dab0ad731ef20712ffb5af3496da93dd4d134dfca4cc8e935a971f62f8bf461"
   },
+  "throttle-body-scanology": {
+   "kind": "throttleBody",
+   "name": "Twin-bore throttle body casting, 2 x 48.8 mm",
+   "scan": true,
+   "frame": "Bores along z, inlet collar at the top, the two bores side by side along y. Origin: midway between the bores, on the mounting face.",
+   "scale": "The file is in mm: 167 mm long with 9.2 mm bolt holes. Not checked against a drawing.",
+   "limits": "Bare casting: no shaft, throttle plates, sensor or lever. Two bores, where a restricted FSAE engine needs one. A pocket between the bores is patched.",
+   "file": "parts/throttle-body-scanology.stl",
+   "sha256": "a4d0de138a4d99c7eb7ef732b3e25f737901c59411fcbc8032077dbaf881a002",
+   "triangles": 80000,
+   "extent": {
+    "min": [
+     -45.89,
+     -85.54,
+     -0.08
+    ],
+    "max": [
+     42.31,
+     81.87,
+     84.57
+    ]
+   },
+   "volumeCm3": 284.5,
+   "errorMm": {
+    "max": 1.73,
+    "mean": 0.015
+   },
+   "patchedPercent": 1.5,
+   "license": {
+    "id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "title": "Throttle Body",
+    "author": "SCANOLOGY_3D",
+    "source": "https://sketchfab.com/3d-models/throttle-body-fc21ad2c9d8748789c50b43946b71727",
+    "rights": "Scanned and uploaded by Scanology (Scantech), who make the scanner. Licence read from Sketchfab's page and download window on 2026-12-31. File downloaded from there.",
+    "changes": "Turned to the library's axes, holes in the scan patched, bolt and shaft holes that the patches covered opened again at their scanned size, simplified from 1,863,200 to 80,000 triangles."
+   },
+   "rawSha256": "b80c36b9052018ad2ff8f27720170db5ef0cc3c40700994704a9ef1f9d0bcece"
+  },
+  "wheel-14in-miata-syba": {
+   "kind": "wheel",
+   "name": "14 x 5.5 in alloy wheel, 4 x 100 mm, Mazda MX-5",
+   "scan": true,
+   "frame": "Axis along y, outboard face at +y. Origin: on the axis, at the middle of the rim's width.",
+   "scale": "The file is in mm. Checked against the wheel's published size: hub face 46 mm from the middle (45), bolt circle 100 mm (100).",
+   "limits": "Wheel only, no tyre. Some small false holes and rough spots from the scan are left on the rim. No load rating known.",
+   "file": "parts/wheel-14in-miata-syba.stl",
+   "sha256": "02d96e34362947251331bb102b6babf7adb5bd5767f5aa2e3a30264ded28f369",
+   "triangles": 79942,
+   "extent": {
+    "min": [
+     -195.34,
+     -86.02,
+     -196.43
+    ],
+    "max": [
+     195.61,
+     86.14,
+     196.46
+    ]
+   },
+   "volumeCm3": 2114.7,
+   "errorMm": {
+    "max": 4.743,
+    "mean": 0.037
+   },
+   "patchedPercent": 1.2,
+   "license": {
+    "id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "title": "Mazda Miata NA OEM Wheel – 14x5.5J ET45 (1993)",
+    "author": "SYBA garage",
+    "source": "https://sketchfab.com/3d-models/mazda-miata-na-oem-wheel-14x55j-et45-1993-b584bd4797a74d47b29bb0a685c95e48",
+    "rights": "The uploader says they scanned it, and names the scanner (Einstar). Licence read from Sketchfab's page and download window on 2026-12-31. File downloaded from there.",
+    "changes": "Turned to the library's axes, holes in the scan patched, scan debris cut out of the centre bore, simplified from 1,808,384 to 79,942 triangles."
+   },
+   "rawSha256": "32aca3e64540cb7a6eba99bc17308ce33862882ad5e15e1b483266065742d86f"
+  },
   "wheel-tyre-16in-archive-robg": {
    "kind": "wheelWithTyre",
    "name": "16 in wheel with a narrow tyre, 568 mm",
@@ -193,6 +425,44 @@
     "changes": "Turned to the library's axes, simplified from 998,992 to 149,750 triangles."
    },
    "rawSha256": "31bfe5a28eb3573050fc42ad586f47bfefc0269998aa2d092a9d87b95e96ab5f"
+  },
+  "wheel-tyre-quad-emcderm": {
+   "kind": "wheelWithTyre",
+   "name": "10 in quad bike wheel with a knobbly tyre, 561 mm",
+   "scan": true,
+   "frame": "Axis along y. Origin: on the axis, at the middle of the tyre's width.",
+   "scale": "The file is in metres. The tyre is 561 mm across, as a 22 in tyre (559) is; the size on its sidewall ends in 00-10, a 10 in rim.",
+   "limits": "Off-road tyre on a rusted steel rim, one lump, scanned with a phone. The stick left a mark in the rim. No load rating known.",
+   "file": "parts/wheel-tyre-quad-emcderm.stl",
+   "sha256": "4a30516606041242f1e5751eefcde5f548c78d3a8716a8223d97438869c79690",
+   "triangles": 149926,
+   "extent": {
+    "min": [
+     -280.93,
+     -99.78,
+     -281.51
+    ],
+    "max": [
+     280.93,
+     100.98,
+     281.26
+    ]
+   },
+   "volumeCm3": 32583.6,
+   "errorMm": {
+    "max": 3.671,
+    "mean": 0.126
+   },
+   "license": {
+    "id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "title": "Quad Bike Wheel & Tyre Scan",
+    "author": "emcderm",
+    "source": "https://sketchfab.com/3d-models/quad-bike-wheel-tyre-scan-718b72aeb01f4079b9eecede78e7ef5d",
+    "rights": "The uploader says they scanned it with a phone, and has many such scans. Licence read from Sketchfab's page and download window on 2026-12-31. File downloaded from there.",
+    "changes": "Turned to the library's axes, the stick that propped it up cut away, simplified from 999,914 to 149,926 triangles."
+   },
+   "rawSha256": "c1f50f15ecef483fd5e93c4709afa731a3e4a65c7a01f23ae7ba1d9da2fca540"
   }
  }
 }
