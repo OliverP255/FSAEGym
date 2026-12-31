@@ -123,7 +123,7 @@ lake build FsaeProofs                 # every proof (downloads Mathlib; slow the
 bash tools/check_proofs.sh            # no sorry or custom axioms; manifest up to date
 python3 tools/gen_proof_manifest.py   # regenerate the manifest after changing any Lean source
 python3 tools/gen_rule_index.py       # regenerate docs/rules-covered.md and docs/car-details.md
-python3 -m pytest                     # 1675 tests; needs pytest and jsonschema
+python3 -m pytest                     # 1674 tests; needs pytest and jsonschema
 ```
 
 ## What is proved, tested and trusted
@@ -138,7 +138,7 @@ python3 -m pytest                     # 1675 tests; needs pytest and jsonschema
 - **Input assumptions are bounded.** Each moves points by at most 10⁻⁹ mm (`idealise_close`).
   A result that depends on one is marked as such.
 
-**Tested** (`python3 -m pytest`, 1675 tests):
+**Tested** (`python3 -m pytest`, 1674 tests):
 
 - rule checks: mutants of a reference frame, each breaking exactly the rules it names, and
   both sides of every limit;

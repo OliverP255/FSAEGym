@@ -309,6 +309,8 @@ structure AxleSpring where
   /-- Lowest and highest height of the roll centre above the ground, over the whole wheel travel. -/
   rollCentreMinMm : Option Rat := none
   rollCentreMaxMm : Option Rat := none
+  /-- The anti-roll bar's force at a wheel for each mm the axle's two wheels are apart in travel; 0 without a bar. -/
+  antiRollNPerMm : Option Rat := none
   deriving DecidableEq, Repr, Inhabited
 
 inductive Metal where
@@ -335,9 +337,12 @@ structure TyreSpec where
   pressureKPa : Option Rat := none
   pressureMinKPa : Option Rat := none
   pressureMaxKPa : Option Rat := none
-  /-- Lowest stiffness of any one tyre, at the pressure and loads of the tilt test. -/
+  /-- Stiffness of one tyre, at the pressure and loads of the tilt test. -/
   verticalNPerMm : Option Rat := none
   lateralNPerMm : Option Rat := none
+  /-- How far the centre of a tyre's load is downhill of the middle of its contact patch, least and most, at 60°. -/
+  loadShiftMinMm : Option Rat := none
+  loadShiftMaxMm : Option Rat := none
   deriving DecidableEq, Repr, Inhabited
 
 structure CockpitSpec where

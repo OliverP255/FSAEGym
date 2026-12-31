@@ -2,7 +2,7 @@
 
 This page covers a combustion (IC) car with no wings or other Aerodynamic Devices. It leaves out, and does not count, 324 rules that apply only to electric cars and 15 that apply only to Aerodynamic Devices. It also leaves out 69 rules in the car design sections that set no requirement: definitions, permissions, pointers to other rules, and matters for the officials.
 
-**No, the rulebook is not fully formalised.** Of the 990 lowest-level numbered rules that remain, 336 are fully formalised, 127 partly, and 48 only as a declared value. Every rule in the car design sections has at least one of these. The other 479 are in the sections on administration, submissions, inspection procedure and the events, and have no check.
+**No, the rulebook is not fully formalised.** Of the 990 lowest-level numbered rules that remain, 338 are fully formalised, 125 partly, and 48 only as a declared value. Every rule in the car design sections has at least one of these. The other 479 are in the sections on administration, submissions, inspection procedure and the events, and have no check.
 
 This page lists the gaps. For what is checked, and how each rule is read, see [rules-covered.md](rules-covered.md). For each rule word for word with its label, see [rule-status/](rule-status/). It says nothing about whether any design meets the rules.
 
@@ -23,16 +23,16 @@ One rule is one lowest-level number in `inputs/rules/FSAE_Rules_2027_V1.txt`, wi
 
 | Section | Rules | Full | Partial | Declared only | Not formalised |
 |---|--:|--:|--:|--:|--:|
-| V: Vehicle requirements | 36 | 14 | 13 | 9 | 0 |
+| V: Vehicle requirements | 36 | 15 | 12 | 9 | 0 |
 | F: Chassis and structural | 178 | 149 | 28 | 1 | 0 |
 | T: Technical aspects | 161 | 93 | 50 | 18 | 0 |
 | VE: Vehicle and driver equipment | 28 | 4 | 17 | 7 | 0 |
 | IC: Internal combustion engine vehicles | 107 | 76 | 18 | 13 | 0 |
-| **Car design sections** | **510** | **336** | **126** | **48** | **0** |
+| **Car design sections** | **510** | **337** | **125** | **48** | **0** |
 
 | Other section | Rules | State |
 |---|--:|---|
-| IN: Technical inspection | 77 | Only the tilt test (IN.11.2.2), in part; see below |
+| IN: Technical inspection | 77 | Only the tilt test (IN.11.2.2), in full; see below |
 | GR: General regulations | 73 | None checked. Administration, conduct and eligibility |
 | AD: Administrative regulations | 38 | None checked. Registration and officials |
 | PS: Pre-competition submissions | 26 | None checked. Documents and deadlines |
@@ -46,7 +46,6 @@ The other sections were not sorted this way, so their counts may include rules t
 
 | Rule | Subject | What is checked | What is missing |
 |---|---|---|---|
-| V.1.3.1 | Vehicle Track | calculated 60° tilt from the listed masses, in every pose the springs, links and tyres allow | tyre width; a car that stands only in some of those poses is undetermined; masses and stiffnesses are declared values |
 | V.1.4.1 | Ground Clearance | rigid body moving within the wheel travel stays off the ground | passes only, never fails; tyre and frame flex not modelled |
 | V.1.4.2 | Ground Clearance | 90 mm limit, and the 75 mm "should" | a: opening for measuring the ride height |
 | V.3.1.1 | Suspension | 50 mm of travel, with the static sag calculated | that the dampers and springs work as declared |
@@ -239,13 +238,13 @@ The rest of IN is procedure.
 | IN.9.1 | Driver clearance | Not formalised; F.5.6.4 uses the template, not the drivers |
 | IN.9.2 | Driver egress time | Not formalised |
 | IN.11.2.1 | No fluid leaks when tilted | Through T.5.5.2, for the 45° tilt |
-| IN.11.2.2 | No roll at 60° | Partial, as V.1.3.1 |
+| IN.11.2.2 | No roll at 60° | Full, as V.1.3.1 |
 | IN.12 | Noise and switches | The sound limits, through IC.7.5.1, on a declared measured level |
 | IN.14 | Brake test | Not formalised; T.3.1.2 has a calculation |
 
 ## 4. Rules not listed above
 
-Fully formalised: V.1.1, V.1.2, V.1.3.2, V.1.4.3, V.2.1.1, V.2.1.2, V.2.2, V.3.1.4, V.3.2.6, V.3.2.8, V.3.3.1, V.4.1, V.4.3.3, V.4.3.4, F.2.2.1, F.2.2.2, F.2.3.2, F.2.5, F.3.2.1, F.3.4.1, F.3.4.2, F.3.4.3, F.3.4.4, F.3.5.1, F.3.5.2, F.4.1.1, F.4.1.2, F.4.1.3, F.4.1.4, F.4.2.1, F.4.2.2, F.4.2.3, F.4.2.4, F.4.2.5, F.4.2.6, F.4.3.1, F.4.3.2, F.4.3.3, F.4.3.4, F.4.4.1, F.4.4.2, F.4.4.3, F.5.1.2, F.5.2.1, F.5.2.2, F.5.2.4, F.5.4.2, F.5.4.3, F.5.5.1, F.5.5.2, F.5.6.1, F.5.6.2, F.5.6.3, F.5.6.5, F.5.6.6, F.5.7.1, F.5.7.2, F.5.7.3, F.5.7.4, F.5.7.5, F.5.7.6, F.5.7.7, F.5.7.8, F.5.8.1, F.5.8.2, F.5.8.3, F.5.8.4, F.5.9.1, F.5.9.2, F.5.9.3, F.5.9.6, F.5.9.7, F.5.10.2, F.5.11.4, F.5.11.6, F.5.12.1, F.5.12.2, F.5.12.3, F.5.12.4, F.5.12.5, F.5.12.6, F.5.12.7, F.5.13.1, F.5.13.2, F.5.14, F.5.15, F.5.16, F.6.1, F.6.2.1, F.6.2.2, F.6.3.1, F.6.3.2, F.6.3.3, F.6.4.1, F.6.4.2, F.6.4.3, F.6.4.4, F.6.4.5, F.6.4.6, F.6.5.1, F.6.5.3, F.6.6.1, F.6.6.2, F.6.6.3, F.7.1.1, F.7.1.2, F.7.1.3, F.7.1.4, F.7.1.5, F.7.1.6, F.7.1.7, F.7.2.1, F.7.2.2, F.7.2.3, F.7.3.1, F.7.3.2, F.7.3.3, F.7.4.1, F.7.4.2, F.7.4.3, F.7.4.4, F.7.5.1, F.7.5.2, F.7.5.3, F.7.5.4, F.7.5.5, F.7.6.1, F.7.6.2, F.7.7, F.7.8.1, F.7.8.2, F.7.8.3, F.7.8.4, F.7.8.5, F.7.8.6, F.7.8.7, F.7.8.8, F.7.8.9, F.7.9.1, F.7.9.2, F.8.1.1, F.8.1.2, F.8.3.1, F.8.3.2, F.8.4.1, F.8.4.2, F.8.5.1, F.8.5.4, F.8.5.5, F.8.5.7, F.8.6.2, F.8.7.3, F.8.7.4, F.8.7.5, F.8.8.1, F.8.8.2, F.8.8.3, F.8.8.4, F.8.8.5, F.8.8.6, F.8.8.7, F.8.8.8, F.9.1.2, T.1.3.1, T.1.3.2, T.1.3.3, T.1.4.3, T.1.4.4, T.1.6.1, T.1.7.1, T.1.7.2, T.2.2.1, T.2.2.3, T.2.2.4, T.2.2.5, T.2.3.1, T.2.3.3, T.2.4.2, T.2.4.7, T.2.5.1, T.2.5.4, T.2.5.5, T.2.5.6, T.2.5.8, T.2.6.1, T.2.6.2, T.2.6.4, T.2.7.5, T.3.1.1, T.3.1.7, T.3.1.8, T.3.1.9, T.3.1.10, T.3.2.1, T.3.2.3, T.3.3.1, T.3.3.2, T.3.3.3, T.3.3.4, T.3.3.5, T.3.4.1, T.3.4.3, T.3.4.4, T.4.1, T.4.2.1, T.4.2.2, T.4.2.3, T.4.2.4, T.4.2.5, T.4.2.6, T.4.2.7, T.4.2.8, T.4.2.9, T.4.2.10, T.4.2.11, T.4.2.12, T.4.3.1, T.4.3.2, T.4.3.3, T.4.3.4, T.4.3.5, T.5.2.1, T.5.2.5, T.5.2.8, T.5.2.9, T.5.5.2, T.5.5.3, T.5.5.4, T.5.5.5, T.5.6.3, T.5.6.4, T.5.6.5, T.6.1.1, T.6.1.2, T.6.1.3, T.6.1.4, T.6.1.5, T.6.1.6, T.6.1.7, T.6.1.8, T.6.1.9, T.6.1.10, T.6.2.1, T.6.2.2, T.7.1.2, T.7.2.3, T.7.7.2, T.8.2.1, T.8.2.2, T.8.2.3, T.8.2.4, T.8.2.5, T.8.3.3, T.9.2.2, T.9.4.1, T.9.4.3, VE.1.5.1, VE.2.5.2, VE.3.1.1, VE.3.3.2, IC.1.1.1, IC.1.1.2, IC.1.2, IC.2.2.1, IC.2.3.1, IC.2.3.2, IC.2.3.3, IC.2.4.2, IC.2.4.3, IC.2.4.4, IC.2.4.6, IC.2.5.3, IC.3.1.1, IC.3.3.2, IC.4.1.1, IC.4.1.2, IC.4.1.3, IC.4.2.1, IC.4.2.2, IC.4.2.3, IC.4.2.4, IC.4.3.1, IC.4.3.2, IC.4.4.1, IC.4.4.2, IC.4.4.3, IC.4.4.4, IC.4.4.5, IC.4.4.6, IC.4.4.7, IC.4.4.8, IC.4.4.9, IC.4.5, IC.4.6, IC.4.7.1, IC.4.7.2, IC.4.7.3, IC.4.8.1, IC.4.8.2, IC.4.8.3, IC.4.8.4, IC.4.8.5, IC.4.8.6, IC.4.8.7, IC.4.8.8, IC.4.8.9, IC.5.1.1, IC.5.1.3, IC.5.3.5, IC.5.4.1, IC.5.4.2, IC.5.4.8, IC.5.6.1, IC.5.7.1, IC.5.7.2, IC.5.7.3, IC.5.7.4, IC.5.7.5, IC.6.1.1, IC.6.1.2, IC.6.2.1, IC.6.2.2, IC.6.2.3, IC.6.2.4, IC.6.2.5, IC.6.2.6, IC.7.2.1, IC.7.2.2, IC.7.5.1, IC.8.3.1, IC.9.1.1, IC.9.1.2, IC.9.2.1, IC.9.2.2, IC.9.3.2, IC.9.4.1.
+Fully formalised: V.1.1, V.1.2, V.1.3.1, V.1.3.2, V.1.4.3, V.2.1.1, V.2.1.2, V.2.2, V.3.1.4, V.3.2.6, V.3.2.8, V.3.3.1, V.4.1, V.4.3.3, V.4.3.4, F.2.2.1, F.2.2.2, F.2.3.2, F.2.5, F.3.2.1, F.3.4.1, F.3.4.2, F.3.4.3, F.3.4.4, F.3.5.1, F.3.5.2, F.4.1.1, F.4.1.2, F.4.1.3, F.4.1.4, F.4.2.1, F.4.2.2, F.4.2.3, F.4.2.4, F.4.2.5, F.4.2.6, F.4.3.1, F.4.3.2, F.4.3.3, F.4.3.4, F.4.4.1, F.4.4.2, F.4.4.3, F.5.1.2, F.5.2.1, F.5.2.2, F.5.2.4, F.5.4.2, F.5.4.3, F.5.5.1, F.5.5.2, F.5.6.1, F.5.6.2, F.5.6.3, F.5.6.5, F.5.6.6, F.5.7.1, F.5.7.2, F.5.7.3, F.5.7.4, F.5.7.5, F.5.7.6, F.5.7.7, F.5.7.8, F.5.8.1, F.5.8.2, F.5.8.3, F.5.8.4, F.5.9.1, F.5.9.2, F.5.9.3, F.5.9.6, F.5.9.7, F.5.10.2, F.5.11.4, F.5.11.6, F.5.12.1, F.5.12.2, F.5.12.3, F.5.12.4, F.5.12.5, F.5.12.6, F.5.12.7, F.5.13.1, F.5.13.2, F.5.14, F.5.15, F.5.16, F.6.1, F.6.2.1, F.6.2.2, F.6.3.1, F.6.3.2, F.6.3.3, F.6.4.1, F.6.4.2, F.6.4.3, F.6.4.4, F.6.4.5, F.6.4.6, F.6.5.1, F.6.5.3, F.6.6.1, F.6.6.2, F.6.6.3, F.7.1.1, F.7.1.2, F.7.1.3, F.7.1.4, F.7.1.5, F.7.1.6, F.7.1.7, F.7.2.1, F.7.2.2, F.7.2.3, F.7.3.1, F.7.3.2, F.7.3.3, F.7.4.1, F.7.4.2, F.7.4.3, F.7.4.4, F.7.5.1, F.7.5.2, F.7.5.3, F.7.5.4, F.7.5.5, F.7.6.1, F.7.6.2, F.7.7, F.7.8.1, F.7.8.2, F.7.8.3, F.7.8.4, F.7.8.5, F.7.8.6, F.7.8.7, F.7.8.8, F.7.8.9, F.7.9.1, F.7.9.2, F.8.1.1, F.8.1.2, F.8.3.1, F.8.3.2, F.8.4.1, F.8.4.2, F.8.5.1, F.8.5.4, F.8.5.5, F.8.5.7, F.8.6.2, F.8.7.3, F.8.7.4, F.8.7.5, F.8.8.1, F.8.8.2, F.8.8.3, F.8.8.4, F.8.8.5, F.8.8.6, F.8.8.7, F.8.8.8, F.9.1.2, T.1.3.1, T.1.3.2, T.1.3.3, T.1.4.3, T.1.4.4, T.1.6.1, T.1.7.1, T.1.7.2, T.2.2.1, T.2.2.3, T.2.2.4, T.2.2.5, T.2.3.1, T.2.3.3, T.2.4.2, T.2.4.7, T.2.5.1, T.2.5.4, T.2.5.5, T.2.5.6, T.2.5.8, T.2.6.1, T.2.6.2, T.2.6.4, T.2.7.5, T.3.1.1, T.3.1.7, T.3.1.8, T.3.1.9, T.3.1.10, T.3.2.1, T.3.2.3, T.3.3.1, T.3.3.2, T.3.3.3, T.3.3.4, T.3.3.5, T.3.4.1, T.3.4.3, T.3.4.4, T.4.1, T.4.2.1, T.4.2.2, T.4.2.3, T.4.2.4, T.4.2.5, T.4.2.6, T.4.2.7, T.4.2.8, T.4.2.9, T.4.2.10, T.4.2.11, T.4.2.12, T.4.3.1, T.4.3.2, T.4.3.3, T.4.3.4, T.4.3.5, T.5.2.1, T.5.2.5, T.5.2.8, T.5.2.9, T.5.5.2, T.5.5.3, T.5.5.4, T.5.5.5, T.5.6.3, T.5.6.4, T.5.6.5, T.6.1.1, T.6.1.2, T.6.1.3, T.6.1.4, T.6.1.5, T.6.1.6, T.6.1.7, T.6.1.8, T.6.1.9, T.6.1.10, T.6.2.1, T.6.2.2, T.7.1.2, T.7.2.3, T.7.7.2, T.8.2.1, T.8.2.2, T.8.2.3, T.8.2.4, T.8.2.5, T.8.3.3, T.9.2.2, T.9.4.1, T.9.4.3, VE.1.5.1, VE.2.5.2, VE.3.1.1, VE.3.3.2, IC.1.1.1, IC.1.1.2, IC.1.2, IC.2.2.1, IC.2.3.1, IC.2.3.2, IC.2.3.3, IC.2.4.2, IC.2.4.3, IC.2.4.4, IC.2.4.6, IC.2.5.3, IC.3.1.1, IC.3.3.2, IC.4.1.1, IC.4.1.2, IC.4.1.3, IC.4.2.1, IC.4.2.2, IC.4.2.3, IC.4.2.4, IC.4.3.1, IC.4.3.2, IC.4.4.1, IC.4.4.2, IC.4.4.3, IC.4.4.4, IC.4.4.5, IC.4.4.6, IC.4.4.7, IC.4.4.8, IC.4.4.9, IC.4.5, IC.4.6, IC.4.7.1, IC.4.7.2, IC.4.7.3, IC.4.8.1, IC.4.8.2, IC.4.8.3, IC.4.8.4, IC.4.8.5, IC.4.8.6, IC.4.8.7, IC.4.8.8, IC.4.8.9, IC.5.1.1, IC.5.1.3, IC.5.3.5, IC.5.4.1, IC.5.4.2, IC.5.4.8, IC.5.6.1, IC.5.7.1, IC.5.7.2, IC.5.7.3, IC.5.7.4, IC.5.7.5, IC.6.1.1, IC.6.1.2, IC.6.2.1, IC.6.2.2, IC.6.2.3, IC.6.2.4, IC.6.2.5, IC.6.2.6, IC.7.2.1, IC.7.2.2, IC.7.5.1, IC.8.3.1, IC.9.1.1, IC.9.1.2, IC.9.2.1, IC.9.2.2, IC.9.3.2, IC.9.4.1.
 
 24 of these have no check, because nothing in them is about the design:
 

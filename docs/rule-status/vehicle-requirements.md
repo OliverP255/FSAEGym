@@ -4,12 +4,14 @@ This page covers a combustion (IC) car with no wings or other Aerodynamic Device
 
 | Label | Rules | Meaning |
 |---|--:|---|
-| Full | 14 | Every part of the rule that is about the design is decided by a Lean check from the design files. It can pass and it can fail. Parts that are not about the design, such as conduct at the event or an official's decision, are exempt: a rule can be Full without a check of them, and a rule that is only about them is Full. |
-| Partial | 13 | A Lean check decides part of the rule, or only some designs, or can only pass. |
+| Full | 15 | Every part of the rule that is about the design is decided by a Lean check from the design files. It can pass and it can fail. Parts that are not about the design, such as conduct at the event or an official's decision, are exempt: a rule can be Full without a check of them, and a rule that is only about them is Full. |
+| Partial | 12 | A Lean check decides part of the rule, or only some designs, or can only pass. |
 | Declared only | 9 | The check fails if the design file admits a breach. It never passes. |
 | Not formalised | 0 | Nothing is decided. |
 
 **What a Full label is worth.** Four of the Full rules here (V.2.1.1, V.2.1.2, V.2.2 and V.3.2.6) are decided by `details-check`. Except for V.2.1.2, which is decided from the frame and layout, it reads most of its facts from a details file: a measured length, or a named choice such as `welded`. Lean decides the rule from those facts, but cannot see whether they are true of the car. The fields are in [car-details.md](../car-details.md).
+
+V.1.3.1 is decided by calculation, from the measured masses, spring rates and tyre stiffnesses. Where the car comes to rest at each tilt is worked out in [car-systems.md](../car-systems.md#tilt-test-v131-in1122), with what the calculation assumes. Without those values it is undetermined.
 
 Three Full rules have exempt parts. V.4.3.3 is only about the tyre sets shown at inspection, so it has no check. In V.1.4.3 the penalties and the officials' opinion of damage are exempt; the check covers contact with the track. In V.2.2, adjusting the mirrors during the events is exempt.
 
@@ -21,7 +23,7 @@ What each partial check leaves out is in [rules-not-formalised.md](../rules-not-
 |---|---|---|
 | V.1.1 | Open Wheel<br>Open Wheel vehicles must satisfy all of these criteria:<br>a. The top 180° of the wheels/tires must be unobstructed when viewed from vertically above the wheel.<br>b. The wheels/tires must be unobstructed when viewed from the side.<br>c. No part of the vehicle may enter a keep out zone defined by two lines extending vertically from positions 75 mm in front of and 75 mm aft of, the outer diameter of the front and rear tires in the side view elevation of the vehicle, with tires steered straight ahead. This keep out zone will extend laterally from the outside plane of the wheel/tire to the inboard plane of the wheel/tire. | Full |
 | V.1.2 | Wheelbase<br>The vehicle must have a minimum wheelbase of 1525 mm | Full |
-| V.1.3.1 | The track and center of gravity must combine to provide sufficient rollover stability. See IN.11.2 | Partial |
+| V.1.3.1 | The track and center of gravity must combine to provide sufficient rollover stability. See IN.11.2 | Full |
 | V.1.3.2 | The smaller track of the vehicle (front or rear) must be no less than 75% of the larger track. | Full |
 | V.1.4.1 | Ground clearance must be sufficient to prevent any portion of the vehicle except the tires from touching the ground during dynamic events | Partial |
 | V.1.4.2 | The distance to the ground below the Lower Side Impact Structure ( F.6.4.5, F.7.5.1 ) at its lowest point must be 90 mm or less and the distance to the ground should be 75 mm or less.<br>a. There must be an opening for measuring the ride height at that point without removing aerodynamic devices | Partial |

@@ -85,9 +85,9 @@ Every key is optional; a missing one leaves its rule undetermined. Other keys in
 | `harness` | `points`, `specification` (`SFI 16.1`, `SFI 16.5`, `FIA 8853/2016`, `other`), `labelled`, `expiryYear`, `modified`, `lapAdjuster` and `antiSubmarineAdjuster` (`tiltLock`, `other`), `antiSubmarineSets`, `shoulderType` (`separateStraps`, `hType`, `yType`, `other`), `lapPivotsFreely`, `antiSubmarineTube` (a frame member's id), `antiSubmarineBeltCanTouchGround`, `touchesSeatOrStructure`, `seatOpeningsRolled` |
 | `headRestraint` | `foam` (`CONFOR CF45`, `CONFOR CF45M`, `SFI 45.2`, `other`), `nearVertical`, `itemsAttached`, `lateralLoadEccentricityMm`, `struts.members` (frame members' ids; their length and size come from the frame) |
 | `steering` | `actuation` (`mechanical`, `other`), `electricallyOperated`, `rigidLinkage`, `bondedJoints`, `jointsVisible`, `rearWheelSteering`, `wheel`: `quickDisconnect`, `operableWithGloves`, `perimeter` (`nearRound`, `nearOval`, `other`), `concaveSections`, `continuousPerimeter` |
-| `suspension` | `mountingPointsVisible`, `coversRemovable`, `springs[]`, one per axle: `axle` (`front`, `rear`), `springRateNPerMm`, `preloadMm`, `motionRatio` (damper travel per wheel travel), `axleMassWithDriverKg`, `unsprungPerCornerKg`, and `rollCentreMinMm` and `rollCentreMaxMm` (the lowest and highest height of the axle's roll centre above the ground over the whole travel). A `sagMm` is ignored: the check works it out |
+| `suspension` | `mountingPointsVisible`, `coversRemovable`, `springs[]`, one per axle: `axle` (`front`, `rear`), `springRateNPerMm`, `preloadMm`, `motionRatio` (damper travel per wheel travel), `axleMassWithDriverKg`, `unsprungPerCornerKg`, `rollCentreMinMm` and `rollCentreMaxMm` (the lowest and highest height of the axle's roll centre above the ground over the whole travel), and `antiRollNPerMm` (the anti-roll bar's force at a wheel for each mm the two wheels are apart in travel; 0 without a bar). A `sagMm` is ignored: the check works it out |
 | `wheels` | `rimDiameterMm`, `lugsPerWheel`, `lugNutMaterial` (`steel`, `aluminum`, `titanium`, `other`), `customLugBolts` |
-| `tyres` | `wet` (`null` for no wet set, or `{"treadDepthMm": …}`), `dry.modified`, `warmers`, `tractionEnhancers`, `pressureKPa`, `pressureMinKPa`, `pressureMaxKPa` (the maker's range), `verticalStiffnessNPerMm` and `lateralStiffnessNPerMm` (the lowest of any one tyre, at the pressure and loads of the tilt test) |
+| `tyres` | `wet` (`null` for no wet set, or `{"treadDepthMm": …}`), `dry.modified`, `warmers`, `tractionEnhancers`, `pressureKPa`, `pressureMinKPa`, `pressureMaxKPa` (the maker's range), `verticalStiffnessNPerMm` and `lateralStiffnessNPerMm` (of one tyre, at the pressure and loads of the tilt test), `loadShiftMinMm` and `loadShiftMaxMm` (how far, at 60°, the centre of a tyre's load is downhill of the middle of its contact patch, at least and at most) |
 | `groundClearance` | `tyreFlattenMm` (how much further any tyre flattens than at rest, at most, with its wheel at full bump), `flexMm` (how far below its drawn place any part can come by flex, wear or build tolerance), `touchingDevices` (true if a skirt or other device touches the track) |
 | `cockpit` | `accelerator`: `returnsToZero`, `positiveStop`, `jammableMechanismCovered`; `movingPartsShielded.shieldsRemovable` |
 
@@ -136,26 +136,35 @@ A line is every point within `odMm`/2 of its centreline. The distance from a str
 | `fuelFull` | true: the items include a full tank |
 | `items` | `[{"name", "kg", "at": [x, y, z]}]`, every mass of the car as tested, wheels and other unsprung parts included; `basis` and `note` are optional. The ground is z = 0 |
 
-The check adds up the mass and finds the CG. With the car tilted 60°, the resultant through the CG meets the ground plane √3 times the CG's height towards the downhill side. The car stands while that point is inside the line that joins the two downhill tyres' contact centres. Both directions are tried.
+The check also reads the wheel travel (`--suspension`), each axle's springs, roll centre and anti-roll bar, and the tyres' stiffness and load shift.
 
-The car also moves on its springs and tyres. The check does not work out where it comes to rest. It bounds every pose the car can have as its uphill tyres come off the ground, and requires the car to stand in all of them, at every tilt from 0 to 60°:
+The check adds up the mass, finds the CG and works out where the car comes to rest on its springs and tyres at every tilt from 0 to 60°, to the left and to the right:
 
-| Movement | Bound |
-|---|---|
-| Lean | uphill wheels at full droop, plus those tyres' static squash, over the track; the larger of the two axles |
-| Rise of the downhill side | the links' lift, which is the side force times twice the highest roll centre height over the track, and any load that side loses, over the wheel rate and tyre stiffness; at most the droop travel for the springs |
-| Sink of the downhill side | all of its bump travel, and the whole axle's load on one tyre. It leans the body more, and lowers at least the sprung part of the mass |
-| Shift downhill | the tyres' sideways deflection under the side force, and the lean about a roll centre that is below the ground |
+- The body leans on its springs, anti-roll bars and links, up to the droop and bump stops. A spring that has gone loose holds nothing.
+- Each tyre squashes under its load and gives sideways under the side force.
+- Each tyre's load acts at its contact patch, moved downhill by the load shift. The shift is none on level ground and the given value at 60°.
 
-The full droop travel counts even if the sag is smaller, because a loose spring gives no support before the stop. An anti-roll bar can only reduce the lean.
+The verdict is one of these:
 
-- **Yes** when the car stands as a rigid body and in every pose within the bounds.
-- **Fails** when it rolls over as a rigid body. No roll, rise or sideways movement of the tyres can then balance it (`no_balance`).
-- **Undetermined** between the two, or without the masses, wheel travel, springs, roll centres or tyre stiffnesses.
+- **Yes** when, at every tilt, there is a lean at which the uphill tyres are pressed no harder than their part of the load and the weight still turns the car back uphill. The car has come to rest before that lean.
+- **Fails** when, at 60°, the weight turns the car over at every lean up to 30°.
+- **Undetermined** when a value is missing, or when the ranges given allow both. With single values the limit is found to about 0.1 mm of CG height. A roll centre that moves by 20 to 40 mm leaves 1 to 2 mm.
 
-Tyre width would help and is not counted. The tilt is taken as slow, so the body does not swing. A yes is reported as needs evidence, since only weighing and tests settle the masses and stiffnesses.
+A yes holds for every value in the ranges, and so does a fail. Without `loadShiftMinMm` and `loadShiftMaxMm` the shift may be anything from the middle of the tyre to its edge, which leaves a wide band undetermined. A tyre test gives the shift.
 
-`FsaeProofs/Rules/Stability.lean` proves the verdicts for the true rotation, the real √3 and every tilt: `BoundsOk_sound` shows that the two poses the check tries are worse than all others within the bounds. The bounds in the table are mechanics and are not proved in Lean. `tests/python/tilt_solver.py` tests them: it solves the balance of random sprung cars by numbers, and every yes must stand past 60° and every no must fall before.
+If springs or tyre stiffnesses are missing, the check still fails a car whose weight passes outside the downhill tyres' edges (or the greatest load shift, if given) with nothing giving at all. This one shortcut is argued from mechanics, not proved in Lean.
+
+The calculation assumes:
+
+- the tilt is slow, so the body does not swing;
+- the frame does not twist, and the wheels do not camber;
+- springs, anti-roll bars and tyres have one stiffness each, and an axle's roll centre moves its wheels sideways in proportion to their travel;
+- an axle's two tyres share its side force in proportion to their loads, and none slides;
+- the unsprung mass is at the wheels' contact points as far as its own movement goes. The CG counts all of the mass where it is.
+
+A yes is reported as needs evidence, since only weighing and tests settle the masses and stiffnesses.
+
+`FsaeProofs/Rules/Tilt.lean` states these mechanics as equations over the reals, with the true sine and cosine, and proves the yes (`stands_sound`) and the fail (`rolls_sound`). That coming to rest before such a lean follows from the balance of moments is mechanics and is not proved in Lean. `tests/python/tilt_solver.py` tests it: it solves the force balance of random cars by numbers, and must agree with every verdict. Only a car that falls within 0.1° of 60° may be undetermined.
 
 ### Contact with the track (V.1.4.3)
 

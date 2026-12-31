@@ -253,9 +253,11 @@ def parseSpring (path : String) (j : Json) : M AxleSpring := do
     front := ← enumField path kvs "axle" axleNames, rateNPerMm := ← positive path kvs "springRateNPerMm",
     preloadMm := ← field path kvs "preloadMm" asRat, motionRatio := ← positive path kvs "motionRatio",
     axleMassKg := ← positive path kvs "axleMassWithDriverKg", unsprungPerCornerKg := ← positive path kvs "unsprungPerCornerKg",
-    rollCentreMinMm := ← optNum path kvs "rollCentreMinMm", rollCentreMaxMm := ← optNum path kvs "rollCentreMaxMm" }
+    rollCentreMinMm := ← optNum path kvs "rollCentreMinMm", rollCentreMaxMm := ← optNum path kvs "rollCentreMaxMm",
+    antiRollNPerMm := ← optNum path kvs "antiRollNPerMm" }
   if let (some a, some b) := (r.rollCentreMinMm, r.rollCentreMaxMm) then
     unless a ≤ b do throw s!"{path}.rollCentreMinMm: must be at most rollCentreMaxMm"
+  unless 0 ≤ r.antiRollNPerMm.getD 0 do throw s!"{path}.antiRollNPerMm: must not be negative"
   unless 0 ≤ r.preloadMm do throw s!"{path}.preloadMm: must not be negative"
   return r
 
@@ -273,11 +275,16 @@ def parseTyres (kvs : List (String × Json)) : M TyreSpec := do
     | some j => do
       let w ← fields s!"{p}.wet" j
       pure (some (WetTyres.set (← optNum s!"{p}.wet" w "treadDepthMm")))
-  return { wet, modified := ← optBool s!"{p}.dry" dry "modified", warmers := ← optBool p kvs "warmers",
-           enhancers := ← optBool p kvs "tractionEnhancers", pressureKPa := ← optNum p kvs "pressureKPa",
-           pressureMinKPa := ← optNum p kvs "pressureMinKPa", pressureMaxKPa := ← optNum p kvs "pressureMaxKPa",
-           verticalNPerMm := ← optPositive p kvs "verticalStiffnessNPerMm",
-           lateralNPerMm := ← optPositive p kvs "lateralStiffnessNPerMm" }
+  let r : TyreSpec := {
+    wet := wet, modified := ← optBool s!"{p}.dry" dry "modified", warmers := ← optBool p kvs "warmers",
+    enhancers := ← optBool p kvs "tractionEnhancers", pressureKPa := ← optNum p kvs "pressureKPa",
+    pressureMinKPa := ← optNum p kvs "pressureMinKPa", pressureMaxKPa := ← optNum p kvs "pressureMaxKPa",
+    verticalNPerMm := ← optPositive p kvs "verticalStiffnessNPerMm", lateralNPerMm := ← optPositive p kvs "lateralStiffnessNPerMm",
+    loadShiftMinMm := ← optNum p kvs "loadShiftMinMm", loadShiftMaxMm := ← optNum p kvs "loadShiftMaxMm" }
+  if r.loadShiftMinMm.isSome != r.loadShiftMaxMm.isSome then throw s!"{p}: give both loadShiftMinMm and loadShiftMaxMm, or neither"
+  if let (some a, some b) := (r.loadShiftMinMm, r.loadShiftMaxMm) then
+    unless a ≤ b do throw s!"{p}.loadShiftMinMm: must be at most loadShiftMaxMm"
+  return r
 
 def parseGround (kvs : List (String × Json)) : M GroundSpec := do
   let p := "groundClearance"
