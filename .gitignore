@@ -16,3 +16,6 @@ design/
 # manufacturer CAD (inputs/cad/SOURCES.md) and the SAE rulebook PDF (download it from fsaeonline.com)
 inputs/cad/
 inputs/rules/
+
+# full scans the CAD library is made from: cad-library/build.py downloads them
+cad-library/raw/

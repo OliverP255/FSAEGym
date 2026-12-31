@@ -106,6 +106,7 @@ lake exe layout-check reference_car/car-layout/layout.json \
 | `FsaeTest/` | `#guard` tests run by `lake build` |
 | `fusion/` | Autodesk Fusion integration: the exporter (`FSAEExport/fsae_export`, Python, Fusion-free core), and scripts to check rules and self-test inside Fusion |
 | `reference_car/` | the reference car, and a small sample frame |
+| `cad-library/` | CAD parts a design may use, each with a licence that allows publishing it, and the check for that. The parts have their own licences, not this repository's: [CREDITS.md](cad-library/CREDITS.md) |
 | `inputs/` | the design brief: supplier catalogue, design estimates and event data the reference car was designed from |
 | `rules/` | the design rules extracted from the rulebook, verbatim with rule numbers: `fsae-2027-design-rules.md` (source for `Fsae/RuleText.lean`) and the same as a page |
 | `tumlap/` | endurance lap-time simulator with tyre loads and driven wheels, based on TUM's laptime-simulation (LGPL v3); not yet connected to the checkers or the car's files |

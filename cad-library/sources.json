@@ -1,0 +1,71 @@
+{
+ "seat-bucket-peel3d": {
+  "kind": "seat",
+  "name": "Bucket seat with headrest",
+  "scan": true,
+  "download": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-090/5484796999024ce78889c5507e3449aa.glb",
+  "recipe": "seat",
+  "triangles": 100000,
+  "frame": "Faces +x, up +z. Origin: centre of the width, rearmost point, lowest point.",
+  "scale": "The file is in mm: 545 mm wide and 927 mm high, as such a seat is.",
+  "limits": "Padded road-car tuning seat, one solid lump. The reclining joint at the back is rough.",
+  "license": {"id": "CC-BY-4.0", "url": "https://creativecommons.org/licenses/by/4.0/",
+   "title": "Racing seat", "author": "peel 3d", "source": "https://sketchfab.com/3d-models/racing-seat-5484796999024ce78889c5507e3449aa",
+   "rights": "Scanned and uploaded by peel 3d, who make the scanner. Licence read from Sketchfab on 2026-12-31. File from Objaverse, which has the same mesh (2,215,216 triangles)."}
+ },
+ "steering-wheel-peel3d": {
+  "kind": "steeringWheel",
+  "name": "Round four-spoke steering wheel, 346 mm",
+  "scan": true,
+  "download": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-081/9086ab59c4cd4ea1aa023dd16df8ab00.glb",
+  "recipe": "steeringWheel",
+  "frame": "Axis along x, driver on the -x side, up +z. Origin: on the axis, at the column end of the hub.",
+  "scale": "The file is in mm: 346 mm across, as a car steering wheel is.",
+  "limits": "Road-car wheel. The hub is not made for a quick release.",
+  "license": {"id": "CC-BY-4.0", "url": "https://creativecommons.org/licenses/by/4.0/",
+   "title": "Car steering wheel", "author": "peel 3d", "source": "https://sketchfab.com/3d-models/car-steering-wheel-9086ab59c4cd4ea1aa023dd16df8ab00",
+   "rights": "Scanned and uploaded by peel 3d, who make the scanner. Licence read from Sketchfab on 2026-12-31. File from Objaverse, which has the same mesh (330,082 triangles)."}
+ },
+ "half-shaft-artec": {
+  "kind": "halfShaft",
+  "name": "Half shaft with both CV joints and boots",
+  "scan": true,
+  "download": "https://prod-cdn.artec3d.com/content-hub-3dmodels/axle_shaft_ply.zip",
+  "member": "Axle shaft.ply",
+  "recipe": "halfShaft",
+  "frame": "Axis along y, wheel end at +y. Origin: on the axis, at the inboard end.",
+  "scale": "The file is in mm: 630 mm long, shaft 29 mm thick, as a car half shaft is.",
+  "limits": "Road-car shaft, 103 mm across at the joints. One solid lump, so the joints do not bend.",
+  "license": {"id": "CC-BY-4.0", "url": "https://creativecommons.org/licenses/by/4.0/",
+   "title": "Axle shaft", "author": "Artec 3D", "source": "https://www.artec3d.com/3d-models/axle-shaft",
+   "rights": "Scanned and published by Artec 3D, who make the scanner. Its page says CC BY 4.0; the licence file in the download says CC BY 3.0. Both read on 2026-12-31."}
+ },
+ "wheel-tyre-16in-archive-robg": {
+  "kind": "wheelWithTyre",
+  "name": "16 in wheel with a narrow tyre, 568 mm",
+  "scan": true,
+  "download": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-032/a7bb51d98e0b41c8a14df5d330df4ab5.glb",
+  "recipe": "wheel",
+  "triangles": 150000,
+  "maxErrorMm": 3,
+  "frame": "Axis along y, outboard face at +y. Origin: on the axis, at the middle of the tyre's width.",
+  "scale": "The file is in mm: the rim edge is 220 mm from the axis, as on a 16 in rim (203 mm to the bead, 17 mm flange).",
+  "limits": "Made for a Shell Eco-marathon car. Its hub fits that car. Wheel and tyre are one lump. A narrow pocket in a spoke is closed, which is where the largest error is. Some small false holes from the scan are left. No load rating known.",
+  "license": {"id": "CC-BY-4.0", "url": "https://creativecommons.org/licenses/by/4.0/",
+   "title": "Shell Eco Marathon - Urban concept car rim", "author": "Archive RO_BG", "source": "https://sketchfab.com/3d-models/shell-eco-marathon-urban-concept-car-rim-a7bb51d98e0b41c8a14df5d330df4ab5",
+   "rights": "Scanned and uploaded by the Archive RO_BG project. Licence read from Sketchfab on 2026-12-31. File from Objaverse, which has the same mesh (998,992 triangles)."}
+ },
+ "air-filter-panel-scanimat": {
+  "kind": "airFilter",
+  "name": "Panel air filter, WIX WA9581",
+  "scan": true,
+  "download": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-054/ab73f775a9374efc8d0f9f5ad112b9ba.glb",
+  "recipe": "panelFilter",
+  "frame": "Flat, pleats open to +z and -z, long side along x. Origin: centre of the outline, lowest point.",
+  "scale": "The file has no unit. Scaled to WIX's 199 x 189 mm for the WA9581, whose number is printed on the scanned part.",
+  "limits": "Needs an airbox: it has no neck to clamp. The paper is solid: the open scan was closed on a 0.8 mm grid, with gaps up to 6 mm filled.",
+  "license": {"id": "CC-BY-4.0", "url": "https://creativecommons.org/licenses/by/4.0/",
+   "title": "wix air filter", "author": "SCANIMAT", "source": "https://sketchfab.com/3d-models/wix-air-filter-ab73f775a9374efc8d0f9f5ad112b9ba",
+   "rights": "Scanned and uploaded by SCANIMAT, a scanning studio. Licence read from Sketchfab on 2026-12-31. File from Objaverse, which has the same mesh (69,890 triangles)."}
+ }
+}
