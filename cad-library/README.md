@@ -56,6 +56,47 @@ separate solids, such as the tripod's rollers, which turn.
 `check.py` refuses a part with another licence, an incomplete credit, an open surface or a wrong size, and any file in `parts/` that
 `library.json` does not list. It cannot tell whether a licence was given by the right person: `rights` says how that was judged.
 
+## Reference car parts still without a licence
+
+Checked on 2027-01-01. For these 15 parts we have neither a licence to publish the CAD that the reference car uses, nor a part in this library
+that could take its place. They are in 43 of the car's 321 pieces. All come from models that GrabCAD users uploaded.
+
+| Part | CAD the car uses now | Pieces on the car | Source |
+|---|---|---|---|
+| Engine | Honda CBR600RR (an older one than the parts list has) | 1 | [GrabCAD](https://grabcad.com/library/cbr600rr-engine-1) |
+| Dampers | DNM Burner RCP-2S, each with its reservoir | 8 | [GrabCAD](https://grabcad.com/library/dnm-burner-rcp-2s-2) |
+| Brake master cylinders | Wilwood 260-10371, each with its pushrod | 4 | [GrabCAD](https://grabcad.com/library/compact-remote-reservoir-master-cylinder-1) |
+| Brake balance bar | Tilton 72-260 | 1 | [GrabCAD](https://grabcad.com/library/fsae-pedal-box-2) |
+| Brake fluid reservoirs | Small motorcycle reservoir | 2 | [GrabCAD](https://grabcad.com/library/brake-fluid-reservoir-bremsflussigkeitsbehalter-1) |
+| Brake tees | M10 tee with tube nuts | 2 | [GrabCAD](https://grabcad.com/library/brakes-tee-fittings-1) |
+| Banjo fittings | M10 banjo and bolt, at the calipers | 4 | [GrabCAD](https://grabcad.com/library/10mm-banjo-fittings-0-30-60-75-90deg-1) |
+| Steering rack | Go-kart rack, 445 mm, with its pinion and pinion shaft | 3 | [GrabCAD](https://grabcad.com/library/go-kart-rack-pinion-steering-445mm-1) |
+| Steering quick release | Splined hub | 1 | [GrabCAD](https://grabcad.com/library/quick-release-steering-hub--1) |
+| Impact attenuator | Honeycomb block | 1 | [GrabCAD](https://grabcad.com/library/formula-sae-honeycomb-ia-1) |
+| Radiator | Radiator core and tanks (the fan is ours) | 1 | [GrabCAD](https://grabcad.com/library/radiator-14) |
+| Fuel pump | Walbro GSS340, inside our own canister | 1 | [GrabCAD](https://grabcad.com/library/walbro-in-tank-fuel-pump-gss340-1) |
+| Hose ends | AN-6, scaled for the -3 and -4 hoses | on 7 hoses | [GrabCAD](https://grabcad.com/library/collection-aluminium-jic-fittings-sae-j514-1) |
+| Hose clamps | Spring clamp | on 5 hoses | [GrabCAD](https://grabcad.com/library/metal-hose-spring-clamp-1) |
+| Wiring connectors | Deutsch DT06-8S plug | on 2 looms | [GrabCAD](https://grabcad.com/library/deutsch-connectors-dt-series-1) |
+
+For ten more, the car's own CAD has no licence either, but the library has a licensed part of the same kind. None has been tried in the car,
+and most are a different size, so each one means a design change.
+
+| Part | CAD the car uses now | Pieces on the car | Licensed part in the library |
+|---|---|---|---|
+| Wheels | Keizer 10 in | 12 | `wheel-14in-miata-syba`; `wheel-tyre-quad-emcderm` (10 in) |
+| Tyres | Hoosier R25B, 10 in | 4 | `wheel-tyre-quad-emcderm`, `wheel-tyre-16in-archive-robg` (tyre and wheel in one piece) |
+| Half shaft outer joints | RCV D4484 | 2 | `tripod-housing-vw-taylor` (thread about 13 mm too short for the car's hub nut), `half-shaft-artec` |
+| Brake calipers | Wilwood GP200 | 4 | `brake-caliper-creality`, `brake-caliper-rx8-modception` |
+| Seat | Kirkey 17 in | 1 | `seat-bucket-peel3d` |
+| Steering wheel | MOMO | 1 | `steering-wheel-peel3d` |
+| Throttle body | Jenvey, 32 mm bore | 1 | `throttle-body-scanology` |
+| Air filter | Cone filter | 1 | `air-filter-panel-scanimat` |
+| Battery | Aliant YLP14 | 1 | `battery-50ah-eleg` |
+| ECU | ECUMaster EMU Black | 1 | `ecu-digifant-nameiz` |
+
+The other 250 pieces can be published: 11 are Taylor Race Engineering's, with permission, and the rest are our own models.
+
 ## Scans not in the library
 
 Looked at on 2026-12-31.
