@@ -158,6 +158,45 @@
    },
    "rawSha256": "91b033054632011bd90587fba43500d6986c55a75e531b7f9a6e7b3b33bcf533"
   },
+  "differential-mk2-taylor": {
+   "kind": "differential",
+   "name": "TRE MK2 chain drive differential, single drive, with both tripod housings",
+   "scan": false,
+   "frame": "Axle along y, sprocket side at +y. Origin: on the axle, midway between the open ends of the housings.",
+   "scale": "The maker's own CAD, in mm.",
+   "limits": "The maker's packaging model: the outside is right, the gears inside are left out, so do not take the mass from its volume. No sprocket. The model is 230.5 mm long over the housings; the maker's drawing says 235.4 mm (9.266 in).",
+   "file": "parts/differential-mk2-taylor.stl",
+   "sha256": "ff9be8049e44388dc5703ef6f302645452d9c24081703b2329c0d938365b5a7b",
+   "triangles": 130824,
+   "extent": {
+    "min": [
+     -77.62,
+     -115.26,
+     -77.63
+    ],
+    "max": [
+     77.6,
+     115.26,
+     77.63
+    ]
+   },
+   "volumeCm3": 783.5,
+   "errorMm": {
+    "max": 0.49,
+    "mean": 0.058
+   },
+   "bodies": 1,
+   "license": {
+    "id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "title": "MK2 TRE Quaife ATB Chain Drive Differential for FSAE",
+    "author": "Taylor Race Engineering",
+    "source": "https://www.taylor-race.com/products/mk2-tre-quaife-atb-chain-drive-single-center-drive-no-sprocket-adapter",
+    "rights": "The maker's own model. Taylor Race Engineering gave this project written permission on 2026-12-31 to publish it under CC BY 4.0 with this credit. Their website does not state the licence.",
+    "changes": "Curved faces turned into triangles, bodies that touch joined, turned to the library's axes, sealed spaces inside filled (9.8 cm3), a stray second copy of the sprocket end and its bearing, loose inside the maker's file, left out. Bodies: 39 in the maker's file, 1 here. 130,824 triangles."
+   },
+   "rawSha256": "15193c3c40706b03379a66cdf7dcacdb5102dce531833f85d8999ff3f29c8940"
+  },
   "ecu-digifant-nameiz": {
    "kind": "ecu",
    "name": "Bosch Digifant 1 engine control unit with its plug",
@@ -196,6 +235,84 @@
    },
    "rawSha256": "d5ff6bac68f286b3b653068a749bd673ccf4e9cc09ed3c85417267e1b1a119ad"
   },
+  "half-shaft-16in-taylor": {
+   "kind": "halfShaftBar",
+   "name": "20-tooth half shaft, 16 in (406.4 mm)",
+   "scan": false,
+   "frame": "Axis along y, both ends alike. Origin: on the axis, at the middle.",
+   "scale": "The maker's own CAD, in mm.",
+   "limits": "The bar alone, without tripods or boots. The spline teeth and the circlip grooves are not in the maker's model.",
+   "file": "parts/half-shaft-16in-taylor.stl",
+   "sha256": "0603a3a9adaf6d7035c23306620de0247a2e28d21bd486d77a4afb54fe377dfa",
+   "triangles": 2048,
+   "extent": {
+    "min": [
+     -11.11,
+     -203.2,
+     -11.11
+    ],
+    "max": [
+     11.11,
+     203.2,
+     11.11
+    ]
+   },
+   "volumeCm3": 82.7,
+   "errorMm": {
+    "max": 0.05,
+    "mean": 0.05
+   },
+   "bodies": 1,
+   "license": {
+    "id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "title": "Halfshaft for FSAE cars using 20 tooth PN 02002011 tripod",
+    "author": "Taylor Race Engineering",
+    "source": "https://www.taylor-race.com/products/18-halfshaft-for-fsae-cars-using-pn-02002011-tripod",
+    "rights": "The maker's own model. Taylor Race Engineering gave this project written permission on 2026-12-31 to publish it under CC BY 4.0 with this credit. Their website does not state the licence.",
+    "changes": "Curved faces turned into triangles, turned to the library's axes. Bodies: 1 in the maker's file, 1 here. 2,048 triangles."
+   },
+   "rawSha256": "6a3e541535292e694d50b07b02ad5d0aff563018e8615e8cc47ed5211e84084d"
+  },
+  "half-shaft-20in-taylor": {
+   "kind": "halfShaftBar",
+   "name": "20-tooth half shaft, 20 in (508 mm)",
+   "scan": false,
+   "frame": "Axis along y, both ends alike. Origin: on the axis, at the middle.",
+   "scale": "The maker's own CAD, in mm.",
+   "limits": "The bar alone, without tripods or boots. The spline teeth and the circlip grooves are not in the maker's model.",
+   "file": "parts/half-shaft-20in-taylor.stl",
+   "sha256": "0ab841098ef79552a6d0270065ef5de2692f3ccfb228506b343cf56b239433a5",
+   "triangles": 2048,
+   "extent": {
+    "min": [
+     -11.11,
+     -254.0,
+     -11.11
+    ],
+    "max": [
+     11.11,
+     254.0,
+     11.11
+    ]
+   },
+   "volumeCm3": 100.7,
+   "errorMm": {
+    "max": 0.05,
+    "mean": 0.05
+   },
+   "bodies": 1,
+   "license": {
+    "id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "title": "Halfshaft for FSAE cars using 20 tooth PN 02002011 tripod",
+    "author": "Taylor Race Engineering",
+    "source": "https://www.taylor-race.com/products/18-halfshaft-for-fsae-cars-using-pn-02002011-tripod",
+    "rights": "The maker's own model. Taylor Race Engineering gave this project written permission on 2026-12-31 to publish it under CC BY 4.0 with this credit. Their website does not state the licence.",
+    "changes": "Curved faces turned into triangles, turned to the library's axes. Bodies: 1 in the maker's file, 1 here. 2,048 triangles."
+   },
+   "rawSha256": "8063a6fac18d81fcc6d2d6105ee97504fdcbc1a8b58669b1e0450cd6a683d0d5"
+  },
   "half-shaft-artec": {
    "kind": "halfShaft",
    "name": "Half shaft with both CV joints and boots",
@@ -233,6 +350,45 @@
     "changes": "Turned to the library's axes, simplified from 1,357,728 to 60,000 triangles."
    },
    "rawSha256": "065d6946afaa903e552df0f302a9b02f52760b6e7b0d7bf2c62e1f5c390f1e03"
+  },
+  "joint-boot-taylor": {
+   "kind": "jointBoot",
+   "name": "Tripod joint boot, 02002074",
+   "scan": false,
+   "frame": "Axis along y, wide end at -y, neck at +y. Origin: on the axis, at the wide end.",
+   "scale": "The maker's own CAD, in mm.",
+   "limits": "Drawn straight: it does not bend with the joint. Clamps are not included.",
+   "file": "parts/joint-boot-taylor.stl",
+   "sha256": "11950c4937bfadcdb96e7897037bc76cc6a231be6bb41691bfaac76b1be0fc52",
+   "triangles": 8192,
+   "extent": {
+    "min": [
+     -34.92,
+     0.0,
+     -34.92
+    ],
+    "max": [
+     34.92,
+     41.71,
+     34.92
+    ]
+   },
+   "volumeCm3": 23.4,
+   "errorMm": {
+    "max": 0.05,
+    "mean": 0.05
+   },
+   "bodies": 1,
+   "license": {
+    "id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "title": "Tripod boot for the TRE tulip stub axle - 02002074",
+    "author": "Taylor Race Engineering",
+    "source": "https://www.taylor-race.com/products/tri-pod-boot-for-the-tre-tulip-stub-axle",
+    "rights": "The maker's own model. Taylor Race Engineering gave this project written permission on 2026-12-31 to publish it under CC BY 4.0 with this credit. Their website does not state the licence.",
+    "changes": "Curved faces turned into triangles, turned to the library's axes. Bodies: 1 in the maker's file, 1 here. 8,192 triangles."
+   },
+   "rawSha256": "982cf3a7c429ec7fd77d3dd8994b1a539b841c9d289881073cdfe179e91d600b"
   },
   "seat-bucket-peel3d": {
    "kind": "seat",
@@ -348,6 +504,84 @@
     "changes": "Turned to the library's axes, holes in the scan patched, bolt and shaft holes that the patches covered opened again at their scanned size, simplified from 1,863,200 to 80,000 triangles."
    },
    "rawSha256": "b80c36b9052018ad2ff8f27720170db5ef0cc3c40700994704a9ef1f9d0bcece"
+  },
+  "tripod-20t-taylor": {
+   "kind": "tripod",
+   "name": "20-tooth tripod with its three rollers, 02002011",
+   "scan": false,
+   "frame": "Shaft axis along y, one roller up. Origin: where the three roller axes meet the shaft axis.",
+   "scale": "The maker's own CAD, in mm.",
+   "limits": "Fits the 20-tooth half shafts and the small TRE housings.",
+   "file": "parts/tripod-20t-taylor.stl",
+   "sha256": "ca8438d5957fcca5f5d3b11c4cda4ce0cf118f9ec7973b57ff4542a8c2e32d72",
+   "triangles": 59998,
+   "extent": {
+    "min": [
+     -27.37,
+     -12.73,
+     -22.7
+    ],
+    "max": [
+     27.37,
+     12.73,
+     27.34
+    ]
+   },
+   "volumeCm3": 25.0,
+   "errorMm": {
+    "max": 0.119,
+    "mean": 0.053
+   },
+   "bodies": 4,
+   "license": {
+    "id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "title": "FSAE Tripod - 20 Tooth - 02002011",
+    "author": "Taylor Race Engineering",
+    "source": "https://www.taylor-race.com/products/fsae-tripod",
+    "rights": "The maker's own model. Taylor Race Engineering gave this project written permission on 2026-12-31 to publish it under CC BY 4.0 with this credit. Their website does not state the licence.",
+    "changes": "Curved faces turned into triangles, bodies that touch joined, turned to the library's axes. Bodies: 97 in the maker's file, 4 here. 59,998 triangles."
+   },
+   "rawSha256": "55f0dd3c3c86313a70db1a754204890008bf99d2653b767b6e87c1a05285c548"
+  },
+  "tripod-housing-vw-taylor": {
+   "kind": "jointHousing",
+   "name": "Outer tripod housing with VW spline stub, 02004131",
+   "scan": false,
+   "frame": "Axis along y, stub towards the wheel at +y. Origin: on the axis, at the open end.",
+   "scale": "The maker's own CAD, in mm.",
+   "limits": "Not the housing on the reference car: its thread is about 13 mm too short for that car's hub nut.",
+   "file": "parts/tripod-housing-vw-taylor.stl",
+   "sha256": "e465574112b1b01432647287c9cbca3c5c8b0cf1b36c61836c3f865037dcebe2",
+   "triangles": 60000,
+   "extent": {
+    "min": [
+     -32.54,
+     -0.0,
+     -32.53
+    ],
+    "max": [
+     32.54,
+     130.81,
+     32.53
+    ]
+   },
+   "volumeCm3": 57.1,
+   "errorMm": {
+    "max": 0.084,
+    "mean": 0.051
+   },
+   "bodies": 1,
+   "license": {
+    "id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "title": "Stub Axle TRE Tulip VW Spline - 02004131",
+    "author": "Taylor Race Engineering",
+    "source": "https://www.taylor-race.com/products/stub-axle-tre-tulip-vw-spline",
+    "rights": "The maker's own model. Taylor Race Engineering gave this project written permission on 2026-12-31 to publish it under CC BY 4.0 with this credit. Their website does not state the licence.",
+    "changes": "Curved faces turned into triangles, turned to the library's axes. Bodies: 1 in the maker's file, 1 here. 60,000 triangles."
+   },
+   "rawSha256": "f6426cb7772d0416e0d0476706249b998f83c9a72e79e4d293321f1162bdc076"
   },
   "wheel-14in-miata-syba": {
    "kind": "wheel",

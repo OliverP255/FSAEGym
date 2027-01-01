@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Clean the scans in sources.json and write parts/*.stl, library.json, CREDITS.md and preview.png.
+"""Clean the scans and read the makers' CAD in sources.json, and write parts/*.stl, library.json, CREDITS.md and preview.png.
 
     python3 cad-library/build.py [part ...]
 
-Needs numpy, scipy, trimesh, scikit-image, fast-simplification, manifold3d, pymeshlab, pymeshfix and Pillow. The downloads are kept in raw/ (not
-committed). A source that needs a login is put there by hand, as raw/<part>.<ext>.
+Needs numpy, scipy, trimesh, scikit-image, fast-simplification, manifold3d, pymeshlab, pymeshfix and Pillow,
+and cadquery-ocp for makers' CAD. The downloads are kept in raw/ (not committed). A source that needs a login is put there by hand, as raw/<part>.<ext>.
 """
 import concurrent.futures as cf
 import hashlib
@@ -32,6 +32,7 @@ FACES = 60_000        # triangles to aim for, unless the source gives its own
 PATCH_FACES = 400_000  # an open scan is thinned to this before its holes are patched, which is slow
 MAX_ERROR_MM = 1.0    # farthest the simplified surface may be from the full one; beyond it the build stops.
                       # A source may give its own
+CAD_MM = 0.05         # farthest a flat triangle may be from the curved face of a maker's CAD it stands for
 
 
 def fetch(part, src):
@@ -68,6 +69,78 @@ def largest_piece(m):
     m.update_faces(label == np.bincount(label).argmax())
     m.remove_unreferenced_vertices()
     return m
+
+
+def maker_cad(path, drop_loose):
+    """Every body of a STEP or IGES file, joined where they touch, as one mesh.
+
+    An IGES file can hold faces that belong to no solid. If it has no solids at all, they are the part: they are sewn into
+    bodies, and each must close. If it has solids too, the source must say that the rest is to be dropped.
+    """
+    from OCP.BRep import BRep_Tool
+    from OCP.BRepBuilderAPI import BRepBuilderAPI_Sewing
+    from OCP.BRepMesh import BRepMesh_IncrementalMesh
+    from OCP.IGESControl import IGESControl_Reader
+    from OCP.STEPControl import STEPControl_Reader
+    from OCP.TopAbs import TopAbs_FACE, TopAbs_REVERSED, TopAbs_SHELL, TopAbs_SOLID
+    from OCP.TopExp import TopExp_Explorer
+    from OCP.TopLoc import TopLoc_Location
+    from OCP.TopoDS import TopoDS
+
+    def each(shape, kind, outside=None):
+        e = TopExp_Explorer(shape, kind) if outside is None else TopExp_Explorer(shape, kind, outside)
+        while e.More():
+            yield e.Current()
+            e.Next()
+
+    def mesh(shape):
+        points, faces, n = [], [], 0
+        for face in each(shape, TopAbs_FACE):
+            at = TopLoc_Location()
+            t = BRep_Tool.Triangulation_s(TopoDS.Face_s(face), at)
+            if t is None:
+                sys.exit(f"{path.name}: a face has no triangles")
+            move = at.Transformation()
+            points += [(p.X(), p.Y(), p.Z()) for p in (t.Node(i).Transformed(move) for i in range(1, t.NbNodes() + 1))]
+            f = np.array([t.Triangle(i).Get() for i in range(1, t.NbTriangles() + 1)]) - 1 + n
+            faces.append(f[:, ::-1] if face.Orientation() == TopAbs_REVERSED else f)
+            n = len(points)
+        m = trimesh.Trimesh(np.array(points), np.vstack(faces), process=False)
+        m.merge_vertices(digits_vertex=4)
+        m.update_faces(m.nondegenerate_faces())
+        m.update_faces(m.unique_faces())
+        if not m.is_watertight:
+            fix = pymeshfix.MeshFix(np.asarray(m.vertices, float), np.asarray(m.faces, np.int32))
+            fix.repair()
+            m = trimesh.Trimesh(np.asarray(fix.points), np.asarray(fix.faces), process=False)
+        if m.volume < 0:
+            m.invert()
+        return m
+
+    reader = STEPControl_Reader() if path.suffix.lower() in (".step", ".stp") else IGESControl_Reader()
+    reader.ReadFile(str(path))
+    reader.TransferRoots()
+    whole = reader.OneShape()
+    bodies = list(each(whole, TopAbs_SOLID))
+    loose = list(each(whole, TopAbs_FACE, TopAbs_SOLID))
+    if loose and bodies and not drop_loose:
+        sys.exit(f"{path.name}: {len(loose)} faces belong to no solid. Look at them, and set dropLoose if they are not the part")
+    if not bodies:
+        sew = BRepBuilderAPI_Sewing(0.01)
+        for face in loose:
+            sew.Add(face)
+        sew.Perform()
+        if sew.NbFreeEdges():
+            sys.exit(f"{path.name}: {sew.NbFreeEdges()} open edges")
+        bodies = list(each(sew.SewedShape(), TopAbs_SHELL))
+    out = manifold3d.Manifold()
+    for body in bodies:
+        BRepMesh_IncrementalMesh(body, CAD_MM, False, 0.3, True)
+        s = solid_of(mesh(body))
+        if s is None:
+            sys.exit(f"{path.name}: a body does not close")
+        out += s
+    return as_mesh(out), len(bodies)
 
 
 def principal(m):
@@ -245,10 +318,10 @@ def solid_of(m):
     return s if s.num_tri() and s.volume() > 0 else None
 
 
-def is_closed(m):
-    """One piece, and every edge has exactly two triangles, with corners at one place counted as one, as an STL reader sees them."""
+def is_closed(m, bodies=1):
+    """So many pieces, and every edge has exactly two triangles, with corners at one place counted as one, as an STL reader sees them."""
     m = trimesh.Trimesh(np.asarray(m.vertices, np.float32), m.faces, process=True)
-    return m.is_watertight and m.is_winding_consistent and m.volume > 0 and m.body_count == 1
+    return m.is_watertight and m.is_winding_consistent and m.volume > 0 and m.body_count == bodies
 
 
 def as_mesh(s):
@@ -292,9 +365,38 @@ def simplify(m, faces, limit):
     return finish(solid_of(m).simplify(MAX_ERROR_MM / 4))   # more triangles, but it stays close and closed
 
 
+def build_cad(part, src, raw):
+    """A maker's CAD as a mesh, with every body kept. Its error is at most the triangles' distance from the curved faces plus
+    the simplifying."""
+    m, bodies = maker_cad(raw, src.get("dropLoose", False))
+    m = turned(m, src)
+    limit = src.get("maxErrorMm", MAX_ERROR_MM)
+    # a sealed space inside a body is filled: nothing can reach it, and it costs triangles
+    pieces = [largest_piece(as_mesh(s)) for s in solid_of(m).decompose()]
+    volume = sum(p.volume for p in pieces)
+    filled = (volume - m.volume) / 1000
+    done = [simplify(p, round(src.get("triangles", FACES) * len(p.faces) / len(m.faces)), limit) for p in pieces]
+    out = trimesh.util.concatenate([d[0] for d in done])
+    worst, mean = max(d[1] for d in done) + CAD_MM, max(d[2] for d in done) + CAD_MM
+    lost = abs(out.volume / volume - 1)
+    if not is_closed(out, len(pieces)) or worst > limit or lost > 0.002:
+        sys.exit(f"{part}: closed {is_closed(out, len(pieces))}, {worst:.2f} mm from the CAD, volume off by {100 * lost:.2f} %")
+    did = "Curved faces turned into triangles, " + ("bodies that touch joined, " if bodies > 1 else "") + "turned to the library's axes"
+    if filled > 0.05:
+        did += f", sealed spaces inside filled ({filled:.1f} cm3)"
+    if "cutText" in src:
+        did += ", " + src["cutText"]
+    return out, worst, mean, {"bodies": len(pieces)}, f"{did}. Bodies: {bodies} in the maker's file, {len(pieces)} here. {len(out.faces):,} triangles."
+
+
 def build(part):
     src = json.loads((HERE / "sources.json").read_text())[part]
     raw = fetch(part, src)
+    made = build_cad(part, src, raw) if src.get("cad") else build_scan(part, src, raw)
+    return part, write(part, src, raw, *made)
+
+
+def build_scan(part, src, raw):
     m = load(raw, src.get("member"))
     before = len(m.faces)
     m.apply_scale(src.get("unitMm", 1))
@@ -315,6 +417,12 @@ def build(part):
     worst, mean = worst + moved[0], mean + moved[1]   # no point can be farther than both steps together
     if not is_closed(out) or worst > limit:
         sys.exit(f"{part}: closed {is_closed(out)}, {worst:.2f} mm from the full surface")
+    return (out, worst, mean, {} if patched is None else {"patchedPercent": patched},
+            f"{', '.join(did)}, simplified from {before:,} to {len(out.faces):,} triangles.")
+
+
+def write(part, src, raw, out, worst, mean, more, changes):
+    """parts/<part>.stl and the part's entry in library.json."""
     path = HERE / "parts" / (part + ".stl")
     out.export(path)
     entry = {k: src[k] for k in ("kind", "name", "scan", "frame", "scale", "limits")}
@@ -324,12 +432,11 @@ def build(part):
     entry["extent"] = {"min": [round(float(x), 2) for x in out.bounds[0]], "max": [round(float(x), 2) for x in out.bounds[1]]}
     entry["volumeCm3"] = round(float(out.volume) / 1000, 1)
     entry["errorMm"] = {"max": round(worst, 3), "mean": round(mean, 3)}
-    if patched is not None:
-        entry["patchedPercent"] = patched
-    entry["license"] = {**src["license"], "changes": f"{', '.join(did)}, simplified from {before:,} to {len(out.faces):,} triangles."}
+    entry.update(more)
+    entry["license"] = {**src["license"], "changes": changes}
     entry["rawSha256"] = hashlib.sha256(raw.read_bytes()).hexdigest()
-    print(part, entry["extent"], "triangles", len(out.faces), "holes through", 1 - out.euler_number // 2, "error", entry["errorMm"], "patched %", patched, flush=True)
-    return part, entry
+    print(part, entry["extent"], "triangles", len(out.faces), "holes through", 1 - out.euler_number // 2, "error", entry["errorMm"], more, flush=True)
+    return entry
 
 
 def picture(parts):

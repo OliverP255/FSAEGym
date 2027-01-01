@@ -10,35 +10,48 @@ Parts a car design may use, each with a licence that lets anyone publish it. A p
 | `battery-50ah-eleg` | 12 V 50 Ah lead-acid car battery | 209 x 179 x 191 | CC BY 4.0 |
 | `brake-caliper-creality` | Small brake caliper with pads, make not known | 120 x 70 x 62 | CC BY 4.0 |
 | `brake-caliper-rx8-modception` | Mazda RX-8 front caliper with its bracket | 190 x 140 x 139 | CC BY 4.0 |
+| `differential-mk2-taylor` | TRE MK2 chain drive differential, single drive, with both tripod housings | 231 wide, 155 across | CC BY 4.0 |
 | `ecu-digifant-nameiz` | Bosch Digifant 1 engine control unit with its plug | 194 x 141 x 45 | CC BY 4.0 |
+| `half-shaft-16in-taylor` | 20-tooth half shaft, bar alone | 406 long, 22 across | CC BY 4.0 |
+| `half-shaft-20in-taylor` | 20-tooth half shaft, bar alone | 508 long, 22 across | CC BY 4.0 |
 | `half-shaft-artec` | Road-car half shaft with both joints and boots | 630 long, 103 across | CC BY 4.0 |
+| `joint-boot-taylor` | Boot for a tripod joint | 70 across, 42 long | CC BY 4.0 |
 | `seat-bucket-peel3d` | Padded bucket seat with headrest | 651 long, 545 wide, 927 high | CC BY 4.0 |
 | `steering-wheel-peel3d` | Round four-spoke steering wheel | 346 across, 93 deep | CC BY 4.0 |
 | `throttle-body-scanology` | Bare twin-bore throttle body casting, 48.8 mm bores | 88 x 167 x 85 | CC BY 4.0 |
+| `tripod-20t-taylor` | 20-tooth tripod with its three rollers | 55 x 25 x 50 | CC BY 4.0 |
+| `tripod-housing-vw-taylor` | Outer tripod housing with a VW spline stub | 65 across, 131 long | CC BY 4.0 |
 | `wheel-14in-miata-syba` | 14 x 5.5 in alloy wheel, 4 x 100 mm, Mazda MX-5 | 392 across, 172 wide | CC BY 4.0 |
 | `wheel-tyre-16in-archive-robg` | 16 in wheel with a narrow tyre, from a Shell Eco-marathon car | 567 across, 86 wide | CC BY 4.0 |
 | `wheel-tyre-quad-emcderm` | 10 in quad bike wheel with a knobbly tyre | 562 across, 201 wide | CC BY 4.0 |
 
-All twelve are scans of real parts. None is the part on the reference car, and none has been tried in it.
+Twelve are scans of real parts. None of those is the part on the reference car, and none has been tried in it.
+
+The six `-taylor` parts are made from Taylor Race Engineering's own CAD, with their permission. The reference car uses the same files for all but the
+housing: one differential, and on each side a half shaft (cut shorter), two tripods and two boots.
 
 | File | What it holds |
 |---|---|
 | `library.json` | each part's file, axes and origin, size, volume, limits and licence. The list to read |
-| `parts/` | one closed solid for each part, as binary STL in mm, x forward, y left, z up |
+| `parts/` | each part's closed surface, as binary STL in mm, x forward, y left, z up |
 | `CREDITS.md` | the credit each licence asks for. Keep it with any copy of the parts |
 | `sources.json` | where each part comes from, written by hand |
 | `build.py` | downloads the sources, cleans them and writes the files above |
 | `check.py` | the gate: run by `python3 -m pytest` |
 
 `errorMm` is how far the simplified surface is from the full one. It is not the scanner's own error, which is not known.
-Its largest value is often in one narrow crevice, so read the mean too. `patchedPercent` is the share of the surface that the scanner did not see and
+Its largest value is often in one narrow crevice, so read the mean too. It is measured at random points, so the
+largest value changes from run to run (2.7 to 5.1 mm on the 14 in wheel) while the part's file stays the same. `patchedPercent` is the share of the surface that the scanner did not see and
 that was filled in. Bolt holes that this filling covered are opened again at their scanned size.
+
+For a maker's CAD, `errorMm` is a limit: how far flat triangles can be from the curved faces (0.05 mm) plus the simplifying. `bodies` is the number of
+separate solids, such as the tripod's rollers, which turn.
 
 ## Adding a part
 
-1. Check that the licence is CC0, CC BY, CC BY-SA or our own MIT, and that whoever gave it made the model or the scan.
+1. Check that the licence is CC0, CC BY, CC BY-SA or our own MIT, and that whoever gave it made the model or the scan. For a maker's CAD, get the licence in writing and say so in `rights`.
 2. Add it to `sources.json`. If the download needs a login, put the file in `raw/` as `raw/<part>.<ext>` and leave `download` out.
-3. Use the recipe `turned`, which takes its numbers from `sources.json` (`patch`, `keep`, `bore`, `turn`, `origin`), or add one to `build.py`. Run `python3 cad-library/build.py <part>`, and look at `preview.png`.
+3. Use the recipe `turned`, which takes its numbers from `sources.json` (`patch`, `keep`, `bore`, `turn`, `origin`), or add one to `build.py`. For a STEP or IGES file, add `"cad": true`. Run `python3 cad-library/build.py <part>`, and look at `preview.png`.
 
 `check.py` refuses a part with another licence, an incomplete credit, an open surface or a wrong size, and any file in `parts/` that
 `library.json` does not list. It cannot tell whether a licence was given by the right person: `rights` says how that was judged.
