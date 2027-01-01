@@ -1,7 +1,7 @@
 # FSAE-Gym: formally verified Formula SAE design rules
 
 FSAE-Gym checks a Formula SAE car design against the Formula SAE Rules 2027 (v1.0), and
-every verdict it gives is proved correct in Lean. It comes with a **reference car**, designed
+every check has a proof in Lean ([what is proved](#what-is-proved-tested-and-trusted)). It comes with a **reference car**, designed
 by an AI agent against the same checks, that passes every rule the checkers decide. The
 FSAE-Gym benchmark tasks (judge a rule, repair a faulty car, design part of a car) are built
 from this checker and this car.
@@ -43,13 +43,12 @@ exactly what is proved, what is assumed and what is out of scope.
 
 | | |
 |---|---|
-| rule ids with a proved check | **556**: F 182, T 188, IC 104, IN 1, V 36, VE 45 |
-| rule ids that only ask for evidence | **36**: reported in every run, never passed by any checker |
-| proved checks | **579** (one rule id can have several readings) |
+| rules of the car design sections (V, F, T, VE, IC) | **510**, all Full: every part about the design is decided by a check. 24 of them have no such part, so no check |
+| checks | **849** (one rule can have several): frame 64, layout 154, systems 253, details 378 |
 | `fsae-check`, the tube frame | 198 rule entries from F.3, F.5, F.6 and V.1 |
 | `layout-check`, the whole car | 152 rule entries: layout, cockpit, floor, firewall, aero, bodywork, brakes, steering, fuel, cooling, exhaust, intake, shutdown circuit |
 | `systems-check`, lines, fasteners and brackets; brakes; harness, steering, wheels; intake, fuel, exhaust, electrical; attenuator bond, identification, equipment; lines of sight; tilt test; contact with the track | 253 rule entries |
-| `details-check`, what the other files do not hold: joints and plates, composites and monocoques, the attenuator and its tests, electronic throttle, pressurised systems, shields, and the driver's fit | 199 rule entries |
+| `details-check`, what the other files do not hold: joints and plates, composites and monocoques, the attenuator and its tests, electronic throttle, pressurised systems, shields, the driver's fit, steering, harness, controls, equipment and markings | 378 rule entries |
 | escape hatches | none: no `sorry`, no custom axioms, no `native_decide` (`tools/check_proofs.sh`) |
 
 Every rule in scope appears in every report with a status, so nothing is silently skipped. [docs/rules-covered.md](docs/rules-covered.md) lists each covered rule with its reading.
@@ -123,14 +122,15 @@ lake build FsaeProofs                 # every proof (downloads Mathlib; slow the
 bash tools/check_proofs.sh            # no sorry or custom axioms; manifest up to date
 python3 tools/gen_proof_manifest.py   # regenerate the manifest after changing any Lean source
 python3 tools/gen_rule_index.py       # regenerate docs/rules-covered.md and docs/car-details.md
-python3 -m pytest                     # 1674 tests; needs pytest and jsonschema
+python3 -m pytest                     # 1715 tests; needs pytest and jsonschema
 ```
 
 ## What is proved, tested and trusted
 
 **Proved in Lean** (only the axioms `propext`, `Classical.choice`, `Quot.sound`):
 
-- **Each check is correct.** Every check decides its reading's statement over the real numbers.
+- **Each check is correct.** Every check decides its reading's statement: over the real numbers, or for
+  `details-check` over the exact values in the file.
 - **Only proved checks run.** `all_checks_verified`, `layout_checks_verified` and
   `layout_frame_checks_verified` (each by `rfl`) show the checks the executables run are
   exactly the proved ones.
@@ -138,8 +138,10 @@ python3 -m pytest                     # 1674 tests; needs pytest and jsonschema
 - **Input assumptions are bounded.** Each moves points by at most 10⁻⁹ mm (`idealise_close`).
   A result that depends on one is marked as such.
 
-**Tested** (`python3 -m pytest`, 1674 tests):
+**Tested** (`python3 -m pytest`, 1715 tests):
 
+- the numbers that `details-check` works out before it compares them: the way of the cockpit templates (T.1.1, T.1.2), ground clearance under load (V.1.4.1), the shape of the steering wheel's rim (V.3.3.4, IC.9.4.2), how near a brace is to the top of its hoop (F.5.9.4, F.6.3.4), and two totals (V.3.2.5, F.8.7.1). The proof covers the comparison, not the
+  calculation. The template search agrees with a separate brute-force search on 180 random cockpits;
 - rule checks: mutants of a reference frame, each breaking exactly the rules it names, and
   both sides of every limit;
 - the exporter: round trips through the stand-in Fusion API, determinism, and a clear error
@@ -151,7 +153,8 @@ python3 -m pytest                     # 1674 tests; needs pytest and jsonschema
 - that each reading fairly states its rule (every report prints the reading in plain words);
 - Lean's kernel, compiler and JSON parser, and Mathlib;
 - Fusion's API (`fusion/FSAESelfTest` checks it in real Fusion);
-- that the design file is the car.
+- that the design file is the car. Most facts in a details file are measured or chosen by a person, and Lean cannot see
+  whether they are true.
 
 ## Status
 

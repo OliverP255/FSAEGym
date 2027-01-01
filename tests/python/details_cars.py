@@ -8,6 +8,8 @@ OTHER: the other way to meet each rule that has two.
 
 import copy
 
+import details_rest
+
 M8 = dict(boltStandard="metric", boltGrade=8.8, boltDiameterMm=8)
 SIZE_B = dict(material="steel", inertiaMm4=8509, areaMm2=114, odMm=25.4, wallMm=1.2)
 SIZE_C = dict(material="steel", inertiaMm4=6695, areaMm2=91, odMm=25.4, wallMm=1.2)
@@ -224,7 +226,7 @@ THIRD = dict(copy.deepcopy(ELECTRONIC), **{
     "fuelLineRuns": [dict(LINE, construction="reinforcedRubberHose", abrasionProtected=True, inPlaneOfRotatingParts=True, drivetrainShield="scatterShield")],
 })
 
-CARS = {"plain": PLAIN, "composite": COMPOSITE, "electronic": ELECTRONIC, "other": OTHER, "third": THIRD}
+CARS = details_rest.extend({"plain": PLAIN, "composite": COMPOSITE, "electronic": ELECTRONIC, "other": OTHER, "third": THIRD})
 
 
 def file(sections):

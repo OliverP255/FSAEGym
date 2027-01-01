@@ -88,7 +88,7 @@ Read by F.3.4.4.
 
 ### `aluminumTubes`
 
-Read by F.3.5.2.
+Read by F.3.5.2, F.3.5.3.
 
 | field | value |
 |---|---|
@@ -101,6 +101,16 @@ Read by F.3.5.2.
 | `tensionUltimateN` | number |
 | `steelEnergyJ` | number |
 | `energyJ` | number |
+| `welded` | true or false |
+| `wallMm` | number |
+| `alloy` | `6061-T6` or `6063-T6` or `7005-T6` or `7075-T6` |
+| `modulusUsedMPa` | number |
+| `treatmentAfterWelding` | `solutionAndAged` or `none` or `agedOnly` |
+| `heatedByTeamAfterwards` | true or false |
+| `treatmentRecord` | `facilityProcessAndFixturing` or `none` or `partial` |
+| `yieldUsedMPa` | number |
+| `ultimateUsedMPa` | number |
+| `asWeldedYieldMPa` | number |
 
 ### `chassisTypeJoints`
 
@@ -119,7 +129,7 @@ Read by F.5.1.2.
 
 ### `tubeBends`
 
-Read by F.5.2.2.
+Read by F.5.2.2, F.5.10.1.
 
 | field | value |
 |---|---|
@@ -137,7 +147,7 @@ Read by F.5.2.4.
 
 ### `structuralBonds`
 
-Read by F.5.5.1.
+Read by F.5.5.1, F.8.5.3.
 
 | field | value |
 |---|---|
@@ -207,11 +217,21 @@ Read by F.5.11.4.
 
 ### `externalItems`
 
-Read by F.5.11.6.
+Read by F.5.11.6, F.5.11.2, F.5.11.5.
 
 | field | value |
 |---|---|
 | `axisClearanceToDriverMm` | number, may be negative |
+| `mount` | `tabsAtBraceNode` or `aboveExtraBracing` or `elsewhere` |
+| `pivot` | `free` or `fixed` |
+| `material` | `steel` or `aluminum` or `composite` or `titanium` |
+| `inertiaMm4` | number |
+| `areaMm2` | number |
+| `odMm` | number |
+| `wallMm` | number |
+| `mountFailsAtN` | number |
+| `permittedLoadN` | number |
+| `lengthwaysGapToTubeMm` | number, may be negative |
 
 ### `boltedBraceJoints`
 
@@ -364,7 +384,7 @@ Read by F.8.1.2.
 
 ### `antiIntrusionPlate`
 
-Read by F.8.3.1, F.8.3.2.
+Read by F.8.3.1, F.8.3.2, F.8.2.1.
 
 | field | value |
 |---|---|
@@ -381,10 +401,12 @@ Read by F.8.3.1, F.8.3.2.
 | `chassisSectionTestedMm` | number |
 | `bendingStrengthN` | number |
 | `perimeterShearStrengthN` | number |
+| `thicknessMm` | number |
+| `section` | `solid` or `perforated` or `cored` |
 
 ### `impactAttenuator`
 
-Read by F.8.3.1, F.8.4.1, F.8.4.2, F.8.5.4, F.8.5.5, F.8.7.3, F.8.7.4, F.8.7.5, F.8.8.2, F.8.8.5, F.8.8.6, F.8.8.7, F.8.8.8.
+Read by F.8.3.1, F.8.4.1, F.8.4.2, F.8.5.4, F.8.5.5, F.8.7.3, F.8.7.4, F.8.7.5, F.8.8.2, F.8.8.5, F.8.8.6, F.8.8.7, F.8.8.8, F.8.2.1, F.8.4.3, F.8.5.2, F.8.5.3, F.8.5.6, F.8.7.1.
 
 | field | value |
 |---|---|
@@ -431,6 +453,13 @@ Read by F.8.3.1, F.8.4.1, F.8.4.2, F.8.5.4, F.8.5.5, F.8.7.3, F.8.7.4, F.8.7.5, 
 | `averageFrom` | `rawData` or `filteredData` |
 | `peakFilter` | `none` or `CFC60` or `butterworth100Hz3rdOrder` or `other` |
 | `rawPeakG` | number |
+| `bondShearN` | number |
+| `unbondedFaceMm2` | number |
+| `bondAreaCountedMm2` | number |
+| `preCrushedAreaMm2` | number |
+| `lowPlaneAboveSideImpactMm` | number, may be negative |
+| `lengthInLowPlaneMm` | number |
+| `widthInLowPlaneMm` | number |
 
 ### `frontBodyworkMounts`
 
@@ -443,7 +472,7 @@ Read by F.8.6.2.
 
 ### `objectsAheadOfPlate`
 
-Read by F.8.7.3, F.8.7.4, F.8.7.5.
+Read by F.8.7.3, F.8.7.4, F.8.7.5, F.8.7.1.
 
 | field | value |
 |---|---|
@@ -890,7 +919,7 @@ Read by T.1.7.1.
 
 ### `harnessHardware`
 
-Read by T.2.2.5.
+Read by T.2.2.5, T.2.2.6.
 
 | field | value |
 |---|---|
@@ -900,6 +929,7 @@ Read by T.2.2.5.
 | `tailMm` | number |
 | `makersTorqueNm` | number |
 | `torqueNm` | number |
+| `changesSinceMaker` | number |
 
 ### `beltGuides`
 
@@ -963,13 +993,14 @@ Read by T.3.3.1.
 
 ### `brakeLightVisibility`
 
-Read by T.3.4.1.
+Read by T.3.4.1, T.3.4.2.
 
 | field | value |
 |---|---|
 | `hiddenAreaMm2` | number |
 | `axisFromRearwardDeg` | number |
 | `luminousIntensityCd` | number |
+| `offCenterlineMm` | number |
 
 ### `finalDriveParts`
 
@@ -1071,7 +1102,7 @@ Read by VE.3.3.2.
 
 ### `throttleControl`
 
-Read by T.4.1, T.4.2.1, T.4.2.2, T.4.2.3, T.4.2.4, T.4.2.5, T.4.2.6, T.4.2.7, T.4.2.8, T.4.2.9, T.4.2.10, T.4.2.11, T.4.2.12, T.4.3.1, T.4.3.2, T.4.3.3, T.4.3.4, T.4.3.5, IC.4.1.1, IC.4.1.2, IC.4.1.3, IC.4.4.1, IC.4.4.2, IC.4.4.3, IC.4.4.4, IC.4.4.5, IC.4.4.6, IC.4.4.7, IC.4.4.8, IC.4.4.9, IC.4.5, IC.4.6, IC.4.7.1, IC.4.7.2, IC.4.7.3, IC.4.8.1, IC.4.8.2, IC.4.8.3, IC.4.8.4, IC.4.8.5, IC.4.8.6, IC.4.8.7, IC.4.8.8, IC.4.8.9.
+Read by T.4.1, T.4.2.1, T.4.2.2, T.4.2.3, T.4.2.4, T.4.2.5, T.4.2.6, T.4.2.7, T.4.2.8, T.4.2.9, T.4.2.10, T.4.2.11, T.4.2.12, T.4.3.1, T.4.3.2, T.4.3.3, T.4.3.4, T.4.3.5, IC.4.1.1, IC.4.1.2, IC.4.1.3, IC.4.4.1, IC.4.4.2, IC.4.4.3, IC.4.4.4, IC.4.4.5, IC.4.4.6, IC.4.4.7, IC.4.4.8, IC.4.4.9, IC.4.5, IC.4.6, IC.4.7.1, IC.4.7.2, IC.4.7.3, IC.4.8.1, IC.4.8.2, IC.4.8.3, IC.4.8.4, IC.4.8.5, IC.4.8.6, IC.4.8.7, IC.4.8.8, IC.4.8.9, IC.3.3.1.
 
 | field | value |
 |---|---|
@@ -1442,6 +1473,1374 @@ Read by IC.7.5.1.
 | `greatestDbc` | number |
 | `testSpeedRpm` | number |
 | `measuredUpToRpm` | number |
+
+### `groundCases`
+
+Read by V.1.4.1, T.7.4.
+
+| field | value |
+|---|---|
+| `case` | `braking` or `accelerating` or `cornering` or `bump` |
+| `frontAxleDropMm` | number, may be negative |
+| `rearAxleDropMm` | number, may be negative |
+| `rollDropMm` | number |
+| `flexMm` | number |
+
+### `rideHeightAccess`
+
+Read by V.1.4.2.
+
+| field | value |
+|---|---|
+| `gaugeWidthMm` | number |
+| `openingWidthMm` | number |
+| `reachedBy` | `openFloor` or `holeInPanel` or `removingAeroDevice` or `noAccess` |
+
+### `suspensionUnits`
+
+Read by V.3.1.1.
+
+| field | value |
+|---|---|
+| `shockAbsorber` | `hydraulic` or `gas` or `none` or `friction` or `rubberOnly` |
+| `springStrokeNeededMm` | number |
+| `springStrokeMm` | number |
+| `damperStrokeNeededMm` | number |
+| `damperStrokeMm` | number |
+
+### `suspensionMounts`
+
+Read by V.3.1.3.
+
+| field | value |
+|---|---|
+| `hiddenBy` | `nothing` or `removableCover` or `fixedPanel` or `fixedPart` |
+
+### `sphericalJoints`
+
+Read by V.3.1.5, V.3.2.9.
+
+| field | value |
+|---|---|
+| `system` | `suspension` or `steering` |
+| `mounting` | `doubleShear` or `singleShear` |
+| `housingInsideMm` | number |
+| `captureOutsideMm` | number |
+
+### `steeringParts`
+
+Read by V.3.2.1, V.3.2.3, V.3.2.7.
+
+| field | value |
+|---|---|
+| `part` | `steeringWheel` or `quickDisconnect` or `column` or `universalJoint` or `rack` or `leftTieRod` or `rightTieRod` |
+| `jointToNext` | `splined` or `bolted` or `pinned` or `welded` or `threaded` or `geared` or `rodEnd` or `bonded` or `electricSignal` or `hydraulicHose` or `none` |
+| `form` | `tube` or `bar` or `gear` or `yoke` or `casting` or `cable` or `chain` or `belt` or `flexibleShaft` |
+| `greatestLoadN` | number |
+| `tensionStrengthN` | number |
+| `compressionStrengthN` | number |
+| `backup` | `pin` or `bolt` or `rivet` or `none` |
+| `jointHiddenBy` | `nothing` or `removableCover` or `fixedPanel` or `fixedPart` |
+
+### `frontSteeringAssist`
+
+Read by V.3.2.2.
+
+| field | value |
+|---|---|
+| `drivenBy` | `enginePump` or `spring` or `electricMotor` or `electricPump` |
+
+### `steeringStops`
+
+Read by V.3.2.4.
+
+| field | value |
+|---|---|
+| `stopOn` | `rack` or `upright` or `none` or `tireOnChassis` or `jointBinding` |
+| `rackTravelAtStopMm` | number |
+| `rackTravelAtLockUpMm` | number |
+| `leastTireGapMm` | number, may be negative |
+
+### `steeringPlay`
+
+Read by V.3.2.5.
+
+| field | value |
+|---|---|
+| `atSteeringWheelDeg` | number |
+
+### `rearSteering`
+
+Read by V.3.2.10.
+
+| field | value |
+|---|---|
+| `stop` | `mechanical` or `electronic` or `none` |
+| `rangeLeftDeg` | number |
+| `rangeRightDeg` | number |
+| `angleReadFrom` | `scaleOutside` or `wheelRim` or `scaleInCockpit` or `nothing` |
+
+### `quickDisconnect`
+
+Read by V.3.3.2.
+
+| field | value |
+|---|---|
+| `between` | `wheelAndColumn` or `partsOfColumn` or `none` |
+| `release` | `pullCollar` or `pushButton` or `lever` or `bolt` or `nut` or `clampScrew` or `pin` |
+| `toolsNeeded` | number |
+
+### `quickDisconnectUse`
+
+Read by V.3.3.3.
+
+| field | value |
+|---|---|
+| `fromShoulderMm` | number |
+| `armReachMm` | number |
+| `releaseForceN` | number |
+| `driversPullN` | number |
+| `glovedFingersWidthMm` | number |
+| `gripWidthMm` | number |
+
+### `steeringWheelShape`
+
+Read by V.3.3.4.
+
+| field | value |
+|---|---|
+| `openGapMm` | number |
+
+### `steeringWheelRim`
+
+Read by V.3.3.4.
+
+| field | value |
+|---|---|
+| `xMm` | number, may be negative |
+| `yMm` | number, may be negative |
+
+### `wheelMounts`
+
+Read by V.4.2.1.
+
+| field | value |
+|---|---|
+| `nuts` | number |
+| `retainer` | `pin` or `clip` or `lockingRing` or `none` or `jamNut` or `threadLocker` |
+
+### `customWheelFasteners`
+
+Read by V.4.2.2.
+
+| field | value |
+|---|---|
+| `greatestLoadN` | number |
+| `strengthN` | number |
+| `strengthFrom` | `calculation` or `test` or `estimate` or `none` |
+
+### `aluminumWheelNuts`
+
+Read by V.4.2.3.
+
+| field | value |
+|---|---|
+| `finish` | `hardAnodized` or `bare` or `decorativeAnodized` or `painted` |
+
+### `wetTires`
+
+Read by V.4.3.2.
+
+| field | value |
+|---|---|
+| `groovesMadeBy` | `makersMold` or `maker` or `makersAgent` or `team` |
+| `proof` | `makersDocument` or `none` |
+| `treadDepthMm` | number |
+
+### `tires`
+
+Read by V.4.3.5.
+
+| field | value |
+|---|---|
+| `lastWorkedBy` | `maker` or `makersAgent` or `team` or `shop` |
+
+### `primaryStructureParts`
+
+Read by F.5.1.1.
+
+| field | value |
+|---|---|
+| `construction` | `steelTube` or `alternativeTube` or `composite` or `sheetMetal` or `casting` or `solidBar` or `plastic` or `wood` |
+
+### `bentTubes`
+
+Read by F.5.2.3.
+
+| field | value |
+|---|---|
+| `supportFromFarthestPointMm` | number |
+| `supportOdMm` | number |
+| `supportEndsAt` | `chassisNode` or `middleOfTube` or `bracket` or `none` |
+| `use` | `upperSideImpact` or `shoulderHarnessBar` or `frontBulkhead` or `bulkheadSupport` or `bracing` or `lowerSideImpact` |
+| `odMm` | number |
+| `supportWallMm` | number |
+| `wallMm` | number |
+| `supportFromPlaneDeg` | number |
+
+### `holesInTubing`
+
+Read by F.5.3.1.
+
+| field | value |
+|---|---|
+| `diameterMm` | number |
+| `diameterInSESMm` | number |
+
+### `openTubeEnds`
+
+Read by F.5.3.3.
+
+| field | value |
+|---|---|
+| `at` | `rollHoopLowerEnd` or `elsewhere` |
+| `closedBy` | `weldedCap` or `metalPlug` or `nothing` or `plasticPlug` or `tape` |
+
+### `primaryStructureBolts`
+
+Read by F.5.4.1.
+
+| field | value |
+|---|---|
+| `fastener` | `removableBoltAndNut` or `blindNut` or `blindBolt` or `bondedFastener` or `weldedNut` or `rivet` |
+
+### `helmetPositions`
+
+Read by F.5.6.4.
+
+| field | value |
+|---|---|
+| `driver` | `95thMale` or `team` |
+| `gapToHoopLineMm` | number, may be negative |
+| `mainHoopBraces` | `rearward` or `forward` |
+| `gapToBraceLineMm` | number, may be negative |
+| `behindMainHoopMm` | number, may be negative |
+
+### `hoopBraceAngles`
+
+Read by F.5.9.5.
+
+| field | value |
+|---|---|
+| `includedAngleDeg` | number |
+
+### `upperBulkheadSupports`
+
+Read by F.6.2.3.
+
+| field | value |
+|---|---|
+| `aboveSideImpactMm` | number, may be negative |
+| `loadPathToMainHoop` | `upperSideImpact` or `addedMember` or `none` |
+| `openPanelsInPath` | number |
+
+### `frontHoopLean`
+
+Read by F.6.3.5.
+
+| field | value |
+|---|---|
+| `leanRearwardDeg` | number, may be negative |
+| `rearwardBraces` | number |
+| `bracesEndAt` | `triangulatedNode` or `openNode` or `middleOfTube` |
+
+### `frontHoopBraces`
+
+Read by F.6.3.6.should.
+
+| field | value |
+|---|---|
+| `axisClearanceToDriverMm` | number, may be negative |
+
+### `bentShoulderBars`
+
+Read by F.6.5.2.
+
+| field | value |
+|---|---|
+| `barOdMm` | number |
+| `leastBendRadiusMm` | number |
+| `surface` | `smooth` or `crimped` or `kinked` or `wrinkled` or `split` |
+| `bends` | number |
+| `braces` | number |
+| `bracesRunTo` | `mainHoop` or `frontHoop` or `floor` or `other` |
+| `material` | `steel` or `aluminum` or `composite` or `titanium` |
+| `inertiaMm4` | number |
+| `areaMm2` | number |
+| `odMm` | number |
+| `wallMm` | number |
+| `braceAngleDeg` | number |
+
+### `plateAttachment`
+
+Read by F.8.2.2, F.8.2.3.
+
+| field | value |
+|---|---|
+| `method` | `welded` or `bolted` or `bonded` or `laminated` |
+| `shortestWeldMm` | number |
+| `longestWeldGapMm` | number |
+| `bolts` | number |
+| `boltStandard` | `metric` or `SAE` or `AN` or `MS` or `other` |
+| `boltGrade` | number |
+| `boltDiameterMm` | number |
+| `leastBoltSpacingMm` | number |
+| `pulloutN` | number |
+| `boltBendingN` | number |
+| `tearoutN` | number |
+| `attenuatorAttachmentN` | number |
+| `totalTearoutN` | number |
+| `bulkheadOpenings` | number |
+| `unbondedAreaMm2` | number |
+| `shearStrengthN` | number |
+| `peelStrengthN` | number |
+| `platePosition` | `aheadOfOuterSkin` or `behindOuterSkin` |
+| `uncoveredAreaMm2` | number |
+
+### `plateSides`
+
+Read by F.8.2.2.
+
+| field | value |
+|---|---|
+| `beyondTubeCentrelineMm` | number, may be negative |
+| `beyondTubeOutsideMm` | number, may be negative |
+
+### `bulkheadOutline`
+
+Read by F.8.4.3.
+
+| field | value |
+|---|---|
+| `widthMm` | number |
+| `heightMm` | number, may be negative |
+| `diagonal` | `cornerToCorner` or `xBrace` or `none` or `partWay` |
+| `protector` | `steelTube` or `equivalent` or `none` |
+| `material` | `steel` or `aluminum` or `composite` or `titanium` |
+| `inertiaMm4` | number |
+| `areaMm2` | number |
+| `odMm` | number |
+| `wallMm` | number |
+| `bendingStiffnessNmm2` | number |
+| `tensionYieldN` | number |
+| `tensionUltimateN` | number |
+| `diagonalEndsN` | number |
+
+### `aheadOfPlate`
+
+Read by F.8.6.1.
+
+| field | value |
+|---|---|
+| `item` | `impactAttenuator` or `fastenerHead` or `lightBodywork` or `frameTube` or `bracket` or `towEye` or `sensor` or `battery` or `nut` |
+
+### `boltsThroughPlate`
+
+Read by F.8.6.1.should.
+
+| field | value |
+|---|---|
+| `nutOn` | `rear` or `front` |
+
+### `pedalClearances`
+
+Read by F.8.6.3.
+
+| field | value |
+|---|---|
+| `to` | `antiIntrusionPlate` or `bulkheadStructure` or `nonCrushableItems` |
+| `leastGapMm` | number, may be negative |
+
+### `fuelSystemParts`
+
+Read by F.9.1.1, IC.5.2.2.
+
+| field | value |
+|---|---|
+| `part` | `tank` or `fillerNeck` or `sightTube` or `line` or `pump` |
+| `outsidePrimaryStructureMm` | number |
+| `aboveSideImpactMm` | number, may be negative |
+
+### `tankShields`
+
+Read by F.9.2, IC.5.2.2.
+
+| field | value |
+|---|---|
+| `against` | `left` or `right` or `rear` |
+| `tankUncoveredMm` | number |
+| `protector` | `steelTube` or `equivalent` or `none` |
+| `material` | `steel` or `aluminum` or `composite` or `titanium` |
+| `inertiaMm4` | number |
+| `areaMm2` | number |
+| `odMm` | number |
+| `wallMm` | number |
+| `bendingStiffnessNmm2` | number |
+| `tensionYieldN` | number |
+| `tensionUltimateN` | number |
+
+### `cockpitObstacles`
+
+Read by T.1.1.1, T.1.1.2, T.1.1.3, T.1.1.4, T.1.2.1, T.1.2.2, T.1.2.3.
+
+| field | value |
+|---|---|
+| `kind` | `structure` or `bodywork` or `firewall` or `seat` or `pedalBox` or `shifter` or `control` or `cable` or `hose` or `steeringWheel` or `steeringColumn` or `padding` or `floor` |
+| `rearMm` | number, may be negative |
+| `frontMm` | number, may be negative |
+| `innerMm` | number |
+| `outerMm` | number |
+| `bottomMm` | number, may be negative |
+| `topMm` | number, may be negative |
+| `comesOutWithSteeringWheel` | true or false |
+| `comesOutByHandFromTheSeat` | true or false |
+
+### `cockpitTest`
+
+Read by T.1.2.1, T.1.2.2, T.1.2.3.
+
+| field | value |
+|---|---|
+| `rearmostPedalFaceMm` | number, may be negative |
+| `steeringColumnRearMm` | number, may be negative |
+| `pedalsFromForwardmostMm` | number |
+
+### `suspensionCovers`
+
+Read by T.1.3.4.
+
+| field | value |
+|---|---|
+| `heldBy` | `screws` or `quarterTurns` or `clips` or `hookAndLoop` or `adhesive` or `welds` or `rivets` or `laminate` |
+
+### `acceleratorTravel`
+
+Read by T.1.4.1.
+
+| field | value |
+|---|---|
+| `controls` | `engineThrottle` or `brakes` or `clutch` or `nothing` |
+| `releasedPercent` | number |
+| `greatestResistanceN` | number |
+| `returnForceN` | number |
+| `stop` | `solidStop` or `cable` or `sensorEnd` or `none` |
+| `travelAtStopMm` | number |
+| `travelAtPartLimitMm` | number |
+| `driversPushN` | number |
+| `stopStrengthN` | number |
+
+### `throttleMechanisms`
+
+Read by T.1.4.2.
+
+| field | value |
+|---|---|
+| `cover` | `solidCover` or `sealedHousing` or `none` or `fabric` |
+| `largestOpeningMm` | number |
+
+### `seatProtection`
+
+Read by T.1.5.1.
+
+| field | value |
+|---|---|
+| `lowestTubeTopMm` | number, may be negative |
+| `seatLowestMm` | number, may be negative |
+| `tubeUnderLowestPoint` | `lengthways` or `crossways` or `none` |
+| `material` | `steel` or `aluminum` or `composite` or `titanium` |
+| `inertiaMm4` | number |
+| `areaMm2` | number |
+| `odMm` | number |
+| `wallMm` | number |
+
+### `heatPathsToDriver`
+
+Read by T.1.6.3.
+
+| field | value |
+|---|---|
+| `contact` | `none` or `direct` |
+| `insulationMm` | number |
+| `airGapMm` | number |
+| `metalShieldMm` | number |
+| `reflectiveFoil` | true or false |
+
+### `floorPanels`
+
+Read by T.1.7.3, T.1.7.4.
+
+| field | value |
+|---|---|
+| `material` | `steel` or `aluminum` or `carbonLaminate` or `glassLaminate` or `aramidLaminate` or `polycarbonate` or `acrylic` or `glass` or `fabric` or `mesh` |
+| `perforatedAreaMm2` | number |
+| `gapToNextPanelMm` | number |
+
+### `hazardSeparation`
+
+Read by T.1.8.1, T.1.8.2, IC.5.2.3.
+
+| field | value |
+|---|---|
+| `hazard` | `fuelSystem` or `engineOil` or `coolant` or `lithiumBattery` |
+| `betweenItAndCockpit` | `firewall` or `seat` or `bodywork` or `gap` |
+| `betweenItAndHarness` | `firewall` or `seat` or `bodywork` or `gap` |
+| `tallestDriversHelmetBottomMm` | number, may be negative |
+| `driverHiddenUpToMm` | number, may be negative |
+| `openingsInViewMm2` | number |
+
+### `firewallPanels`
+
+Read by T.1.8.3.
+
+| field | value |
+|---|---|
+| `material` | `steel` or `aluminum` or `laminate` or `plastic` or `wood` or `fabric` |
+| `flameRating` | `UL94V0` or `FAR25` or `none` |
+| `form` | `rigidSheet` or `foil` or `blanket` or `tape` or `film` |
+| `openHolesMm2` | number |
+| `playInMountsMm` | number |
+
+### `lithiumFirewalls`
+
+Read by T.1.8.4.
+
+| field | value |
+|---|---|
+| `layerTowardsBattery` | `aluminumSheet` or `aluminumTape` or `steel` or `laminate` |
+| `resistanceToGroundMilliohm` | number |
+
+### `firewallJoints`
+
+Read by T.1.8.6.
+
+| field | value |
+|---|---|
+| `seal` | `sealant` or `gasket` or `grommet` or `bulkheadFitting` or `none` or `tape` |
+| `gapMm` | number, may be negative |
+| `place` | `panelToPanel` or `edge` or `passThrough` or `floorCloseout` |
+| `overlapMm` | number |
+| `loadCarriedN` | number |
+| `greatestC` | number, may be negative |
+| `sealRatedC` | number, may be negative |
+| `ratedForFluidsThere` | true or false |
+
+### `belts`
+
+Read by T.2.2.2, T.2.3.2, T.2.3.2.should.
+
+| field | value |
+|---|---|
+| `label` | `makersOwn` or `none` or `copy` |
+| `labelShowsSpecification` | true or false |
+| `labelShowsExpiry` | true or false |
+| `belt` | `lap` or `shoulder` or `antiSubmarine` |
+| `adjuster` | `tiltLock` or `threeBar` or `ratchet` or `none` |
+| `tightensBy` | `pullingUp` or `pullingDown` |
+
+### `harnessTabs`
+
+Read by T.2.4.1, T.2.4.3, T.2.4.4, T.2.4.4.should.
+
+| field | value |
+|---|---|
+| `outsideEnvelopeMm` | number |
+| `fixedTo` | `frameTube` or `monocoqueInsert` or `seat` or `floor` or `bodywork` or `nonStructuralTube` |
+| `belts` | number |
+| `pulloutN` | number |
+| `tearoutN` | number |
+| `thicknessMm` | number |
+| `webbingTouches` | `nothing` or `roundedEdge` or `sharpEdge` or `thread` |
+| `planeToBeltDeg` | number |
+| `heldBy` | `bolts` or `welds` |
+| `bolts` | number |
+| `boltStandard` | `metric` or `SAE` or `AN` or `MS` or `other` |
+| `boltGrade` | number |
+| `boltDiameterMm` | number |
+| `widthMm` | number |
+| `baseMm` | number |
+| `shear` | `double` or `single` |
+| `sidesWelded` | number |
+
+### `harnessEyebolts`
+
+Read by T.2.4.5, T.2.4.5.should, T.2.4.6.
+
+| field | value |
+|---|---|
+| `pieces` | number |
+| `madeBy` | `harnessMaker` or `other` or `team` |
+| `clipLeastGapMm` | number, may be negative |
+| `lockedBy` | `safetyWire` or `cotterPin` or `prevailingTorqueNut` or `belt` or `none` or `threadLocker` or `lockWasher` |
+| `through` | `weldedInsert` or `tubeWall` or `tab` |
+| `threadDiameterMm` | number |
+| `threadsEngaged` | number |
+| `gapUnderEyeMm` | number |
+| `twistToClipDeg` | number |
+
+### `beltRuns`
+
+Read by T.2.5.2, T.2.7.3.
+
+| field | value |
+|---|---|
+| `belt` | `lap` or `shoulder` or `antiSubmarine` |
+| `offStraightLineMm` | number |
+| `leastGapOnTheWayMm` | number, may be negative |
+
+### `seatBeltHoles`
+
+Read by T.2.5.3.
+
+| field | value |
+|---|---|
+| `edge` | `rolled` or `grommet` or `raw` or `tape` |
+
+### `lapBeltPivots`
+
+Read by T.2.5.7.
+
+| field | value |
+|---|---|
+| `pivot` | `shoulderedBolt` or `eyeBolt` or `plainBolt` or `wrapped` or `welded` |
+| `playAtBracketMm` | number |
+
+### `shoulderBeltMounts`
+
+Read by T.2.6.3.
+
+| field | value |
+|---|---|
+| `method` | `wrappedRoundBar` or `boltedThroughWeldedInsert` or `boltedToMonocoque` or `gussetedTab` or `eyeOnBar` or `wrappedRoundMonocoqueHardware` or `plainTab` or `seat` |
+| `gussets` | number |
+| `tabSide` | `behindBar` or `aheadOfBar` or `aboveBar` |
+| `eyeLoad` | `tension` or `bending` |
+| `testedToN` | number |
+
+### `antiSubmarineBelts`
+
+Read by T.2.7.1, T.2.7.2, T.2.7.2.should, T.2.7.4.
+
+| field | value |
+|---|---|
+| `harnessPoints` | `six` or `seven` or `five` |
+| `aheadOfChestToGroinLineDeg` | number, may be negative |
+| `mountedAt` | `belowGroin` or `nearLapAnchors` |
+| `rearwardOfVerticalDeg` | number, may be negative |
+| `toLapAnchorMm` | number |
+| `route` | `underDriverAndRoundGroin` or `overThighs` or `besideDriver` |
+| `mountSpacingMm` | number |
+| `fixing` | `bolt` or `eyebolt` or `tab` or `clip` or `wrapped` |
+| `beltAboveFrameBottomMm` | number, may be negative |
+
+### `headRestraints`
+
+Read by T.2.8.1, T.2.8.2, T.2.8.3, T.2.8.5, T.2.8.6.should, T.2.8.7.
+
+| field | value |
+|---|---|
+| `place` | `behindHead` or `above` or `beside` |
+| `overlapWithHelmetMm2` | number |
+| `leanDeg` | number |
+| `outsideProtectionMm` | number |
+| `upperMountFromTopMm` | number |
+| `heightMm` | number, may be negative |
+| `lowerMountFromBottomMm` | number |
+| `leastRearwardStrengthN` | number |
+| `leastSideOrVerticalStrengthN` | number |
+| `lengthwaysAdjustmentMm` | number |
+| `thicknessesCarried` | number |
+| `padding` | `SFI45.2` or `CONFOR-CF45` or `CONFOR-CF45M` or `SFI45.1` or `foamRubber` or `none` |
+| `thicknessMm` | number |
+| `widthMm` | number |
+| `areaMm2` | number |
+| `heightAdjustmentMm` | number |
+| `cover` | `thinFlexible` or `none` or `rigid` |
+| `inspectionHoleMm` | number |
+| `inspectionHoleIn` | `side` or `top` or `bottom` or `rear` or `front` or `none` |
+
+### `nearHeadRestraint`
+
+Read by T.2.8.4.
+
+| field | value |
+|---|---|
+| `attachedTo` | `elsewhere` or `headRestraint` |
+| `gapMm` | number, may be negative |
+
+### `helmetFit`
+
+Read by T.2.8.6.
+
+| field | value |
+|---|---|
+| `driver` | `95thMale` or `team` |
+| `helmetToRestraintMm` | number, may be negative |
+| `contactToEdgeMm` | number |
+
+### `tubesNearHelmet`
+
+Read by T.2.9.
+
+| field | value |
+|---|---|
+| `beyondHelmetsReachMm` | number, may be negative |
+| `paddingMm` | number |
+| `padding` | `SFI45.1` or `FIA8857-2001` or `pipeFoam` or `none` |
+| `barePartMm` | number |
+
+### `brakeSystem`
+
+Read by T.3.1.2, T.3.1.3, T.3.1.4, T.3.1.6.
+
+| field | value |
+|---|---|
+| `controls` | number |
+| `circuits` | number |
+| `sharedFluidPassages` | number |
+| `reservoirs` | number |
+| `sharedReservoir` | `OEMDivided` or `undivided` or `none` |
+| `pedalToCylinders` | `solidLinkage` or `electricSignal` or `electricMotor` |
+| `cylindersToCalipers` | `fluid` or `electricSignal` or `electricMotor` |
+
+### `wheelBrakes`
+
+Read by T.3.1.2.
+
+| field | value |
+|---|---|
+| `gripTorqueNm` | number |
+| `brakeTorqueNm` | number |
+
+### `brakeFailures`
+
+Read by T.3.1.3.
+
+| field | value |
+|---|---|
+| `wheelsStillBraked` | number |
+
+### `brakePedalLoadPath`
+
+Read by T.3.2.2.
+
+| field | value |
+|---|---|
+| `part` | `pedal` or `pivot` or `balanceBar` or `pedalBox` or `chassisMounting` or `adjuster` or `hydraulics` |
+| `failsAtPedalForceN` | number |
+
+### `drivetrainShields`
+
+Read by T.5.2.2, T.5.2.7.
+
+| field | value |
+|---|---|
+| `perforatedAreaMm2` | number |
+| `uncoveredLengthMm` | number |
+| `startAboveWheelBottomMm` | number, may be negative |
+| `endAboveWheelBottomMm` | number, may be negative |
+| `partsBelow` | number |
+| `uncoveredBottomLengthMm` | number |
+| `drive` | `belt` or `chain` |
+| `movesWith` | `sprockets` or `nothing` |
+| `chainWidthMm` | number |
+| `greatestOffsetMm` | number |
+| `widthMm` | number |
+
+### `fingerGuards`
+
+Read by T.5.2.10.
+
+| field | value |
+|---|---|
+| `uncoveredAreaMm2` | number |
+| `holdsPushOfN` | number |
+| `largestOpeningMm` | number |
+
+### `engineCoolants`
+
+Read by T.5.4.1.
+
+| field | value |
+|---|---|
+| `fluid` | `plainWater` or `glycolMix` or `waterlessCoolant` |
+| `additivesPercent` | number |
+
+### `fluidSystems`
+
+Read by T.5.5.1.
+
+| field | value |
+|---|---|
+| `greatestPressureKPa` | number |
+| `heldWithoutLeakKPa` | number |
+| `openJoints` | number |
+
+### `powertrainVents`
+
+Read by T.5.6.1.
+
+| field | value |
+|---|---|
+| `endsIn` | `catchCan` or `atmosphere` or `drivetrainBay` or `anotherTank` |
+| `systemsOnThatCan` | number |
+
+### `catchCans`
+
+Read by T.5.6.2.
+
+| field | value |
+|---|---|
+| `keepsShapeToC` | number, may be negative |
+| `behindFirewallMm` | number, may be negative |
+| `belowShoulderMm` | number, may be negative |
+| `heldBy` | `bolts` or `screws` or `metalClamp` or `tieWraps` or `tape` or `pressFit` |
+
+### `forwardEdges`
+
+Read by T.7.2.4.
+
+| field | value |
+|---|---|
+| `leastRadiusMm` | number |
+| `leastArcFromForwardDeg` | number |
+
+### `positiveLocks`
+
+Read by T.8.3.1.
+
+| field | value |
+|---|---|
+| `device` | `safetyWire` or `cotterPin` or `prevailingTorqueNut` or `nylonLockNut` or `tabWasher` or `lockWasher` or `threadLocker` or `nylonPatchBolt` or `jamNut` or `none` |
+| `hiddenBy` | `nothing` or `removableCover` or `fixedPanel` or `fixedPart` |
+
+### `adjustableRodEnds`
+
+Read by T.8.4.
+
+| field | value |
+|---|---|
+| `jamNuts` | number |
+
+### `batteries`
+
+Read by T.9.2.1, T.9.2.3, T.9.2.4, T.9.2.5, T.9.2.6.
+
+| field | value |
+|---|---|
+| `topMm` | number, may be negative |
+| `shoulderBeltMountMm` | number, may be negative |
+| `heldBy` | `bolts` or `metalClamp` or `tieWraps` or `hookAndLoop` or `tape` |
+| `mountedOn` | `structuralTubes` or `nonStructuralTube` or `floorPanel` or `bodywork` |
+| `suspensionLoadN` | number |
+| `tubesHoldN` | number |
+| `hotTerminalUnder` | `rubberBoot` or `plasticCover` or `insulatedBox` or `nothing` or `metalCover` |
+| `hotTerminalBareMm2` | number |
+| `cell` | `sealed` or `dry` or `wet` |
+| `place` | `outsideDriverCompartment` or `driverCompartment` |
+| `container` | `marineNonconductive` or `none` or `metalBox` |
+| `chemistry` | `leadAcid` or `nickel` or `lithium` |
+| `casing` | `metal` or `UL94V0` or `FAR25` or `softPack` or `plainPlastic` |
+| `builtAs` | `commercialOEMReplacement` or `teamBuiltPack` or `hobbyPack` |
+| `marking` | `makerAndModel` or `none` or `teamLabel` |
+| `greatestCurrentA` | number |
+| `datasheetCurrentA` | number |
+| `greatestVoltageV` | number |
+| `datasheetVoltageV` | number |
+
+### `primaryMasterSwitch`
+
+Read by T.9.3.1, T.9.3.2, IC.9.3.1.
+
+| field | value |
+|---|---|
+| `toMainHoopMm` | number |
+| `thingsInFrontOfIt` | number |
+| `insideBodySideMm` | number, may be negative |
+| `type` | `rotaryMechanical` or `pushButton` or `toggle` or `electronic` |
+| `boltedTo` | `frame` or `fixedPanel` or `removableBodywork` or `wiring` |
+| `axisFromLevelDeg` | number |
+| `axisFromAcrossDeg` | number |
+| `onPositionFromLevelDeg` | number |
+| `onMark` | `ON` or `symbol` or `none` |
+| `offMark` | `OFF` or `symbol` or `none` |
+
+### `inertiaSwitch`
+
+Read by T.9.4.2.
+
+| field | value |
+|---|---|
+| `sensor` | `automotiveResettable` or `automotiveSingleUse` or `electronicBoard` or `none` |
+| `heldBy` | `bolts` or `screws` or `tieWraps` or `tape` or `adhesive` |
+| `heldTo` | `frame` or `stiffBracket` or `bodywork` or `wiring` or `rubberMount` |
+| `connection` | `plug` or `screwTerminals` or `soldered` or `crimpSplice` |
+
+### `vehicleNumbers`
+
+Read by VE.1.1.1, VE.1.1.2.
+
+| field | value |
+|---|---|
+| `place` | `front` or `left` or `right` |
+| `hiddenAreaMm2` | number |
+| `otherCharactersBeside` | number |
+
+### `schoolNames`
+
+Read by VE.1.2.
+
+| field | value |
+|---|---|
+| `place` | `left` or `right` |
+| `name` | `full` or `uniqueAbbreviation` or `sharedAbbreviation` or `nickname` |
+| `hiddenAreaMm2` | number |
+| `script` | `romanOnly` or `romanUppermost` or `otherUppermost` or `noRoman` |
+| `heightMm` | number, may be negative |
+| `contrastRatio` | number |
+
+### `saeLogos`
+
+Read by VE.1.3.
+
+| field | value |
+|---|---|
+| `place` | `front` or `left` or `right` or `rear` or `top` or `underside` or `cockpit` |
+| `hiddenAreaMm2` | number |
+| `heightMm` | number, may be negative |
+
+### `stickerArea`
+
+Read by VE.1.4.
+
+| field | value |
+|---|---|
+| `widthMm` | number |
+| `heightMm` | number, may be negative |
+| `obstructedAreaMm2` | number |
+| `place` | `upperFrontOfNose` or `sideOfNose` or `cockpitFront` or `sidePod` |
+| `middleFromCenterlineMm` | number |
+
+### `jackingPoints`
+
+Read by VE.2.1.1, VE.2.1.2.
+
+| field | value |
+|---|---|
+| `behindRearAxleMm` | number, may be negative |
+| `vehicleWeightN` | number |
+| `strengthN` | number |
+| `quickJackWidthMm` | number |
+| `clearWidthMm` | number |
+| `odMm` | number |
+| `quickJackHookMm` | number |
+| `hiddenFromBehindMm` | number |
+| `bareArcDeg` | number |
+| `bareLengthMm` | number |
+| `openToRearMm` | number |
+
+### `pushBar`
+
+Read by VE.2.2.
+
+| field | value |
+|---|---|
+| `fitsTo` | `rear` or `front` or `side` |
+| `attachment` | `quickRelease` or `hooks` or `pins` or `welded` or `permanentBolts` |
+| `gripWidthMm` | number |
+| `gripHeightMm` | number |
+| `stoppingLoadN` | number |
+| `pushStrengthN` | number |
+| `pullStrengthN` | number |
+
+### `fireExtinguishers`
+
+Read by VE.2.3.1, VE.2.3.2, VE.2.3.3.
+
+| field | value |
+|---|---|
+| `place` | `paddock` or `pushBar` or `onVehicle` |
+| `capacityKg` | number |
+| `medium` | `dryChemical` or `AFFF` or `halon` or `carbonDioxide` or `water` |
+| `gauge` | `makers` or `none` or `added` |
+| `ratingSystem` | `UL` or `EN3` or `AS1850` |
+| `ratingB` | number |
+| `ratingA` | number |
+
+### `onboardFireSystems`
+
+Read by VE.2.3.1.
+
+| field | value |
+|---|---|
+| `madeBy` | `commercial` or `team` |
+
+### `cameraMounts`
+
+Read by VE.2.5.1, VE.2.5.3, VE.2.5.4, VE.2.5.5.
+
+| field | value |
+|---|---|
+| `heldBy` | `bolts` or `screws` or `metalClamp` or `suctionCup` or `tape` or `adhesive` or `tieWraps` |
+| `sharpEdges` | number |
+| `cameraKg` | number |
+| `strengthN` | number |
+| `mountedOn` | `frame` or `rollHoop` or `bodywork` or `helmet` or `driver` |
+| `securingPoints` | number |
+| `sidesSecured` | number |
+| `tether` | `none` or `fitted` |
+| `tetherMm` | number |
+| `tetherPointToDriverMm` | number |
+
+### `undergarments`
+
+Read by VE.3.1.3.
+
+| field | value |
+|---|---|
+| `fiber` | `cotton` or `wool` or `silk` or `aramid` or `modacrylic` or `nylon` or `polyester` or `polypropylene` or `elastane` or `acrylic` |
+| `meltingFiberPercent` | number |
+
+### `helmets`
+
+Read by VE.3.2.1, VE.3.2.2.
+
+| field | value |
+|---|---|
+| `chinGuard` | `onePiece` or `hinged` or `none` |
+| `visor` | `makers` or `none` or `aftermarket` or `goggles` |
+| `standard` | `K2015` or `K2020` or `M2015` or `M2020D` or `M2020R` or `M2025D` or `M2025R` or `SA2015` or `SA2020` or `SA2025` or `SFI31.1/2015` or `SFI41.1/2015` or `FIA8860` or `FIA8859` or `DOT` or `ECE22.05` or `K2010` or `M2010` or `SA2010` or `none` |
+| `standardYear` | number |
+| `label` | `thatStandard` or `none` or `otherStandard` |
+
+### `driverSuits`
+
+Read by VE.3.3.1.
+
+| field | value |
+|---|---|
+| `pieces` | number |
+| `layers` | number |
+| `material` | `nomex` or `carbonX` or `indura` or `PBI` or `proban` or `cotton` or `polyester` or `nylon` or `leather` |
+| `bareNeckToAnklesAndWristsMm` | number |
+| `label` | `SFI3.2A` or `SFI3.4` or `FIA1986` or `FIA8856-2000` or `FIA8856-2018` or `none` |
+| `SFILevel` | number |
+
+### `balaclavas`
+
+Read by VE.3.3.3.
+
+| field | value |
+|---|---|
+| `material` | `nomex` or `carbonX` or `indura` or `PBI` or `proban` or `cotton` or `polyester` or `nylon` or `leather` |
+| `covers` | `headHairAndNeck` or `headOnly` or `faceOnly` |
+
+### `driverSocks`
+
+Read by VE.3.3.4.
+
+| field | value |
+|---|---|
+| `material` | `nomex` or `carbonX` or `indura` or `PBI` or `proban` or `cotton` or `polyester` or `nylon` or `leather` |
+| `bareSuitToShoesMm` | number |
+
+### `driverShoes`
+
+Read by VE.3.3.5.
+
+| field | value |
+|---|---|
+| `material` | `nomex` or `carbonX` or `indura` or `PBI` or `proban` or `cotton` or `polyester` or `nylon` or `leather` |
+| `label` | `SFI3.3` or `FIA8856-2000` or `FIA8856-2018` or `none` |
+
+### `driverGloves`
+
+Read by VE.3.3.6.
+
+| field | value |
+|---|---|
+| `material` | `nomex` or `carbonX` or `indura` or `PBI` or `proban` or `cotton` or `polyester` or `nylon` or `leather` |
+| `palm` | `flameResistant` or `leatherOverFlameResistant` or `leatherAlone` |
+
+### `armRestraints`
+
+Read by VE.3.3.7.
+
+| field | value |
+|---|---|
+| `releasedBy` | `harnessBuckle` or `driversHand` or `helper` or `tool` |
+| `positionsWhereItSticks` | number |
+| `madeBy` | `commercial` or `team` |
+
+### `lowIntakeParts`
+
+Read by IC.2.2.2.
+
+| field | value |
+|---|---|
+| `uncoveredFromSideMm` | number |
+| `uncoveredFromRearMm` | number |
+| `protector` | `steelTube` or `equivalent` or `none` |
+| `material` | `steel` or `aluminum` or `composite` or `titanium` |
+| `inertiaMm4` | number |
+| `areaMm2` | number |
+| `odMm` | number |
+| `wallMm` | number |
+| `bendingStiffnessNmm2` | number |
+| `tensionYieldN` | number |
+| `tensionUltimateN` | number |
+
+### `restrictor`
+
+Read by IC.2.4.1, IC.2.4.5.
+
+| field | value |
+|---|---|
+| `bore` | `circular` or `oval` or `slot` or `severalHoles` |
+| `otherAirInletsMm2` | number |
+| `material` | `aluminum` or `steel` or `rigidPlastic` or `laminate` or `rubber` or `silicone` or `flexiblePlastic` |
+| `movingParts` | number |
+| `playInMountMm` | number |
+
+### `forcedInduction`
+
+Read by IC.2.5.1, IC.2.5.4.
+
+| field | value |
+|---|---|
+| `intercooler` | `none` or `airToAir` or `waterToAir` |
+| `throttleAlongIntakeMm` | number, may be negative |
+| `intercoolerAlongIntakeMm` | number, may be negative |
+| `heatGoesTo` | `ambientAir` or `ice` or `sprayedWater` or `refrigerant` or `fuel` |
+| `coolantAdditivesPercent` | number |
+| `greatestAreaToThrottleMm2` | number |
+
+### `boostValvesAndCoolers`
+
+Read by IC.2.5.2.
+
+| field | value |
+|---|---|
+| `restrictorAlongIntakeMm` | number, may be negative |
+| `alongIntakeMm` | number, may be negative |
+| `engineAlongIntakeMm` | number, may be negative |
+| `airLetInMm2` | number |
+
+### `ventsToIntake`
+
+Read by IC.2.6.
+
+| field | value |
+|---|---|
+| `joinsAlongIntakeMm` | number, may be negative |
+| `restrictorAlongIntakeMm` | number, may be negative |
+
+### `throttleCables`
+
+Read by IC.3.3.1.
+
+| field | value |
+|---|---|
+| `greatestFrictionN` | number |
+| `weakestReturnForceN` | number |
+| `makersLeastBendRadiusMm` | number |
+| `leastBendRadiusMm` | number |
+| `pullOffAxisDeg` | number |
+| `makersGreatestOffAxisDeg` | number |
+| `gapToExhaustMm` | number |
+| `gapToExhaustStreamMm` | number, may be negative |
+| `atTheFeet` | `conduit` or `guard` or `outOfReach` or `bare` |
+
+### `throttleFailures`
+
+Read by IC.3.3.3.
+
+| field | value |
+|---|---|
+| `part` | `returnSpring` or `cable` or `pedal` or `linkage` or `shaft` |
+| `holdingOpenNmm` | number |
+| `stillClosingNmm` | number |
+
+### `refuelling`
+
+Read by IC.5.2.1.
+
+| field | value |
+|---|---|
+| `volumeNotFilledMl` | number |
+| `airPocketMl` | number |
+| `spillRunsTo` | `groundOutside` or `drainedTray` or `cockpit` or `exhaust` or `engine` or `ignition` |
+
+### `fuelTank`
+
+Read by IC.5.3.1, IC.5.3.2, IC.5.3.4.
+
+| field | value |
+|---|---|
+| `wall` | `flexible` or `rigid` |
+| `greatestMountLoadN` | number |
+| `mountStrengthN` | number |
+| `mountedTo` | `frame` or `bodywork` or `floorPanel` or `engine` |
+| `loadFromChassisFlexN` | number |
+| `structuralLoadN` | number |
+| `container` | `rigid` or `none` or `soft` |
+| `tankOutsideContainerMm` | number |
+| `leastCapacityL` | number |
+| `greatestCapacityL` | number |
+
+### `sightTube`
+
+Read by IC.5.4.3.
+
+| field | value |
+|---|---|
+| `material` | `fluoropolymer` or `fuelGradePolyurethane` or `glass` or `nylon` or `vinyl` or `acrylic` or `polycarbonate` |
+| `visibleHeightMm` | number |
+| `insideDiameterMm` | number |
+| `bottomAboveTankMm` | number, may be negative |
+
+### `clearFillerNecks`
+
+Read by IC.5.4.4.
+
+| field | value |
+|---|---|
+| `material` | `fluoropolymer` or `fuelGradePolyurethane` or `glass` or `vinyl` or `acrylic` or `polycarbonate` |
+| `hottestNeighbourC` | number, may be negative |
+| `shieldToHeat` | `metalShield` or `insulation` or `none` |
+| `endsBeadedOrRidged` | number |
+
+### `fuelLevelLine`
+
+Read by IC.5.4.5.
+
+| field | value |
+|---|---|
+| `belowVisibleTopMm` | number |
+| `madeBy` | `engraved` or `etched` or `paintedUnderSeal` or `fixedBand` or `tape` or `marker` or `slidingRing` or `tieWrap` |
+
+### `sightTubeViewers`
+
+Read by IC.5.4.6.
+
+| field | value |
+|---|---|
+| `hiddenHeightMm` | number |
+| `partsToTakeOff` | number |
+| `aid` | `none` or `lamp` or `mirror` or `magnifier` |
+
+### `fillerAccess`
+
+Read by IC.5.4.7.
+
+| field | value |
+|---|---|
+| `clearWidthMm` | number |
+| `clearDepthMm` | number |
+| `clearHeightMm` | number |
+| `canToOpeningMm` | number |
+| `partsToTakeOff` | number |
+
+### `fuelVentLines`
+
+Read by IC.5.6.2, IC.5.6.3.
+
+| field | value |
+|---|---|
+| `checkValve` | `fitted` or `none` |
+| `valveShutsByKPa` | number |
+| `invertedHeadKPa` | number |
+| `valveHoldsKPa` | number |
+| `endOutsideBodyworkMm` | number, may be negative |
+
+### `exhaustNeighbours`
+
+Read by IC.7.1.1.
+
+| field | value |
+|---|---|
+| `part` | `fuelSystem` or `oilSystem` or `brakeLine` or `composite` or `battery` or `otherFlammable` |
+| `contact` | `none` or `direct` |
+| `insulationMm` | number |
+| `airGapMm` | number |
+| `metalShieldMm` | number |
+| `reflectiveFoil` | true or false |
+
+### `exhaustOutsideBody`
+
+Read by IC.7.2.3.
+
+| field | value |
+|---|---|
+| `guard` | `metalGuard` or `laminateGuard` or `none` or `wrap` |
+| `reachableAreaMm2` | number |
+| `guardOutsideC` | number, may be negative |
+
+### `exhaustOutsides`
+
+Read by IC.7.2.4.
+
+| field | value |
+|---|---|
+| `outside` | `bareMetal` or `ceramicCoating` or `metalShield` or `fiberWrap` or `fabric` or `blanket` or `foam` |
+
+### `exhaustTuningDevices`
+
+Read by IC.7.3.2.
+
+| field | value |
+|---|---|
+| `setBy` | `engineController` or `hand` |
+| `toolsNeeded` | number |
+
+### `exhaustConnections`
+
+Read by IC.7.4.
+
+| field | value |
+|---|---|
+| `from` | `cylinderHead` or `oxygenSensor` or `temperatureSensor` or `crankcaseBreather` or `oilCatchTank` or `vacuumDevice` |
+
+### `starter`
+
+Read by IC.8.1.
+
+| field | value |
+|---|---|
+| `place` | `onVehicle` or `onCart` or `none` |
+| `fedBy` | `onboardBattery` or `externalBattery` or `hand` or `pushStart` |
+| `crankingTorqueNm` | number |
+| `starterTorqueNm` | number |
+
+### `switchSymbols`
+
+Read by IC.9.1.3.
+
+| field | value |
+|---|---|
+| `beside` | `primaryMasterSwitch` or `cockpitMainSwitch` |
+| `sign` | `redSparkOnWhiteEdgedBlueTriangle` or `yellowTriangle` or `text` or `none` |
+| `toSwitchMm` | number |
+
+### `cockpitMainSwitchUse`
+
+Read by IC.9.4.2.
+
+| field | value |
+|---|---|
+| `fromShoulderMm` | number |
+| `armReachMm` | number |
+| `toSteeringWheelRimMm` | number |
+| `thingsInTheWay` | number |
 
 ### `compositeSummary`
 

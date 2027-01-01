@@ -14,6 +14,7 @@ from concurrent.futures import ThreadPoolExecutor
 import pytest
 
 from details_cars import CARS, file
+from details_limits import LIMITS
 from test_layout_frame import frame, layout  # noqa: F401
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -71,15 +72,16 @@ def test_a_car_that_meets_the_readings_passes_them(base, name):
 
 def test_an_empty_file_decides_only_what_the_drawing_shows(cars):
     s = statuses(cars({}))
-    assert {k: v for k, v in s.items() if v != "undetermined"} == {"F.5.7.2": "pass", "F.5.7.7": "pass", "F.8.1.1": "pass", "V.2.1.2": "pass"}
+    assert {k: v for k, v in s.items() if v != "undetermined"} == {"F.5.7.2": "pass", "F.5.7.7": "pass", "F.8.1.1": "pass", "V.2.1.2": "pass",
+                                                                             "F.5.9.4.should": "pass", "F.6.3.4": "pass"}
 
 
-def changes(value, kind):
+def changes(value, kind, signed=False):
     """Other values of one field."""
     if kind == "flag":
         return [not value]
     if kind == "number":
-        return [0, value / 2, value * 2 + 1, 1000000] + [value - 1] * (value >= 1)
+        return [0, value / 2, value * 2 + 1, 1000000] + [value - 1] * (value >= 1) + [-1] * signed
     return [w for w in kind if w != value] + ["other"]
 
 
@@ -88,13 +90,13 @@ def every_change(schema):
     done = []
     for car, sections in CARS.items():
         for sect, items in sections.items():
-            kinds = {f["name"]: f["kind"] for f in schema[sect]["fields"]}
+            kinds = {f["name"]: (f["kind"], f["signed"]) for f in schema[sect]["fields"]}
             for i, item in enumerate(items if isinstance(items, list) else [items]):
                 if (sect, item) in done:
                     continue
                 done.append((sect, item))
                 for name in item.keys() & kinds.keys():
-                    for new in changes(item[name], kinds[name]) + [None]:
+                    for new in changes(item[name], *kinds[name]) + [None]:
                         yield car, sect, i, name, new
 
 
@@ -150,7 +152,7 @@ def test_the_cars_use_every_field(schema):
 
 
 # rules on what is drawn, or on a list being empty: their fails are in tests of their own
-FAIL_ELSEWHERE = {"F.5.7.2", "F.5.7.7", "F.8.1.1", "T.4.1", "IC.5.1.3"}
+FAIL_ELSEWHERE = {"F.5.7.2", "F.5.7.7", "F.8.1.1", "T.4.1", "IC.5.1.3", "F.5.9.4.should", "F.6.3.4", "F.8.4.3", "T.9.2.4"}
 # (rule, car, section, item, a breach, what excuses it): these fields only matter once the rest of the rule is broken
 EXCUSED = [
     ("T.3.1.8", "plain", "brakeParts", 0, dict(drivetrainShield="none"), dict(inPlaneOfDrivetrain=False)),
@@ -171,6 +173,7 @@ EXCUSED = [
     ("T.4.2.6", "electronic", "throttlePlausibility", 0, dict(pedalVoteLimitPercent=11), dict(votesWithTwoPedalSensors=False)),
     ("IC.4.4.5", "electronic", "throttlePlausibility", 0, dict(throttleVoteLimitPercent=11), dict(votesWithTwoThrottleSensors=False)),
     ("VE.1.5.1", "plain", "transponder", 0, dict(wiredToSupply=False), dict(needsPower=False)),
+    ("V.3.2.9", "plain", "sphericalJoints", 2, dict(captureOutsideMm=16), dict(system="suspension")),
     ("V.2.2", "plain", "visibility", 0, dict(mirrorMount="suction"), dict(mirrorsNeeded=False)),
     ("F.3.4.3", "plain", "weldedReinforcements", 0, dict(endsWelded=1), dict(kind="patch")),
 ]
@@ -190,7 +193,7 @@ def test_every_field_matters(moved):
         fields.setdefault((sect, name), set()).update(m)
     idle = {k for k, v in fields.items() if not v}
     elsewhere = {(e[2], k) for e in EXCUSED for k in e[5]}
-    assert idle - elsewhere == {(s, f) for s, f in idle if s in ("frontHoopPieceJoints", "frontHoopInspectionHole")}
+    assert idle - elsewhere == {(s, f) for s, f in idle if s in ("frontHoopPieceJoints", "frontHoopInspectionHole", "bulkheadOutline")}
 
 
 @pytest.mark.parametrize("rule,car,sect,i,breach,excuse", EXCUSED, ids=[f"{e[0]}-{next(iter(e[5]))}" for e in EXCUSED])
@@ -259,8 +262,8 @@ PAST = [
     ("F.5.12.7", "plain", "boltedBraceJoints", 1, "boltGrade", 7.9), ("F.5.13.1", "plain", "boltedBraceJoints", 1, "boltDiameterMm", 7.93),
     ("F.5.13.2", "plain", "bracingPlates", 0, "thicknessMm", 1.99), ("F.5.16", "plain", "componentProtection", 0, "wallMm", 1.19),
     ("F.5.16", "plain", "componentProtection", 0, "areaMm2", 90.9), ("T.2.4.2", "plain", "beltGuides", 0, "inertiaMm4", 8508),
-    ("F.8.5.5", "plain", "impactAttenuator", 0, "bolts", 7), ("F.8.5.5", "plain", "impactAttenuator", 0, "leastBoltSpacingMm", 49.9),
-    ("F.8.5.5", "plain", "impactAttenuator", 0, "tearoutN", 14999), ("F.8.6.2", "plain", "frontBodyworkMounts", 0, "tabAheadOfPlateMm", 25.1),
+    ("F.8.5.5", "third", "impactAttenuator", 0, "bolts", 7), ("F.8.5.5", "third", "impactAttenuator", 0, "leastBoltSpacingMm", 49.9),
+    ("F.8.5.5", "third", "impactAttenuator", 0, "tearoutN", 14999), ("F.8.6.2", "plain", "frontBodyworkMounts", 0, "tabAheadOfPlateMm", 25.1),
     ("F.8.7.3", "plain", "impactAttenuator", 0, "peakForceN", 111721),
     ("F.8.4.2", "composite", "impactAttenuator", 0, "lengthMm", 199), ("F.8.4.2", "composite", "impactAttenuator", 0, "leastHeightInFirst200Mm", 99),
     ("F.8.5.4", "composite", "impactAttenuator", 0, "shortestWeldMm", 25), ("F.8.8.2", "composite", "impactAttenuator", 0, "averageG", 20.01),
@@ -295,6 +298,29 @@ def test_just_past_the_limit_fails(cars, base, rule, car, sect, i, name, value):
     assert name in item and base[car][rule] == "pass"
     item[name] = value
     assert statuses(cars(sections))[rule] == "fail"
+
+
+def test_just_past_every_other_limit_fails(cars, base, schema):
+    """The same for details_limits.py; changes whose sections share no rule go in one file."""
+    packs = []
+    for c in LIMITS:
+        rules = set(schema[c[2]]["rules"])
+        for car, used, pack in packs:
+            if car == c[1] and used.isdisjoint(rules):
+                used |= rules
+                pack.append(c)
+                break
+        else:
+            packs.append((c[1], rules, [c]))
+
+    def go(p):
+        sections = json.loads(json.dumps(CARS[p[0]]))
+        for _, _, sect, i, name, value in p[2]:
+            (sections[sect][i] if isinstance(sections[sect], list) else sections[sect])[name] = value
+        s = statuses(cars(sections))
+        return [c for c in p[2] if (base[p[0]][c[0]], s[c[0]]) not in (("pass", "fail"), ("pass", "warning"))]
+    with ThreadPoolExecutor(6) as pool:
+        assert [c for l in pool.map(go, packs) for c in l] == []
 
 
 def with_section(car, **sections):
@@ -395,5 +421,5 @@ def test_a_should_only_warns(cars):
 
 def test_the_checks_match_the_rule_list(base):
     rules = json.loads(subprocess.run([CHECK, "--rules"], capture_output=True, text=True, check=True).stdout)
-    assert [r["id"] for r in rules] == list(base["plain"]) and len(rules) == 199
+    assert [r["id"] for r in rules] == list(base["plain"]) and len(rules) == 378
     assert all(r["rule"] and r["statement"] for r in rules)

@@ -4,12 +4,12 @@ This page covers a combustion (IC) car with no wings or other Aerodynamic Device
 
 | Label | Rules | Meaning |
 |---|--:|---|
-| Full | 76 | Every part of the rule that is about the design is decided by a Lean check from the design files. It can pass and it can fail. Parts that are not about the design, such as conduct at the event or an official's decision, are exempt: a rule can be Full without a check of them, and a rule that is only about them is Full. |
-| Partial | 18 | A Lean check decides part of the rule, or only some designs, or can only pass. |
-| Declared only | 13 | The check fails if the design file admits a breach. It never passes. |
+| Full | 107 | Every part of the rule that is about the design is decided by a Lean check from the design files. It can pass and it can fail. Parts that are not about the design, such as conduct at the event or an official's decision, are exempt: a rule can be Full without a check of them, and a rule that is only about them is Full. |
+| Partial | 0 | A Lean check decides part of the rule, or only some designs, or can only pass. |
+| Declared only | 0 | The check fails if the design file admits a breach. It never passes. |
 | Not formalised | 0 | Nothing is decided. |
 
-**What a Full label is worth.** 43 of the Full rules here are decided by `details-check`. It reads most of its facts from a details file: a measured length, a load, a material, or a named choice such as `welded`. Lean decides the rule from those facts, but cannot see whether they are true of the car. 16 of the 43 also take a plain yes or no at its word; `details-check --rules` lists them under `declared`. The fields are in [car-details.md](../car-details.md).
+**What a Full label is worth.** 74 of the Full rules here are decided by `details-check`, alone or with another checker: the reading of each rule says which part `details-check` decides. It reads most of its facts from a details file: a measured length, a load, a material, or a named choice such as `welded`. Lean decides the rule from those facts, but cannot see whether they are true of the car. 17 of the 74 also take a plain yes or no at its word; `details-check --rules` lists them under `declared`. The fields are in [car-details.md](../car-details.md).
 
 **Exempt rules.** 8 Full rules have no check, because nothing in them is about the design: IC.4.2.1, IC.4.2.2, IC.4.2.3, IC.4.2.4, IC.4.3.1, IC.4.3.2, IC.5.1.1 and IC.9.1.2. They are about approval, forms, demonstrations at inspection, and running on the fuel provided.
 
@@ -22,11 +22,20 @@ This page covers a combustion (IC) car with no wings or other Aerodynamic Device
 - IC.4.7.1: the demonstration at inspection
 - IC.4.7.2: part c, the demonstration at inspection
 - IC.4.8.9: the check at inspection
+- IC.5.4.5: the use of the line at the event
 - IC.6.2.2: part a, the approval of an equivalent product
 
-**Numbers the rulebook does not give.** The check needed a number in IC.4.1.3 (a downshift blip of at most 1000 ms), IC.5.3.5 (no more than 0.2 litres left after emptying), IC.5.4.8 (a cap that holds ten times the pressure of a full tank upside down) and IC.5.7.1 (no free length of fuel line over 300 mm).
+**Numbers the rulebook does not give.** The check needed a number in these rules:
 
-What each partial check leaves out is in [rules-not-formalised.md](../rules-not-formalised.md).
+- IC.4.1.3: a downshift blip of at most 1000 ms
+- IC.5.3.5: no more than 0.2 litres left after emptying
+- IC.5.4.8: a cap that holds ten times the pressure of a full tank upside down
+- IC.5.7.1: no free length of fuel line over 300 mm
+- IC.7.2.3: a guard of 60 °C or less outside, the limit of T.1.6.1
+- IC.9.1.3: near is 160 mm, one hand's length
+- IC.9.4.2: adjacent is 160 mm
+
+Every rule on this page is Full. Where a label is weakest is in [rules-not-formalised.md](../rules-not-formalised.md).
 
 ## IC.1 General requirements
 
@@ -41,30 +50,30 @@ What each partial check leaves out is in [rules-not-formalised.md](../rules-not-
 | Rule | Requirement | Label |
 |---|---|---|
 | IC.2.2.1 | The Intake System must meet IC.1.2 | Full |
-| IC.2.2.2 | Any portion of the air intake system that is less than 350 mm above the ground must be shielded from side or rear impacts by structure built per F.6.4 / F.7.5 as applicable. | Partial |
+| IC.2.2.2 | Any portion of the air intake system that is less than 350 mm above the ground must be shielded from side or rear impacts by structure built per F.6.4 / F.7.5 as applicable. | Full |
 | IC.2.3.1 | The intake manifold must be securely attached to the engine block or cylinder head with brackets and mechanical fasteners.<br>• Hose clamps, plastic ties, or safety wires do not meet this requirement.<br>• The use of rubber bushings or hose is acceptable for creating and sealing air passages, but is not a structural attachment. | Full |
 | IC.2.3.2 | Threaded fasteners used to secure and/or seal the intake manifold must have a Positive Locking Mechanism, see T.8.3. | Full |
 | IC.2.3.3 | Intake systems with significant mass or cantilever from the cylinder head must be supported to prevent stress to the intake system.<br>a. Supports to the engine must be rigid<br>b. Supports to the Chassis must incorporate some isolation for engine movement and chassis flex | Full |
-| IC.2.4.1 | All airflow to the engine(s) must pass through a single circular restrictor in the intake system. | Partial |
+| IC.2.4.1 | All airflow to the engine(s) must pass through a single circular restrictor in the intake system. | Full |
 | IC.2.4.2 | The only permitted sequence of components is:<br>a. For naturally aspirated engines, the sequence must be: throttle body, restrictor, and engine.<br>b. For turbocharged or supercharged engines, the sequence must be: restrictor, compressor, throttle body, engine. | Full |
 | IC.2.4.3 | The maximum restrictor diameters at any time during the competition are:<br>a. Gasoline fueled vehicles 20.0 mm<br>b. E85 fueled vehicles 19.0 mm | Full |
 | IC.2.4.4 | The restrictor must be located to facilitate measurement during Technical Inspection | Full |
-| IC.2.4.5 | The circular restricting cross section must NOT be movable or flexible in any way | Declared only |
+| IC.2.4.5 | The circular restricting cross section must NOT be movable or flexible in any way | Full |
 | IC.2.4.6 | The restrictor must not be part of the movable portion of a barrel throttle body. | Full |
-| IC.2.5.1 | The intake air may be cooled with an intercooler (a charge air cooler).<br>a. It must be located downstream of the throttle body<br>b. Only ambient air may be used to remove heat from the intercooler system<br>c. Air to air and water to air intercoolers are permitted<br>d. The coolant of a water to air intercooler system must meet T.5.4.1 | Partial |
-| IC.2.5.2 | If pop-off valves, recirculation valves, or heat exchangers (intercoolers) are used, they must be positioned in the intake system as shown in IC.2.4.2.b | Partial |
+| IC.2.5.1 | The intake air may be cooled with an intercooler (a charge air cooler).<br>a. It must be located downstream of the throttle body<br>b. Only ambient air may be used to remove heat from the intercooler system<br>c. Air to air and water to air intercoolers are permitted<br>d. The coolant of a water to air intercooler system must meet T.5.4.1 | Full |
+| IC.2.5.2 | If pop-off valves, recirculation valves, or heat exchangers (intercoolers) are used, they must be positioned in the intake system as shown in IC.2.4.2.b | Full |
 | IC.2.5.3 | Plenums must not be located anywhere upstream of the throttle body<br>For the purpose of definition, a plenum is any tank or volume that is a significant enlargement of the intake runner system | Full |
-| IC.2.5.4 | The maximum permitted area of the inner diameter of the intake runner system between the restrictor and throttle body is 2825 mm2 | Partial |
-| IC.2.6 | Connections to Intake<br>Any crankcase or engine lubrication vent lines routed to the intake system must be connected upstream of the intake system restrictor. | Partial |
+| IC.2.5.4 | The maximum permitted area of the inner diameter of the intake runner system between the restrictor and throttle body is 2825 mm2 | Full |
+| IC.2.6 | Connections to Intake<br>Any crankcase or engine lubrication vent lines routed to the intake system must be connected upstream of the intake system restrictor. | Full |
 
 ## IC.3 Throttle
 
 | Rule | Requirement | Label |
 |---|---|---|
 | IC.3.1.1 | The vehicle must have a carburetor or throttle body.<br>a. The carburetor or throttle body may be of any size or design.<br>b. Boosted applications must not use carburetors. | Full |
-| IC.3.3.1 | The throttle cable or rod must:<br>a. Have smooth operation<br>b. Have no possibility of binding or sticking<br>c. Be minimum 50 mm from any exhaust system component and out of the exhaust stream<br>d. Be protected from being bent or kinked by the driver’s foot when it is operated by the driver or when the driver enters or exits the vehicle | Partial |
+| IC.3.3.1 | The throttle cable or rod must:<br>a. Have smooth operation<br>b. Have no possibility of binding or sticking<br>c. Be minimum 50 mm from any exhaust system component and out of the exhaust stream<br>d. Be protected from being bent or kinked by the driver’s foot when it is operated by the driver or when the driver enters or exits the vehicle | Full |
 | IC.3.3.2 | The throttle actuation system must use two or more return springs located at the throttle body.<br>Throttle Position Sensors (TPS) are NOT acceptable as return springs | Full |
-| IC.3.3.3 | Failure of any component of the throttle system must not prevent the throttle returning to the closed position. | Declared only |
+| IC.3.3.3 | Failure of any component of the throttle system must not prevent the throttle returning to the closed position. | Full |
 
 ## IC.4 Electronic throttle control
 
@@ -111,24 +120,24 @@ The opening text of IC.4 applies the section only to a car with Electronic Throt
 |---|---|---|
 | IC.5.1.1 | Vehicles must be operated with the fuels provided at the competition | Full |
 | IC.5.1.3 | No agents other than the provided fuel and air may go into the combustion chamber. | Full |
-| IC.5.2.1 | The Fuel System must meet these design criteria:<br>a. The Fuel Tank is capable of being filled to capacity without manipulating the tank or the vehicle in any manner.<br>b. During refueling on a level surface, the formation of air cavities or other effects that cause the fuel level observed at the sight tube to drop after movement or operation of the vehicle (other than due to consumption) are prevented.<br>c. Spillage during refueling cannot contact the driver position, exhaust system, hot engine parts, or the ignition system. | Declared only |
-| IC.5.2.2 | The Fuel System location must meet IC.1.2 and F.9 | Partial |
-| IC.5.2.3 | A Firewall must separate the Fuel Tank from the driver, per T.1.8 | Partial |
-| IC.5.3.1 | Fuel Tanks made of a rigid material must:<br>a. Be securely attached to the vehicle structure. The mounting method must not let chassis flex to load the Fuel Tank.<br>b. Not carry any structural loads; from Roll Hoops, suspension, engine or gearbox mounts | Declared only |
-| IC.5.3.2 | Any Fuel Tank that is made from a flexible material, for example a bladder fuel cell or a bag tank:<br>a. Must be enclosed in a rigid fuel tank container which is securely attached to the vehicle structure<br>b. The Fuel Tank container may be load carrying | Partial |
-| IC.5.3.4 | The Fuel Tank, by design, must not have a variable capacity. | Declared only |
+| IC.5.2.1 | The Fuel System must meet these design criteria:<br>a. The Fuel Tank is capable of being filled to capacity without manipulating the tank or the vehicle in any manner.<br>b. During refueling on a level surface, the formation of air cavities or other effects that cause the fuel level observed at the sight tube to drop after movement or operation of the vehicle (other than due to consumption) are prevented.<br>c. Spillage during refueling cannot contact the driver position, exhaust system, hot engine parts, or the ignition system. | Full |
+| IC.5.2.2 | The Fuel System location must meet IC.1.2 and F.9 | Full |
+| IC.5.2.3 | A Firewall must separate the Fuel Tank from the driver, per T.1.8 | Full |
+| IC.5.3.1 | Fuel Tanks made of a rigid material must:<br>a. Be securely attached to the vehicle structure. The mounting method must not let chassis flex to load the Fuel Tank.<br>b. Not carry any structural loads; from Roll Hoops, suspension, engine or gearbox mounts | Full |
+| IC.5.3.2 | Any Fuel Tank that is made from a flexible material, for example a bladder fuel cell or a bag tank:<br>a. Must be enclosed in a rigid fuel tank container which is securely attached to the vehicle structure<br>b. The Fuel Tank container may be load carrying | Full |
+| IC.5.3.4 | The Fuel Tank, by design, must not have a variable capacity. | Full |
 | IC.5.3.5 | The Fuel System must have a provision for emptying the Fuel Tank if required. | Full |
 | IC.5.4.1 | All Fuel Tanks must have a Fuel Filler Neck which must be:<br>a. Minimum 35 mm inner diameter at any point between the Fuel Tank and the Fuel Filler cap | Full |
 | IC.5.4.2 | The portion of the Fuel Filler Neck nearest to the Fuel Filler cap must be:<br>a. Minimum 125 mm vertical height above the top level of the Fuel Tank<br>b. Angled no more than 30° from the vertical | Full |
-| IC.5.4.3 | The Fuel Filler Neck must be accompanied by a clear fuel resistant sight tube for reading the fuel level which must be:<br>a. Visible vertical height: 125 mm minimum<br>b. Inside diameter: 6 mm minimum<br>c. Above the top surface of the Fuel Tank | Partial |
-| IC.5.4.4 | A clear Fuel Filler Neck tube may be used as a sight tube. The clear tube must:<br>a. Be compatible for long term contact with gasoline and ethanol<br>b. Be protected from heat sources >60 deg C<br>c. Have connections with beads or ridges for retention | Declared only |
-| IC.5.4.5 | Fuel Level Line - A permanent, non movable fuel level line must be located between 12 mm and 25 mm below the top of the visible portion of the sight tube.<br>This line will be used as the fill line for the Tilt Test, and before and after Endurance to measure the amount of fuel used during the Endurance Event. | Partial |
-| IC.5.4.6 | The sight tube and fuel level line must be clearly visible to two individuals (one to fill the tank, the other to visually verify fill) without the need of assistance (artificial lighting, magnifiers, etc) or the need to remove any parts (body panels, etc). | Declared only |
-| IC.5.4.7 | The individual filling the tank must have complete direct access to the filler neck opening with a standard two gallon gas can assembly.<br>The gas can is minimum 25 cm wide x 25 cm deep x 35 cm high, with a 25 cm spout at the top | Declared only |
+| IC.5.4.3 | The Fuel Filler Neck must be accompanied by a clear fuel resistant sight tube for reading the fuel level which must be:<br>a. Visible vertical height: 125 mm minimum<br>b. Inside diameter: 6 mm minimum<br>c. Above the top surface of the Fuel Tank | Full |
+| IC.5.4.4 | A clear Fuel Filler Neck tube may be used as a sight tube. The clear tube must:<br>a. Be compatible for long term contact with gasoline and ethanol<br>b. Be protected from heat sources >60 deg C<br>c. Have connections with beads or ridges for retention | Full |
+| IC.5.4.5 | Fuel Level Line - A permanent, non movable fuel level line must be located between 12 mm and 25 mm below the top of the visible portion of the sight tube.<br>This line will be used as the fill line for the Tilt Test, and before and after Endurance to measure the amount of fuel used during the Endurance Event. | Full |
+| IC.5.4.6 | The sight tube and fuel level line must be clearly visible to two individuals (one to fill the tank, the other to visually verify fill) without the need of assistance (artificial lighting, magnifiers, etc) or the need to remove any parts (body panels, etc). | Full |
+| IC.5.4.7 | The individual filling the tank must have complete direct access to the filler neck opening with a standard two gallon gas can assembly.<br>The gas can is minimum 25 cm wide x 25 cm deep x 35 cm high, with a 25 cm spout at the top | Full |
 | IC.5.4.8 | The filler neck must have a fuel cap that can withstand severe vibrations or high pressures such as could occur during a vehicle rollover event | Full |
 | IC.5.6.1 | Venting systems for the fuel tank and fuel delivery system must not let fuel spill during hard cornering or acceleration | Full |
-| IC.5.6.2 | All fuel vent lines must have a check valve to prevent fuel leakage when the tank is inverted | Partial |
-| IC.5.6.3 | All fuel vent lines must exit outside the bodywork | Partial |
+| IC.5.6.2 | All fuel vent lines must have a check valve to prevent fuel leakage when the tank is inverted | Full |
+| IC.5.6.3 | All fuel vent lines must exit outside the bodywork | Full |
 | IC.5.7.1 | Fuel lines must be securely attached to the vehicle and/or engine. | Full |
 | IC.5.7.2 | All fuel lines must be shielded from possible rotating equipment failure or collision damage. | Full |
 | IC.5.7.3 | Plastic fuel lines between the fuel tank and the engine (supply and return) are prohibited. | Full |
@@ -152,20 +161,20 @@ The opening text of IC.4 applies the section only to a car with Electronic Throt
 
 | Rule | Requirement | Label |
 |---|---|---|
-| IC.7.1.1 | The exhaust system must be separated from any of these components by means given in T.1.6.3:<br>a. Flammable materials, including the fuel and fuel system, the oil and oil system<br>b. Thermally sensitive components, including brake lines, composite materials, and batteries | Partial |
+| IC.7.1.1 | The exhaust system must be separated from any of these components by means given in T.1.6.3:<br>a. Flammable materials, including the fuel and fuel system, the oil and oil system<br>b. Thermally sensitive components, including brake lines, composite materials, and batteries | Full |
 | IC.7.2.1 | The exhaust must be routed to prevent the driver from fumes at any speed considering the draft of the vehicle | Full |
 | IC.7.2.2 | The Exhaust Outlet(s) must be:<br>a. No more than 45 cm aft of the centerline of the rear axle<br>b. No more than 60 cm above the ground. | Full |
-| IC.7.2.3 | Any exhaust components (headers, mufflers, etc.) that protrude from the side of the body in front of the Main Hoop must be shielded to prevent contact by persons approaching the vehicle or a driver exiting the vehicle | Partial |
-| IC.7.2.4 | Fibrous/absorbent material, (such as header wrap), must not be used on the outside of an exhaust manifold or exhaust system. | Declared only |
-| IC.7.3.2 | Manually adjustable tuning devices must require tools to change | Partial |
-| IC.7.4 | Connections to Exhaust<br>Crankcase breathers that pass through the oil catch tank(s) to exhaust systems, or vacuum devices that connect directly to the exhaust system, are prohibited. | Declared only |
+| IC.7.2.3 | Any exhaust components (headers, mufflers, etc.) that protrude from the side of the body in front of the Main Hoop must be shielded to prevent contact by persons approaching the vehicle or a driver exiting the vehicle | Full |
+| IC.7.2.4 | Fibrous/absorbent material, (such as header wrap), must not be used on the outside of an exhaust manifold or exhaust system. | Full |
+| IC.7.3.2 | Manually adjustable tuning devices must require tools to change | Full |
+| IC.7.4 | Connections to Exhaust<br>Crankcase breathers that pass through the oil catch tank(s) to exhaust systems, or vacuum devices that connect directly to the exhaust system, are prohibited. | Full |
 | IC.7.5.1 | The vehicle must stay below the permitted sound level at all times IN.12.5 | Full |
 
 ## IC.8 Electrical
 
 | Rule | Requirement | Label |
 |---|---|---|
-| IC.8.1 | Starter<br>Each vehicle must start the engine using an onboard starter at all times | Declared only |
+| IC.8.1 | Starter<br>Each vehicle must start the engine using an onboard starter at all times | Full |
 | IC.8.3.1 | Voltage between any two electrical connections must be Low Voltage T.9.1.2 | Full |
 
 ## IC.9 Shutdown system
@@ -174,10 +183,10 @@ The opening text of IC.4 applies the section only to a car with Electronic Throt
 |---|---|---|
 | IC.9.1.1 | The Shutdown Circuit consists of these components:<br>a. Primary Master Switch IC.9.3<br>b. Cockpit Main Switch IC.9.4<br>c. (ETC Only) Brake System Plausibility Device (BSPD) IC.4.8<br>d. Brake Overtravel Switch (BOTS) T.3.3<br>e. Inertia Switch (if used) T.9.4 | Full |
 | IC.9.1.2 | The team must be able to demonstrate all features and functions of the Shutdown Circuit and components at Technical Inspection | Full |
-| IC.9.1.3 | The international electrical symbol (a red spark on a white edged blue triangle) must be near the Primary Master Switch and the Cockpit Main Switch. | Declared only |
+| IC.9.1.3 | The international electrical symbol (a red spark on a white edged blue triangle) must be near the Primary Master Switch and the Cockpit Main Switch. | Full |
 | IC.9.2.1 | The Shutdown Circuit must Open upon operation of, or detection from any of the components listed in IC.9.1.1 | Full |
 | IC.9.2.2 | When the Shutdown Circuit Opens, it must:<br>a. Stop the engine<br>b. Disconnect power to the:<br>• Fuel Pump(s)<br>• Ignition<br>• (ETC only) Electronic Throttle IC.4.1.1 | Full |
-| IC.9.3.1 | Configuration and Location - The Primary Master Switch must meet T.9.3 | Partial |
+| IC.9.3.1 | Configuration and Location - The Primary Master Switch must meet T.9.3 | Full |
 | IC.9.3.2 | Function - the Primary Master Switch must:<br>a. Disconnect power to ALL electrical circuits, including the battery, alternator, lights, fuel pump(s), ignition and electrical controls.<br>All battery current must flow through this switch<br>b. Be direct acting, not act through a relay or logic. | Full |
 | IC.9.4.1 | Configuration - The Cockpit Main Switch must:<br>a. Be a push-pull or push-rotate emergency stop switch (pushing the button is the OFF position)<br>b. Have a diameter of 24 mm minimum | Full |
-| IC.9.4.2 | Location – The Cockpit Main Switch must be:<br>a. In easy reach of the driver when in driving position wearing Harness<br>b. Adjacent to the Steering Wheel<br>c. Unobstructed by the Steering Wheel or any other part of the vehicle | Declared only |
+| IC.9.4.2 | Location – The Cockpit Main Switch must be:<br>a. In easy reach of the driver when in driving position wearing Harness<br>b. Adjacent to the Steering Wheel<br>c. Unobstructed by the Steering Wheel or any other part of the vehicle | Full |

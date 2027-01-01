@@ -5,7 +5,11 @@ import Fsae.Rules.Details.Composite
 import Fsae.Rules.Details.Cockpit
 import Fsae.Rules.Details.Powertrain
 import Fsae.Rules.Details.Enclosed
+import Fsae.Rules.Details.RestFrame
+import Fsae.Rules.Details.RestTechnical
+import Fsae.Rules.Details.RestEquipment
 import Fsae.Rules.Details.Texts
+import Fsae.Rules.Details.RestTexts
 import Fsae.Parse
 
 /-!
@@ -32,7 +36,8 @@ def DetailRule.entry (r : DetailRule) : CheckEntry where
       | l => l.eraseDups.map fun (s, v, m) => { subject := s, verdict := v, detail := m }
 
 def detailRules : List DetailRule :=
-  Detail.frameRules ++ Detail.frontImpactRules ++ Detail.compositeRules ++ Detail.cockpitRules ++ Detail.powertrainRules
+  Detail.frameRules ++ Detail.frontImpactRules ++ Detail.compositeRules ++ Detail.cockpitRules ++ Detail.powertrainRules ++
+    Detail.restFrameRules ++ Detail.restTechnicalRules ++ Detail.restEquipmentRules
 
 def geometryDetailChecks : List CheckEntry := [Detail.V_2_1_2, Detail.T_1_3_1]
 /-- Everything `details-check` runs. -/
@@ -49,7 +54,7 @@ def declaredNote (id : String) : String := match (detailRules.find? (·.id == id
 def evaluateDetails (d : Design) (strict : Bool) : Run :=
   let rules := detailChecks.map fun c =>
     let rs : List ReadingResult := [{ entry := c, verdict := c.decide d, findings := c.explain d }]
-    ({ id := c.id, text := (detailTexts.lookup c.id).getD "", status := combine rs, note := declaredNote c.id, readings := rs } : RuleResult)
+    ({ id := c.id, text := ((detailTexts ++ restTexts).lookup c.id).getD "", status := combine rs, note := declaredNote c.id, readings := rs } : RuleResult)
   { strict, frontMoves := [], moves := [], applied := false, rejected := [], rules, scope := "the design details" }
 
 /-! ## The schema -/
@@ -84,7 +89,14 @@ def signed (n : String) : Bool :=
    "highestObstructionAheadMm", "eyeHeightMm", "legsTopMm", "tubesTopMm", "tubesBottomMm", "legsBottomMm", "sideImpactBottomMm", "armsLowestMm", "beltTopEdgeMm",
    "hipBoneMm", "thighTopMm", "bottomMm", "topMm", "greatestHeightMm", "surfaceC", "insulatedSurfaceC", "cylinderGreatestC", "cylinderRatedC", "sideViewGapToDriverMm",
    "leastDepthInsideFrameEnvelopeMm", "surfaceAtVentCorneringMm", "surfaceAtVentAcceleratingMm", "surfaceAtVentBrakingMm", "ventOpeningMm",
-   "fluidAtOpeningTilted45LeftMm", "fluidAtOpeningTilted45RightMm"].contains n
+   "fluidAtOpeningTilted45LeftMm", "fluidAtOpeningTilted45RightMm",
+   "frontAxleDropMm", "rearAxleDropMm", "xMm", "yMm", "leastTireGapMm", "gapToHoopLineMm", "gapToBraceLineMm", "behindMainHoopMm", "lengthwaysGapToTubeMm",
+   "aboveSideImpactMm", "leanRearwardDeg", "beyondTubeCentrelineMm", "beyondTubeOutsideMm", "lowPlaneAboveSideImpactMm", "leastGapMm", "rearMm", "frontMm",
+   "steeringColumnRearMm", "rearmostPedalFaceMm", "seatLowestMm", "lowestTubeTopMm", "driverHiddenUpToMm", "tallestDriversHelmetBottomMm", "greatestC", "sealRatedC",
+   "aheadOfChestToGroinLineDeg", "rearwardOfVerticalDeg", "beltAboveFrameBottomMm", "leastGapOnTheWayMm", "gapMm", "helmetToRestraintMm", "beyondHelmetsReachMm",
+   "startAboveWheelBottomMm", "endAboveWheelBottomMm", "behindFirewallMm", "belowShoulderMm", "keepsShapeToC", "shoulderBeltMountMm", "insideBodySideMm", "behindRearAxleMm",
+   "bottomAboveTankMm", "hottestNeighbourC", "endOutsideBodyworkMm", "guardOutsideC", "gapToExhaustStreamMm", "throttleAlongIntakeMm", "intercoolerAlongIntakeMm",
+   "restrictorAlongIntakeMm", "alongIntakeMm", "engineAlongIntakeMm", "joinsAlongIntakeMm", "clipLeastGapMm"].contains n
 
 def kindText : FieldKind → String
   | .number => "number"
@@ -160,7 +172,7 @@ def schemaJson : Json := .arr (DetailSchema.schema.map fun (s, fs) => .mkObj [("
 
 def detailRulesJson : Json := .arr ((detailRules.map fun r => (r.entry, r.exempt)) ++ geometryDetailChecks.map (·, "") |>.map fun (c, x) =>
   -- `declared`: the yes or no fields a pass takes at their word
-  .mkObj [("id", .str c.id), ("rule", .str ((detailTexts.lookup c.id).getD "")), ("statement", .str c.statement), ("exempt", .str x),
+  .mkObj [("id", .str c.id), ("rule", .str (((detailTexts ++ restTexts).lookup c.id).getD "")), ("statement", .str c.statement), ("exempt", .str x),
     ("should", .bool (c.modality == .should)),
     ("declared", .arr (((detailRules.find? (·.id == c.id)).map (·.flags)).getD [] |>.map Json.str).toArray)]).toArray
 

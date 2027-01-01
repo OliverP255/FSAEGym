@@ -29,6 +29,16 @@ def numOf (i : Item) (f : String) : Option Rat := match i.lookup f with | some (
 def wordOf (i : Item) (f : String) : Option String := match i.lookup f with | some (.word s) => some s | _ => none
 def flagOf (i : Item) (f : String) : Option Bool := match i.lookup f with | some (.flag b) => some b | _ => none
 
+inductive FieldKind where
+  | number | flag | word (values : List String)
+  deriving Repr, Inhabited, BEq
+
+structure FieldUse where
+  sect : String
+  name : String
+  kind : FieldKind
+  deriving Repr, Inhabited, BEq
+
 /-- A number: a constant, a field of the item in hand, a field of a section's only item, a measurement of the car, or a calculation. -/
 inductive Expr where
   | q (r : Rat)
@@ -40,6 +50,8 @@ inductive Expr where
   | mul (a b : Expr)
   /-- The number of items in a section. -/
   | count (section_ : String)
+  /-- A calculation on the details and the car. `reads` lists every field it uses; the section "" is that of the item in hand. -/
+  | calc (label : String) (reads : List FieldUse) (m : Env → Option Rat)
 
 instance : OfNat Expr n := ⟨.q (OfNat.ofNat n)⟩
 instance : Coe String Expr := ⟨.f⟩
@@ -60,6 +72,7 @@ def Expr.val (e : Env) : Expr → Option Rat
   | .sub a b => both (· - ·) (a.val e) (b.val e)
   | .mul a b => both (· * ·) (a.val e) (b.val e)
   | .count s => (e.sect s).map fun l => (l.length : Rat)
+  | .calc _ _ m => m e
 
 inductive Cond where
   | le (a b : Expr)
@@ -143,6 +156,7 @@ def Expr.text : Expr → String
   | .sub a b => s!"({a.text} - {b.text})"
   | .mul a b => s!"{a.text} x {b.text}"
   | .count s => s!"number of {s}"
+  | .calc l _ _ => l
 
 def Cond.text : Cond → String
   | .le a b => s!"{a.text} ≤ {b.text}"
@@ -183,26 +197,18 @@ def Cond.why (e : Env) (where_ : String) : Cond → List (String × Tri × Strin
 
 /-! ## The file format, read off the conditions -/
 
-inductive FieldKind where
-  | number | flag | word (values : List String)
-  deriving Repr, Inhabited, BEq
-
-structure FieldUse where
-  sect : String
-  name : String
-  kind : FieldKind
-  deriving Repr, Inhabited, BEq
-
 def Expr.uses (s : String) : Expr → List FieldUse
   | .f n => [⟨s, n, .number⟩]
   | .at_ s' n => [⟨s', n, .number⟩]
   | .add a b | .sub a b | .mul a b => a.uses s ++ b.uses s
+  | .calc _ rs _ => rs.map fun r => if r.sect == "" then { r with sect := s } else r
   | _ => []
 
 /-- The sections an expression counts. -/
 def Expr.counts : Expr → List String
   | .count s => [s]
   | .add a b | .sub a b | .mul a b => a.counts ++ b.counts
+  | .calc _ rs _ => (rs.map (·.sect)).filter (· != "") |>.eraseDups
   | _ => []
 
 def Cond.uses (s : String) : Cond → List FieldUse

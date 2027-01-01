@@ -494,7 +494,7 @@ Read from `systems.json` together with the layout and the frame. A rule listed a
 | VE.3.3.7.b | the arm restraints are certified to SFI 3.3 | no |
 | IN.11.2.2 | calculated: with the 95th percentile driver and full fuel, tilted slowly to the left and to the right, the car comes to rest at every tilt from 0 to 60° with its weight still turning it back uphill. The weight and CG are from massProperties.items; the body leans on its springs, anti-roll bars, links (roll centres) and stops, and the tyres squash, give sideways and carry their load off centre as declared. It fails when at 60° the weight turns the car over at every lean up to 30°, or, with springs or tyres not given, when it passes outside the tyres' edges even if nothing gives. Where a value is given as a range, a yes holds for all of it and a no for all of it; without a load shift, the range is from the middle of the tyre to its edge. The masses and stiffnesses need evidence from weighing and tests | yes |
 
-## Car details, `details-check` (199)
+## Car details, `details-check` (378)
 
 Read from a details file together with the layout and the frame: [car-details.md](car-details.md). `exempt` is the part of the rule that is not about the design, so it is not checked.
 
@@ -505,6 +505,7 @@ Read from a details file together with the layout and the frame: [car-details.md
 | F.3.4.3 | every tube with a welded reinforcement is at least as strong and stiff as the tube before welding; an insert has a thicker wall and a smaller outside than the tube, and is welded at both ends |  |
 | F.3.4.4 | no structural weld is ground, machined or hammered after welding |  |
 | F.3.5.2 | every aluminum tube is at least equivalent to the steel tube of its application in bending, buckling, tension and energy. An empty list means no aluminum tubing | a and c: the documents in the SES |
+| F.3.5.3 | every aluminum tube has a wall of 2.0 mm, or 3.0 mm if welded. The calculations use the rule's values for 6061-T6, welded or not; any other welded alloy counts as welded. Only a tube that was solution heat treated and aged after welding, with a record of where, how and in what fixture, and not heated again, counts as not welded. An empty list means no aluminum tubing |  |
 | F.4.1.3 | every composite structure is at least equivalent to the steel tubes it replaces in bending, buckling, tension and energy. An empty list means no composite or other material is used in the structure |  |
 | F.4.2.1 | every test sample is engraved with its full date and name, the results are used only for the monocoque of the same year, and the comparison test was made before the laminate tests |  |
 | F.4.2.2 | every ply schedule in a regulated region has a flat test panel of 138 x 500 or 275 x 500 mm with equal skins, bare edges and the thickest core used; the car's core is 50 to 100% of it; properties come from deflections of 50 mm or less, and energy from the integral of force over displacement | b: the data and pictures in the SES |
@@ -519,16 +520,27 @@ Read from a details file together with the layout and the frame: [car-details.md
 | F.4.4.1 | each calculation that must be made as a flat panel uses the chassis's own laminate, about the laminate's neutral axis |  |
 | F.4.4.2 | each calculation that must be made as a flat panel leaves out the panel's curvature and the chassis's cross section |  |
 | F.4.4.3 | the chassis's actual geometry is used only in calculations that need not be made as a flat panel |  |
+| F.5.1.1 | every part of the Primary Structure is steel tube, alternative tube or a composite. What each must then meet is decided under F.3 and F.4 |  |
 | F.5.1.2 | where two kinds of chassis structure meet, the joint is bolted with Critical Fasteners and a removable nut, or bonded with a strength proven for both materials, and carries 30 kN in any direction. An empty list means the chassis is of one kind | b: the approval of the SES |
 | F.5.2.2 | every tube bend is one smooth curve with no crimp, kink, wrinkle or split. An empty list means no tube is bent |  |
+| F.5.2.3 | every bent tube of the frame that is not a Roll Hoop, and every member of several tubes that are not in line, is listed with its support tube, which meets it where it is farthest from the line between its ends (within half the support's own diameter) and ends at a node of the chassis. But for the Upper Side Impact Member and Shoulder Harness Mounting Bar, the support has the same diameter and wall as the bent tube and is at most 30° from its plane |  |
 | F.5.2.4 | where several tubes stand in for a bend, their ends are mitred together, and no tube end in the load path is open. An empty list means there is no such joint |  |
+| F.5.3.1 | every hole of 4 mm or more in regulated tubing is in the SES at its true size (0 if it is not there). An empty list means there is none |  |
+| F.5.3.3 | every end of a regulated tube that meets no other tube is the lower end of a Roll Hoop, or is closed by a welded cap or a metal plug. An empty list means there is no such end |  |
+| F.5.4.1 | every bolted joint of the Primary Structure is a bolt and nut that both come off. An empty list means it has no bolted joint |  |
 | F.5.5.1 | the bond strength used in each calculation is no more than the adhesive's strength on either of the two materials. An empty list means nothing structural is bonded |  |
+| F.5.6.4 | for the 95th percentile male and every driver of the team (two or more entries), belted in, the helmet is 50 mm or more inside the line over the two hoops; with rearward Main Hoop braces 50 mm or more inside the line from the hoop's top to the braces' lower ends, and with forward ones not behind the hoop's rear surface. The gaps are measured in the drawing, whatever the hoops' shape; layout-check works them out again for the template |  |
 | F.5.6.6 | the Driver Template is placed with the seat rearmost and the pedals fully forward, the hip circle resting on the seat bottom (100 mm from it) at least 915 mm from the pedals' rear face, the shoulder circle on the seat back (100 mm), and the head circle no more than 25 mm from the head restraint |  |
 | F.5.7.2 | the Front Hoop is one member of the frame file, or every joint between its pieces is welded and braced by at least one structural tube, with a closed triangle on both sides |  |
 | F.5.7.7 | every Front Hoop member is steel, or a 4 mm inspection hole is drilled where it can be reached |  |
+| F.5.9.4.should | every Main Hoop Brace meets the hoop no lower than one brace diameter below the lower end of the hoop's topmost bend, worked out from the frame. That is as near as a tube at the least angle of 30° (F.5.9.5) can come and still meet the straight part: its joint is two diameters long. The rule gives no number |  |
+| F.5.9.5 | the angle between each Main Hoop Brace and the hoop where they meet, on a bend along the bend's tangent, is 30° or more |  |
 | F.5.9.7 | each end of each Main Hoop Brace is welded, or a Double Lug or Sleeved Butt joint, and the brace and its joints carry the greatest load the Main Hoop puts into them |  |
+| F.5.10.1 | c: every tube bend, those of the Head Restraint Protection among them, meets F.5.2.2. The rest is decided by fsae-check |  |
 | F.5.10.2 | no mount of the Head Restraint is on the Head Restraint Protection member |  |
+| F.5.11.2 | every External Item is on tabs at the node of Main Hoop and brace and turns freely about an axis, or is mounted above an extra brace of Size C steel tube by a mount that fails below the load the SES permits. An empty list means there is none |  |
 | F.5.11.4 | no engine or suspension mount on the Main Hoop or its braces is above the highest other tube node on that member |  |
+| F.5.11.5 | seen from the side, every External Item lies clear ahead of or behind the hoop or brace tube it is on, so that it is not between the tube and the ground in a rollover. An empty list means there is none |  |
 | F.5.11.6 | the axis of every External Item passes clear of the driver. An empty list means there is none |  |
 | F.5.12.1 | every bolted brace joint uses Critical Fasteners and no rod end, its bolt is a close fit in the holes, and a lug's hole is at least 1.5 hole diameters from the nearest free edge |  |
 | F.5.12.2 | every bolted brace joint is a Double Lug Joint or a Sleeved Butt Joint |  |
@@ -543,7 +555,12 @@ Read from a details file together with the layout and the frame: [car-details.md
 | F.5.15 | every frame tube beside the driver at the height of any driver's neck has a metal tube or sheet fixed to the frame that closes the space under it. An empty list means no tube is there |  |
 | F.5.16 | every component protection structure is fully triangulated Size C steel tube, or has at least the stiffness and strength of one. An empty list means no rule asks for one on this car |  |
 | F.6.2.2 | the Front Bulkhead meets the frame at four corners or more, each welded all round or bolted with Critical Fasteners, and each at a tube of the bulkhead support |  |
+| F.6.2.3 | b: on each side the upper Front Bulkhead Support member meets the Front Hoop no more than 100 mm above the Upper Side Impact member, or triangulated bracing takes its load to the Main Hoop, by that member or an added one. The rest is decided by fsae-check |  |
+| F.6.3.4 | every Front Hoop Brace meets the hoop no lower than one brace diameter below the lower end of the hoop's topmost bend, worked out from the frame, as F.5.9.4. The rule says as near as possible and gives no number. The 50 mm are decided by fsae-check |  |
+| F.6.3.5 | above the Upper Side Impact Structure the Front Hoop leans rearward by 10° or less, or has two more braces to the rear, each to a triangulated node |  |
+| F.6.3.6.should | the line of every Front Hoop Brace, carried on to the rear, passes clear of the driver. That the braces are straight is decided by fsae-check |  |
 | F.6.4.2 | no side impact member is bent, and every joint between pieces of one member is welded and braced by at least one structural tube, with a closed triangle on both sides. An empty list means every member is one piece |  |
+| F.6.5.2 | a bent Shoulder Harness Mounting Bar has smooth bends of three times its diameter or more, and at each bend a brace of Size C tube to the Main Hoop, at 30° or more to the bar in side view. An empty list means the bar is straight |  |
 | F.6.5.3 | nothing is attached to the Shoulder Harness Mounting Bar but the shoulder harness, head restraint, firewall, seat and light bodywork |  |
 | F.6.6.3 | the lower end of each Main Hoop Brace is mitred to a lower support tube with no gap in the load path |  |
 | F.7.1.1 | every regulated zone of the monocoque is at least equivalent to the welded steel tubes it replaces in energy, bending, buckling and tension |  |
@@ -584,13 +601,24 @@ Read from a details file together with the layout and the frame: [car-details.md
 | F.7.9.2 | every belt attachment is proven by a physical test of the car's layup and bracket: the fixture's edges are 125 mm or more from the load; lap and anti-submarine loads are normal to the panel; a shoulder load is between 90° and the installed angle, or between 90° and 45° for belts installed below 45°; a shoulder sample is no larger than the built section and no wider than the panel height; a free edge is not supported |  |
 | F.8.1.1 | an attenuator box and an Anti Intrusion Plate box are drawn: the attenuator starts at the front of the plate, and the plate is at or ahead of the Front Bulkhead's centreline |  |
 | F.8.1.2 | both joints, attenuator to plate and plate to bulkhead, carry the sideways and vertical loads of an off-axis impact |  |
+| F.8.2.1 | the plate is solid steel of 1.5 mm or more, solid aluminum of 4.0 mm or more, or a composite that meets F.8.3 |  |
+| F.8.2.2 | on all four sides the plate reaches the centreline of the Front Bulkhead tubes if it is welded, and their outside if it is bolted, bonded or laminated |  |
+| F.8.2.3 | the plate is welded in lengths of 25 mm or more with no gap longer than the welds; or bolted by eight or more 8 mm Critical Fasteners, 50 mm or more apart, each good for 15 kN in pullout, bending and tearout (or all together for more tearout than the attenuator's attachment holds); or bonded over its whole face to a bulkhead with no opening, with more than 120 kN in shear and peel; or laminated in front of the outer skin, wholly covered, with more than 120 kN in shear | the documents in the SES |
 | F.8.3.1 | the plate is steel or aluminum; or a composite plate holds at least 120 kN over an area of 200 x 100 mm, and more than the attenuator's peak force |  |
 | F.8.3.2 | the plate is steel or aluminum; or a composite plate's strength is proven by a physical test this year on a section at least as strong and stiff as a baseline bulkhead, or the first 50 mm of the chassis; or by laminate tests with 3 point bending and perimeter shear calculations |  |
 | F.8.4.1 | the attenuator is an approved Standard Impact Attenuator, not modified, or a custom one of the team's design that has been tested |  |
 | F.8.4.2 | a custom attenuator is at least 200 mm long along the car, and at least 100 mm high and 200 mm wide for the 200 mm ahead of the bulkhead; foam segments are bonded together, and honeycomb segments have a continuous panel between them |  |
+| F.8.4.3 | the Front Bulkhead is at most 400 x 350 mm outside and the attenuator is not the honeycomb one; or a diagonal or X of Size B steel tube, or as strong, crosses the whole opening with ends good for 30 kN in any direction; or the F.8.8.6 test left the plate bent by 25 mm or less |  |
+| F.8.5.2 | a standard attenuator, and a custom one of foam or honeycomb, is bonded; a custom one of anything else is bonded, welded or bolted |  |
+| F.8.5.3 | a bonded attenuator meets F.5.5; its bond holds in shear more than 95 kN if it is of foam, 38.5 kN if of honeycomb, and a custom one's peak force too; the whole face of a foam one is bonded; and no more of a honeycomb one is counted than its pre-crushed area |  |
 | F.8.5.4 | a welded attenuator has welds longer than 25 mm, with no gap longer than the welds beside it |  |
 | F.8.5.5 | a bolted attenuator is bolted straight to the Primary Structure with at least eight Critical Fasteners of 8 mm or 5/16 inch, 50 mm or more apart, each good for 15 kN in pullout, tearout and bending |  |
+| F.8.5.6 | b: a custom attenuator is 200 mm or more long and wide where it meets a level plane that is 175 mm or less above the lowest point of the Lower Side Impact Structure. a is decided by layout-check |  |
+| F.8.6.1 | everything ahead of the front of the Anti Intrusion Plate is the attenuator, a fastener head or light bodywork |  |
+| F.8.6.1.should | the nuts of every bolt through the Anti Intrusion Plate are on its rear side. An empty list means no bolt goes through it |  |
 | F.8.6.2 | there is no front wing; every bodywork mount near the front is aft of the Anti Intrusion Plate, and its tab reaches no more than 25 mm ahead of it |  |
+| F.8.6.3 | the pedals, at full travel and in every adjustment, are 25 mm or more from the plate's rear face, from every tube and brace of the Front Bulkhead whatever its shape, and from everything that does not crush |  |
+| F.8.7.1 | the attenuator's peak force and the forces to crush or detach everything else ahead of the plate add up to no more than 40 g on 300 kg (117.72 kN) |  |
 | F.8.7.3 | the force of every other object ahead of the plate comes from the test method or the calculation method, and with the attenuator's peak it stays within 40 g on 300 kg (117.72 kN). An empty list means there is none |  |
 | F.8.7.4 | a force from the test method was measured together with the attenuator, or without it and then added to the attenuator's peak |  |
 | F.8.7.5 | a force from the calculation method is the least of the mount's fastener shear, tearout and link buckling loads, added to the attenuator's peak |  |
@@ -599,20 +627,76 @@ Read from a details file together with the layout and the frame: [car-details.md
 | F.8.8.6 | a custom attenuator was tested on the plate with the car's own attachment, on a section at least as strong and stiff as a baseline bulkhead and not a solid block, with 50 mm or more clear behind the plate, and the plate bent no more than 25 mm for good |  |
 | F.8.8.7 | a custom composite attenuator was tested dynamically, any other dynamically or quasi-statically; a dynamic test was made at a dedicated facility run by professional staff or faculty, on apparatus the team did not build | the care advised in c |
 | F.8.8.8 | with acceleration data from a dynamic test, the average deceleration comes from the raw data, and only a CFC 60 or a 100 Hz third order low pass Butterworth filter is used, and only for peaks above 40 g |  |
+| F.9.1.1 | no part of the Fuel System reaches outside the Primary Structure, but for a filler neck, sight tube, line or pump that is wholly above the Upper Side Impact Structure |  |
+| F.9.2 | from each side and from the rear, all of the Fuel Tank is behind structure of Size B steel tube (the size of the Side Impact Structure), or as stiff and strong |  |
+| T.1.1.1 | the T.1.1 template (400 mm wide in front, 550 at its widest, 350 behind, 600 long), held level on the centreline and lowered from above everything in the cockpit, gets down to the height of T.1.1.2 between the two Roll Hoops (it may go on under the top of the Front Hoop). Lean works out every place it can be between the listed obstacles, moving it only down and fore and aft, so it finds a way if there is one and says no if there is none |  |
+| T.1.1.2 | the template of T.1.1.1 gets to 25 mm below the lowest point of the top of the Side Impact Structure, and to 320 mm or less above the lowest point of the frame, both worked out from the frame |  |
+| T.1.1.3 | on its way down the template of T.1.1.1 may move fore and aft, as far as it is free to at each height |  |
+| T.1.1.4 | the steering wheel, steering column, seat and padding are out of the way of the template of T.1.1.1, and a shifter only if it comes out with the steering wheel. Firewalls, cables, wires, hoses, tubes and everything else listed are in its way |  |
+| T.1.2.1 | the T.1.2 template (350 x 350 mm with 50 mm corners cut off, 7 mm thick), upright and across the car, gets through the cockpit as T.1.2.2 says, under the top of the Front Hoop. Lean works out every height it can be at between the listed obstacles, so it finds a way if there is one and says no if there is none |  |
+| T.1.2.2 | the template of T.1.2.1 is lowered in from above between the Main Hoop and the steering column, and moves forward to 100 mm behind the face of the rearmost pedal, up and down as far as it is free to |  |
+| T.1.2.3 | for the test of T.1.2.1 the pedals are fully forward. The steering wheel is out of the way, and padding that comes out by hand with the driver in the seat. The seat, steering column, cables, hoses and everything else listed are in the way, except within the middle 50 mm |  |
 | T.1.3.1 | the hips of the 95th percentile driver, as balls of the template's 200 mm hip circle at each end of their width (driverSizes.hipWidthMm), lie in the convex hull of the Major Structure's tube ends: the Primary Structure without the Main Hoop bracing and the Main Hoop above the upper side impact members (F.1.12). It fails where one reaches past all of those in some direction |  |
 | T.1.3.2 | with the feet on the pedals, at every station ahead of the Front Hoop (one at the hoop, the knees, the shins and the feet, four or more) the legs and feet are below the top, above the bottom and inside the sides of the structural tubes there |  |
 | T.1.3.3 | every moving suspension or steering part and sharp edge in the cockpit between the Front Hoop and 100 mm behind the pedals is wholly covered by a shield of solid material. An empty list means there is none there |  |
+| T.1.3.4 | every cover over a suspension or steering mounting point comes off. An empty list means there is no cover |  |
+| T.1.4.1 | the accelerator pedal works the engine's throttle; its return force is more than all that holds it back, so it goes back to 0%; and a solid stop, as strong as the driver's push, ends its travel before the cable, actuator or sensor reaches its own limit |  |
+| T.1.4.2 | every mechanism of the throttle system that could jam, a gear or linkage for one, is behind a cover with no opening a stone could pass (3 mm, as T.1.7.4; the rule gives no number). An empty list means there is none |  |
 | T.1.4.3 | while the driver works each control (steering, gear change and Cockpit Main Switch) through its whole range, no part of the hands, arms or elbows is further out than the upper side impact members, or outside the Side Impact Structure |  |
+| T.1.5.1 | the seat's lowest point is no lower than the top of the lowest structural tube in side view; or a lengthways tube of Size B passes under that point |  |
 | T.1.6.1 | every part that can pass 60 °C near the seated driver is out of reach, or insulated so that the side the driver can touch stays at 60 °C or less |  |
+| T.1.6.3 | between every heat source and every place the driver can touch, seat and floor among them, there is no contact or 8 mm of insulation, an air gap of 25 mm, and a solid metal shield of 0.4 mm, or reflective foil with the insulation |  |
 | T.1.7.1 | a Floor Closeout is drawn that runs from the pedals to the firewall and from side to side, with no opening a stone could pass (3 mm, as T.1.7.4) other than drain holes |  |
+| T.1.7.3 | every floor panel is a solid sheet of a material that bends before it breaks: metal, a fiber laminate or polycarbonate |  |
+| T.1.7.4 | along the real edges of the floor panels no gap to the next panel is more than 3 mm |  |
+| T.1.8.1 | a firewall is between every part of the fuel system, engine oil, liquid cooling and lithium batteries and both the driver compartment and the harness | b: electric cars |
+| T.1.8.2 | from every part named in T.1.8.1 (with openings in the panels and the driver's real width counted), the firewall hides the tallest driver up to 100 mm above the bottom of the helmet |  |
+| T.1.8.3 | every firewall panel is a rigid sheet with no hole, of metal or a material rated UL94-V0 or FAR 25, and has no play in its mounts |  |
+| T.1.8.4 | if there is a lithium battery, the firewall, or its layer towards the battery, is aluminum and not tape, and is grounded with 300 mOhm or less (EV.7.7.2). An empty list means there is no lithium battery |  |
+| T.1.8.6 | every joint, edge and pass through of the firewall, and its joint to the floor, is sealed with no gap; panels overlap; no seal carries load; wiring, cables and lines pass through a grommet or a bulkhead fitting; and every seal is rated for the heat and the fluids there |  |
+| T.2.2.2 | every belt has its maker's own label on it, with the specification and the expiry date |  |
 | T.2.2.5 | every piece of harness hardware is the maker's own, threaded in the pattern of the maker's instructions, with at least the free tail and the bolt torque they ask for |  |
+| T.2.2.6 | no piece of harness hardware has a hole, cut, ground face or weld that its maker did not make |  |
+| T.2.3.2 | every Lap Belt has a tilt lock adjuster |  |
+| T.2.3.2.should | every Lap Belt is pulled up to tighten it |  |
+| T.2.4.1 | every belt mount, tab and bracket among them, is inside the Primary Structure Envelope, is on the frame or a monocoque insert, and is stronger than the load of its belts |  |
 | T.2.4.2 | every guide or support for a belt is steel tube of Size B or better (F.3.2.1.j), or equivalent. An empty list means there is none |  |
+| T.2.4.3 | every harness tab, bracket and eye, its weld and the tube it is on among them, holds 15 kN in pullout and in tearout, or 30 kN with two belts; is 1.6 mm thick or more; has no sharp edge that the webbing touches; and its plane is within 5° of the belt's. The rule says the least angle and gives no number |  |
+| T.2.4.4 | every harness bracket is bolted to the chassis by two or more Critical Fasteners of 6 mm or 1/4 inch; or is welded along a base at least as long as the tab or eye is wide, and a single shear tab on both sides of the base |  |
+| T.2.4.4.should | every harness tab is in double shear, and is welded on both sides |  |
+| T.2.4.5 | every eyebolt or weld eye of the harness is one piece, comes from the harness maker, lets its clip turn freely and touch nothing else, is locked by a positive device or by the belt (T.2.4.6), and goes through a welded insert. An empty list means there is none |  |
+| T.2.4.5.should | every harness eyebolt has a thread of 7/16 inch (11.11 mm) or more |  |
+| T.2.4.6 | every eyebolt locked by its belt has 10 or more threads in the insert, is shimmed so that no gap is left under it, and lines up with the clip with no twist. An empty list means there is no eyebolt |  |
 | T.2.4.7 | a firewall separates every part of the harness from the fuel system, engine oil, liquid cooling and lithium batteries |  |
 | T.2.5.1 | for every driver the top edge of the lap belt crosses below the front hip bones (Anterior Superior Iliac Spines) and above the thighs |  |
+| T.2.5.2 | for every driver each Lap Belt runs in a straight line from its mount to the driver, clear of the seat's holes and everything else on the way |  |
+| T.2.5.3 | every hole in the seat that a belt goes through has a rolled edge or a grommet. An empty list means no belt goes through the seat |  |
+| T.2.5.7 | both ends of the Lap Belt turn on a shouldered bolt or an eye bolt, with play between the bracket and what holds it |  |
+| T.2.6.3 | each Shoulder Belt is wrapped round the Shoulder Harness Mounting Bar; or bolted through a welded insert; or bolted to a tab behind the bar with two or more gussets (the rule says well gusseted); or clipped to an eye on the bar that is pulled and not bent; or, on a monocoque, held by an attachment or hardware tested to 15 kN |  |
+| T.2.7.1 | the Anti-Submarine Belt of a 5 point harness is mounted in line with the driver's Chest to Groin Line, or ahead of it by a side view angle of 20° or less |  |
+| T.2.7.2 | the Anti-Submarine Belts of a 6 point harness go straight down from the groin or up to 20° rearward; or are mounted on the Primary Structure within a hand's length (160 mm; the rule says at or near) of the lap belt mounts, pass under the driver and come up round the groin to the buckle |  |
+| T.2.7.2.should | belts that go down from the groin are mounted 80 to 120 mm apart. The rule says approximately 100 mm; 20 mm either way is this check's reading |  |
+| T.2.7.3 | for every driver each Anti-Submarine Belt runs in a straight line from its mount to the release buckle (5 point) or to the driver (6 point), clear of the seat's holes and everything else on the way |  |
+| T.2.7.4 | c: where the belt wraps round a tube, its lowest place is above the lowest part of the frame or floor beside it, so that they meet the ground first. The rest is decided by layout-check and systems-check |  |
+| T.2.8.1 | a Head Restraint is fitted behind the driver's head, and the helmet meets it when the head moves rearward: seen from ahead the two overlap |  |
+| T.2.8.2 | in side view the Head Restraint is within 10° of vertical, the limit that F.5.8.3 sets for the Main Hoop. The rule says near vertical and gives no number |  |
+| T.2.8.3 | no part of the Head Restraint, its mounts among them, is outside the Rollover Protection Envelope, or outside the Head Restraint Protection if there is one |  |
+| T.2.8.4 | nothing but its own mounts is attached to the Head Restraint, and every other item, lines and wires among them, is more than 25 mm from it |  |
+| T.2.8.5 | the Head Restraint is fixed to the chassis within a quarter of its height from its top and from its bottom (the rule says near), and everything that holds it, plate, fasteners and welds among them, withstands more than 900 N rearward and 300 N sideways or up and down, wherever it is pushed |  |
+| T.2.8.6 | for the 95th percentile male and every driver of the team (two or more entries), in the driving position, the helmet is 25 mm or less from the Head Restraint and touches it 50 mm or more from every edge |  |
+| T.2.8.6.should | the Head Restraint moves 100 mm or more fore and aft, or there are two or more of different thickness |  |
+| T.2.8.7 | the padding is SFI 45.2, CONFOR CF45 or CF45M, 38 mm thick and 150 mm wide or more; 235 cm² or more with 175 mm of height adjustment, or 280 mm high; under a thin flexible cover with an inspection hole of 18 to 22 mm (the rule says about 20) that is not in the front |  |
+| T.2.9 | every tube of the hoops, their bracing and the chassis that any driver's helmet can reach, belted in, is covered there by 12 mm or more of padding to SFI 45.1 or FIA 8857-2001 |  |
+| T.3.1.2 | one control works the brakes of all four wheels, and with that control each wheel's brake torque is at least what the tire's greatest grip can turn against, from the measured friction and the driver's force | the brake test (IN.14) |
+| T.3.1.3 | there are two hydraulic circuits that share no fluid, and after the failure of any one part, line, seal, cylinder, pedal linkage or balance bar, two or more wheels still brake |  |
+| T.3.1.4 | each circuit has a reservoir of its own, or both share an OEM style one that keeps a separate reserve for each |  |
+| T.3.1.6 | the pedal works the master cylinders by solid parts, and they work the calipers by fluid, with no electric signal or motor between |  |
 | T.3.1.8 | every brake part in the plane of a rotating drivetrain part is behind a scatter shield, and every one that a minor collision could reach is inside the frame or behind a metal shield |  |
+| T.3.2.2 | the pedal, its pivot, the pedal box, the chassis mounting and the hydraulics, and a balance bar and adjuster if there are any, each withstand 2000 N or more at the pedal | the officials' own push on the pedal |
 | T.3.2.3 | every part of the brake system or pedal box that carries no load is held by a second fastener, or if it broke loose could not reach the pedal, balance bar and pushrods |  |
 | T.3.3.1 | a Brake Over Travel Switch is placed so that the pedal works it beyond its usual travel, and before the pedal stops at its end |  |
 | T.3.4.1 | there is a Brake Light, nothing on the car hides any of it from behind, it points rearward, and it is at least as bright as a road car's stop lamp (60 cd, UN Regulation 7), which is made to be seen in sunlight. The rule itself gives no number |  |
+| T.3.4.2 | c: the Brake Light is 50 mm or less from the vehicle centerline. The rule says approximately and gives no number. The rest is decided by layout-check and systems-check |  |
 | T.4.1 | whether the car has an electronic throttle is declared, so that T.4 is applied to one that has |  |
 | T.4.2.1 | the accelerator pedal works the sensors, and has at least two return springs, not those in the sensors, each able to return it to 0% alone |  |
 | T.4.2.2 | there are at least two pedal sensors, electrically separate from each other |  |
@@ -632,10 +716,17 @@ Read from a details file together with the layout and the frame: [car-details.md
 | T.4.3.4 | with an analogue signal, an open or short circuit of a brake sensor reads outside the accepted range, by pull-up or pull-down resistors |  |
 | T.4.3.5 | with a digital signal, the controller detects a failed brake sensor, an out of range signal, corrupted messages and lost messages, and a sensor failure stops the power at once | a: the description in the ETC Systems Form |
 | T.5.2.1 | every exposed high speed part of the final drive has a scatter shield round the whole of its plane of rotation that faces the driver, bystanders, and fuel, brake and electrical parts, strong enough to hold a part that comes off |  |
+| T.5.2.2 | the real shield has no hole, covers the whole chain or belt from sprocket to sprocket, starts and ends no higher than the lowest point of the chain wheel, and covers the bottom too if fuel, brake, control, pressurized or electrical parts or lines are below |  |
+| T.5.2.7 | d: the chain's shield moves with the sprockets when the chain is adjusted, and stays so close to the chain's centreline under load that it still covers three chain widths about it. a, b and c are decided by layout-check and systems-check |  |
 | T.5.2.8 | the shield of every non-metallic belt drive is aluminum alloy of at least 3.0 mm, at least 1.7 times as wide as the belt, centred on it, and mounted to the same part as the pulleys or moved with them, so it stays aligned. An empty list means there is no such belt |  |
+| T.5.2.10 | a guard covers every drivetrain part that spins with the vehicle at rest and the engine running, holds a finger's push of 50 N, and lets nothing 12 mm wide through. The rule gives no force; 50 N is this check's reading |  |
+| T.5.4.1 | every water cooled engine is filled with plain water and nothing added. An empty list means the engine is air cooled |  |
+| T.5.5.1 | every cooling and lubrication system held the greatest pressure it works at without a leak, and has no open joint |  |
 | T.5.5.2 | tilted 45° to either side, every fluid in the car is held by a sealed system or a closed valve, or its surface stays below the opening |  |
 | T.5.5.3 | under every place that could leak, the liquid runs out of the car through a drain, with no pocket on the way, and a firewall is between it and the driver |  |
 | T.5.5.5 | in the compartments of the engine, drivetrain, exhaust and fuel system, every absorbent material and open collection device is above the highest point of the exhaust. An empty list means there is none |  |
+| T.5.6.1 | every vent of the powertrain systems ends in a catch can, and no can takes the vents of two systems |  |
+| T.5.6.2 | every catch can, whatever it is made of, keeps its shape to 100 °C or more, is behind the firewall and below the driver's shoulders, and is held by bolts, screws or a metal clamp |  |
 | T.6.1.1 | the gas of every compressed gas actuator is not flammable |  |
 | T.6.1.2 | every gas cylinder is a commercial one, rated for at least the pressure used, certified by an accredited laboratory of its country, and labelled or stamped |  |
 | T.6.1.3 | the pressure regulator is mounted directly on the cylinder |  |
@@ -650,9 +741,30 @@ Read from a details file together with the layout and the frame: [car-details.md
 | T.6.2.2 | each of those shields is steel or aluminum of at least 1 mm |  |
 | T.7.1.2 | no fan, blower or other powered device moves air from under the car. An empty list means there is none |  |
 | T.7.2.3 | ahead of the Main Hoop or firewall, the only openings from the bodywork into the cockpit are the cockpit opening and those round front suspension parts, each no more than 25 mm larger than the part needs over its travel. The rule says minimal; 25 mm is this page's reading |  |
+| T.7.2.4 | along the top, sides and bottom of every forward facing edge of the bodywork, the nose among them, the radius is 38 mm or more and goes on for 45° or more from straight ahead |  |
+| T.7.4 | V.1.4.1 is met by every drawn part, bodywork among them. V.1.1 is decided by layout-check |  |
+| T.8.3.1 | every positive lock can be seen once fitted, and is of a kind that still holds when the fastener has come loose |  |
+| T.8.4 | every adjustable tie rod end has a jam nut. An empty list means there is no adjustable one |  |
+| T.9.2.1 | every Low Voltage battery and onboard supply is bolted or clamped to frame tubes that would carry a suspension load, and is wholly below the Shoulder Belt mounts |  |
+| T.9.2.3 | a boot, cap or cover of insulating material hides the whole hot terminal of every battery |  |
+| T.9.2.4 | every battery is sealed or dry, or out of the driver compartment, or in a nonconductive marine container |  |
+| T.9.2.5 | every lithium battery is in a rigid casing of metal or a material rated UL94-V0 or FAR 25, or is a commercial one made to replace an OEM battery |  |
+| T.9.2.6 | every battery that is not lead acid is marked with its maker and model, and its datasheet allows the voltage and current the car puts through it | presenting the battery at Technical Inspection |
+| T.9.3.1 | b: the Primary Master Switch is within a hand's length (160 mm; the rule gives no number) of the Main Hoop. d: a person beside the car reaches it with nothing in front of it. a and c are decided by layout-check |  |
+| T.9.3.2 | the Primary Master Switch is a rotary mechanical one, bolted to the frame or a panel fixed to it, and stays on for maintenance; its key turns about an axis within 10° of level and of straight across the car (the rule says near; 10° is this check's reading); ON is level and marked, and OFF is marked | f: electric cars |
+| T.9.4.2 | the Inertia Switch is a car maker's crash sensor that can be reset, is screwed or bolted to the frame or a stiff bracket on it, and comes off without cutting anything |  |
 | IC.1.1.1 | every engine is a four stroke piston engine, and all together displace 710 cc or less |  |
 | IC.1.1.2 | nothing but the engine drives the wheels: no electric motor or other device puts stored energy into the drivetrain |  |
+| IC.2.2.2 | every part of the intake less than 350 mm above the ground is wholly behind structure of Size B steel tube (F.6.4), or as stiff and strong (F.7.5), from the side and from the rear. An empty list means no part is so low |  |
+| IC.2.4.1 | the one restrictor has a circular bore, and there is no other way for air into the engine behind it: no leak, no open vent, no second inlet |  |
 | IC.2.4.4 | a gauge as wide as the restrictor reaches it in a straight line once the parts that come off with hand tools are off |  |
+| IC.2.4.5 | the restrictor's bore is in one solid part of metal, rigid plastic or laminate, fixed so that it cannot move |  |
+| IC.2.5.1 | an intercooler is downstream of the throttle body, loses its heat to ambient air only, is air to air or water to air, and a water one holds plain water only (T.5.4.1). An empty list means the engine is naturally aspirated |  |
+| IC.2.5.2 | every pop-off valve, recirculation valve and intercooler is between the restrictor and the engine, where IC.2.4.2.b puts compressor and throttle, and lets in no air from behind the restrictor. An empty list means there is none |  |
+| IC.2.5.4 | between the restrictor and the throttle body of a boosted engine no inside area is more than 2825 mm². An empty list means the engine is naturally aspirated |  |
+| IC.2.6 | every crankcase or lubrication vent that goes to the intake joins it upstream of the restrictor. An empty list means none does |  |
+| IC.3.3.1 | the throttle cable or rod rubs with less force than the weakest return force; bends no tighter and pulls no further off its axis than its maker allows, so it cannot bind; is 50 mm or more from the exhaust and out of its stream; and is in a conduit, behind a guard or out of reach where the driver's feet go. A car with a mechanical throttle has one or more |  |
+| IC.3.3.3 | after the failure of any one part of the throttle system, each return spring and the cable among them, the torque that still closes the throttle is more than what holds it open |  |
 | IC.4.1.1 | without power the electronic throttle goes back to idle |  |
 | IC.4.1.2 | at least two sources of energy can return the throttle to idle; at least one is a return spring, not one in the position sensor, that can do it alone when the actuator has no power |  |
 | IC.4.1.3 | the throttle is not blipped on downshifts, or each blip needs a downshift request, is limited in time and opening, and is cut by the plausibility checks | the analysis in the ETC Systems Form |
@@ -680,9 +792,22 @@ Read from a details file together with the layout and the frame: [car-details.md
 | IC.4.8.8 | without power the BSPD's contact in the Shutdown Circuit is open |  |
 | IC.4.8.9 | the brake signal, the throttle signal and the power of the BSPD alone can each be disconnected, by detachable connectors or an inline switchable breakout box | the check at inspection |
 | IC.5.1.3 | nothing but the fuel and air is fed to the engine: no nitrous oxide, water, methanol or other agent. An empty list means there is none |  |
+| IC.5.2.1 | on level ground the tank fills to the top through its neck, with no volume above where the fuel reaches; no pocket traps air that later moves and lowers the level in the sight tube; and fuel spilt at the neck runs to the ground outside, past nothing hot, no ignition part and not the driver |  |
+| IC.5.2.2 | F.9.1.1 and F.9.2 are met. F.9.1.2 and IC.1.2 are decided by layout-check |  |
+| IC.5.2.3 | T.1.8.1 and T.1.8.2 are met, with the Fuel Tank among the parts they separate |  |
+| IC.5.3.1 | a rigid tank is held to the frame by mounts stronger than their greatest load, which pass no load into the tank when the chassis flexes, and carries no load of the hoops, suspension, engine or gearbox |  |
+| IC.5.3.2 | the tank is rigid; or it is wholly inside a rigid container held to the frame by mounts stronger than their greatest load |  |
+| IC.5.3.4 | the tank holds the same volume in every state it can be put in: no insert, bag, baffle or valve changes it |  |
 | IC.5.3.5 | the tank can be emptied without taking it out, by a drain or a line that reaches its lowest point |  |
+| IC.5.4.3 | a clear sight tube that fuel does not attack shows 125 mm or more of height, is 6 mm or more inside, and its visible part starts above the top of the tank |  |
+| IC.5.4.4 | a clear filler neck used as a sight tube is of a material that gasoline and ethanol do not attack, has a heat shield between it and everything over 60 °C, and has beads or ridges at both ends. An empty list means the neck is not clear |  |
+| IC.5.4.5 | the fuel level line is 12 to 25 mm below the top of the visible part of the sight tube, and is made so that it cannot be moved or wiped off | the use of the line at the event |
+| IC.5.4.6 | two people, one filling and one beside the car, each see the whole sight tube and the level line from where they stand, by daylight, with no part taken off |  |
+| IC.5.4.7 | over the filler there is clear space for a gas can 250 mm wide, 250 mm deep and 350 mm high, near enough that its 250 mm spout reaches the opening, with no part taken off |  |
 | IC.5.4.8 | the fuel cap locks against turning or lifting, and holds more pressure than the fuel puts on it with the car upside down and a full tank. The rule gives no number; ten times that head is asked, for the shock of a rollover |  |
 | IC.5.6.1 | with a full tank, at the car's greatest sideways and lengthways acceleration, the fuel's surface stays below every vent opening, or a valve closes the vent |  |
+| IC.5.6.2 | every fuel vent line has a check valve that is shut by less than the head of fuel on it with the tank upside down, and holds that head |  |
+| IC.5.6.3 | the open end of every fuel vent line is outside the bodywork, whichever way it goes out |  |
 | IC.5.7.1 | every fuel line is clipped or bracketed to the vehicle or engine, near both ends and between, with no free length over 300 mm. The rule gives no number; 300 mm is this page's reading |  |
 | IC.5.7.2 | every fuel line is out of the plane of rotating parts or behind a scatter shield, and is inside the frame or behind a metal shield |  |
 | IC.6.2.1 | every fuel line is classed by the rule's own definition: high pressure at 10 bar or more or between the boost pump and the injectors, else low |  |
@@ -691,11 +816,65 @@ Read from a details file together with the layout and the frame: [car-details.md
 | IC.6.2.4 | the high pressure fuel rail is held to the block or head by brackets and Critical Fasteners that hold it at the greatest regulated pressure with no help from cylinder pressure |  |
 | IC.6.2.5 | the high pressure fuel pump is rigidly mounted to the cylinder head or block |  |
 | IC.6.2.6 | an external pressure regulator joins the high and low pressure sides, in parallel with the boost pump |  |
+| IC.7.1.1 | between the exhaust and every part of the fuel and oil systems, brake lines, composites, batteries and flammable materials there is what T.1.6.3 asks: no contact or 8 mm of insulation, an air gap of 25 mm, and a solid metal shield of 0.4 mm, or reflective foil with the insulation |  |
 | IC.7.2.1 | every Exhaust Outlet is behind the driver's head, points rearward or to the side and not forward or into the car, and a firewall closes the way from the low pressure behind the car to the cockpit |  |
+| IC.7.2.3 | every part of the exhaust that sticks out of the side of the body ahead of the Main Hoop is behind a guard that leaves none of it in reach and is itself 60 °C or less outside (the limit of T.1.6.1). An empty list means none does |  |
+| IC.7.2.4 | the outside of every part of the exhaust is bare or plated metal, a hard coating or a metal shield, with nothing fibrous or absorbent on it |  |
+| IC.7.3.2 | every tuning device of the exhaust that is set by hand needs one tool or more. An empty list means there is none |  |
+| IC.7.4 | nothing joined to the exhaust comes from the crankcase, a catch tank or a vacuum device |  |
 | IC.7.5.1 | the measured sound level is at most 103 dBC at idle and 110 dBC at every other speed up to the test speed (IN.12.5) |  |
+| IC.8.1 | the starter and the battery that feeds it are on the vehicle, and it has the torque to crank the engine |  |
+| IC.9.1.3 | a red spark on a white edged blue triangle is within a hand's length (160 mm; the rule gives no number) of the Primary Master Switch, and another of the Cockpit Main Switch |  |
+| IC.9.3.1 | T.9.3.1 b and d and T.9.3.2 are met |  |
+| IC.9.4.2 | for every driver, belted in, the Cockpit Main Switch is within reach; it is within a hand's length (160 mm; the rule says adjacent and gives no number) of the Steering Wheel's rim; and neither the wheel, at any angle, nor anything else is in the way of the hand |  |
+| V.1.4.1 | in the worst braking, acceleration, cornering and bump of the events, every drawn box and frame tube stays above the ground, with the body lower at each axle and over the outer wheels by the amounts given (springs, bars and tyres), and every part lower by the flex given. Lean works out the least height from the drawing. A bend counts as the box round it |  |
+| V.1.4.2 | a: under the lowest point of the Lower Side Impact Structure there is an opening at least as wide as the ride height gauge, with no aerodynamic device to take off first. The heights are decided by fsae-check |  |
 | V.2.1.1 | for both the 5th percentile female and the 95th percentile male driver: the hip to pedal distance they need is in the range the pedals and seat adjust to, the seat is wide enough, every control is within reach, and the harness adjusts to them. The drivers' sizes come from the team's anthropometric data |  |
 | V.2.1.2 | whichever way the car lies, flat ground reaches the frame before the driver's head or hands: a ball of 150 mm about the head circle of the Driver Template, and one about the steering wheel's centre that reaches 50 mm past its rim, lie in the convex hull of the frame's tube ends. It fails where one reaches past everything drawn in some direction. The head and hands are those of the 95th percentile template in the driving position, held there by the harness and arm restraints |  |
 | V.2.2 | the seated driver sees over everything ahead (eye height above the highest thing in front), and at least 100° to the left and to the right. If that takes mirrors, they are rigidly mounted and locked in place | c: adjusting the mirrors during the events |
+| V.3.1.1 | each of the four wheels has a shock absorber that damps by fluid or gas, and over the travel it needs with a driver seated (50 mm or more at the wheel) neither the spring nor the damper reaches the end of its stroke. The travel itself is decided by layout-check |  |
+| V.3.1.3 | every suspension mounting point is in plain view, or behind a cover that comes off |  |
+| V.3.1.5 | every spherical rod end and bearing on the suspension and steering, damper and rocker eyes among them, is in double shear, or held by a bolt head or washer wider than the inside of its housing |  |
+| V.3.2.1 | the chain from the steering wheel through the column and rack to both tie rods is listed, and each part is joined to the next, and the last to its upright, by a joint that carries force and not by a signal or a hose |  |
+| V.3.2.2 | nothing that helps to steer the front wheels is driven by electricity. An empty list means the driver's hands alone steer them |  |
+| V.3.2.3 | every part of the steering is a rigid one, and is stronger than its greatest load both pulled and pushed (buckling included) |  |
+| V.3.2.4 | to each side a solid stop on the rack or the uprights ends the rack's travel before the place where a linkage locks up, and with the wheels at that stop no tyre touches suspension, bodywork or chassis anywhere in the wheel's travel |  |
+| V.3.2.5 | the play of every joint between the steering wheel and the front wheels, each given as degrees at the steering wheel, adds up to less than 7° |  |
 | V.3.2.6 | the steering rack is bolted or welded to a frame tube or a bracket welded to the frame |  |
+| V.3.2.7 | every joint from the steering wheel to the rack is mechanical, or bonded with a pin, bolt or rivet through it as well, and is in plain view or behind a cover that comes off |  |
+| V.3.2.9 | every spherical rod end and bearing of the steering is in double shear, or held by a bolt head or washer wider than the inside of its housing |  |
+| V.3.2.10 | if the rear wheels steer, mechanical stops hold them to 6° from one end to the other, and the angle can be read from outside with a driver in the car. An empty list means they do not steer |  |
+| V.3.3.2 | the joint between the Steering Wheel and its column comes apart by a collar, button or lever, with no tool |  |
+| V.3.3.3 | for every driver, belted in and with gloves on, the quick disconnect is within reach, needs no more pull than the driver has, and has room for the gloved fingers it takes |  |
+| V.3.3.4 | the rim is closed, and the points round its outside (eight or more, anticlockwise) have no concave part. Near circular or oval is read as: no more than 5/3 as long one way as the other, and an area of 0.67 to 0.90 of the rectangle round it (an oval has 0.79, a rectangle 1). The rule gives no number |  |
+| V.4.2.1 | every wheel has two or more nuts, or its single nut and the wheel are kept on by a pin, clip or locking ring if the nut loosens. A second nut is not enough |  |
+| V.4.2.2 | each modified or custom wheel fastener is proven by calculation or test to be stronger than its greatest load in cornering, braking and bump. An empty list means all are as their maker made them |  |
+| V.4.2.3 | every aluminum wheel nut is hard anodized. An empty list means the nuts are of another metal | pristine condition at the event |
+| V.4.3.2 | the grooves of every wet tire were molded in by its maker, or cut by the maker or its appointed agent with a document to show it, and are 2.4 mm deep or more. An empty list means no wet tires |  |
+| V.4.3.5 | a: the tread of every tire is as its maker or the maker's agent left it | b and c: tire warmers and traction enhancers at the event |
+| VE.1.1.1 | h: no part of the vehicle hides any of the number on the front, left or right. The rest is decided by systems-check |  |
+| VE.1.1.2 | no letter or numeral stands before or after any vehicle number on the same background |  |
+| VE.1.2 | the school's name, or an abbreviation that no other registered school uses, is on the left and right sides with nothing hiding it, in Roman characters 50 mm high or more, above any other script, with a contrast of 3 to 1 or more to its background (the least that the web accessibility guidelines set for large text; the rule gives no number) | whether an abbreviation is generally recognized, which the organizers judge |
+| VE.1.3 | the SAE International Logo is on the front, left or right of the vehicle, with nothing hiding it, and 50 mm high or more. The rule says prominent and gives no number; 50 mm is what VE.1.2 asks of the school's name |  |
+| VE.1.4 | the area for the Inspection Sticker is 250 x 200 mm or more, clear, on the upper front of the nose, and the vehicle centerline goes through it |  |
 | VE.1.5.1 | a transponder or RFID tag of the specified type is powered, and mounted as its maker and the Event Website say: height, distance from metal, and orientation |  |
+| VE.2.1.1 | there is a Jacking Point, and it is behind the rear axle or at it |  |
+| VE.2.1.2 | a: the Jacking Point holds the vehicle's weight and the Quick Jack's hooks fit round it and between what is beside it. b: nothing hides it from a person 1 m behind. f: its lower 180° are bare over 280 mm or more. g: 300 mm or more of it is open to the rear. The rest is decided by layout-check and systems-check |  |
+| VE.2.2 | the push bar comes off the rear of the vehicle; two people fit at it side by side (600 mm each) and stand erect, with its grip 800 to 1200 mm above the ground; and it takes the load of stopping the vehicle and of pulling it back. The rule gives no numbers; these are this check's readings |  |
+| VE.2.3.1 | the team has two or more extinguishers, one in the paddock and one that goes with the vehicle on the push bar; or one in the paddock and a commercial on board fire system |  |
+| VE.2.3.2 | every hand held extinguisher is kept in the paddock or on the push bar, not on or in the vehicle |  |
+| VE.2.3.3 | every extinguisher holds 0.9 kg or more of dry chemical or powder, has its maker's pressure gauge, and is rated 10 B:C or more (UL), 34 B (EN 3), or 20 B:E or 1A 10 B:E (AS/NZS 1850) |  |
+| VE.2.5.1 | every camera mount is held by bolts, screws or a metal clamp, has no sharp edge towards a person, and holds 20 times the camera's weight. The rule says safe and secure and gives no number; 20 is this check's reading. An empty list means there is none | the officials' approval |
+| VE.2.5.3 | no camera or camera mount is on a helmet. An empty list means there is none |  |
+| VE.2.5.4 | every camera of more than 0.25 kg is held at two or more points, on two or more sides of its body. An empty list means there is none |  |
+| VE.2.5.5 | the camera's tether, if it has one, is too short to let it reach the driver. An empty list means there is no camera |  |
+| VE.3.1.3 | no shirt, sock or undergarment has any fiber that melts. An empty list means the drivers wear none but flame resistant ones |  |
+| VE.3.2.1 | every helmet is closed face with a chin guard in one piece with it, has its maker's own visor, meets a standard of VE.3.2.2, and carries the label of that standard |  |
+| VE.3.2.2 | every helmet meets one of the Snell or SFI standards named, or FIA 8860 of 2010 or later, or FIA 8859 of 2015 or later | standards that the FAQ or the Technical Inspection Form adds |
+| VE.3.3.1 | every suit is one piece of two or more layers of flame resistant material, leaves no skin bare from neck to ankles and wrists, and is labeled SFI 3.2A or 3.4 of level 5 or more, FIA 1986 or FIA 8856-2000 or -2018 |  |
 | VE.3.3.2 | under the suit the driver has fire retardant long trousers and a long sleeved shirt (a should) |  |
+| VE.3.3.3 | every balaclava is of flame resistant material, and covers head, hair and neck |  |
+| VE.3.3.4 | the socks are of flame resistant material, and leave no skin bare between suit and shoes |  |
+| VE.3.3.5 | the shoes are of flame resistant material, and are labeled SFI 3.3 or FIA 8856-2000 or -2018 |  |
+| VE.3.3.6 | the gloves are of flame resistant material, and any leather palm has flame resistant material under it |  |
+| VE.3.3.7 | the arm restraints come off with the harness buckle, or by the driver's own hand, with the vehicle upright, on either side or upside down; and were made commercially | how they are worn |
