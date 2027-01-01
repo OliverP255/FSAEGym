@@ -42,6 +42,146 @@
    },
    "rawSha256": "ed2ad93f7de36baf3f238894784c7c564e930ed6442102440f4114a0df25809e"
   },
+  "balance-bar-7-16": {
+   "kind": "balanceBar",
+   "name": "Brake balance bar, 7/16-20, with pivot tube, bearing and two clevises",
+   "scan": false,
+   "frame": "Bar along y, clevises towards +x. Origin: middle of the bearing.",
+   "scale": "Drawn in mm.",
+   "limits": "To the published sizes of Tilton's 72-260. The clevises stand as far apart as in the maker's instructions; on the bar they can be screwed to another spacing.",
+   "file": "parts/balance-bar-7-16.stl",
+   "sha256": "8059f589b102411e2860f2b827470e548607cd652dc52db4b28f5ae232a74c41",
+   "triangles": 87678,
+   "extent": {
+    "min": [
+     -15.08,
+     -66.04,
+     -15.08
+    ],
+    "max": [
+     40.0,
+     66.04,
+     15.08
+    ]
+   },
+   "volumeCm3": 49.5,
+   "errorMm": {
+    "max": 0.02,
+    "mean": 0.02
+   },
+   "bodies": 12,
+   "sizes": [
+    {
+     "what": "bar's length",
+     "mm": 132.08,
+     "from": "Tilton balance bar catalogue page, https://tiltonracing.com/wp-content/uploads/2013/09/Balance-Bars.pdf",
+     "axis": "y"
+    },
+    {
+     "what": "bar's thread, 7/16-20",
+     "mm": 11.11,
+     "from": "Tilton balance bar catalogue page, https://tiltonracing.com/wp-content/uploads/2013/09/Balance-Bars.pdf"
+    },
+    {
+     "what": "clevis to clevis",
+     "mm": 66.8,
+     "from": "Tilton instructions 98-1250, https://tiltonracing.com/wp-content/uploads/98-1250-Balance-Bars-web.pdf (the catalogue page says 2.50 in)"
+    },
+    {
+     "what": "pivot tube's outside diameter",
+     "mm": 30.16,
+     "from": "Tilton instructions 98-1250, https://tiltonracing.com/wp-content/uploads/98-1250-Balance-Bars-web.pdf"
+    },
+    {
+     "what": "bearing's seat in the tube",
+     "mm": 25.45,
+     "from": "Tilton instructions 98-1250, https://tiltonracing.com/wp-content/uploads/98-1250-Balance-Bars-web.pdf"
+    },
+    {
+     "what": "clevis thread, 5/16-24",
+     "mm": 7.94,
+     "from": "Tilton instructions 98-1250, https://tiltonracing.com/wp-content/uploads/98-1250-Balance-Bars-web.pdf"
+    }
+   ],
+   "estimated": "The clevises' shape and 40 mm reach, the barrel nuts (18.9 mm), the tube's length (41.2 mm) and the bearing's inside.",
+   "license": {
+    "id": "MIT",
+    "url": "https://opensource.org/license/mit",
+    "title": "Brake balance bar, 7/16-20, with pivot tube, bearing and two clevises",
+    "author": "Oliver Pryce (FSAEGym)",
+    "source": "https://github.com/OliverP255/FSAEGym",
+    "rights": "Our own drawing, made for this library from the sizes in `sizes` and our own choices in `estimated`. No other CAD model was copied or measured. Not made or approved by any maker named here.",
+    "changes": "Drawn by `drawn/brakes.py`. 87,678 triangles."
+   },
+   "rawSha256": "2e0ec27103d082153a0e4cf8d323a486e98d90bdc2b084125b8a4c8ca1ae37d4"
+  },
+  "banjo-m10-an3": {
+   "kind": "banjo",
+   "name": "M10 x 1 banjo for a -3 brake hose, 90 degrees, with bolt and two washers",
+   "scan": false,
+   "frame": "Bolt along z, head up. The hose leaves upward at x = 21.5. Origin: on the bolt's axis, on the face the lower washer stands on.",
+   "scale": "Drawn in mm.",
+   "limits": "Drilled from the bolt to the hose.",
+   "file": "parts/banjo-m10-an3.stl",
+   "sha256": "7a8ce89cbad04dd513fa198452dd0e323390d072b29c4437eb1442167ef9c68a",
+   "triangles": 9356,
+   "extent": {
+    "min": [
+     -9.5,
+     -9.5,
+     -9.0
+    ],
+    "max": [
+     26.7,
+     9.5,
+     33.0
+    ]
+   },
+   "volumeCm3": 4.9,
+   "errorMm": {
+    "max": 0.02,
+    "mean": 0.02
+   },
+   "bodies": 4,
+   "sizes": [
+    {
+     "what": "bolt, M10 x 1",
+     "mm": 10,
+     "from": "Goodridge banjo bolt"
+    },
+    {
+     "what": "bolt head across flats",
+     "mm": 11,
+     "from": "ACDelco banjo bolt"
+    },
+    {
+     "what": "bolt's overall length",
+     "mm": 27.5,
+     "from": "ACDelco banjo bolt"
+    },
+    {
+     "what": "bolt under its head",
+     "mm": 20,
+     "from": "Goodridge banjo bolt"
+    },
+    {
+     "what": "bolt's axis to hose's axis",
+     "mm": 21.5,
+     "from": "the reference car's layout"
+    }
+   ],
+   "estimated": "The eye, the bend, the hose sleeve and the 1 mm washers.",
+   "license": {
+    "id": "MIT",
+    "url": "https://opensource.org/license/mit",
+    "title": "M10 x 1 banjo for a -3 brake hose, 90 degrees, with bolt and two washers",
+    "author": "Oliver Pryce (FSAEGym)",
+    "source": "https://github.com/OliverP255/FSAEGym",
+    "rights": "Our own drawing, made for this library from the sizes in `sizes` and our own choices in `estimated`. No other CAD model was copied or measured. Not made or approved by any maker named here.",
+    "changes": "Drawn by `drawn/lines.py`. 9,356 triangles."
+   },
+   "rawSha256": "02f7928a63d6bcf91357888d2abd4da59dca86041f6c6bbfbedadeeb6a539b3f"
+  },
   "battery-50ah-eleg": {
    "kind": "battery",
    "name": "12 V 50 Ah lead-acid car battery, 208 x 175 mm",
@@ -158,6 +298,336 @@
    },
    "rawSha256": "91b033054632011bd90587fba43500d6986c55a75e531b7f9a6e7b3b33bcf533"
   },
+  "brake-reservoir": {
+   "kind": "brakeReservoir",
+   "name": "Brake fluid reservoir with screw cap and bellows",
+   "scan": false,
+   "frame": "Upright, outlet at the bottom, mounting tab towards +x. Origin: middle of the 50 x 40 mm space, at the outlet's end.",
+   "scale": "Drawn in mm.",
+   "limits": "Our own design, not a bought part.",
+   "file": "parts/brake-reservoir.stl",
+   "sha256": "d1bd44364ea8f825602d8ce806b3b1b80d153991c6be5153419db29aa9c3a4ee",
+   "triangles": 18746,
+   "extent": {
+    "min": [
+     -25.0,
+     -20.0,
+     0.0
+    ],
+    "max": [
+     25.0,
+     20.0,
+     60.0
+    ]
+   },
+   "volumeCm3": 27.7,
+   "errorMm": {
+    "max": 0.02,
+    "mean": 0.02
+   },
+   "bodies": 3,
+   "sizes": [
+    {
+     "what": "length",
+     "mm": 50,
+     "from": "the reference car's layout",
+     "axis": "x"
+    },
+    {
+     "what": "width",
+     "mm": 40,
+     "from": "the reference car's layout",
+     "axis": "y"
+    },
+    {
+     "what": "height",
+     "mm": 60,
+     "from": "the reference car's layout",
+     "axis": "z"
+    }
+   ],
+   "estimated": "Everything inside those three sizes.",
+   "license": {
+    "id": "MIT",
+    "url": "https://opensource.org/license/mit",
+    "title": "Brake fluid reservoir with screw cap and bellows",
+    "author": "Oliver Pryce (FSAEGym)",
+    "source": "https://github.com/OliverP255/FSAEGym",
+    "rights": "Our own drawing, made for this library from the sizes in `sizes` and our own choices in `estimated`. No other CAD model was copied or measured. Not made or approved by any maker named here.",
+    "changes": "Drawn by `drawn/brakes.py`. 18,746 triangles."
+   },
+   "rawSha256": "2e0ec27103d082153a0e4cf8d323a486e98d90bdc2b084125b8a4c8ca1ae37d4"
+  },
+  "brake-tee-m10": {
+   "kind": "brakeTee",
+   "name": "M10 x 1 brake pipe tee with three tube nuts",
+   "scan": false,
+   "frame": "Run along y, branch up, eye for a mounting bolt below. Origin: where the three bores meet.",
+   "scale": "Drawn in mm.",
+   "limits": "For 3/16 in (4.75 mm) pipe. The pipes are not drawn.",
+   "file": "parts/brake-tee-m10.stl",
+   "sha256": "881c6254ac14068f83cc05cbce9c6c263272183824ec0f5e5661f97b47518e40",
+   "triangles": 27676,
+   "extent": {
+    "min": [
+     -7.0,
+     -25.7,
+     -12.7
+    ],
+    "max": [
+     7.0,
+     25.7,
+     25.7
+    ]
+   },
+   "volumeCm3": 10.0,
+   "errorMm": {
+    "max": 0.02,
+    "mean": 0.02
+   },
+   "bodies": 4,
+   "sizes": [
+    {
+     "what": "ports, M10 x 1",
+     "mm": 10,
+     "from": "Danfoss catalogue, fitting 112-08452, https://assets.danfoss.com/documents/366133/AF444058498934en-000103.pdf"
+    },
+    {
+     "what": "middle to the end of a port",
+     "mm": 19.5,
+     "from": "Danfoss catalogue, fitting 112-08452, https://assets.danfoss.com/documents/366133/AF444058498934en-000103.pdf"
+    },
+    {
+     "what": "height of the body",
+     "mm": 32.2,
+     "from": "Danfoss catalogue, fitting 112-08452, https://assets.danfoss.com/documents/366133/AF444058498934en-000103.pdf"
+    },
+    {
+     "what": "pipe",
+     "mm": 4.75,
+     "from": "3/16 in brake pipe"
+    }
+   ],
+   "estimated": "The body's width and thickness, the mounting eye (4.2 mm hole), and the tube nuts (11 mm hexagon).",
+   "license": {
+    "id": "MIT",
+    "url": "https://opensource.org/license/mit",
+    "title": "M10 x 1 brake pipe tee with three tube nuts",
+    "author": "Oliver Pryce (FSAEGym)",
+    "source": "https://github.com/OliverP255/FSAEGym",
+    "rights": "Our own drawing, made for this library from the sizes in `sizes` and our own choices in `estimated`. No other CAD model was copied or measured. Not made or approved by any maker named here.",
+    "changes": "Drawn by `drawn/lines.py`. 27,676 triangles."
+   },
+   "rawSha256": "02f7928a63d6bcf91357888d2abd4da59dca86041f6c6bbfbedadeeb6a539b3f"
+  },
+  "connector-dt-8way": {
+   "kind": "connector",
+   "name": "Eight-way sealed plug, DT06-08S size",
+   "scan": false,
+   "frame": "Wires enter at x = 0, and it mates towards +x. Long side along z. Origin: middle of the wire end.",
+   "scale": "Drawn in mm.",
+   "limits": "Made of housing, wire seal, front seal and wedge. No contacts inside, and no lettering.",
+   "file": "parts/connector-dt-8way.stl",
+   "sha256": "1ea51f04d3042dcc368c628a336fe7c68a7d3ef15b901446292f309979eb3aa7",
+   "triangles": 13442,
+   "extent": {
+    "min": [
+     0.0,
+     -10.58,
+     -18.6
+    ],
+    "max": [
+     30.91,
+     10.58,
+     18.6
+    ]
+   },
+   "volumeCm3": 11.5,
+   "errorMm": {
+    "max": 0.02,
+    "mean": 0.02
+   },
+   "bodies": 4,
+   "sizes": [
+    {
+     "what": "length",
+     "mm": 30.91,
+     "from": "TE customer drawing C-DT06-08SX, figure 1",
+     "axis": "x"
+    },
+    {
+     "what": "height over the latches",
+     "mm": 37.21,
+     "from": "TE customer drawing C-DT06-08SX, figure 1",
+     "axis": "z"
+    },
+    {
+     "what": "width of the housing",
+     "mm": 19.71,
+     "from": "TE customer drawing C-DT06-08SX, figure 1"
+    },
+    {
+     "what": "between the two columns",
+     "mm": 9.12,
+     "from": "scaled from TE customer drawing C-DT06-08SX, figure 1"
+    }
+   ],
+   "estimated": "The rest was scaled from the same drawing, to about 0.2 mm.",
+   "license": {
+    "id": "MIT",
+    "url": "https://opensource.org/license/mit",
+    "title": "Eight-way sealed plug, DT06-08S size",
+    "author": "Oliver Pryce (FSAEGym)",
+    "source": "https://github.com/OliverP255/FSAEGym",
+    "rights": "Our own drawing, made for this library from the sizes in `sizes` and our own choices in `estimated`. No other CAD model was copied or measured. Not made or approved by any maker named here.",
+    "changes": "Drawn by `drawn/lines.py`. 13,442 triangles."
+   },
+   "rawSha256": "02f7928a63d6bcf91357888d2abd4da59dca86041f6c6bbfbedadeeb6a539b3f"
+  },
+  "damper-200": {
+   "kind": "damper",
+   "name": "Coil-over damper with reservoir, 200 mm, full length",
+   "scan": false,
+   "frame": "Axis along z, bolts along y, reservoir towards +x. Origin: middle of the upper eye. The lower eye is at z = -200.",
+   "scale": "Drawn in mm.",
+   "limits": "To the published sizes of DNM's RCP-2S. No lettering.",
+   "file": "parts/damper-200.stl",
+   "sha256": "0c3c11b276aa320a03a75cb4e2089ec4e2807a066ae0468983b25850941cd097",
+   "triangles": 70506,
+   "extent": {
+    "min": [
+     -26.19,
+     -26.19,
+     -210.99
+    ],
+    "max": [
+     71.21,
+     26.2,
+     11.4
+    ]
+   },
+   "volumeCm3": 181.2,
+   "errorMm": {
+    "max": 0.02,
+    "mean": 0.02
+   },
+   "bodies": 17,
+   "sizes": [
+    {
+     "what": "eye to eye, full length",
+     "mm": 200,
+     "from": "DNM's RCP-2S manual"
+    },
+    {
+     "what": "travel",
+     "mm": 56,
+     "from": "DNM's RCP-2S manual"
+    },
+    {
+     "what": "body",
+     "mm": 32,
+     "from": "DNM's RCP-2S manual"
+    },
+    {
+     "what": "shaft",
+     "mm": 12,
+     "from": "DNM's RCP-2S manual"
+    },
+    {
+     "what": "reservoir",
+     "mm": 33.8,
+     "from": "DNM's RCP-2S manual"
+    },
+    {
+     "what": "damper's axis to reservoir's axis",
+     "mm": 48,
+     "from": "DNM's RCP-2S manual"
+    }
+   ],
+   "estimated": "Scaled from the manual's drawing, to about 0.5 mm: eyes, spring (52 mm outside, 8.5 mm wire), seats and knobs. That drawing shows a longer version, so lengths along the damper were shortened to fit 200 mm. Estimated: the 15 mm wide eye bushes, which suit the reference car's rockers, and the inside.",
+   "license": {
+    "id": "MIT",
+    "url": "https://opensource.org/license/mit",
+    "title": "Coil-over damper with reservoir, 200 mm, full length",
+    "author": "Oliver Pryce (FSAEGym)",
+    "source": "https://github.com/OliverP255/FSAEGym",
+    "rights": "Our own drawing, made for this library from the sizes in `sizes` and our own choices in `estimated`. No other CAD model was copied or measured. Not made or approved by any maker named here.",
+    "changes": "Drawn by `drawn/suspension.py`. 70,506 triangles."
+   },
+   "rawSha256": "da098940999b76b241977a7cc5c36c696ff97a040bbccc61b58106e735b70a06"
+  },
+  "damper-200-at-ride": {
+   "kind": "damper",
+   "name": "Coil-over damper with reservoir, 200 mm, pressed to 186 mm",
+   "scan": false,
+   "frame": "Axis along z, bolts along y, reservoir towards +x. Origin: middle of the upper eye. The lower eye is at z = -186.",
+   "scale": "Drawn in mm.",
+   "limits": "`damper-200` pressed 14 mm, as it stands under the reference car's weight.",
+   "file": "parts/damper-200-at-ride.stl",
+   "sha256": "abc762375a3c611b1b627cb0b44127608682f6c3154606132105b4e986f2ee54",
+   "triangles": 70458,
+   "extent": {
+    "min": [
+     -26.2,
+     -26.2,
+     -196.99
+    ],
+    "max": [
+     71.21,
+     26.2,
+     11.4
+    ]
+   },
+   "volumeCm3": 181.1,
+   "errorMm": {
+    "max": 0.02,
+    "mean": 0.02
+   },
+   "bodies": 17,
+   "sizes": [
+    {
+     "what": "eye to eye, full length",
+     "mm": 200,
+     "from": "DNM's RCP-2S manual"
+    },
+    {
+     "what": "travel",
+     "mm": 56,
+     "from": "DNM's RCP-2S manual"
+    },
+    {
+     "what": "body",
+     "mm": 32,
+     "from": "DNM's RCP-2S manual"
+    },
+    {
+     "what": "shaft",
+     "mm": 12,
+     "from": "DNM's RCP-2S manual"
+    },
+    {
+     "what": "reservoir",
+     "mm": 33.8,
+     "from": "DNM's RCP-2S manual"
+    },
+    {
+     "what": "damper's axis to reservoir's axis",
+     "mm": 48,
+     "from": "DNM's RCP-2S manual"
+    }
+   ],
+   "estimated": "Scaled from the manual's drawing, to about 0.5 mm: eyes, spring (52 mm outside, 8.5 mm wire), seats and knobs. That drawing shows a longer version, so lengths along the damper were shortened to fit 200 mm. Estimated: the 15 mm wide eye bushes, which suit the reference car's rockers, and the inside.",
+   "license": {
+    "id": "MIT",
+    "url": "https://opensource.org/license/mit",
+    "title": "Coil-over damper with reservoir, 200 mm, pressed to 186 mm",
+    "author": "Oliver Pryce (FSAEGym)",
+    "source": "https://github.com/OliverP255/FSAEGym",
+    "rights": "Our own drawing, made for this library from the sizes in `sizes` and our own choices in `estimated`. No other CAD model was copied or measured. Not made or approved by any maker named here.",
+    "changes": "Drawn by `drawn/suspension.py`. 70,458 triangles."
+   },
+   "rawSha256": "da098940999b76b241977a7cc5c36c696ff97a040bbccc61b58106e735b70a06"
+  },
   "differential-mk2-taylor": {
    "kind": "differential",
    "name": "TRE MK2 chain drive differential, single drive, with both tripod housings",
@@ -234,6 +704,76 @@
     "changes": "Turned to the library's axes, the table under it and the loose wires cut away, simplified from 745,556 to 79,988 triangles."
    },
    "rawSha256": "d5ff6bac68f286b3b653068a749bd673ccf4e9cc09ed3c85417267e1b1a119ad"
+  },
+  "fuel-pump-39mm": {
+   "kind": "fuelPump",
+   "name": "In-tank electric fuel pump, 39 mm",
+   "scan": false,
+   "frame": "Upright, inlet at the bottom. Origin: on the axis, at the inlet's mouth. Outlet towards +x, plug towards -x.",
+   "scale": "Drawn in mm.",
+   "limits": "To the published sizes of the TI Automotive (Walbro) GSS340. The motor is one plain block inside.",
+   "file": "parts/fuel-pump-39mm.stl",
+   "sha256": "12e4889172cce0d410f9912404e63ce9e8e27f1f7c76718f1f55082df08e24a8",
+   "triangles": 6604,
+   "extent": {
+    "min": [
+     -19.5,
+     -19.5,
+     0.0
+    ],
+    "max": [
+     19.5,
+     19.5,
+     120.0
+    ]
+   },
+   "volumeCm3": 105.5,
+   "errorMm": {
+    "max": 0.02,
+    "mean": 0.02
+   },
+   "bodies": 7,
+   "sizes": [
+    {
+     "what": "across",
+     "mm": 39,
+     "from": "retailers' listings of the GSS340",
+     "axis": "x"
+    },
+    {
+     "what": "across",
+     "mm": 39,
+     "from": "retailers' listings of the GSS340",
+     "axis": "y"
+    },
+    {
+     "what": "overall length",
+     "mm": 120,
+     "from": "retailers' listings of the GSS340",
+     "axis": "z"
+    },
+    {
+     "what": "inlet",
+     "mm": 22,
+     "from": "retailers' listings of the GSS340"
+    },
+    {
+     "what": "outlet",
+     "mm": 8,
+     "from": "retailers' listings of the GSS340"
+    }
+   ],
+   "estimated": "The cap, plug and outlet were drawn by eye from the photo in TI's leaflet. The inside is ours.",
+   "license": {
+    "id": "MIT",
+    "url": "https://opensource.org/license/mit",
+    "title": "In-tank electric fuel pump, 39 mm",
+    "author": "Oliver Pryce (FSAEGym)",
+    "source": "https://github.com/OliverP255/FSAEGym",
+    "rights": "Our own drawing, made for this library from the sizes in `sizes` and our own choices in `estimated`. No other CAD model was copied or measured. Not made or approved by any maker named here.",
+    "changes": "Drawn by `drawn/engine_bay.py`. 6,604 triangles."
+   },
+   "rawSha256": "6c3a9d843b3c9a3e48ef3fde8d8f65687d5ce2516c5551b841b6df361700bf49"
   },
   "half-shaft-16in-taylor": {
    "kind": "halfShaftBar",
@@ -351,6 +891,549 @@
    },
    "rawSha256": "065d6946afaa903e552df0f302a9b02f52760b6e7b0d7bf2c62e1f5c390f1e03"
   },
+  "hose-clamp-16": {
+   "kind": "hoseClamp",
+   "name": "Spring band hose clamp to DIN 3021, 16 mm hose",
+   "scan": false,
+   "frame": "The hose runs along z, and the two ears point to -x. Origin: on the hose's axis, halfway along the band.",
+   "scale": "Drawn in mm.",
+   "limits": "Drawn closed on the hose, a little wider than its own free size.",
+   "file": "parts/hose-clamp-16.stl",
+   "sha256": "1a6e4918142bb2f718cb40817566aab10546d4e0bc271042255525d12a77d78d",
+   "triangles": 1828,
+   "extent": {
+    "min": [
+     -13.08,
+     -13.65,
+     -6.0
+    ],
+    "max": [
+     8.8,
+     13.65,
+     6.0
+    ]
+   },
+   "volumeCm3": 0.6,
+   "errorMm": {
+    "max": 0.02,
+    "mean": 0.02
+   },
+   "bodies": 1,
+   "sizes": [
+    {
+     "what": "hose",
+     "mm": 16,
+     "from": "DIN 3021 table, https://westfieldfasteners.co.uk/Standards/BlackZP-HoseClip-SprgBand.pdf"
+    },
+    {
+     "what": "band's thickness",
+     "mm": 0.8,
+     "from": "DIN 3021 table, https://westfieldfasteners.co.uk/Standards/BlackZP-HoseClip-SprgBand.pdf"
+    },
+    {
+     "what": "band's width",
+     "mm": 12,
+     "from": "DIN 3021 table, https://westfieldfasteners.co.uk/Standards/BlackZP-HoseClip-SprgBand.pdf",
+     "axis": "z"
+    },
+    {
+     "what": "ears' height, most",
+     "mm": 10,
+     "from": "DIN 3021 table, https://westfieldfasteners.co.uk/Standards/BlackZP-HoseClip-SprgBand.pdf"
+    },
+    {
+     "what": "slot",
+     "mm": 7,
+     "from": "DIN 3021 table, https://westfieldfasteners.co.uk/Standards/BlackZP-HoseClip-SprgBand.pdf"
+    },
+    {
+     "what": "tongue",
+     "mm": 5.8,
+     "from": "DIN 3021 table, https://westfieldfasteners.co.uk/Standards/BlackZP-HoseClip-SprgBand.pdf"
+    }
+   ],
+   "estimated": "Corner radii and how far the slot runs.",
+   "license": {
+    "id": "MIT",
+    "url": "https://opensource.org/license/mit",
+    "title": "Spring band hose clamp to DIN 3021, 16 mm hose",
+    "author": "Oliver Pryce (FSAEGym)",
+    "source": "https://github.com/OliverP255/FSAEGym",
+    "rights": "Our own drawing, made for this library from the sizes in `sizes` and our own choices in `estimated`. No other CAD model was copied or measured. Not made or approved by any maker named here.",
+    "changes": "Drawn by `drawn/lines.py`. 1,828 triangles."
+   },
+   "rawSha256": "02f7928a63d6bcf91357888d2abd4da59dca86041f6c6bbfbedadeeb6a539b3f"
+  },
+  "hose-clamp-32": {
+   "kind": "hoseClamp",
+   "name": "Spring band hose clamp to DIN 3021, 32 mm hose",
+   "scan": false,
+   "frame": "The hose runs along z, and the two ears point to -x. Origin: on the hose's axis, halfway along the band.",
+   "scale": "Drawn in mm.",
+   "limits": "Drawn closed on the hose, a little wider than its own free size.",
+   "file": "parts/hose-clamp-32.stl",
+   "sha256": "83d8cfff590b1133974ff056041a7146ea6a9446f6e6c74c80f67751461d2360",
+   "triangles": 1860,
+   "extent": {
+    "min": [
+     -19.37,
+     -20.58,
+     -6.0
+    ],
+    "max": [
+     17.7,
+     20.58,
+     6.0
+    ]
+   },
+   "volumeCm3": 2.2,
+   "errorMm": {
+    "max": 0.02,
+    "mean": 0.02
+   },
+   "bodies": 1,
+   "sizes": [
+    {
+     "what": "hose",
+     "mm": 32,
+     "from": "DIN 3021 table, https://westfieldfasteners.co.uk/Standards/BlackZP-HoseClip-SprgBand.pdf"
+    },
+    {
+     "what": "band's thickness",
+     "mm": 1.7,
+     "from": "DIN 3021 table, https://westfieldfasteners.co.uk/Standards/BlackZP-HoseClip-SprgBand.pdf"
+    },
+    {
+     "what": "band's width",
+     "mm": 12,
+     "from": "DIN 3021 table, https://westfieldfasteners.co.uk/Standards/BlackZP-HoseClip-SprgBand.pdf",
+     "axis": "z"
+    },
+    {
+     "what": "ears' height, most",
+     "mm": 10,
+     "from": "DIN 3021 table, https://westfieldfasteners.co.uk/Standards/BlackZP-HoseClip-SprgBand.pdf"
+    },
+    {
+     "what": "slot",
+     "mm": 7,
+     "from": "DIN 3021 table, https://westfieldfasteners.co.uk/Standards/BlackZP-HoseClip-SprgBand.pdf"
+    },
+    {
+     "what": "tongue",
+     "mm": 5.8,
+     "from": "DIN 3021 table, https://westfieldfasteners.co.uk/Standards/BlackZP-HoseClip-SprgBand.pdf"
+    }
+   ],
+   "estimated": "Corner radii and how far the slot runs.",
+   "license": {
+    "id": "MIT",
+    "url": "https://opensource.org/license/mit",
+    "title": "Spring band hose clamp to DIN 3021, 32 mm hose",
+    "author": "Oliver Pryce (FSAEGym)",
+    "source": "https://github.com/OliverP255/FSAEGym",
+    "rights": "Our own drawing, made for this library from the sizes in `sizes` and our own choices in `estimated`. No other CAD model was copied or measured. Not made or approved by any maker named here.",
+    "changes": "Drawn by `drawn/lines.py`. 1,860 triangles."
+   },
+   "rawSha256": "02f7928a63d6bcf91357888d2abd4da59dca86041f6c6bbfbedadeeb6a539b3f"
+  },
+  "hose-clamp-9": {
+   "kind": "hoseClamp",
+   "name": "Spring band hose clamp, 9 mm hose",
+   "scan": false,
+   "frame": "The hose runs along z, and the two ears point to -x. Origin: on the hose's axis, halfway along the band.",
+   "scale": "Drawn in mm.",
+   "limits": "Drawn closed on the hose, a little wider than its own free size.",
+   "file": "parts/hose-clamp-9.stl",
+   "sha256": "326965cfe426e04ae8c421f0cbff7fe22999626d7bcffac82b6c71ace64b4c1a",
+   "triangles": 1868,
+   "extent": {
+    "min": [
+     -7.43,
+     -9.59,
+     -4.0
+    ],
+    "max": [
+     5.1,
+     9.59,
+     4.0
+    ]
+   },
+   "volumeCm3": 0.2,
+   "errorMm": {
+    "max": 0.02,
+    "mean": 0.02
+   },
+   "bodies": 1,
+   "sizes": [
+    {
+     "what": "hose",
+     "mm": 9,
+     "from": "the reference car's layout"
+    }
+   ],
+   "estimated": "Everything else: the standard starts at 13 mm, so this one is our own, scaled from its shape.",
+   "license": {
+    "id": "MIT",
+    "url": "https://opensource.org/license/mit",
+    "title": "Spring band hose clamp, 9 mm hose",
+    "author": "Oliver Pryce (FSAEGym)",
+    "source": "https://github.com/OliverP255/FSAEGym",
+    "rights": "Our own drawing, made for this library from the sizes in `sizes` and our own choices in `estimated`. No other CAD model was copied or measured. Not made or approved by any maker named here.",
+    "changes": "Drawn by `drawn/lines.py`. 1,868 triangles."
+   },
+   "rawSha256": "02f7928a63d6bcf91357888d2abd4da59dca86041f6c6bbfbedadeeb6a539b3f"
+  },
+  "hose-end-an3": {
+   "kind": "hoseEnd",
+   "name": "AN-3 swivel hose end, straight, for 6.5 mm hose",
+   "scan": false,
+   "frame": "Axis along z. Origin: on the axis at the nut's mouth, the hose leaves at the top.",
+   "scale": "Drawn in mm.",
+   "limits": "37 degree seat inside the nut. Not a model of one maker's fitting.",
+   "file": "parts/hose-end-an3.stl",
+   "sha256": "9636b5aadc4421e54302a87146c83aa6db3404c3e93b0604240d05c63118123d",
+   "triangles": 7862,
+   "extent": {
+    "min": [
+     -7.33,
+     -6.35,
+     0.0
+    ],
+    "max": [
+     7.33,
+     6.35,
+     36.08
+    ]
+   },
+   "volumeCm3": 2.8,
+   "errorMm": {
+    "max": 0.02,
+    "mean": 0.02
+   },
+   "bodies": 3,
+   "sizes": [
+    {
+     "what": "nut's thread, 3/8-24",
+     "mm": 9.53,
+     "from": "SAE J514"
+    },
+    {
+     "what": "nut across flats",
+     "mm": 11.11,
+     "from": "HAM-LET's SAE J514 fittings catalogue"
+    },
+    {
+     "what": "nut's length",
+     "mm": 15.24,
+     "from": "HAM-LET's SAE J514 fittings catalogue"
+    },
+    {
+     "what": "bore",
+     "mm": 3.17,
+     "from": "HAM-LET's SAE J514 fittings catalogue"
+    },
+    {
+     "what": "hose's outside diameter",
+     "mm": 6.5,
+     "from": "the reference car's layout"
+    }
+   ],
+   "estimated": "The hose tail, the second hexagon and the socket's length and grooves. The socket's hexagon, 12.7 mm.",
+   "license": {
+    "id": "MIT",
+    "url": "https://opensource.org/license/mit",
+    "title": "AN-3 swivel hose end, straight, for 6.5 mm hose",
+    "author": "Oliver Pryce (FSAEGym)",
+    "source": "https://github.com/OliverP255/FSAEGym",
+    "rights": "Our own drawing, made for this library from the sizes in `sizes` and our own choices in `estimated`. No other CAD model was copied or measured. Not made or approved by any maker named here.",
+    "changes": "Drawn by `drawn/lines.py`. 7,862 triangles."
+   },
+   "rawSha256": "02f7928a63d6bcf91357888d2abd4da59dca86041f6c6bbfbedadeeb6a539b3f"
+  },
+  "hose-end-an4": {
+   "kind": "hoseEnd",
+   "name": "AN-4 swivel hose end, straight, for 11 mm hose",
+   "scan": false,
+   "frame": "Axis along z. Origin: on the axis at the nut's mouth, the hose leaves at the top.",
+   "scale": "Drawn in mm.",
+   "limits": "37 degree seat inside the nut. Not a model of one maker's fitting.",
+   "file": "parts/hose-end-an4.stl",
+   "sha256": "9df9dfbc9be1fd74c2ad1032339a0d46666f7d81513eedec92d6de8723809519",
+   "triangles": 8498,
+   "extent": {
+    "min": [
+     -10.08,
+     -8.73,
+     0.0
+    ],
+    "max": [
+     10.08,
+     8.73,
+     40.11
+    ]
+   },
+   "volumeCm3": 5.5,
+   "errorMm": {
+    "max": 0.02,
+    "mean": 0.02
+   },
+   "bodies": 3,
+   "sizes": [
+    {
+     "what": "nut's thread, 7/16-20",
+     "mm": 11.11,
+     "from": "SAE J514"
+    },
+    {
+     "what": "nut across flats",
+     "mm": 14.29,
+     "from": "HAM-LET's SAE J514 fittings catalogue"
+    },
+    {
+     "what": "nut's length",
+     "mm": 15.49,
+     "from": "HAM-LET's SAE J514 fittings catalogue"
+    },
+    {
+     "what": "bore",
+     "mm": 4.37,
+     "from": "HAM-LET's SAE J514 fittings catalogue"
+    },
+    {
+     "what": "hose's outside diameter",
+     "mm": 11,
+     "from": "the reference car's layout"
+    }
+   ],
+   "estimated": "The hose tail, the second hexagon and the socket's length and grooves. The socket's hexagon, 17.5 mm.",
+   "license": {
+    "id": "MIT",
+    "url": "https://opensource.org/license/mit",
+    "title": "AN-4 swivel hose end, straight, for 11 mm hose",
+    "author": "Oliver Pryce (FSAEGym)",
+    "source": "https://github.com/OliverP255/FSAEGym",
+    "rights": "Our own drawing, made for this library from the sizes in `sizes` and our own choices in `estimated`. No other CAD model was copied or measured. Not made or approved by any maker named here.",
+    "changes": "Drawn by `drawn/lines.py`. 8,498 triangles."
+   },
+   "rawSha256": "02f7928a63d6bcf91357888d2abd4da59dca86041f6c6bbfbedadeeb6a539b3f"
+  },
+  "hose-end-an6": {
+   "kind": "hoseEnd",
+   "name": "AN-6 swivel hose end, straight, for 14 mm hose",
+   "scan": false,
+   "frame": "Axis along z. Origin: on the axis at the nut's mouth, the hose leaves at the top.",
+   "scale": "Drawn in mm.",
+   "limits": "37 degree seat inside the nut. Not a model of one maker's fitting.",
+   "file": "parts/hose-end-an6.stl",
+   "sha256": "9155e73ebacc2f5ec2c035d93da2553fda45ac98987e2791fbb191d495036b22",
+   "triangles": 9724,
+   "extent": {
+    "min": [
+     -12.83,
+     -11.11,
+     0.0
+    ],
+    "max": [
+     12.83,
+     11.11,
+     46.69
+    ]
+   },
+   "volumeCm3": 9.7,
+   "errorMm": {
+    "max": 0.02,
+    "mean": 0.02
+   },
+   "bodies": 3,
+   "sizes": [
+    {
+     "what": "nut's thread, 9/16-18",
+     "mm": 14.29,
+     "from": "SAE J514"
+    },
+    {
+     "what": "nut across flats",
+     "mm": 17.46,
+     "from": "HAM-LET's SAE J514 fittings catalogue"
+    },
+    {
+     "what": "nut's length",
+     "mm": 18.29,
+     "from": "HAM-LET's SAE J514 fittings catalogue"
+    },
+    {
+     "what": "bore",
+     "mm": 7.54,
+     "from": "HAM-LET's SAE J514 fittings catalogue"
+    },
+    {
+     "what": "socket across flats",
+     "mm": 22.22,
+     "from": "hose end size charts",
+     "axis": "y"
+    },
+    {
+     "what": "hose's outside diameter",
+     "mm": 14,
+     "from": "the reference car's layout"
+    }
+   ],
+   "estimated": "The hose tail, the second hexagon and the socket's length and grooves.",
+   "license": {
+    "id": "MIT",
+    "url": "https://opensource.org/license/mit",
+    "title": "AN-6 swivel hose end, straight, for 14 mm hose",
+    "author": "Oliver Pryce (FSAEGym)",
+    "source": "https://github.com/OliverP255/FSAEGym",
+    "rights": "Our own drawing, made for this library from the sizes in `sizes` and our own choices in `estimated`. No other CAD model was copied or measured. Not made or approved by any maker named here.",
+    "changes": "Drawn by `drawn/lines.py`. 9,724 triangles."
+   },
+   "rawSha256": "02f7928a63d6bcf91357888d2abd4da59dca86041f6c6bbfbedadeeb6a539b3f"
+  },
+  "hose-end-an6-90": {
+   "kind": "hoseEnd",
+   "name": "AN-6 swivel hose end, 90 degrees, for 14 mm hose",
+   "scan": false,
+   "frame": "Nut's axis along z, hose leaves along +x. Origin: on the nut's axis at its mouth.",
+   "scale": "Drawn in mm.",
+   "limits": "37 degree seat inside the nut. Not a model of one maker's fitting.",
+   "file": "parts/hose-end-an6-90.stl",
+   "sha256": "4d9758e15027abff0508c9d6ebc91e86d60c308a8bb849b4220829b356fbd3c6",
+   "triangles": 13964,
+   "extent": {
+    "min": [
+     -10.08,
+     -11.11,
+     0.0
+    ],
+    "max": [
+     44.4,
+     11.11,
+     50.12
+    ]
+   },
+   "volumeCm3": 10.8,
+   "errorMm": {
+    "max": 0.02,
+    "mean": 0.02
+   },
+   "bodies": 3,
+   "sizes": [
+    {
+     "what": "nut's thread, 9/16-18",
+     "mm": 14.29,
+     "from": "SAE J514"
+    },
+    {
+     "what": "nut across flats",
+     "mm": 17.46,
+     "from": "HAM-LET's SAE J514 fittings catalogue"
+    },
+    {
+     "what": "nut's length",
+     "mm": 18.29,
+     "from": "HAM-LET's SAE J514 fittings catalogue"
+    },
+    {
+     "what": "bore",
+     "mm": 7.54,
+     "from": "HAM-LET's SAE J514 fittings catalogue"
+    },
+    {
+     "what": "socket across flats",
+     "mm": 22.22,
+     "from": "hose end size charts",
+     "axis": "y"
+    },
+    {
+     "what": "hose's outside diameter",
+     "mm": 14,
+     "from": "the reference car's layout"
+    }
+   ],
+   "estimated": "The hose tail, the second hexagon and the socket's length and grooves. The bend, 16 mm radius.",
+   "license": {
+    "id": "MIT",
+    "url": "https://opensource.org/license/mit",
+    "title": "AN-6 swivel hose end, 90 degrees, for 14 mm hose",
+    "author": "Oliver Pryce (FSAEGym)",
+    "source": "https://github.com/OliverP255/FSAEGym",
+    "rights": "Our own drawing, made for this library from the sizes in `sizes` and our own choices in `estimated`. No other CAD model was copied or measured. Not made or approved by any maker named here.",
+    "changes": "Drawn by `drawn/lines.py`. 13,964 triangles."
+   },
+   "rawSha256": "02f7928a63d6bcf91357888d2abd4da59dca86041f6c6bbfbedadeeb6a539b3f"
+  },
+  "impact-attenuator-honeycomb": {
+   "kind": "impactAttenuator",
+   "name": "FSAE standard honeycomb impact attenuator",
+   "scan": false,
+   "frame": "Cells along x. Origin: middle of the face that bolts to the car, which is at x = 0.",
+   "scale": "Drawn in mm.",
+   "limits": "Drawn before pre-crushing. Cut cells at the edges are open, as on a sawn block.",
+   "file": "parts/impact-attenuator-honeycomb.stl",
+   "sha256": "fe1656fd32396bb38b3ed6e8c19c194b4cfbb64ab4d59dda364f63dfad46c07d",
+   "triangles": 28584,
+   "extent": {
+    "min": [
+     0.0,
+     -100.0,
+     -50.0
+    ],
+    "max": [
+     200.0,
+     100.0,
+     50.0
+    ]
+   },
+   "volumeCm3": 112.7,
+   "errorMm": {
+    "max": 0.02,
+    "mean": 0.02
+   },
+   "bodies": 1,
+   "sizes": [
+    {
+     "what": "length",
+     "mm": 200,
+     "from": "FSAE rules, standard honeycomb",
+     "axis": "x"
+    },
+    {
+     "what": "width",
+     "mm": 200,
+     "from": "FSAE rules, standard honeycomb",
+     "axis": "y"
+    },
+    {
+     "what": "height",
+     "mm": 100,
+     "from": "FSAE rules, standard honeycomb",
+     "axis": "z"
+    },
+    {
+     "what": "cell, across flats",
+     "mm": 4.76,
+     "from": "a search engine's extract of the FSAE honeycomb drawing; the drawing itself was not seen"
+    },
+    {
+     "what": "foil",
+     "mm": 0.05,
+     "from": "the same extract"
+    }
+   ],
+   "estimated": "Which way the cells are turned, and where the edges cut them.",
+   "license": {
+    "id": "MIT",
+    "url": "https://opensource.org/license/mit",
+    "title": "FSAE standard honeycomb impact attenuator",
+    "author": "Oliver Pryce (FSAEGym)",
+    "source": "https://github.com/OliverP255/FSAEGym",
+    "rights": "Our own drawing, made for this library from the sizes in `sizes` and our own choices in `estimated`. No other CAD model was copied or measured. Not made or approved by any maker named here.",
+    "changes": "Drawn by `drawn/brakes.py`. 28,584 triangles."
+   },
+   "rawSha256": "2e0ec27103d082153a0e4cf8d323a486e98d90bdc2b084125b8a4c8ca1ae37d4"
+  },
   "joint-boot-taylor": {
    "kind": "jointBoot",
    "name": "Tripod joint boot, 02002074",
@@ -390,6 +1473,202 @@
    },
    "rawSha256": "982cf3a7c429ec7fd77d3dd8994b1a539b841c9d289881073cdfe179e91d600b"
   },
+  "master-cylinder-5-8": {
+   "kind": "masterCylinder",
+   "name": "Compact brake master cylinder, 5/8 in bore, remote reservoir",
+   "scan": false,
+   "frame": "Bore along x, outlet at the front, inlet up. Origin: on the axis, on the flange's bolting face.",
+   "scale": "Drawn in mm.",
+   "limits": "To the published sizes of Wilwood's 260-10371. No piston, spring or boot inside, and no lettering. `master-cylinder-pushrod` has the same origin.",
+   "file": "parts/master-cylinder-5-8.stl",
+   "sha256": "501bef588d93519d68fce2ce7072f133483976fbdac4211ed9d154ca8c994c56",
+   "triangles": 22478,
+   "extent": {
+    "min": [
+     -5.1,
+     -21.0,
+     -38.08
+    ],
+    "max": [
+     85.4,
+     21.0,
+     38.08
+    ]
+   },
+   "volumeCm3": 72.8,
+   "errorMm": {
+    "max": 0.02,
+    "mean": 0.02
+   },
+   "bodies": 1,
+   "sizes": [
+    {
+     "what": "outlet end to bolting face",
+     "mm": 85.4,
+     "from": "Wilwood data sheet ds608, figure 3, https://wilwood.com/PDF/DataSheets/ds608.pdf"
+    },
+    {
+     "what": "between the mounting holes",
+     "mm": 57.2,
+     "from": "Wilwood data sheet ds608, figure 3, https://wilwood.com/PDF/DataSheets/ds608.pdf"
+    },
+    {
+     "what": "mounting holes",
+     "mm": 10.2,
+     "from": "Wilwood data sheet ds608, figure 3, https://wilwood.com/PDF/DataSheets/ds608.pdf"
+    },
+    {
+     "what": "outlet end to inlet",
+     "mm": 48.8,
+     "from": "Wilwood data sheet ds608, figure 3, https://wilwood.com/PDF/DataSheets/ds608.pdf"
+    },
+    {
+     "what": "inlet's seat above the axis",
+     "mm": 18.8,
+     "from": "Wilwood data sheet ds608, figure 3, https://wilwood.com/PDF/DataSheets/ds608.pdf"
+    },
+    {
+     "what": "bore",
+     "mm": 15.88,
+     "from": "Wilwood data sheet ds608, figure 3, https://wilwood.com/PDF/DataSheets/ds608.pdf"
+    },
+    {
+     "what": "inlet thread, 11/16-20",
+     "mm": 17.46,
+     "from": "Wilwood data sheet ds608, figure 3, https://wilwood.com/PDF/DataSheets/ds608.pdf"
+    },
+    {
+     "what": "inlet thread's depth",
+     "mm": 10.2,
+     "from": "Wilwood data sheet ds608, figure 3, https://wilwood.com/PDF/DataSheets/ds608.pdf"
+    }
+   ],
+   "estimated": "Scaled from the same figure, to about 0.3 mm: body 34.2 mm across, flange 76.2 x 7.5 mm, outlet 8.1 mm above the axis. Estimated: the flange's width (42 mm) and everything inside. The outlet's 1/8-27 NPT thread has no taper.",
+   "license": {
+    "id": "MIT",
+    "url": "https://opensource.org/license/mit",
+    "title": "Compact brake master cylinder, 5/8 in bore, remote reservoir",
+    "author": "Oliver Pryce (FSAEGym)",
+    "source": "https://github.com/OliverP255/FSAEGym",
+    "rights": "Our own drawing, made for this library from the sizes in `sizes` and our own choices in `estimated`. No other CAD model was copied or measured. Not made or approved by any maker named here.",
+    "changes": "Drawn by `drawn/brakes.py`. 22,478 triangles."
+   },
+   "rawSha256": "2e0ec27103d082153a0e4cf8d323a486e98d90bdc2b084125b8a4c8ca1ae37d4"
+  },
+  "master-cylinder-pushrod": {
+   "kind": "masterCylinderPushrod",
+   "name": "Pushrod for `master-cylinder-5-8`, with washer and snap ring",
+   "scan": false,
+   "frame": "The cylinder's axes and origin, at rest: the rod runs to -x.",
+   "scale": "Drawn in mm.",
+   "limits": "The cylinder's stroke is 28.4 mm.",
+   "file": "parts/master-cylinder-pushrod.stl",
+   "sha256": "0e967b7db439ae544e5e62a26ad3dd3abee383bd61b65dfdca9e06017f7068cd",
+   "triangles": 12536,
+   "extent": {
+    "min": [
+     -113.3,
+     -11.3,
+     -11.3
+    ],
+    "max": [
+     8.2,
+     11.3,
+     11.02
+    ]
+   },
+   "volumeCm3": 6.2,
+   "errorMm": {
+    "max": 0.02,
+    "mean": 0.02
+   },
+   "bodies": 3,
+   "sizes": [
+    {
+     "what": "bolting face to the rod's tip",
+     "mm": 113.3,
+     "from": "Wilwood data sheet ds608, figure 3, https://wilwood.com/PDF/DataSheets/ds608.pdf"
+    },
+    {
+     "what": "thread, 5/16-24",
+     "mm": 7.94,
+     "from": "Wilwood data sheet ds608, figure 3, https://wilwood.com/PDF/DataSheets/ds608.pdf"
+    },
+    {
+     "what": "thread's length",
+     "mm": 44.5,
+     "from": "Wilwood data sheet ds608, figure 3, https://wilwood.com/PDF/DataSheets/ds608.pdf"
+    }
+   ],
+   "estimated": "The ball end, the washer and the snap ring.",
+   "license": {
+    "id": "MIT",
+    "url": "https://opensource.org/license/mit",
+    "title": "Pushrod for `master-cylinder-5-8`, with washer and snap ring",
+    "author": "Oliver Pryce (FSAEGym)",
+    "source": "https://github.com/OliverP255/FSAEGym",
+    "rights": "Our own drawing, made for this library from the sizes in `sizes` and our own choices in `estimated`. No other CAD model was copied or measured. Not made or approved by any maker named here.",
+    "changes": "Drawn by `drawn/brakes.py`. 12,536 triangles."
+   },
+   "rawSha256": "2e0ec27103d082153a0e4cf8d323a486e98d90bdc2b084125b8a4c8ca1ae37d4"
+  },
+  "radiator-324x350": {
+   "kind": "radiator",
+   "name": "Aluminium radiator with fan, 324 x 350 x 100 mm space",
+   "scan": false,
+   "frame": "Along the car's left side: x along the car, air enters at y = 99 and leaves at y = 0. Origin: middle of the inboard bottom edge.",
+   "scale": "Drawn in mm.",
+   "limits": "Our own design, not a bought part, and its cooling has not been worked out. It fills the reference car's radiator space; the overflow pipe is 5 mm lower than that car's hose end.",
+   "file": "parts/radiator-324x350.stl",
+   "sha256": "16df9c3f4e050657e7f575210f445bcc8cf7c01e6e64bf0e31a8a0674a2c6d34",
+   "triangles": 109270,
+   "extent": {
+    "min": [
+     -160.0,
+     0.0,
+     0.0
+    ],
+    "max": [
+     160.0,
+     99.0,
+     346.5
+    ]
+   },
+   "volumeCm3": 747.5,
+   "errorMm": {
+    "max": 0.02,
+    "mean": 0.02
+   },
+   "bodies": 35,
+   "sizes": [
+    {
+     "what": "bore of the hose that fits the necks",
+     "mm": 25,
+     "from": "the reference car's layout"
+    },
+    {
+     "what": "upper neck above the bottom",
+     "mm": 305,
+     "from": "the reference car's layout"
+    },
+    {
+     "what": "lower neck above the bottom",
+     "mm": 47,
+     "from": "the reference car's layout"
+    }
+   ],
+   "estimated": "Everything else: 31 tubes, 2 mm wide and 30 mm deep, 10 mm apart; folded fins 0.1 mm thick, 2.5 mm from crest to crest; seven-blade 199 mm fan.",
+   "license": {
+    "id": "MIT",
+    "url": "https://opensource.org/license/mit",
+    "title": "Aluminium radiator with fan, 324 x 350 x 100 mm space",
+    "author": "Oliver Pryce (FSAEGym)",
+    "source": "https://github.com/OliverP255/FSAEGym",
+    "rights": "Our own drawing, made for this library from the sizes in `sizes` and our own choices in `estimated`. No other CAD model was copied or measured. Not made or approved by any maker named here.",
+    "changes": "Drawn by `drawn/engine_bay.py`. 109,270 triangles."
+   },
+   "rawSha256": "6c3a9d843b3c9a3e48ef3fde8d8f65687d5ce2516c5551b841b6df361700bf49"
+  },
   "seat-bucket-peel3d": {
    "kind": "seat",
    "name": "Bucket seat with headrest",
@@ -427,6 +1706,147 @@
     "changes": "Turned to the library's axes, simplified from 2,215,216 to 100,000 triangles."
    },
    "rawSha256": "6b42c2bb11754bbba4bba58319e0d5c1f70e6d4f66596b2c2e4905a2bd443c2c"
+  },
+  "steering-quick-release": {
+   "kind": "steeringQuickRelease",
+   "name": "Steering wheel quick release, pull collar with six balls",
+   "scan": false,
+   "frame": "Shaft along x: it welds on a steering shaft at x = 0, and the wheel bolts on at x = 54. Origin: on the axis, at the shaft's end.",
+   "scale": "Drawn in mm.",
+   "limits": "Our own design, not a bought part, and its strength has not been worked out.",
+   "file": "parts/steering-quick-release.stl",
+   "sha256": "6c96037c17765bbc55a2dbfb76cf380417da3aea0e65fae3f191ae967683e8de",
+   "triangles": 21494,
+   "extent": {
+    "min": [
+     0.0,
+     -32.0,
+     -32.0
+    ],
+    "max": [
+     54.0,
+     32.0,
+     32.0
+    ]
+   },
+   "volumeCm3": 47.6,
+   "errorMm": {
+    "max": 0.02,
+    "mean": 0.02
+   },
+   "bodies": 11,
+   "sizes": [
+    {
+     "what": "steering shaft, 3/4 in",
+     "mm": 19.05,
+     "from": "common hub size"
+    },
+    {
+     "what": "circle of the three wheel bolts, 1.75 in",
+     "mm": 44.45,
+     "from": "common hub size"
+    }
+   ],
+   "estimated": "Everything else. The spline has 24 teeth, 25 mm across.",
+   "license": {
+    "id": "MIT",
+    "url": "https://opensource.org/license/mit",
+    "title": "Steering wheel quick release, pull collar with six balls",
+    "author": "Oliver Pryce (FSAEGym)",
+    "source": "https://github.com/OliverP255/FSAEGym",
+    "rights": "Our own drawing, made for this library from the sizes in `sizes` and our own choices in `estimated`. No other CAD model was copied or measured. Not made or approved by any maker named here.",
+    "changes": "Drawn by `drawn/steering.py`. 21,494 triangles."
+   },
+   "rawSha256": "986356875c3774479858de6e3f70c2382c743560d08bd4cba01bdfc6db473988"
+  },
+  "steering-rack-387": {
+   "kind": "steeringRack",
+   "name": "Steering rack and pinion, 387 mm, with two clamps and a travel sensor",
+   "scan": false,
+   "frame": "Rack along y, pinion below it with its splined end towards -x. Origin: on the rack's axis, halfway along. The clamps bolt to a face at x = 25.4.",
+   "scale": "Drawn in mm.",
+   "limits": "To the published sizes of KAZ Technologies' ETG-0215. Not the rack on the reference car, which is a 445 mm go-kart rack: using this one is a design change.",
+   "file": "parts/steering-rack-387.stl",
+   "sha256": "5bec408e1e0b38e0a819d0f23e29b5f34c6e42d4b364ad110e67d3da5cd2f660",
+   "triangles": 113070,
+   "extent": {
+    "min": [
+     -50.8,
+     -193.36,
+     -58.0
+    ],
+    "max": [
+     45.57,
+     193.36,
+     32.8
+    ]
+   },
+   "volumeCm3": 421.4,
+   "errorMm": {
+    "max": 0.02,
+    "mean": 0.02
+   },
+   "bodies": 24,
+   "sizes": [
+    {
+     "what": "overall length",
+     "mm": 386.71,
+     "from": "KAZ Technologies drawing ETG-0215, https://www.kaztechnologies.com/wp-content/uploads/KAZ_Steering_Rack_Dimensions.pdf",
+     "axis": "y"
+    },
+    {
+     "what": "depth over spline and sensor",
+     "mm": 96.37,
+     "from": "KAZ Technologies drawing ETG-0215, https://www.kaztechnologies.com/wp-content/uploads/KAZ_Steering_Rack_Dimensions.pdf",
+     "axis": "x"
+    },
+    {
+     "what": "housing's length",
+     "mm": 292.1,
+     "from": "KAZ Technologies drawing ETG-0215, https://www.kaztechnologies.com/wp-content/uploads/KAZ_Steering_Rack_Dimensions.pdf"
+    },
+    {
+     "what": "rack bar",
+     "mm": 22.22,
+     "from": "KAZ Technologies drawing ETG-0215, https://www.kaztechnologies.com/wp-content/uploads/KAZ_Steering_Rack_Dimensions.pdf"
+    },
+    {
+     "what": "between the clamps, most",
+     "mm": 266.7,
+     "from": "KAZ Technologies drawing ETG-0215, https://www.kaztechnologies.com/wp-content/uploads/KAZ_Steering_Rack_Dimensions.pdf"
+    },
+    {
+     "what": "between a clamp's bolts",
+     "mm": 47.62,
+     "from": "KAZ Technologies drawing ETG-0215, https://www.kaztechnologies.com/wp-content/uploads/KAZ_Steering_Rack_Dimensions.pdf"
+    },
+    {
+     "what": "axis to bolting face",
+     "mm": 25.4,
+     "from": "KAZ Technologies drawing ETG-0215, https://www.kaztechnologies.com/wp-content/uploads/KAZ_Steering_Rack_Dimensions.pdf"
+    },
+    {
+     "what": "spline, 5/8-36",
+     "mm": 15.88,
+     "from": "KAZ Technologies drawing ETG-0215, https://www.kaztechnologies.com/wp-content/uploads/KAZ_Steering_Rack_Dimensions.pdf"
+    },
+    {
+     "what": "travel for a turn of the pinion",
+     "mm": 119.63,
+     "from": "KAZ Technologies product page"
+    }
+   ],
+   "estimated": "Scaled from the same drawing, to about 0.5 mm: the housing, covers, clamps and adjuster, and the pinion 25 mm below the rack. Worked out: 24 teeth of 16 pitch, from the travel. Estimated: bearings, bushes and the rest of the inside.",
+   "license": {
+    "id": "MIT",
+    "url": "https://opensource.org/license/mit",
+    "title": "Steering rack and pinion, 387 mm, with two clamps and a travel sensor",
+    "author": "Oliver Pryce (FSAEGym)",
+    "source": "https://github.com/OliverP255/FSAEGym",
+    "rights": "Our own drawing, made for this library from the sizes in `sizes` and our own choices in `estimated`. No other CAD model was copied or measured. Not made or approved by any maker named here.",
+    "changes": "Drawn by `drawn/steering.py`. 113,070 triangles."
+   },
+   "rawSha256": "986356875c3774479858de6e3f70c2382c743560d08bd4cba01bdfc6db473988"
   },
   "steering-wheel-peel3d": {
    "kind": "steeringWheel",

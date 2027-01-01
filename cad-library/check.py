@@ -21,6 +21,7 @@ LICENSES = {
     "MIT": "https://opensource.org/license/mit",
 }
 TEXTS = ("kind", "name", "frame", "scale", "limits", "file", "sha256")
+NEAR_MM = 0.1         # how close a drawn part must be to an overall size that its maker or a standard gives
 LICENSE_TEXTS = ("title", "author", "source", "rights", "changes")
 
 
@@ -52,6 +53,20 @@ def solid_problems(tris, entry):
             yield f"its extent along {'xyz'[i]} is {min(v):.2f} to {max(v):.2f}"
 
 
+def size_problems(entry):
+    """A part we drew ourselves says where its sizes come from and what was estimated, and has the overall sizes it claims."""
+    if not entry["sizes"] or not str(entry.get("estimated") or "").strip():
+        yield "a drawn part needs its sizes, and what was estimated"
+    for s in entry["sizes"]:
+        if not (str(s.get("what") or "").strip() and str(s.get("from") or "").strip() and s.get("mm", 0) > 0):
+            yield f"size {s.get('what')} needs what it is, its mm, and where it comes from"
+        elif "axis" in s:
+            i = "xyz".index(s["axis"])
+            got = entry["extent"]["max"][i] - entry["extent"]["min"][i]
+            if abs(got - s["mm"]) > NEAR_MM:
+                yield f"its {s['what']} is {got:.2f} mm, not {s['mm']}"
+
+
 def part_problems(root, name, entry):
     for k in TEXTS:
         if not str(entry.get(k) or "").strip():
@@ -64,6 +79,8 @@ def part_problems(root, name, entry):
     for k in LICENSE_TEXTS:
         if not str(lic.get(k) or "").strip():
             yield f"licence has no {k}"
+    if "sizes" in entry:
+        yield from size_problems(entry)
     if entry.get("file") != f"parts/{name}.stl":
         yield f"its file must be parts/{name}.stl"
         return
@@ -83,7 +100,7 @@ def part_problems(root, name, entry):
 
 def credits(lib):
     """The text of CREDITS.md."""
-    out = ["# Credits", "", "Made by `build.py`. The MIT licence of this repository does not cover these parts: each has its own licence, below.", ""]
+    out = ["# Credits", "", "Made by `build.py`. Each part has its own licence, below. This repository's MIT licence covers only the parts marked MIT, which we drew.", ""]
     for name, e in lib["parts"].items():
         x = e["license"]
         out += [f"- **{name}**: \"{x['title']}\" by {x['author']}, <{x['source']}>, licensed under [{x['id']}]({x['url']}). Changes: {x['changes']}"]

@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Clean the scans and read the makers' CAD in sources.json, and write parts/*.stl, library.json, CREDITS.md and preview.png.
+"""Clean the scans, read the makers' CAD and draw our own parts, as sources.json says, and write parts/*.stl, library.json, CREDITS.md and preview.png.
 
     python3 cad-library/build.py [part ...]
 
 Needs numpy, scipy, trimesh, scikit-image, fast-simplification, manifold3d, pymeshlab, pymeshfix and Pillow,
-and cadquery-ocp for makers' CAD. The downloads are kept in raw/ (not committed). A source that needs a login is put there by hand, as raw/<part>.<ext>.
+cadquery-ocp for makers' CAD, and build123d for our own parts. The downloads are kept in raw/ (not committed). A source that needs a login is put there by hand, as raw/<part>.<ext>.
 """
 import concurrent.futures as cf
 import hashlib
+import importlib
 import json
 import sys
 import urllib.request
@@ -391,9 +392,31 @@ def build_cad(part, src, raw):
 
 def build(part):
     src = json.loads((HERE / "sources.json").read_text())[part]
+    if "draw" in src:
+        return part, write(part, src, *draw(part, src))
     raw = fetch(part, src)
     made = build_cad(part, src, raw) if src.get("cad") else build_scan(part, src, raw)
-    return part, write(part, src, raw, *made)
+    return part, write(part, src, raw.read_bytes(), *made)
+
+
+def draw(part, src):
+    """One of our own parts, from the function in drawn/ that draws it. Its source file is the script."""
+    sys.path.insert(0, str(HERE / "drawn"))
+    import kit
+    module, function = src["draw"].split(".")
+    bodies = getattr(importlib.import_module(module), function)()
+    for i, a in enumerate(bodies):
+        if len(a.decompose()) != 1:
+            sys.exit(f"{part}: body {i} is in {len(a.decompose())} pieces")
+        for j, b in enumerate(bodies[:i]):
+            if (a ^ b).volume() > 0.05:
+                sys.exit(f"{part}: bodies {j} and {i} share {(a ^ b).volume():.2f} mm3")
+    out = trimesh.util.concatenate([as_mesh(b) for b in bodies])
+    if not is_closed(out, len(bodies)):
+        sys.exit(f"{part}: not closed")
+    code = b"".join((HERE / "drawn" / f"{m}.py").read_bytes() for m in ("kit", module))
+    return code, out, kit.TOL, kit.TOL, {"bodies": len(bodies), "sizes": src["sizes"], "estimated": src["estimated"]}, \
+        f"Drawn by `drawn/{module}.py`. {len(out.faces):,} triangles."
 
 
 def build_scan(part, src, raw):
@@ -434,18 +457,18 @@ def write(part, src, raw, out, worst, mean, more, changes):
     entry["errorMm"] = {"max": round(worst, 3), "mean": round(mean, 3)}
     entry.update(more)
     entry["license"] = {**src["license"], "changes": changes}
-    entry["rawSha256"] = hashlib.sha256(raw.read_bytes()).hexdigest()
-    print(part, entry["extent"], "triangles", len(out.faces), "holes through", 1 - out.euler_number // 2, "error", entry["errorMm"], more, flush=True)
+    entry["rawSha256"] = hashlib.sha256(raw).hexdigest()
+    print(part, entry["extent"], "triangles", len(out.faces), "holes through", 1 - out.euler_number // 2, "error", entry["errorMm"], {k: v for k, v in more.items() if k not in ("sizes", "estimated")}, flush=True)
     return entry
 
 
 def picture(parts):
-    """preview.png: each part from its front, side and top."""
+    """preview.png: each part from its front, side and top, three parts to a row."""
     from PIL import Image, ImageDraw
-    size, sheet = 300, Image.new("L", (3 * 310, len(parts) * 325), 255)
+    size, sheet = 300, Image.new("L", (3 * 950, -(-len(parts) // 3) * 325), 255)
     draw = ImageDraw.Draw(sheet)
-    rng = np.random.default_rng(0)
-    for row, (part, e) in enumerate(parts.items()):
+    for k, (part, e) in enumerate(parts.items()):
+        left, high = k % 3 * 950, k // 3 * 325
         m = trimesh.load(HERE / e["file"])
         p, face = trimesh.sample.sample_surface(m, 300_000, seed=0)
         n = m.face_normals[face]
@@ -456,8 +479,8 @@ def picture(parts):
             y = (size / 2 - (p[:, up] - (p[:, up].min() + p[:, up].max()) / 2) * s).astype(int)
             im = np.full((size, size), 255, np.uint8)
             im[y[i], x[i]] = np.clip(np.abs(n[i] @ np.eye(3)[[depth, up, across]].T @ [0.75, 0.55, 0.35]) * 190 + 40, 0, 235)
-            sheet.paste(Image.fromarray(im), (col * 310, row * 325 + 22))
-        draw.text((6, row * 325 + 6), f"{part}   front / side / top", fill=0)
+            sheet.paste(Image.fromarray(im), (left + col * 310, high + 22))
+        draw.text((left + 6, high + 6), f"{part}   front / side / top", fill=0)
     sheet.save(HERE / "preview.png", optimize=True)
 
 

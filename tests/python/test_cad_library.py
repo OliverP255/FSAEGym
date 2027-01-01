@@ -18,6 +18,18 @@ def test_library_has_no_problems():
     assert list(check.problems(LIB)) == []
 
 
+def test_every_drawn_part_is_ours_and_says_where_its_sizes_come_from():
+    sources = json.loads((LIB / "sources.json").read_text())
+    parts = json.loads((LIB / "library.json").read_text())["parts"]
+    assert set(sources) == set(parts)
+    for name, s in sources.items():
+        assert ("draw" in s) == (parts[name]["license"]["id"] == "MIT") == ("sizes" in parts[name]), name
+        if "draw" in s:
+            module = s["draw"].split(".")[0]
+            code = b"".join((LIB / "drawn" / f"{m}.py").read_bytes() for m in ("kit", module))
+            assert hashlib.sha256(code).hexdigest() == parts[name]["rawSha256"], f"{name}: its script changed, so build it again"
+
+
 @pytest.fixture
 def one(tmp_path):
     """A library of one part, and a function that changes its entry and gives the problems."""
@@ -75,6 +87,23 @@ def test_open_surface_is_refused(one):
 
 def test_wrong_size_is_refused(one):
     assert any("extent along y" in p for p in one(lambda e: e["extent"]["max"].__setitem__(1, 200)))
+
+
+SIZE = {"what": "across", "mm": 344.6, "from": "a drawing", "axis": "y"}
+
+
+def test_drawn_part_with_its_sizes_passes(one):
+    assert one(lambda e: e.update(sizes=[SIZE], estimated="the rest")) == []
+
+
+@pytest.mark.parametrize("change, problem", [
+    ({"sizes": [{**SIZE, "mm": 345.0}], "estimated": "the rest"}, "not 345.0"),
+    ({"sizes": [{**SIZE, "from": " "}], "estimated": "the rest"}, "where it comes from"),
+    ({"sizes": [], "estimated": "the rest"}, "needs its sizes"),
+    ({"sizes": [SIZE]}, "what was estimated"),
+])
+def test_drawn_part_must_back_its_sizes(one, change, problem):
+    assert any(problem in p for p in one(lambda e: e.update(change)))
 
 
 def test_missing_credits_are_refused(one):
