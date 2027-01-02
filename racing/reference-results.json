@@ -1,0 +1,120 @@
+{
+  "reference_revision": "a7423687ee0349aaacdad8c4a0b480bacf63b94a",
+  "fastest_lap_revision": "0660208aaeea956c9d833cb32a0ae6b4d959ecb9",
+  "track_source": "database/tracks/lemans_alainprost_karting/lemans_alainprost_karting.xml",
+  "status": "uncalibrated model, not a real FSAE race prediction",
+  "vehicle": {
+    "name": "FSAEGym US$20k IC reference",
+    "model_status": "uncalibrated simulation proxy",
+    "mass_kg": 328.62359606783855,
+    "mass_without_driver_kg": 233.62359606783855,
+    "driver_mass_kg": 95.0,
+    "cg_mm": [
+      182.25840105587235,
+      -5.747457037777959,
+      336.0957577273216
+    ],
+    "rear_weight_fraction": 0.5173235973249353,
+    "front_axle_from_cg_m": 0.9777415989441276,
+    "rear_axle_from_cg_m": -0.9122584010558723,
+    "wheelbase_m": 1.89,
+    "front_track_m": 1.16,
+    "rear_track_m": 1.12,
+    "wheel_radius_m": 0.2055,
+    "tire_width_m": 0.213,
+    "inertia_diagonal_kgm2": [
+      25.494086804440975,
+      138.23610290555175,
+      151.8965342555762
+    ],
+    "engine": "Honda CBR600RR engine, 2013-25 fit, 6k (per title)",
+    "engine_peak_power_kw": 62.0,
+    "engine_peak_torque_nm": 55.0,
+    "drivetrain_efficiency": 0.9,
+    "wheel_power_kw": 55.800000000000004,
+    "tire_mu": 1.4,
+    "front_brake_bias": 0.7316362232138215,
+    "unbiased_brake_torque_per_wheel_nm": 665.0999999999999,
+    "steer_limit_deg": 28.0,
+    "air_density_kg_m3": 1.2,
+    "drag_area_m2": 0.8,
+    "downforce_area_m2": 0.0,
+    "rolling_resistance": 0.015,
+    "ideal_total_drive_ratio": 10.5,
+    "front_roll_balance": 0.5,
+    "differential_stiffness_nm_s_rad": 10.0,
+    "tire_peak_slip_ratio": 0.1,
+    "tire_peak_slip_angle_deg": 8.0,
+    "tire_reference_loads_n": [
+      400,
+      1200
+    ],
+    "tire_shape_factor": 1.9,
+    "sources": {
+      "geometry": "examples/car-layout/layout.json; wheel centers, radius and width",
+      "mass_and_cg": "examples/car-frame/mass.py; BOM and tube lengths with existing tagged estimates",
+      "inertia": "point-mass estimate using mass.py item centers; no component self-inertia; axle masses split across wheels; Fastest-lap uses only diagonal Izz and centers CG laterally",
+      "powertrain": "inputs/engines.csv, selected engine from parts_list.csv; estimated restricted peak figures",
+      "tire_mu": "inputs/estimates_design.csv E-MU; no tire test data",
+      "brakes": "examples/car-frame/brakes.py; existing 500 N pedal / caliper assumptions",
+      "steering": "inputs/estimates_design.csv E-STEER",
+      "assumptions": "90% drivetrain efficiency, 0.80 m2 CdA, no downforce (repository E-AERO), 0.015 Crr, 10.5 overall ratio proxy, 50% roll balance, 10 Nm s/rad differential stiffness; synthetic Pacejka slip and load reference values, constant mu, diagonal inertia"
+    }
+  },
+  "runs": [
+    {
+      "backend": "fastest-lap-f1-3dof",
+      "lap_time_s": 50.68635750971563,
+      "track_length_m": 1144.6247909259498,
+      "max_speed_kmh": 128.41712873627873,
+      "min_speed_kmh": 45.70275602337809,
+      "average_speed_kmh": 81.29700869792366,
+      "mesh_points": 287,
+      "track": "lemans_alainprost_karting.xml",
+      "track_sha256": "817d7d1e880167eee57953377535d4c348348f7ee6cbc63553f2b3a00b3c1cd1",
+      "step_m": 4.0,
+      "model_status": "uncalibrated simulation proxy"
+    },
+    {
+      "backend": "fastest-lap-f1-3dof",
+      "lap_time_s": 50.733426145453144,
+      "track_length_m": 1144.6247909259498,
+      "max_speed_kmh": 128.65201491241686,
+      "min_speed_kmh": 46.52322428132428,
+      "average_speed_kmh": 81.22158427699097,
+      "mesh_points": 382,
+      "track": "lemans_alainprost_karting.xml",
+      "track_sha256": "817d7d1e880167eee57953377535d4c348348f7ee6cbc63553f2b3a00b3c1cd1",
+      "step_m": 3.0,
+      "model_status": "uncalibrated simulation proxy"
+    },
+    {
+      "backend": "fsaegym-qss",
+      "lap_time_s": 54.69057705706602,
+      "track_length_m": 1144.6247909259498,
+      "max_speed_kmh": 130.4117323289514,
+      "min_speed_kmh": 47.66984630151247,
+      "average_speed_kmh": 75.34477544520682,
+      "mesh_points": 573,
+      "iterations": 3,
+      "track": "lemans_alainprost_karting.xml",
+      "track_sha256": "817d7d1e880167eee57953377535d4c348348f7ee6cbc63553f2b3a00b3c1cd1",
+      "step_m": 2.0,
+      "model_status": "uncalibrated simulation proxy"
+    },
+    {
+      "backend": "fsaegym-qss",
+      "lap_time_s": 54.54185985720743,
+      "track_length_m": 1144.6247909259498,
+      "max_speed_kmh": 130.64308627485963,
+      "min_speed_kmh": 47.66577556065494,
+      "average_speed_kmh": 75.5502151580718,
+      "mesh_points": 1145,
+      "iterations": 3,
+      "track": "lemans_alainprost_karting.xml",
+      "track_sha256": "817d7d1e880167eee57953377535d4c348348f7ee6cbc63553f2b3a00b3c1cd1",
+      "step_m": 1.0,
+      "model_status": "uncalibrated simulation proxy"
+    }
+  ]
+}
